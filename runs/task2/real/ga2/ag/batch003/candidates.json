@@ -1,0 +1,545 @@
+[
+ {
+  "location": "(alloc@sid:3281@tid:main)[?].end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& (matches + 0)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C017"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:main)[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 285,
+    "end_line": 285,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& (matches + 0)->start",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C018"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:search_file_worker)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C019"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C020"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?].end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& (matches + 0)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& (matches + cur_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C021"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 285,
+    "end_line": 285,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& (matches + cur_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 228,
+    "end_line": 228,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 349,
+    "end_line": 349,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& (matches + 0)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C022"
+ },
+ {
+  "location": "(alloc@sid:3618@tid:main)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 435,
+    "end_line": 435,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C023"
+ },
+ {
+  "location": "(alloc@sid:3618@tid:main)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "line",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C024"
+ }
+]

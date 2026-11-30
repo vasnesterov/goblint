@@ -1,0 +1,1283 @@
+[
+ {
+  "location": "(alloc@sid:5788@tid:[main, {thread_main@/src/wrk/src/wrk.c:123:13-123:73}])[?].when_ms",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *ms",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zmalloc.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& *((size_t *)ptr)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C025"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, {thread_main@/src/wrk/src/wrk.c:123:13-123:73}])[?].when_sec",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 199,
+    "end_line": 199,
+    "exp": "& *sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zmalloc.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& *((size_t *)ptr)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C026"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main, {thread_main@/src/wrk/src/wrk.c:123:13-123:73}])",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zmalloc.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& *((size_t *)ptr)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C027"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main])[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   }
+  ],
+  "id": "C028"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main])[?].L",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 125,
+    "end_line": 125,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 138,
+    "end_line": 138,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 140,
+    "end_line": 140,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 114,
+    "end_line": 114,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "& thread___0->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "& thread___0->L",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C029"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main])[?].addr",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 237,
+    "end_line": 237,
+    "exp": "& thread___0->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 237,
+    "end_line": 237,
+    "exp": "& thread___0->addr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C030"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main])[?].bytes",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 154,
+    "end_line": 154,
+    "exp": "& t___0->bytes",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C031"
+ },
+ {
+  "location": "(alloc@sid:5810@tid:[main])[?].complete",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "& t___0->complete",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C032"
+ }
+]

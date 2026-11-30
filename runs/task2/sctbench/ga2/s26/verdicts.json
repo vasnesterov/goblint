@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "data1Value",
+  "agent_verdict": "race",
+  "reason": "funcA writes data1Value while holding only data1Lock (line 2801), then reads it while holding only data2Lock (line 2805). By default 99 funcA threads run. Thread A2 can finish its data1Lock section first, and then thread A1 writes data1Value under data1Lock at the same moment that A2 reads it under data2Lock. No common lock or other happens-before edge orders the two accesses.",
+  "verdict": "race"
+ }
+]

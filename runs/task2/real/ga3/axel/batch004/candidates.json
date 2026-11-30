@@ -1,0 +1,294 @@
+[
+ {
+  "location": "3 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].ftp_mode; (alloc@sid:1764@tid:[main])[?].ftp[?].ftp_mode; (alloc@sid:2509@tid:[main])[?].ftp[?].ftp_mode",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "& conn->ftp[0].ftp_mode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].ftp_mode",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].ftp_mode",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].ftp_mode"
+  ],
+  "id": "C025"
+ },
+ {
+  "location": "3 locations: (struct addrinfo).ai_family; (struct addrinfo).ai_protocol; (struct addrinfo).ai_socktype",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 125,
+    "end_line": 127,
+    "exp": "& gai_result->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/tcp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "gai_results",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "& gai_result->ai_family",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct addrinfo).ai_family",
+   "(struct addrinfo).ai_protocol",
+   "(struct addrinfo).ai_socktype"
+  ],
+  "id": "C026"
+ },
+ {
+  "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host; (struct netrc_entry).host; (alloc@sid:15867@tid:[main]).host; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).host",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host",
+   "(struct netrc_entry).host",
+   "(alloc@sid:15867@tid:[main]).host",
+   "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).host"
+  ],
+  "id": "C027"
+ },
+ {
+  "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).next; (struct netrc_entry).next; (alloc@sid:15867@tid:[main]).next; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).next",
+   "(struct netrc_entry).next",
+   "(alloc@sid:15867@tid:[main]).next",
+   "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).next"
+  ],
+  "id": "C028"
+ },
+ {
+  "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).pass; (struct netrc_entry).pass; (alloc@sid:15867@tid:[main]).pass; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).pass",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).pass",
+   "(struct netrc_entry).pass",
+   "(alloc@sid:15867@tid:[main]).pass",
+   "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).pass"
+  ],
+  "id": "C029"
+ },
+ {
+  "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).user; (struct netrc_entry).user; (alloc@sid:15867@tid:[main]).user; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).user",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).user",
+   "(struct netrc_entry).user",
+   "(alloc@sid:15867@tid:[main]).user",
+   "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).user"
+  ],
+  "id": "C030"
+ },
+ {
+  "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]); (struct netrc_entry); (alloc@sid:15867@tid:[main]); (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(struct netrc_entry)",
+   "(alloc@sid:15867@tid:[main])",
+   "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])"
+  ],
+  "id": "C031"
+ },
+ {
+  "location": "4 locations: (alloc@sid:1910@tid:[main])[?].enabled; (alloc@sid:1764@tid:[main])[?].enabled; (struct __anonstruct_conn_t_973195086).enabled; (alloc@sid:2509@tid:[main])[?].enabled",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 776,
+    "end_line": 776,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 327,
+    "end_line": 328,
+    "exp": "& (axel->conn + thread)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 525,
+    "end_line": 526,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 648,
+    "end_line": 648,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:1910@tid:[main])[?].enabled",
+   "(alloc@sid:1764@tid:[main])[?].enabled",
+   "(struct __anonstruct_conn_t_973195086).enabled",
+   "(alloc@sid:2509@tid:[main])[?].enabled"
+  ],
+  "id": "C032"
+ }
+]

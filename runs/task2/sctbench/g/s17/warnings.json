@@ -1,0 +1,129 @@
+{
+ "config": "default",
+ "summary": {
+  "safe": 3,
+  "vulnerable": 0,
+  "unsafe": 2,
+  "total": 5
+ },
+ "warnings": [
+  {
+   "location": "b",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2853,
+     "end_line": 2853,
+     "exp": "& b",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2853,
+     "end_line": 2853,
+     "exp": "& b",
+     "locks": [],
+     "thread": "[main, setThread@/src/s17/prog.c:2820:13-2820:91]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& b",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& b",
+     "locks": [],
+     "thread": "[main, checkThread@/src/s17/prog.c:2827:13-2828:53]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& b",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& b",
+     "locks": [],
+     "thread": "[main, checkThread@/src/s17/prog.c:2827:13-2828:53]"
+    }
+   ]
+  },
+  {
+   "location": "a",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2852,
+     "end_line": 2852,
+     "exp": "& a",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2852,
+     "end_line": 2852,
+     "exp": "& a",
+     "locks": [],
+     "thread": "[main, setThread@/src/s17/prog.c:2820:13-2820:91]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& a",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& a",
+     "locks": [],
+     "thread": "[main, checkThread@/src/s17/prog.c:2827:13-2828:53]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& a",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "exp": "& a",
+     "locks": [],
+     "thread": "[main, checkThread@/src/s17/prog.c:2827:13-2828:53]"
+    }
+   ]
+  }
+ ]
+}

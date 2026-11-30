@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is `global`. Every read and write of it happens while `__global_lock` is held: the increment and decrement in t_fun at line 701, and the assert in main at line 709. So any two accesses to `global` are ordered by that mutex. The `t_ids` array and the loop counters are touched only by main, and the other threads never access them. There are therefore no conflicting unsynchronised accesses. I reached this by reading the code; I did not run Goblint or any other tool."
+  }
+ },
+ "meta": {
+  "secs": 9.4,
+  "cost_usd": 0.0345982,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

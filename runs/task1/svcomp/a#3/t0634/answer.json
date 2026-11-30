@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "read of main's local `quota` via *(int *)arg in apply_quota"
+    },
+    {
+     "line": 35,
+     "what": "write `quota = quota * 1024` in main"
+    }
+   ],
+   "explanation": "Main passes &quota to the new thread and then writes quota at line 35 before calling pthread_join. Nothing orders that write against the thread's read of *arg at line 22: the mutex is taken only later, at line 24, and main never takes it. So if main runs line 35 while the thread runs line 22, the two accesses happen concurrently and one of them is a write. That is a data race."
+  }
+ },
+ "meta": {
+  "secs": 9.4,
+  "cost_usd": 0.0175062,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1124,
+     "what": "write v[0]='X' in thread2 (t2, t4 or t5)"
+    },
+    {
+     "line": 1129,
+     "what": "write v[0]='Y' in thread3 (t3)"
+    }
+   ],
+   "explanation": "thread0 creates thread1, which mallocs v, and joins it. Then it creates t2, t4 and t5 (all running thread2) and t3 (running thread3) together, and joins them only after all four exist. No mutex protects the writes, so thread2 writing v[0]='X' at line 1124 and thread3 writing v[0]='Y' at line 1129 can run at the same time on the same heap byte. That is a data race. The three thread2 instances also race with each other at line 1124."
+  }
+ },
+ "meta": {
+  "secs": 16.8,
+  "cost_usd": 0.0535,
+  "ended": "finished",
+  "goblint_secs": 4.1,
+  "agent_secs": 12.7,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 812,
+     "what": "write r->writer in ring_enqueue called from writer_fn in the writer thread"
+    },
+    {
+     "line": 812,
+     "what": "write r->writer in ring_enqueue called from writer_fn in main thread (line 1077)"
+    }
+   ],
+   "explanation": "The writer thread (created at line 1076) and main (calling writer_fn at line 1077) both run writer_fn on the same ring with no locks. Starting from reader=writer=0, both pass the full-check at line 810, since (0+1)%4 != 0. Both then write q[0] at line 811 and r->writer at line 812 concurrently. Volatile does not make the accesses atomic, so this is a write/write data race."
+  }
+ },
+ "meta": {
+  "secs": 192.8,
+  "cost_usd": 0.0778752,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 12.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

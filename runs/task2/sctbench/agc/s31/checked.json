@@ -1,0 +1,56 @@
+[
+ {
+  "id": "C001",
+  "location": "c.es / c.cmp / c.swaptype (common sort parameters)",
+  "agent": "race",
+  "goblint": "safe"
+ },
+ {
+  "id": "C002",
+  "location": "c.forkelem",
+  "agent": "race",
+  "goblint": "safe"
+ },
+ {
+  "id": "C003",
+  "location": "c.idlethreads",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C004",
+  "location": "c.nthreads",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C005",
+  "location": "c.pool / qs->common (pointers set before thread creation)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C006",
+  "location": "qs->a / qs->n (struct qsort work description)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C007",
+  "location": "qs->id (struct qsort.id, written by pthread_create)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C008",
+  "location": "qs->st (struct qsort.st in c.pool[])",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C009",
+  "location": "sorted array elements (int_elem / str_elem heap buffer)",
+  "agent": "race",
+  "goblint": "warned"
+ }
+]

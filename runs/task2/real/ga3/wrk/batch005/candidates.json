@@ -1,0 +1,280 @@
+[
+ {
+  "location": "9 locations: (struct addrinfo); (struct addrinfo).ai_addr; (struct addrinfo).ai_addrlen; (struct addrinfo).ai_canonname; (struct addrinfo).ai_family; (struct addrinfo).ai_next ...",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& src->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& src->ai_addrlen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& dst->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 470,
+    "end_line": 470,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& (t->addr)->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 329,
+    "end_line": 329,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 457,
+    "end_line": 457,
+    "exp": "& addr->ai_next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 421,
+    "end_line": 421,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 432,
+    "end_line": 432,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct addrinfo)",
+   "(struct addrinfo).ai_addr",
+   "(struct addrinfo).ai_addrlen",
+   "(struct addrinfo).ai_canonname",
+   "(struct addrinfo).ai_family",
+   "(struct addrinfo).ai_next",
+   "(struct addrinfo).ai_protocol",
+   "(struct addrinfo).ai_socktype",
+   "(struct __anonstruct_thread_238483422).addr"
+  ],
+  "id": "C033"
+ },
+ {
+  "location": "cfg.delay",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "cfg.delay"
+  ],
+  "id": "C034"
+ },
+ {
+  "location": "cfg.dynamic",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 208,
+    "end_line": 208,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 114,
+    "end_line": 114,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "cfg.dynamic"
+  ],
+  "id": "C035"
+ },
+ {
+  "location": "stop",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& stop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "stop"
+  ],
+  "id": "C036"
+ }
+]

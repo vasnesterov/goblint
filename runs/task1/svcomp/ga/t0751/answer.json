@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "With a_in=4, b_in=2, both threads are started. dec_a calls atomic_dec_a and writes a=a-b at line 102 while holding atomic_mutex. At the same time dec_b evaluates its loop condition a!=b at line 130, reading a without holding any lock. The two accesses are not ordered by any synchronisation, and one of them is a write, so this is a data race.",
+   "accesses": [
+    {
+     "line": 102,
+     "what": "write of a in atomic_dec_a (thread dec_a, under atomic_mutex)"
+    },
+    {
+     "line": 130,
+     "what": "unlocked read of a in dec_b loop condition"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 19.6,
+  "cost_usd": 0.0497908,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 14.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

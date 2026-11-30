@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "dataValue (global static volatile int)",
+  "agent_verdict": "race",
+  "reason": "funcA holds dataLock and funcB holds thisLock, which are different mutexes, so nothing orders the two dataValue++ writes. The funcA and funcB threads are all created before any join, so they can run at the same time.",
+  "verdict": "race"
+ }
+]

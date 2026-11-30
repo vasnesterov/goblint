@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &i, the address of its loop counter, to every worker. Main creates thread 0, which has not yet run line 22. Main then executes i++ on line 31, writing i without holding any lock. Worker 0 then runs line 22, reading *(int*)arg, which is i. No mutex and no join orders these two accesses, so the write and the read are concurrent: a data race. The same race can occur with the write i=0 on line 34.",
+   "accesses": [
+    {
+     "line": 31,
+     "what": "main writes i (i++ in the creation loop)"
+    },
+    {
+     "line": 22,
+     "what": "worker reads *(int*)arg, which is main's i"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 31.2,
+  "cost_usd": 0.0184512,
+  "ended": "finished",
+  "goblint_secs": 20.8,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "thread->addr (and the addrinfo it points to), set via Lua thread.addr = ... from main-thread setup() while an earlier worker runs",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/script.c",
+   "line": 431
+  },
+  {
+   "file": "src/wrk.c",
+   "line": 237
+  }
+ ],
+ "id": "wrk-005"
+}

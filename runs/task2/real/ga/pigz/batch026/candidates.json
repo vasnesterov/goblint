@@ -1,0 +1,437 @@
+[
+ {
+  "location": "(alloc@sid:9895)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "(void *)*splitpoints",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 906,
+    "end_line": 906,
+    "exp": "splitpoints_uncompressed",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "*splitpoints",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C201"
+ },
+ {
+  "location": "(alloc@sid:9895)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints + *npoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 856,
+    "end_line": 856,
+    "exp": "& *(splitpoints_uncompressed + (i - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 857,
+    "end_line": 857,
+    "exp": "& *(splitpoints_uncompressed + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "(void *)*splitpoints",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 906,
+    "end_line": 906,
+    "exp": "splitpoints_uncompressed",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "*splitpoints",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C202"
+ },
+ {
+  "location": "(alloc@sid:9898)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "(void *)*splitpoints",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 906,
+    "end_line": 906,
+    "exp": "splitpoints_uncompressed",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "*splitpoints",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C203"
+ },
+ {
+  "location": "(alloc@sid:9898)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints + *npoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 856,
+    "end_line": 856,
+    "exp": "& *(splitpoints_uncompressed + (i - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 857,
+    "end_line": 857,
+    "exp": "& *(splitpoints_uncompressed + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "(void *)*splitpoints",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "& *(*splitpoints)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 906,
+    "end_line": 906,
+    "exp": "splitpoints_uncompressed",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/blocksplitter.c",
+    "line": 308,
+    "end_line": 308,
+    "exp": "*splitpoints",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C204"
+ },
+ {
+  "location": "(alloc@sid:9965)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "store->litlens",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C205"
+ },
+ {
+  "location": "(alloc@sid:9965)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "& *(lz77->litlens + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 358,
+    "end_line": 358,
+    "exp": "& *(lz77->litlens + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 360,
+    "end_line": 360,
+    "exp": "& *(lz77->litlens + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 155,
+    "end_line": 156,
+    "exp": "& *(store->litlens + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 164,
+    "end_line": 165,
+    "exp": "& *(lz77->litlens + l)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 80,
+    "end_line": 80,
+    "exp": "& *(dest->litlens + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "store->litlens",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C206"
+ },
+ {
+  "location": "(alloc@sid:9967)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 42,
+    "end_line": 42,
+    "exp": "store->dists",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C207"
+ },
+ {
+  "location": "(alloc@sid:9967)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 357,
+    "end_line": 357,
+    "exp": "& *(lz77->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 361,
+    "end_line": 361,
+    "exp": "& *(lz77->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 155,
+    "end_line": 156,
+    "exp": "& *(store->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 164,
+    "end_line": 165,
+    "exp": "& *(lz77->dists + l)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *(lz77->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 198,
+    "end_line": 198,
+    "exp": "& *(lz77->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 81,
+    "end_line": 81,
+    "exp": "& *(dest->dists + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 42,
+    "end_line": 42,
+    "exp": "store->dists",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C208"
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(struct epoll_event).data.fd",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/ae_epoll.c",
+   "line": 112,
+   "end_line": 113
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 112,
+   "end_line": 113
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 126,
+   "end_line": 126
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 126,
+   "end_line": 126
+  }
+ ],
+ "id": "wrk-030"
+}

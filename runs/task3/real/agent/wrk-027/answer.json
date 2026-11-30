@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\ncat > tgk.c <<'C'\n#include <unistd.h>\n#include <sys/syscall.h>\n#include <stdlib.h>\n#include <signal.h>\nint main(int c,char**v){return syscall(SYS_tgkill,atoi(v[1]),atoi(v[2]),SIGINT);}\nC\ngcc -o tgk tgk.c\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\nsleep 0.3\nexport TSAN_OPTIONS=\"${TSAN_OPTIONS:+$TSAN_OPTIONS }suppress_equal_addresses=0 suppress_equal_stacks=0\"\nfor run in 1 2 3 4; do\n\"$BIN\" -t 4 -c 8 -d 2s http://127.0.0.1:18080/index.html &\nP=$!\nsleep 0.6\nfor i in 1 2 3 4 5; do\nfor t in $(ls /proc/$P/task 2>/dev/null); do\n  [ \"$t\" = \"$P\" ] && continue\n  ./tgk $P $t\ndone\nsleep 0.25\ndone\nwait $P\ndone\nkill $HP\n",
+ "meta": {
+  "secs": 180.1,
+  "cost_usd": 0.23709560000000002,
+  "ended": "finished",
+  "tool_calls": 13,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "wrk installs a SIGINT handler that sets stop = 1 (src/wrk.c:41), and its worker threads do not block signals. ./test.sh compiles a small tgkill helper and starts busybox httpd on 127.0.0.1:18080. It sets TSAN_OPTIONS to add suppress_equal_addresses=0 suppress_equal_stacks=0, keeping any existing options. It then runs \"$BIN\" -t 4 -c 8 -d 2s four times, and during each run sends SIGINT directly to every thread except the main one, five times, 0.25 s apart. The handler therefore writes stop on worker threads, unordered with main's stop = 1 after sleep (src/wrk.c:147) and with handler writes on other workers. In the last ./check, 5 of 5 runs hit the target: 41<->41 appeared in 5 runs and 147<->41 in 4. Non-target races also appeared (147<->286, 286<->41, and two in stats.c). The 20-run final check has not been run."
+  }
+ }
+}

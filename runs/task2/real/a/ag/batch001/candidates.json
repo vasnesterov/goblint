@@ -1,0 +1,86 @@
+[
+ {
+  "location": "opts.match_found",
+  "accesses": [
+   {
+    "file": "src/search.c",
+    "line": 208
+   },
+   {
+    "file": "src/search.c",
+    "line": 422
+   },
+   {
+    "file": "src/search.c",
+    "line": 639
+   },
+   {
+    "file": "src/main.c",
+    "line": 239
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "opts.print_line_numbers",
+  "accesses": [
+   {
+    "file": "src/search.c",
+    "line": 589
+   },
+   {
+    "file": "src/print.c",
+    "line": 335
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "opts.print_path",
+  "accesses": [
+   {
+    "file": "src/print.c",
+    "line": 162
+   },
+   {
+    "file": "src/print.c",
+    "line": 164
+   },
+   {
+    "file": "src/search.c",
+    "line": 585
+   },
+   {
+    "file": "src/search.c",
+    "line": 584
+   },
+   {
+    "file": "src/print.c",
+    "line": 88
+   },
+   {
+    "file": "src/print.c",
+    "line": 104
+   },
+   {
+    "file": "src/print.c",
+    "line": 161
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "opts.stream_line_num",
+  "accesses": [
+   {
+    "file": "src/search.c",
+    "line": 240
+   },
+   {
+    "file": "src/search.c",
+    "line": 240
+   }
+  ],
+  "id": "C004"
+ }
+]

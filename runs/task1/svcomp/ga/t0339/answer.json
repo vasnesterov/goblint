@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_alive starts at -1. With threads_total = 1, main increments it to 0, then creates one thread and detaches it. The condition of main's wait loop, threads_alive != 0, is then false, so main does not wait at all and goes on to `return data` (line 715), reading `data` without holding data_mutex. At the same moment the thread can be writing `data` under data_mutex (line 692). Main never takes that mutex and never joins the thread, so nothing orders the two accesses.",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread (under data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main (no lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 194.5,
+  "cost_usd": 0.0488504,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 14.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

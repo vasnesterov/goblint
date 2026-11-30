@@ -1,0 +1,55 @@
+{
+ "answer": [
+  {
+   "location": "dataValue",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2586
+    },
+    {
+     "file": "prog.c",
+     "line": 2598
+    }
+   ],
+   "reason": "funcA does dataValue++ while holding dataLock and funcB does dataValue++ while holding thisLock. These are two different mutexes, so nothing orders the two writes. With the default arguments, one funcA thread and three funcB threads run at the same time."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 28.3,
+    "cost_usd": 0.10667499999999999,
+    "tool_calls": 7,
+    "error": null,
+    "args": null,
+    "warnings_before": 1,
+    "warnings_after": 1
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 11.5,
+    "cost_usd": 0.0553856,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 271.2,
+  "cost_usd": 0.162,
+  "ended": "finished",
+  "goblint_secs": 0.8
+ }
+}

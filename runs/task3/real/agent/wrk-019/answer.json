@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:8080 -h www &\nHP=$!\ncat > stop.lua <<'EOF'\nresponse = function(status, headers, body)\n   wrk.thread:stop()\nend\nEOF\nsleep 0.5\nT=${T:-64}\n\"$BIN\" -t $T -c ${C:-$T} -d 2 -s stop.lua http://127.0.0.1:8080/index.html\nkill $HP\n",
+ "meta": {
+  "secs": 202.5,
+  "cost_usd": 0.5883378000000001,
+  "ended": "finished",
+  "tool_calls": 16,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "The claimed race cannot happen. In main (src/wrk.c:104-127), each worker thread gets its own event loop from aeCreateEventLoop, which allocates a separate fired array with plain malloc (zmalloc) before the pthread_create that starts that thread. fired[j].mask is written in aeApiPoll (ae_epoll.c:127) and read in aeProcessEvents (ae.c:403), and both run only on the thread that owns the loop, inside aeMain. No other thread ever gets a pointer to another thread's loop. The only cross-thread call that names a loop is Lua's thread:stop(), which only calls aeStop and never touches fired. epoll_wait is capped at setsize events, so the index j stays inside the array and cannot write into another thread's array. The only remaining route is memory reuse after aeDeleteEventLoop frees a loop, but TSan wipes the history for memory each time malloc returns it, so a finished thread's old accesses cannot be reported against the new owner. I tested this: a normal load test against a local busybox httpd, and a Lua script that calls wrk.thread:stop() on the first response so threads free their loops while main is still creating loops for later threads (64 threads; 300 threads; 100 threads with 3000 connections). No run hit the target; TSan reported only other races, on the shared stats in stats.c:26-29 and on the stop flag (wrk.c:147 against wrk.c:286). I never ran ./check. The current ./test.sh holds the early-stop version and does not hit the target."
+  }
+ }
+}

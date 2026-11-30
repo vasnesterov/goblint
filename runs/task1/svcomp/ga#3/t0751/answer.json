@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The loop conditions while(a!=b) in dec_a and dec_b read a and b without holding atomic_mutex, while atomic_dec_b writes b under the mutex. With a_in=1, b_in=2: dec_b enters the loop, locks, and writes b=b-a at line 110; at the same time dec_a evaluates a!=b at line 118 and reads b without the lock. These are concurrent, unsynchronised, non-atomic accesses to b, and one of them is a write.",
+   "accesses": [
+    {
+     "line": 110,
+     "what": "write of b (b=b-a) in atomic_dec_b called by dec_b"
+    },
+    {
+     "line": 118,
+     "what": "unprotected read of b in loop condition of dec_a"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 20.7,
+  "cost_usd": 0.037670800000000004,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 15.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

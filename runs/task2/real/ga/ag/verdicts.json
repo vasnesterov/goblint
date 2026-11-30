@@ -1,0 +1,2293 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:1033)",
+  "agent_verdict": "no race",
+  "reason": "The names array from ag_scandir belongs to the main thread. Only the main thread calls search_dir and ag_scandir; worker threads only run search_file on paths taken from the queue.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:1033)[?]",
+  "agent_verdict": "no race",
+  "reason": "The names array belongs to the main thread, which does all the scandir and search_dir work; workers never see it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:1052)",
+  "agent_verdict": "no race",
+  "reason": "The array from realloc belongs to the main thread; only search_dir, in the main thread, uses it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:1052)[?]",
+  "agent_verdict": "no race",
+  "reason": "The array from realloc belongs to the main thread; only search_dir, in the main thread, uses it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:1059)",
+  "agent_verdict": "unknown",
+  "reason": "Reading the code, the dirent copies are used only by the main thread (search_dir and child_ig, which is freed before the dirent), but Goblint still warns, so I cannot give no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:1059).d_name",
+  "agent_verdict": "unknown",
+  "reason": "Same as C005: the main thread uses this alone in practice, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:1059).d_name[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C005: the main thread uses this alone in practice, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:1059).d_type",
+  "agent_verdict": "unknown",
+  "reason": "Same as C005: the main thread uses this alone in practice, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:4136)",
+  "agent_verdict": "unknown",
+  "reason": "symhash is only used by the main thread in search_dir/check_symloop_*, so this looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "(alloc@sid:4136)[?].count",
+  "agent_verdict": "unknown",
+  "reason": "symhash buckets are only touched by the main thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "(alloc@sid:4136)[?].expand_mult",
+  "agent_verdict": "unknown",
+  "reason": "symhash buckets are only touched by the main thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "(alloc@sid:4136)[?].hh_head",
+  "agent_verdict": "unknown",
+  "reason": "symhash buckets are only touched by the main thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C013",
+  "location": "(alloc@sid:4753)",
+  "agent_verdict": "unknown",
+  "reason": "All ag_malloc allocations are merged here. Shared heap data appears to be either written before the threads start, handed over through the queue under work_queue_mtx, or thread-local (print_context is __thread). Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "(alloc@sid:4753).abs_path",
+  "agent_verdict": "unknown",
+  "reason": "The ignores structs are only created and read by the main thread in search_dir, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C015",
+  "location": "(alloc@sid:4753).abs_path_len",
+  "agent_verdict": "unknown",
+  "reason": "The ignores structs are only used by the main thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C016",
+  "location": "(alloc@sid:4753).dirname",
+  "agent_verdict": "unknown",
+  "reason": "The ignores structs are only used by the main thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "(alloc@sid:4753).dirname_len",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "(alloc@sid:4753).extensions",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C019",
+  "location": "(alloc@sid:4753).extensions_len",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "(alloc@sid:4753).hh.hashv",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "(alloc@sid:4753).hh.hh_next",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "(alloc@sid:4753).hh.hh_prev",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C023",
+  "location": "(alloc@sid:4753).hh.key",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C024",
+  "location": "(alloc@sid:4753).hh.keylen",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C025",
+  "location": "(alloc@sid:4753).hh.next",
+  "agent_verdict": "unknown",
+  "reason": "symhash is only used by search_dir on the main thread, so a race looks unlikely. But Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C026",
+  "location": "(alloc@sid:4753).hh.prev",
+  "agent_verdict": "unknown",
+  "reason": "symhash is only used by search_dir on the main thread, so a race looks unlikely. But Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C027",
+  "location": "(alloc@sid:4753).hh.tbl",
+  "agent_verdict": "unknown",
+  "reason": "symhash is only used by search_dir on the main thread, so a race looks unlikely. But Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C028",
+  "location": "(alloc@sid:4753).invert_regexes",
+  "agent_verdict": "unknown",
+  "reason": "The ignores structs are only used by the main thread (search_dir, init_ignore, cleanup_ignore); the workers only call search_file. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C029",
+  "location": "(alloc@sid:4753).invert_regexes_len",
+  "agent_verdict": "unknown",
+  "reason": "The ignores structs are only used by the main thread; the workers never touch them. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C030",
+  "location": "(alloc@sid:4753).key",
+  "agent_verdict": "unknown",
+  "reason": "The symdir key is only used by the main thread. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C031",
+  "location": "(alloc@sid:4753).key[?]",
+  "agent_verdict": "unknown",
+  "reason": "The symdir key is only used by the main thread. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C032",
+  "location": "(alloc@sid:4753).names",
+  "agent_verdict": "unknown",
+  "reason": "ignores->names is only used by the main thread. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C033",
+  "location": "(alloc@sid:4753).names_len",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct (init_ignore, ag_malloc) is created, filled in, read and freed only by the main thread in main/options/search_dir. Worker threads only run search_file, which never touches ignores. The allocation site is a merged ag_malloc site, so Goblint mixes up unrelated objects.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C034",
+  "location": "(alloc@sid:4753).next",
+  "agent_verdict": "no race",
+  "reason": "queue_item->next is set to NULL before the item is put on the queue. All later writes and reads of next (work_queue_tail->next, work_queue->next) happen while holding work_queue_mtx.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C035",
+  "location": "(alloc@sid:4753).parent",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct's parent field is used only by the main thread (init_ignore and the path checks in search_dir). Workers never touch ignores.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C036",
+  "location": "(alloc@sid:4753).path",
+  "agent_verdict": "no race",
+  "reason": "queue_item->path is written before the item is put on the queue under work_queue_mtx. The worker reads it only after taking the item under the same mutex. print_context is __thread (per thread), and the ignores arrays belong to the main thread only.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C037",
+  "location": "(alloc@sid:4753).regexes",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct's regexes field is used only by the main thread. Workers never touch ignores.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C038",
+  "location": "(alloc@sid:4753).regexes_len",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct's regexes_len field is used only by the main thread. Workers never touch ignores.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C039",
+  "location": "(alloc@sid:4753).slash_names",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct's slash_names field is used only by the main thread. Workers never touch ignores.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C040",
+  "location": "(alloc@sid:4753).slash_names_len",
+  "agent_verdict": "no race",
+  "reason": "The ignores struct's slash_names_len field is used only by the main thread. Workers never touch ignores.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.autotune.activated+=mallocWrappers",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=region",
+    "ana.activated+=var_eq"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C041",
+  "location": "(alloc@sid:4753).slash_regexes",
+  "agent_verdict": "unknown",
+  "reason": "Ignore structures are used only by the main thread (search_dir); likely no race, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C042",
+  "location": "(alloc@sid:4753).slash_regexes_len",
+  "agent_verdict": "unknown",
+  "reason": "Ignore structures are used only by the main thread; likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C043",
+  "location": "(alloc@sid:4753)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Merged heap blob; shared data is written before pthread_create and freed after join, the rest is per-thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C044",
+  "location": "(alloc@sid:4753)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call allocates its own matches array; likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C045",
+  "location": "(alloc@sid:4753)[?].flag",
+  "agent_verdict": "unknown",
+  "reason": "longopts is used only during option parsing, before the workers start; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C046",
+  "location": "(alloc@sid:4753)[?].name",
+  "agent_verdict": "unknown",
+  "reason": "longopts is used only during option parsing, before the workers start; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C047",
+  "location": "(alloc@sid:4753)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call allocates its own matches array; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C048",
+  "location": "(alloc@sid:4760)",
+  "agent_verdict": "unknown",
+  "reason": "print_context is __thread, and the ignore and argv strings are main-thread only; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C049",
+  "location": "(alloc@sid:4760)[?]",
+  "agent_verdict": "unknown",
+  "reason": "This is a heap block shared by many allocations made through ag_malloc. From the source, every access is either thread-local (the __thread print_context, each thread's own matches buffer) or happens in main before the threads are created or after they are joined. Two more precise Goblint runs still warned, so no-race cannot be confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C050",
+  "location": "(alloc@sid:4760)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "The matches array belongs to the search call of one thread and print_context is __thread, so this looks race-free. Goblint still warns, so no-race cannot be confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C051",
+  "location": "(alloc@sid:4760)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Same as C050: each thread has its own matches buffer and print_context is thread-local. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C052",
+  "location": "(alloc@sid:4767)[?]",
+  "agent_verdict": "unknown",
+  "reason": "paths and base_paths are written while options are parsed, before the workers exist, and are only read by the main thread. workers is freed after all threads are joined. Goblint cannot prove this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C053",
+  "location": "(alloc@sid:4767)[?].id",
+  "agent_verdict": "unknown",
+  "reason": "workers[i].id is written before the pthread_create that passes its address, so the worker's read in search.c is ordered after the write. The free comes after the join. Goblint still warns because the joins happen in a loop.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C054",
+  "location": "(alloc@sid:4767)[?].thread",
+  "agent_verdict": "unknown",
+  "reason": "workers[i].thread is written by pthread_create and read only by the main thread (setaffinity and join), so no worker touches it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C055",
+  "location": "(alloc@sid:6227)",
+  "agent_verdict": "unknown",
+  "reason": "Each zfile cookie belongs to the one thread that opens, reads and closes that file. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C056",
+  "location": "(alloc@sid:6227).actual_len",
+  "agent_verdict": "unknown",
+  "reason": "cookie->actual_len is accessed only by the thread that owns that file stream. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C057",
+  "location": "(alloc@sid:6227).ctype",
+  "agent_verdict": "unknown",
+  "reason": "Each search thread mallocs its own cookie in decompress_open (search.c:397), uses it only through its own FILE*, and frees it at fclose, so there is very likely no race. But Goblint still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C058",
+  "location": "(alloc@sid:6227).decode_offset",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C059",
+  "location": "(alloc@sid:6227).eof",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C060",
+  "location": "(alloc@sid:6227).in",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C061",
+  "location": "(alloc@sid:6227).logic_offset",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C062",
+  "location": "(alloc@sid:6227).outbuf",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C063",
+  "location": "(alloc@sid:6227).outbuf_start",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C064",
+  "location": "(alloc@sid:6227).stream.gz",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057: the cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C065",
+  "location": "(alloc@sid:6227).stream.gz.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is allocated in decompress_open, used only by the calling worker thread's FILE stream, and freed at fclose. That makes it thread-local, but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C066",
+  "location": "(alloc@sid:6227).stream.gz.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is per-call and thread-local (decompress_open, then search_stream, then fclose in one thread). Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C067",
+  "location": "(alloc@sid:6227).stream.gz.next_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C068",
+  "location": "(alloc@sid:6227).stream.gz.next_out",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C069",
+  "location": "(alloc@sid:6227).stream.lzma",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C070",
+  "location": "(alloc@sid:6227).stream.lzma.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C071",
+  "location": "(alloc@sid:6227).stream.lzma.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C072",
+  "location": "(alloc@sid:6227).stream.lzma.next_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is thread-local, so a race is unlikely. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C073",
+  "location": "(alloc@sid:6227).stream.lzma.next_out",
+  "agent_verdict": "unknown",
+  "reason": "Each decompress_open call mallocs its own cookie, which only the calling thread uses. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C074",
+  "location": "(alloc@sid:6444)",
+  "agent_verdict": "unknown",
+  "reason": "Looks like per-thread heap buffers, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C075",
+  "location": "(alloc@sid:6444)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks like per-thread heap buffers, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C076",
+  "location": "(char *)",
+  "agent_verdict": "unknown",
+  "reason": "print_context is __thread, and the ignore and options data are used only by the main thread. Goblint still warns on this type-based location.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C077",
+  "location": "(char **)",
+  "agent_verdict": "no race",
+  "reason": "The ignore patterns are built only by the main thread (search_dir/init_ignore). Worker threads never touch the ignores structs.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C078",
+  "location": "(struct UT_hash_bucket)",
+  "agent_verdict": "no race",
+  "reason": "symhash is only used in check_symloop_enter/leave, which are called from search_dir. Only the main thread runs search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C079",
+  "location": "(struct UT_hash_bucket).count",
+  "agent_verdict": "no race",
+  "reason": "symhash is used only by the main thread, in search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C080",
+  "location": "(struct UT_hash_bucket).expand_mult",
+  "agent_verdict": "no race",
+  "reason": "symhash is used only by the main thread, in search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.malloc.wrappers+=ag_malloc",
+    "ana.malloc.wrappers+=ag_calloc",
+    "ana.malloc.wrappers+=ag_realloc",
+    "ana.malloc.wrappers+=ag_strdup",
+    "ana.malloc.wrappers+=ag_strndup",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C081",
+  "location": "(struct UT_hash_bucket).hh_head",
+  "agent_verdict": "no race",
+  "reason": "symhash is only accessed in check_symloop_enter/leave, called only from search_dir, which is called only by the main thread (main.c:197 and recursively); worker threads only run search_file.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C082",
+  "location": "(struct UT_hash_handle).hh_next",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C083",
+  "location": "(struct UT_hash_handle).hh_prev",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C084",
+  "location": "(struct UT_hash_handle).next",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C085",
+  "location": "(struct UT_hash_handle).prev",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C086",
+  "location": "(struct UT_hash_table)",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C087",
+  "location": "(struct UT_hash_table).buckets",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C088",
+  "location": "(struct UT_hash_table).hho",
+  "agent_verdict": "no race",
+  "reason": "Hash table touched only by main thread via search_dir.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C089",
+  "location": "(struct UT_hash_table).ideal_chain_maxlen",
+  "agent_verdict": "no race",
+  "reason": "Only check_symloop_enter/leave touch symhash. They are called only from search_dir, which only the main thread runs (main.c:197); worker threads never touch symhash.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C090",
+  "location": "(struct UT_hash_table).ineff_expands",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C091",
+  "location": "(struct UT_hash_table).log2_num_buckets",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C092",
+  "location": "(struct UT_hash_table).noexpand",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C093",
+  "location": "(struct UT_hash_table).nonideal_items",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C094",
+  "location": "(struct UT_hash_table).num_buckets",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C095",
+  "location": "(struct UT_hash_table).num_items",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C096",
+  "location": "(struct UT_hash_table).signature",
+  "agent_verdict": "no race",
+  "reason": "Only the main thread touches symhash, through search_dir and the check_symloop functions.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C097",
+  "location": "(struct UT_hash_table).tail",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread touches symhash, through search_dir and check_symloop_enter/leave, so this is probably not a race, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C098",
+  "location": "(struct __anonstruct_match_t_73278319).end",
+  "agent_verdict": "unknown",
+  "reason": "matches is a buffer that each search_buf call allocates for itself, so it probably belongs to one thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C099",
+  "location": "(struct __anonstruct_match_t_73278319).start",
+  "agent_verdict": "unknown",
+  "reason": "matches is a buffer that each search_buf call allocates for itself, so it probably belongs to one thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C100",
+  "location": "(struct __anonstruct_symdir_t_545766974)",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by the main thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C101",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.hashv",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by the main thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C102",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.hh_next",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by the main thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C103",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.hh_prev",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by the main thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C104",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.key",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by the main thread, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C105",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.keylen",
+  "agent_verdict": "unknown",
+  "reason": "symhash is used only by search_dir, which runs only in the main thread, so this looks like no race. I could not confirm it with Goblint in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C106",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.next",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread runs search_dir and its check_symloop helpers. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C107",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.prev",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread runs search_dir and its check_symloop helpers. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C108",
+  "location": "(struct __anonstruct_symdir_t_545766974).hh.tbl",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread runs search_dir and its check_symloop helpers. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C109",
+  "location": "(struct dirent)",
+  "agent_verdict": "unknown",
+  "reason": "The dirent entries are allocated by scandir and freed in search_dir, both in the main thread. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C110",
+  "location": "(struct dirent).d_name",
+  "agent_verdict": "unknown",
+  "reason": "The dirent entries are used and freed only in the main thread. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C111",
+  "location": "(struct dirent).d_reclen",
+  "agent_verdict": "unknown",
+  "reason": "The dirent entries are used and freed only in the main thread. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C112",
+  "location": "(struct dirent).d_type",
+  "agent_verdict": "unknown",
+  "reason": "is_directory and is_symlink are called only from the main thread, through search_dir and filename_filter. Goblint confirmation was not available in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C113",
+  "location": "(struct ignores)",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread creates, uses and frees ignores structs (init_ignore, search_dir, cleanup_ignore); workers only run search_file. Goblint could not confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C114",
+  "location": "(struct ignores).abs_path",
+  "agent_verdict": "unknown",
+  "reason": "The ignores data belongs to the main thread, and print_context is __thread (one per thread). Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C115",
+  "location": "(struct ignores).abs_path_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C116",
+  "location": "(struct ignores).extensions",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C117",
+  "location": "(struct ignores).extensions_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C118",
+  "location": "(struct ignores).invert_regexes",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C119",
+  "location": "(struct ignores).invert_regexes_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C120",
+  "location": "(struct ignores).names",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C121",
+  "location": "(struct ignores).names_len",
+  "agent_verdict": "unknown",
+  "reason": "All ignores objects are created, filled and freed by the main thread (option parsing, search_dir, cleanup_ignore); the workers only run search_file. That points to no race, but I could not get Goblint to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C122",
+  "location": "(struct ignores).parent",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this (init_ignore, filename_filter called from search_dir, cleanup_ignore), but no Goblint setting I tried dropped the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C123",
+  "location": "(struct ignores).regexes",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C124",
+  "location": "(struct ignores).regexes_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C125",
+  "location": "(struct ignores).slash_names",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C126",
+  "location": "(struct ignores).slash_names_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C127",
+  "location": "(struct ignores).slash_regexes",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C128",
+  "location": "(struct ignores).slash_regexes_len",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread accesses this; Goblint still warns under every setting I tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C129",
+  "location": "(struct internal_state)",
+  "agent_verdict": "unknown",
+  "reason": "The zfile cookie is allocated, used and freed inside one search_file call by a single thread. Goblint still warns, so no 'no race' verdict is possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C130",
+  "location": "(struct work_queue_t)",
+  "agent_verdict": "unknown",
+  "reason": "A queue item is handed over under work_queue_mtx and freed only by the worker that dequeued it. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C131",
+  "location": "(struct work_queue_t).next",
+  "agent_verdict": "unknown",
+  "reason": "All next accesses hold work_queue_mtx. The free happens after the item is dequeued, and tail is reset when the queue empties. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C132",
+  "location": "(struct work_queue_t).path",
+  "agent_verdict": "unknown",
+  "reason": "Goblint merges many char* heap locations here. print_context is __thread, and the ignore and opts data are read-only after setup. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C133",
+  "location": "(struct zfile)",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread (fopencookie stream inside search_file). Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C134",
+  "location": "(struct zfile).actual_len",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C135",
+  "location": "(struct zfile).ctype",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C136",
+  "location": "(struct zfile).decode_offset",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C137",
+  "location": "(struct zfile).eof",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C138",
+  "location": "(struct zfile).in",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C139",
+  "location": "(struct zfile).inbuf",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C140",
+  "location": "(struct zfile).logic_offset",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C141",
+  "location": "(struct zfile).outbuf",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C142",
+  "location": "(struct zfile).outbuf_start",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C143",
+  "location": "(struct zfile).stream.gz",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C144",
+  "location": "(struct zfile).stream.gz.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C145",
+  "location": "(struct zfile).stream.gz.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "The cookie is allocated for each file inside decompress_open and only the thread searching that file uses it, so a race looks unlikely. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C146",
+  "location": "(struct zfile).stream.gz.msg",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C147",
+  "location": "(struct zfile).stream.gz.next_in",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C148",
+  "location": "(struct zfile).stream.gz.next_out",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C149",
+  "location": "(struct zfile).stream.lzma",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C150",
+  "location": "(struct zfile).stream.lzma.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C151",
+  "location": "(struct zfile).stream.lzma.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C152",
+  "location": "(struct zfile).stream.lzma.next_in",
+  "agent_verdict": "unknown",
+  "reason": "Looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C153",
+  "location": "(struct zfile).stream.lzma.next_out",
+  "agent_verdict": "unknown",
+  "reason": "Each zfile cookie is allocated in decompress_open (search.c:397) and used only by the one worker that opened that file. That suggests no race, but no Goblint run could confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C154",
+  "location": "(void )",
+  "agent_verdict": "unknown",
+  "reason": "These are generic heap blocks written and freed through wrappers; most look thread-local (per-file buffers). Not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C155",
+  "location": "alpha_skip_lookup[?]",
+  "agent_verdict": "unknown",
+  "reason": "generate_alpha_skip is only called in main (main.c:123) before pthread_create (main.c:151); workers only read the table. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C156",
+  "location": "done_adding_files",
+  "agent_verdict": "unknown",
+  "reason": "The write at main.c:96 happens before the threads are created, the write at main.c:201 holds work_queue_mtx, and the read at search.c:452 holds work_queue_mtx. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C157",
+  "location": "find_skip_lookup",
+  "agent_verdict": "unknown",
+  "reason": "find_skip_lookup is written in main (main.c:124-125) before the threads are created and read at main.c:236-237 after they are joined; workers only read it. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C158",
+  "location": "getenv",
+  "agent_verdict": "unknown",
+  "reason": "All getenv calls run in parse_options, which main calls at main.c:59 before any thread exists. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C159",
+  "location": "getopt_long",
+  "agent_verdict": "unknown",
+  "reason": "getopt_long runs only in parse_options, before the threads are created. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C160",
+  "location": "h_table[?]",
+  "agent_verdict": "unknown",
+  "reason": "h_table is written by generate_hash (main.c:126) before the threads are created and only read in hash_strnstr by workers. Likely no race, but not checked with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C161",
+  "location": "log_threshold",
+  "agent_verdict": "no race",
+  "reason": "log_threshold is written only by set_log_level, which is called in main (main.c:52) and in parse_options before any pthread_create (main.c:151). Worker threads only read it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C162",
+  "location": "optarg",
+  "agent_verdict": "no race",
+  "reason": "optarg is used only by getopt in parse_options on the main thread, before the threads exist. The other merged accesses are to print_context, which is __thread (one copy per thread), or to local getline buffers.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C163",
+  "location": "optind",
+  "agent_verdict": "no race",
+  "reason": "optind is written and read only inside parse_options on the main thread, before any worker thread is created.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C164",
+  "location": "opts",
+  "agent_verdict": "no race",
+  "reason": "opts is memset in init_options (options.c:150), which parse_options calls before the threads are created. The workers only read it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C165",
+  "location": "opts.ackmate",
+  "agent_verdict": "no race",
+  "reason": "opts.ackmate is written only during option parsing on the main thread before pthread_create. Workers only read it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C166",
+  "location": "opts.ackmate_dir_filter",
+  "agent_verdict": "no race",
+  "reason": "opts.ackmate_dir_filter is written by compile_study at options.c:527 during parse_options, before the threads exist. Afterwards it is only read (ignore.c:201/205).",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C167",
+  "location": "opts.ackmate_dir_filter_extra",
+  "agent_verdict": "no race",
+  "reason": "opts.ackmate_dir_filter_extra is written only by compile_study during parse_options, before the threads are created. After that it is only read.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C168",
+  "location": "opts.after",
+  "agent_verdict": "no race",
+  "reason": "opts.after is written only in parse_options (options.c:386-393, 737) on the main thread before pthread_create. The print.c accesses in the workers are reads.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp",
+    "ana.activated+=threadJoins",
+    "ana.activated+=threadreturn",
+    "ana.activated+=region",
+    "ana.activated+=var_eq",
+    "ana.activated+=symb_locks",
+    "ana.activated+=expRelation"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C169",
+  "location": "opts.before",
+  "agent_verdict": "unknown",
+  "reason": "All writes (options.c option parsing) occur in main before pthread_create; workers only read. Likely no race, but Goblint (with threadflag/threadid/mhp) still warns, so cannot claim no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C170",
+  "location": "opts.casing",
+  "agent_verdict": "unknown",
+  "reason": "Writes in init_options/parse_options and main.c:112 precede worker thread creation. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C171",
+  "location": "opts.color",
+  "agent_verdict": "unknown",
+  "reason": "Writes only during option parsing before threads are created. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C172",
+  "location": "opts.color_line_number",
+  "agent_verdict": "unknown",
+  "reason": "Written in init_options/parse_options before threads exist; other listed accesses are pointer-alias imprecision. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C173",
+  "location": "opts.color_match",
+  "agent_verdict": "unknown",
+  "reason": "Written before thread creation; workers only read. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C174",
+  "location": "opts.color_path",
+  "agent_verdict": "unknown",
+  "reason": "Written before thread creation; workers only read. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C175",
+  "location": "opts.color_win_ansi",
+  "agent_verdict": "unknown",
+  "reason": "Only initialized in init_options before threads. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C176",
+  "location": "opts.column",
+  "agent_verdict": "unknown",
+  "reason": "Only set during option parsing; workers read under print_mtx. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C177",
+  "location": "opts.context",
+  "agent_verdict": "unknown",
+  "reason": "All writes are in parse_options/init_options, which run before pthread_create, and workers only read. So no race is likely, but no Goblint run removed the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C178",
+  "location": "opts.file_search_regex",
+  "agent_verdict": "unknown",
+  "reason": "Written by compile_study inside parse_options before the threads exist, and freed in cleanup_options after the joins. No race is likely, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C179",
+  "location": "opts.file_search_regex_extra",
+  "agent_verdict": "unknown",
+  "reason": "Same as C178: written before threads are created and freed after they are joined. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C180",
+  "location": "opts.follow_symlinks",
+  "agent_verdict": "unknown",
+  "reason": "Written only in parse_options before thread creation; workers only read it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C181",
+  "location": "opts.invert_match",
+  "agent_verdict": "unknown",
+  "reason": "Written only in parse_options before thread creation; workers only read it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C182",
+  "location": "opts.literal",
+  "agent_verdict": "unknown",
+  "reason": "Written in parse_options before thread creation; workers only read it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C183",
+  "location": "opts.literal_ends_wordchar",
+  "agent_verdict": "unknown",
+  "reason": "Written at main.c:130 before pthread_create at main.c:151. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C184",
+  "location": "opts.literal_starts_wordchar",
+  "agent_verdict": "unknown",
+  "reason": "Written at main.c:129 before pthread_create at main.c:151. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C185",
+  "location": "opts.match_files",
+  "agent_verdict": "unknown",
+  "reason": "Probably written only during option parsing, before the threads start, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C186",
+  "location": "opts.match_found",
+  "agent_verdict": "race",
+  "reason": "Each worker thread sets opts.match_found = 1 after it releases print_mtx. If two workers find matches in different files, the two writes are not ordered.",
+  "verdict": "race"
+ },
+ {
+  "id": "C187",
+  "location": "opts.max_matches_per_file",
+  "agent_verdict": "unknown",
+  "reason": "Written in init_options/parse_options before pthread_create, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C188",
+  "location": "opts.max_search_depth",
+  "agent_verdict": "unknown",
+  "reason": "Written in init_options/parse_options before pthread_create, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C189",
+  "location": "opts.mmap",
+  "agent_verdict": "unknown",
+  "reason": "Written only in init_options, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C190",
+  "location": "opts.multiline",
+  "agent_verdict": "unknown",
+  "reason": "Written only in init_options, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C191",
+  "location": "opts.one_dev",
+  "agent_verdict": "unknown",
+  "reason": "Only read after initialisation, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C192",
+  "location": "opts.only_matching",
+  "agent_verdict": "unknown",
+  "reason": "Written in parse_options before the threads start, but no Goblint run stopped warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C193",
+  "location": "opts.pager",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C194",
+  "location": "opts.parallel",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C195",
+  "location": "opts.passthrough",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C196",
+  "location": "opts.path_sep",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C197",
+  "location": "opts.path_to_ignore",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C198",
+  "location": "opts.paths_len",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C199",
+  "location": "opts.print_all_paths",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C200",
+  "location": "opts.print_break",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C201",
+  "location": "opts.print_count",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C202",
+  "location": "opts.print_filename_only",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C203",
+  "location": "opts.print_line_numbers",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C204",
+  "location": "opts.print_nonmatching_files",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C205",
+  "location": "opts.print_path",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C206",
+  "location": "opts.query",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C207",
+  "location": "opts.query_len",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C208",
+  "location": "opts.re",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C209",
+  "location": "opts.re_extra",
+  "agent_verdict": "unknown",
+  "reason": "The only write is compile_study (main.c:143), which runs before pthread_create, and the workers only read the field. So it is very likely not a race, but every Goblint run tried (threadflag, threadid, threadJoins, mhp, region, var_eq, symb_locks, privatization) still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C210",
+  "location": "opts.recurse_dirs",
+  "agent_verdict": "unknown",
+  "reason": "Every write is in init_options or parse_options, which run before the threads are created; the worker threads and search_dir only read the field. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C211",
+  "location": "opts.search_all_files",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed, before the threads exist, and is only read afterwards. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C212",
+  "location": "opts.search_binary_files",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed, before the threads exist, and is only read afterwards. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C213",
+  "location": "opts.search_hidden_files",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed, before the threads exist, and is only read afterwards. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C214",
+  "location": "opts.search_stream",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed. When search_stream is set, no threads are created at all. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C215",
+  "location": "opts.search_zip_files",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed, before the threads exist. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C216",
+  "location": "opts.skip_vcs_ignores",
+  "agent_verdict": "unknown",
+  "reason": "The field is written only while options are parsed, before the threads exist. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C217",
+  "location": "opts.stats",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C218",
+  "location": "opts.stdout_inode",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C219",
+  "location": "opts.stream_line_num",
+  "agent_verdict": "race",
+  "reason": "search_stream is called by worker threads from search_file for FIFOs (search.c:317) and compressed files with -z (search.c:398); two workers concurrently write the global opts.stream_line_num at search.c:240 without any lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C220",
+  "location": "opts.use_thread_affinity",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C221",
+  "location": "opts.vimgrep",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C222",
+  "location": "opts.width",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C223",
+  "location": "opts.word_regexp",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C224",
+  "location": "opts.workers",
+  "agent_verdict": "unknown",
+  "reason": "Writes appear to happen only during option parsing before thread creation, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C225",
+  "location": "out_fd",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C226",
+  "location": "readdir",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C227",
+  "location": "root_ignores",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C228",
+  "location": "stats",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C229",
+  "location": "stats.time_end",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C230",
+  "location": "stats.time_end.tv_sec",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C231",
+  "location": "stats.time_end.tv_usec",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C232",
+  "location": "stats.time_start",
+  "agent_verdict": "unknown",
+  "reason": "(no verdict given)",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C233",
+  "location": "stats.time_start.tv_sec",
+  "agent_verdict": "no race",
+  "reason": "memset/gettimeofday at main.c:62-63 happen before worker threads are created; read at main.c:213 happens after all workers are joined (or with no threads in stream mode).",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C234",
+  "location": "stats.time_start.tv_usec",
+  "agent_verdict": "no race",
+  "reason": "Same as C233: written before pthread_create, read after all pthread_join.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C235",
+  "location": "stats.total_bytes",
+  "agent_verdict": "no race",
+  "reason": "memset before threads exist; all worker updates under stats_mtx; final read after joining all workers.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C236",
+  "location": "stats.total_file_matches",
+  "agent_verdict": "no race",
+  "reason": "memset before threads exist; all worker updates under stats_mtx; final read after joining all workers.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C237",
+  "location": "stats.total_files",
+  "agent_verdict": "no race",
+  "reason": "memset before threads exist; all worker updates under stats_mtx; final read after joining all workers.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C238",
+  "location": "stats.total_matches",
+  "agent_verdict": "no race",
+  "reason": "memset before threads exist; all worker updates under stats_mtx; final read after joining all workers.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C239",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "strerror is called concurrently by workers and main, but glibc returns constant strings for known errnos; unclear whether TSan would report.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C240",
+  "location": "symhash",
+  "agent_verdict": "no race",
+  "reason": "symhash is only accessed in search_dir/check_symloop_*, which are called only from the main thread (main and recursive search_dir); workers never touch it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadid",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C241",
+  "location": "wordchar_table[?]",
+  "agent_verdict": "no race",
+  "reason": "main calls init_wordchar_table (main.c:128), the only writer, before it creates the worker threads (main.c:151). After that the table is only read.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C242",
+  "location": "work_queue",
+  "agent_verdict": "unknown",
+  "reason": "From the source, every access after the threads start holds work_queue_mtx, and the main.c:54 write comes before the threads are created. But Goblint still warns, even with threadflag, threadid, mhp, threadJoins, symb_locks, var_eq, region and protection-read privatization, so I cannot give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C243",
+  "location": "work_queue_tail",
+  "agent_verdict": "no race",
+  "reason": "The main.c:55 write comes before the threads are created. Every other access holds work_queue_mtx.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=mhp"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ }
+]

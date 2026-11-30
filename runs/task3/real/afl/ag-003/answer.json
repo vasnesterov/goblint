@@ -1,0 +1,19 @@
+{
+ "script": "# AFL++ inputs for target ag-003, replayed against the TSan build\nmkenv() {\n  rm -rf env && mkdir env && cp -r /src/ag/. env/ && chmod -R u+w env\n  f=$(find env -name '*.c' | sort | head -1)\n  gzip -c \"$f\" >env/sample.gz && xz -c \"$f\" >env/sample.xz\n}\n\nrun() { mkenv; (cd env && timeout 20 \"$BIN\" \"$@\" </dev/null >/dev/null 2>&1); }\nfor i in $(seq 1 3); do\n  run -Hwmdg -z $'xL-c!s mp\\x86aaaaaaaaaaa-A--a$$$$$$$$$$$$$$$$$$$$$$$$aaacaa-null' samplx.gz $'\\x94' .\n  run -z $'xL-c!s _plaaaaaaaaaaa-A--aaag' -u x . $'\\x1d\\xffymple.gz' x .\n  run --search-zip sample.gz\ndone\n",
+ "meta": {
+  "secs": 2514,
+  "detail": {
+   "afl_rc": 0,
+   "help_options": 76,
+   "inputs": 716,
+   "replayed": 714,
+   "races_seen": [
+    "src/search.c:208 <-> src/search.c:208",
+    "src/search.c:240 <-> src/search.c:240",
+    "src/search.c:422 <-> src/search.c:422"
+   ],
+   "hitting_inputs": 3,
+   "of_them_seeds": 1
+  }
+ }
+}

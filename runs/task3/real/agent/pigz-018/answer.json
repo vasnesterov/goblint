@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nhead -c 3000000 /dev/urandom > a; seq 1 300000 >> a\ngzip -c a > a.gz; cp a.gz b.gz; gzip -c a | cat - a.gz > c.gz\n\"$BIN\" -p 8 -dc a.gz b.gz c.gz > /dev/null\n\"$BIN\" -p 8 -t a.gz b.gz c.gz\n\"$BIN\" -p 4 -dc < c.gz > /dev/null\n",
+ "meta": {
+  "secs": 58.2,
+  "cost_usd": 0.1987468,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "The claimed location is `strm`, a local `z_stream` inside `infchk()` (pigz.c:3466). All the claimed accesses are in `infchk()` itself: lines 3482, 3491 and 3492 are the `inflateBackInit`, `inflateBack` and `inflateBackEnd` calls. `infchk()` is only called from `process()` (pigz.c:4073 and 4175), and `process()` only runs on the main thread (pigz.c:4008, 4722, 4728). So only the main thread ever touches this stack variable.\n\npigz does start other threads while decompressing: `outb_write` and `outb_check` (pigz.c:3408-3409) and `load_read` (pigz.c:2584). None of them reads or writes `strm`. They only use `out_copy`, `out_len`, `g.out_check` and the input buffers, and the `outb_*_more` locks order those accesses.\n\nA data race needs two different threads. Every access here comes from one thread, so TSan cannot report a race between them. Also, zlib is the system `-lz` library, which is not instrumented. The work on `strm` inside `inflateBack` is therefore invisible to TSan anyway.\n\nNot verified by a run: I wrote a `./test.sh` (several decompress and test runs with `-p 8` on gzip files I generate in the script), but the session's permission rules blocked `chmod +x` and `./check`. The conclusion rests on reading the code."
+  }
+ }
+}

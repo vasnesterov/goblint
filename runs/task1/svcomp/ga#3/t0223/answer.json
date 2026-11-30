@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "This is a ticket lock, and the lock variable `s` is read and written with plain, non-atomic accesses. Being `volatile` does not make them atomic. One execution with a race: main creates thread T1, then calls thr1 itself. T1 takes ticket 0 and main takes ticket 1, both inside the atomic fetch-and-inc. T1 sees s==0, enters the critical section, sets and clears c, and then runs `s++` on line 704, which is a non-atomic read-modify-write. At the same moment main is still spinning on line 702 and reading `s` for its `s == l` check. Nothing orders the two accesses: no mutex is held and the spin loop gives no synchronisation, so they are concurrent and one is a write. That is a data race on `s`. I am not claiming a race on `c`: the ticket lock keeps the accesses to `c` apart.",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread releasing the ticket lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s (s == l) by another thread spinning on the ticket lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 193.0,
+  "cost_usd": 0.035321599999999995,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

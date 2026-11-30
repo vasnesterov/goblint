@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "main creates thread1 and joins it before it creates thread2, which it also joins before the assertion at line 1126. So thread1's write to v (line 1111), thread2's read of v and its write to the buffer through strcpy (line 1116), and main's reads (line 1126) are all ordered by create/join. No two threads ever run at the same time, so no two accesses are concurrent."
+  }
+ },
+ "meta": {
+  "secs": 9.4,
+  "cost_usd": 0.1244866,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

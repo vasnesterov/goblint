@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20; done\nexit 0\n",
+ "meta": {
+  "secs": 23.2,
+  "cost_usd": 0.060520199999999996,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./test.sh runs \"$BIN\" 20 20 three times, which starts 20 setThread and 20 checkThread threads at once. ./check reported a hit in 5 of 5 runs. The pair TSan reported was prog.c:2852 against prog.c:2852: two set threads writing the global a with no lock. Both lines are in the claim and the task allows the same line twice, so it counts; the write-against-read pair (2852 against 2859) was not what TSan reported. Every run also showed a second race on b at line 2853. The 20-run final check was not run."
+  }
+ }
+}

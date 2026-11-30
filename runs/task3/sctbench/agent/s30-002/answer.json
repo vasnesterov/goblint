@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Argument 'b' makes thread2 call TRC_END() concurrently with thread1,\n# so both threads write _initialised = 0 (prog.c:591) without synchronisation.\nfor i in 1 2 3 4 5; do\n  \"$BIN\" b >/dev/null 2>&1\ndone\ntrue\n",
+ "meta": {
+  "secs": 25.3,
+  "cost_usd": 0.0865832,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "Running the program with argument 'b' makes thread2 call TRC_END() at the same time as thread1. Both threads then run trc_end(), and each writes _initialised = 0 at prog.c:591 with no lock. test.sh runs \"$BIN\" b five times. ./check reported the target race in 5 of 5 runs."
+  }
+ }
+}

@@ -1,0 +1,3091 @@
+{
+ "answer": [
+  {
+   "location": "conf_t.untrusted_host (shared conf among search speed-test threads)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/conn.c",
+     "line": 451
+    },
+    {
+     "file": "src/conn.c",
+     "line": 322
+    }
+   ],
+   "reason": "All search_speedtest threads share one conf_t (results->conf). When one thread's conn_info follows a redirect to another host, it writes conf->untrusted_host in conn_redirect. Another speed-test thread can read the field at the same moment in conn_setup. The only lock involved is each thread's own local conn->lock, which does not protect the shared field."
+  },
+  {
+   "location": "conn_t.last_transfer",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/axel.c",
+     "line": 773
+    },
+    {
+     "file": "src/text.c",
+     "line": 723
+    }
+   ],
+   "reason": "setup_thread writes conn->last_transfer while holding conn->lock. With the alternate progress style, the main thread reads axel->conn[i].last_transfer in print_alternate_output without any lock, while the setup thread is still running (currentbyte < lastbyte during setup)."
+  },
+  {
+   "location": "conn_t.lastbyte (axel->conn[idx].lastbyte written by reactivate_connection without idx's lock)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/axel.c",
+     "line": 346
+    },
+    {
+     "file": "src/conn.c",
+     "line": 315
+    }
+   ],
+   "reason": "The main thread runs reactivate_connection holding only conn[thread].lock and writes conn[idx].lastbyte. idx can be a connection whose setup_thread is running; that thread reads conn->lastbyte in conn_setup while holding conn[idx].lock. Example: axel_start reactivates connection i after it has already created setup threads for connections before i. The two accesses hold different locks."
+  },
+  {
+   "location": "search_t.speed (results[i].speed)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/search.c",
+     "line": 297
+    },
+    {
+     "file": "src/search.c",
+     "line": 230
+    }
+   ],
+   "reason": "The search_speedtest thread writes results->speed when it finishes. Meanwhile the main thread's polling loop in search_getspeeds reads results[i].speed without synchronization, and the join only happens after it has seen the new value."
+  },
+  {
+   "location": "(struct stack_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl_verify.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "218 locations: (alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]); (alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]; (alloc@sid:1910@tid:[main]).host; (alloc@sid:1910@tid:[main]).http[?].headers[?].len; (alloc@sid:1910@tid:[main]).http[?].headers[?].p; (alloc@sid:1910@tid:[main]).http[?].request[?].len ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "write"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 203,
+     "end_line": 203,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 203,
+     "end_line": 203,
+     "kind": "call"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 203,
+     "end_line": 203,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 203,
+     "end_line": 203,
+     "kind": "write"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 59,
+     "end_line": 59,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 313,
+     "end_line": 313,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 364,
+     "end_line": 364,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "write"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 71,
+     "end_line": 73,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 89,
+     "end_line": 89,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 335,
+     "end_line": 335,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 362,
+     "end_line": 362,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 313,
+     "end_line": 313,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 364,
+     "end_line": 364,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 253,
+     "end_line": 253,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 254,
+     "end_line": 256,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 333,
+     "end_line": 333,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 336,
+     "end_line": 336,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 341,
+     "end_line": 341,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 342,
+     "end_line": 342,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 347,
+     "end_line": 347,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 349,
+     "end_line": 350,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 79,
+     "end_line": 79,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 334,
+     "end_line": 334,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 363,
+     "end_line": 363,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    },
+    {
+     "file": "src/http.c",
+     "line": 232,
+     "end_line": 232,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 298,
+     "end_line": 298,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 234,
+     "end_line": 234,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 214,
+     "end_line": 214,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "write"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 255,
+     "end_line": 257,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 270,
+     "end_line": 272,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 63,
+     "end_line": 63,
+     "kind": "free"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 222,
+     "end_line": 222,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 94,
+     "end_line": 94,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 106,
+     "end_line": 106,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 63,
+     "end_line": 63,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 260,
+     "end_line": 260,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 262,
+     "end_line": 262,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 264,
+     "end_line": 264,
+     "kind": "write"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 225,
+     "end_line": 225,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 226,
+     "end_line": 226,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 227,
+     "end_line": 227,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 263,
+     "end_line": 263,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 59,
+     "end_line": 59,
+     "kind": "free"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 251,
+     "end_line": 251,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 295,
+     "end_line": 295,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 335,
+     "end_line": 335,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 307,
+     "end_line": 307,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 168,
+     "end_line": 168,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 232,
+     "end_line": 232,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 250,
+     "end_line": 250,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 110,
+     "end_line": 110,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 181,
+     "end_line": 181,
+     "kind": "write"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 182,
+     "end_line": 182,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 214,
+     "end_line": 214,
+     "kind": "call"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 214,
+     "end_line": 214,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 214,
+     "end_line": 214,
+     "kind": "write"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 85,
+     "end_line": 86,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 115,
+     "end_line": 115,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 396,
+     "end_line": 396,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 202,
+     "end_line": 202,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "read"
+    },
+    {
+     "file": "src/abuf.c",
+     "line": 103,
+     "end_line": 103,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 126,
+     "end_line": 126,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 36,
+     "end_line": 37,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 59,
+     "end_line": 60,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 59,
+     "end_line": 60,
+     "kind": "write"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 36,
+     "end_line": 37,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 322,
+     "end_line": 322,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 213,
+     "end_line": 213,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 233,
+     "end_line": 233,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 241,
+     "end_line": 241,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 249,
+     "end_line": 249,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 273,
+     "end_line": 273,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 277,
+     "end_line": 277,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 343,
+     "end_line": 343,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 70,
+     "end_line": 70,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 72,
+     "end_line": 72,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 168,
+     "end_line": 168,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 238,
+     "end_line": 239,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 250,
+     "end_line": 250,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 270,
+     "end_line": 270,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 271,
+     "end_line": 271,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 273,
+     "end_line": 273,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 276,
+     "end_line": 276,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 278,
+     "end_line": 278,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 288,
+     "end_line": 288,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 301,
+     "end_line": 301,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 302,
+     "end_line": 302,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 88,
+     "end_line": 88,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 89,
+     "end_line": 89,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 110,
+     "end_line": 110,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 316,
+     "end_line": 316,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 330,
+     "end_line": 330,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 335,
+     "end_line": 335,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 364,
+     "end_line": 364,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 258,
+     "end_line": 258,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 258,
+     "end_line": 258,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 262,
+     "end_line": 262,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 262,
+     "end_line": 262,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 269,
+     "end_line": 269,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 273,
+     "end_line": 273,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 277,
+     "end_line": 277,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 304,
+     "end_line": 305,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 52,
+     "end_line": 52,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 320,
+     "end_line": 320,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 334,
+     "end_line": 334,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 351,
+     "end_line": 351,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 363,
+     "end_line": 363,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 365,
+     "end_line": 365,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 320,
+     "end_line": 320,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 324,
+     "end_line": 324,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 94,
+     "end_line": 95,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 145,
+     "end_line": 147,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 71,
+     "end_line": 73,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 236,
+     "end_line": 236,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 238,
+     "end_line": 238,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 240,
+     "end_line": 240,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 243,
+     "end_line": 243,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 244,
+     "end_line": 244,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 269,
+     "end_line": 269,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 319,
+     "end_line": 319,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 320,
+     "end_line": 320,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 322,
+     "end_line": 323,
+     "kind": "read"
+    },
+    {
+     "file": "src/dn-match.c",
+     "line": 61,
+     "end_line": 61,
+     "kind": "read"
+    },
+    {
+     "file": "src/dn-match.c",
+     "line": 65,
+     "end_line": 65,
+     "kind": "read"
+    },
+    {
+     "file": "src/dn-match.c",
+     "line": 77,
+     "end_line": 77,
+     "kind": "read"
+    },
+    {
+     "file": "src/dn-match.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 179,
+     "end_line": 179,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 180,
+     "end_line": 180,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 183,
+     "end_line": 183,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 115,
+     "end_line": 115,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 136,
+     "end_line": 136,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 70,
+     "end_line": 70,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 111,
+     "end_line": 111,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 193,
+     "end_line": 193,
+     "kind": "write"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 336,
+     "end_line": 337,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 381,
+     "end_line": 381,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 387,
+     "end_line": 387,
+     "kind": "free"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 85,
+     "end_line": 86,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 501,
+     "end_line": 501,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 506,
+     "end_line": 507,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 506,
+     "end_line": 507,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 508,
+     "end_line": 508,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 158,
+     "end_line": 158,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 158,
+     "end_line": 158,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 193,
+     "end_line": 193,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 198,
+     "end_line": 198,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 207,
+     "end_line": 207,
+     "kind": "free"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 211,
+     "end_line": 211,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 230,
+     "end_line": 230,
+     "kind": "free"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 143,
+     "end_line": 143,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 143,
+     "end_line": 143,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 143,
+     "end_line": 143,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 143,
+     "end_line": 143,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 496,
+     "end_line": 496,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 341,
+     "end_line": 341,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 352,
+     "end_line": 352,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 69,
+     "end_line": 69,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 74,
+     "end_line": 74,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 107,
+     "end_line": 107,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 112,
+     "end_line": 112,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 113,
+     "end_line": 113,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 141,
+     "end_line": 141,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 152,
+     "end_line": 153,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 176,
+     "end_line": 176,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 189,
+     "end_line": 189,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 192,
+     "end_line": 192,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 390,
+     "end_line": 392,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 130,
+     "end_line": 130,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 150,
+     "end_line": 150,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 419,
+     "end_line": 419,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 155,
+     "end_line": 155,
+     "kind": "write"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 320,
+     "end_line": 322,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 363,
+     "end_line": 363,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 579,
+     "end_line": 579,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 582,
+     "end_line": 582,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 740,
+     "end_line": 740,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 72,
+     "end_line": 72,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 73,
+     "end_line": 73,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 75,
+     "end_line": 75,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 76,
+     "end_line": 76,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 78,
+     "end_line": 78,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 79,
+     "end_line": 79,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 81,
+     "end_line": 81,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 82,
+     "end_line": 82,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 141,
+     "end_line": 141,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 148,
+     "end_line": 148,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 158,
+     "end_line": 158,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 160,
+     "end_line": 160,
+     "kind": "free"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 60,
+     "end_line": 60,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 79,
+     "end_line": 79,
+     "kind": "write"
+    },
+    {
+     "file": "src/conf.c",
+     "line": 419,
+     "end_line": 419,
+     "kind": "write"
+    },
+    {
+     "file": "src/conf.c",
+     "line": 420,
+     "end_line": 420,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 118,
+     "end_line": 118,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 124,
+     "end_line": 124,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 128,
+     "end_line": 128,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 136,
+     "end_line": 136,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 141,
+     "end_line": 141,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 148,
+     "end_line": 148,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 156,
+     "end_line": 156,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 157,
+     "end_line": 157,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 158,
+     "end_line": 158,
+     "kind": "read"
+    },
+    {
+     "file": "src/http_params.c",
+     "line": 385,
+     "end_line": 386,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 224,
+     "end_line": 224,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 234,
+     "end_line": 234,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 307,
+     "end_line": 307,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 390,
+     "end_line": 390,
+     "kind": "write"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 391,
+     "end_line": 391,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 746,
+     "end_line": 746,
+     "kind": "free"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 410,
+     "end_line": 410,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 419,
+     "end_line": 419,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 298,
+     "end_line": 298,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 482,
+     "end_line": 482,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 415,
+     "end_line": 415,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 416,
+     "end_line": 416,
+     "kind": "read"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 108,
+     "end_line": 108,
+     "kind": "read"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 109,
+     "end_line": 109,
+     "kind": "read"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 110,
+     "end_line": 110,
+     "kind": "read"
+    },
+    {
+     "file": "src/text.c",
+     "line": 545,
+     "end_line": 545,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:1910@tid:[main])[?].enabled; (alloc@sid:1764@tid:[main])[?].enabled; (struct __anonstruct_conn_t_973195086).enabled; (alloc@sid:2509@tid:[main])[?].enabled",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/conn.c",
+     "line": 227,
+     "end_line": 227,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 776,
+     "end_line": 776,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 327,
+     "end_line": 328,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 417,
+     "end_line": 417,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 525,
+     "end_line": 526,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 648,
+     "end_line": 648,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "17 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.fd; (alloc@sid:1910@tid:[main])[?].ftp[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].http[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].tcp; (struct __anonstruct_tcp_t_1028082686).fd; (alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.fd ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 231,
+     "end_line": 231,
+     "kind": "write"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 223,
+     "end_line": 223,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 230,
+     "end_line": 230,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 188,
+     "end_line": 188,
+     "kind": "write"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 206,
+     "end_line": 206,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 291,
+     "end_line": 291,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 420,
+     "end_line": 420,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 649,
+     "end_line": 649,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 226,
+     "end_line": 226,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 278,
+     "end_line": 278,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 299,
+     "end_line": 299,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 50,
+     "end_line": 50,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 243,
+     "end_line": 243,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 650,
+     "end_line": 650,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 434,
+     "end_line": 436,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "3 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].ftp_mode; (alloc@sid:1764@tid:[main])[?].ftp[?].ftp_mode; (alloc@sid:2509@tid:[main])[?].ftp[?].ftp_mode",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/conn.c",
+     "line": 253,
+     "end_line": 253,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "15 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].local_if; (alloc@sid:1910@tid:[main])[?].ftp[?].proto; (alloc@sid:1910@tid:[main])[?].http[?].local_if; (alloc@sid:1910@tid:[main])[?].local_if; (alloc@sid:1764@tid:[main])[?].ftp[?].local_if; (alloc@sid:1764@tid:[main])[?].ftp[?].proto ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ftp.c",
+     "line": 57,
+     "end_line": 58,
+     "kind": "read"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 267,
+     "end_line": 269,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "write"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 268,
+     "end_line": 268,
+     "kind": "write"
+    },
+    {
+     "file": "src/ftp.c",
+     "line": 55,
+     "end_line": 55,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 132,
+     "end_line": 133,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "read"
+    },
+    {
+     "file": "src/conn.c",
+     "line": 268,
+     "end_line": 268,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "8 locations: (alloc@sid:1910@tid:[main])[?].http[?].auth[?]; (alloc@sid:1910@tid:[main])[?].http[?].proxy_auth[?]; (alloc@sid:1764@tid:[main])[?].http[?].auth[?]; (alloc@sid:1764@tid:[main])[?].http[?].proxy_auth[?]; (alloc@sid:2509@tid:[main])[?].http[?].auth[?]; (alloc@sid:2509@tid:[main])[?].http[?].proxy_auth[?] ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/http.c",
+     "line": 88,
+     "end_line": 88,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 97,
+     "end_line": 98,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 103,
+     "end_line": 103,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 137,
+     "end_line": 137,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 143,
+     "end_line": 143,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 189,
+     "end_line": 189,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 191,
+     "end_line": 191,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "8 locations: (alloc@sid:1910@tid:[main])[?].http[?].port; (alloc@sid:1910@tid:[main])[?].http[?].proto; (alloc@sid:1764@tid:[main])[?].http[?].port; (alloc@sid:1764@tid:[main])[?].http[?].proto; (alloc@sid:2509@tid:[main])[?].http[?].port; (alloc@sid:2509@tid:[main])[?].http[?].proto ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/http.c",
+     "line": 171,
+     "end_line": 171,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 181,
+     "end_line": 181,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 116,
+     "end_line": 116,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 117,
+     "end_line": 117,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 175,
+     "end_line": 177,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 185,
+     "end_line": 186,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:1910@tid:[main])[?].http[?].proxy; (alloc@sid:1764@tid:[main])[?].http[?].proxy; (alloc@sid:2509@tid:[main])[?].http[?].proxy; (struct __anonstruct_http_t_677330235).proxy",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/http.c",
+     "line": 129,
+     "end_line": 129,
+     "kind": "write"
+    },
+    {
+     "file": "src/http.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 169,
+     "end_line": 169,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:1910@tid:[main])[?].state; (alloc@sid:1764@tid:[main])[?].state; (struct __anonstruct_conn_t_973195086).state; (alloc@sid:2509@tid:[main])[?].state",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/axel.c",
+     "line": 783,
+     "end_line": 783,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 388,
+     "end_line": 388,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 527,
+     "end_line": 527,
+     "kind": "read"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 542,
+     "end_line": 542,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 556,
+     "end_line": 556,
+     "kind": "write"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 744,
+     "end_line": 744,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (alloc@sid:15811@tid:[main]).cache; (struct netrc).cache",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 223,
+     "end_line": 223,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 247,
+     "end_line": 247,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 248,
+     "end_line": 248,
+     "kind": "write"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 206,
+     "end_line": 206,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 215,
+     "end_line": 215,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (alloc@sid:15811@tid:[main]).s_addr; (alloc@sid:15811@tid:[main]).sz",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 309,
+     "end_line": 309,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 215,
+     "end_line": 215,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]); (struct netrc_entry); (alloc@sid:15867@tid:[main]); (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 239,
+     "end_line": 239,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host; (struct netrc_entry).host; (alloc@sid:15867@tid:[main]).host; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).host",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 224,
+     "end_line": 224,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).next; (struct netrc_entry).next; (alloc@sid:15867@tid:[main]).next; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).next",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 223,
+     "end_line": 223,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).pass; (struct netrc_entry).pass; (alloc@sid:15867@tid:[main]).pass; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).pass",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 391,
+     "end_line": 391,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).user; (struct netrc_entry).user; (alloc@sid:15867@tid:[main]).user; (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).user",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/netrc.c",
+     "line": 390,
+     "end_line": 390,
+     "kind": "read"
+    },
+    {
+     "file": "src/netrc.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(struct addrinfo)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (struct addrinfo).ai_addr; (struct addrinfo).ai_addrlen",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 145,
+     "end_line": 146,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(struct addrinfo).ai_canonname",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    },
+    {
+     "file": "src/text.c",
+     "line": 544,
+     "end_line": 544,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "3 locations: (struct addrinfo).ai_family; (struct addrinfo).ai_protocol; (struct addrinfo).ai_socktype",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 125,
+     "end_line": 127,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 131,
+     "end_line": 131,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct addrinfo).ai_next",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 168,
+     "end_line": 168,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 170,
+     "end_line": 170,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "run",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/text.c",
+     "line": 601,
+     "end_line": 601,
+     "kind": "write"
+    },
+    {
+     "file": "src/text.c",
+     "line": 453,
+     "end_line": 453,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct asn1_string_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl_verify.c",
+     "line": 46,
+     "end_line": 48,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 46,
+     "end_line": 48,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 46,
+     "end_line": 48,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 46,
+     "end_line": 48,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct X509_name_entry_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl_verify.c",
+     "line": 71,
+     "end_line": 71,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 71,
+     "end_line": 71,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 71,
+     "end_line": 71,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 71,
+     "end_line": 71,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "4 locations: (alloc@sid:3673@tid:[main]).text[?]; (alloc@sid:3509@tid:[main]).text[?]; (alloc@sid:3616@tid:[main]).text[?]; (alloc@sid:3624@tid:[main]).text[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 94,
+     "end_line": 94,
+     "kind": "read"
+    },
+    {
+     "file": "src/tcp.c",
+     "line": 99,
+     "end_line": 99,
+     "kind": "read"
+    },
+    {
+     "file": "src/conf.c",
+     "line": 394,
+     "end_line": 394,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (struct X509_name_st); (struct x509_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl_verify.c",
+     "line": 61,
+     "end_line": 62,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 61,
+     "end_line": 62,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 61,
+     "end_line": 62,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 61,
+     "end_line": 62,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).secret[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/conn.c",
+     "line": 387,
+     "end_line": 387,
+     "kind": "free"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "read"
+    },
+    {
+     "file": "src/hash.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct __anonstruct_conn_t_973195086).ftp[?].ftp_mode",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/conn.c",
+     "line": 253,
+     "end_line": 253,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct ssl_method_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 90,
+     "end_line": 90,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct stack_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl_verify.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl_verify.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct __anonstruct_http_t_677330235).host",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/http.c",
+     "line": 115,
+     "end_line": 115,
+     "kind": "read"
+    },
+    {
+     "file": "src/http.c",
+     "line": 115,
+     "end_line": 115,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct __anonstruct_http_t_677330235).status",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/http.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct x509_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl.c",
+     "line": 129,
+     "end_line": 129,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 129,
+     "end_line": 129,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 129,
+     "end_line": 129,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 129,
+     "end_line": 129,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct ssl_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl.c",
+     "line": 113,
+     "end_line": 113,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 113,
+     "end_line": 113,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 113,
+     "end_line": 113,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 113,
+     "end_line": 113,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 120,
+     "end_line": 120,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 120,
+     "end_line": 120,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 120,
+     "end_line": 120,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 120,
+     "end_line": 120,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct ssl_ctx_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ssl.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 92,
+     "end_line": 92,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 93,
+     "end_line": 93,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 95,
+     "end_line": 95,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 95,
+     "end_line": 95,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 95,
+     "end_line": 95,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 95,
+     "end_line": 95,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 97,
+     "end_line": 97,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 105,
+     "end_line": 105,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 116,
+     "end_line": 116,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 116,
+     "end_line": 116,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 116,
+     "end_line": 116,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 116,
+     "end_line": 116,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 123,
+     "end_line": 123,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 123,
+     "end_line": 123,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 123,
+     "end_line": 123,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 123,
+     "end_line": 123,
+     "kind": "write"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 130,
+     "end_line": 130,
+     "kind": "call"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 130,
+     "end_line": 130,
+     "kind": "read"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 130,
+     "end_line": 130,
+     "kind": "spawn"
+    },
+    {
+     "file": "src/ssl.c",
+     "line": 130,
+     "end_line": 130,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "strerror",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/tcp.c",
+     "line": 173,
+     "end_line": 173,
+     "kind": "call"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 202,
+     "end_line": 202,
+     "kind": "call"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 617,
+     "end_line": 619,
+     "kind": "call"
+    },
+    {
+     "file": "src/axel.c",
+     "line": 659,
+     "end_line": 661,
+     "kind": "call"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/real/a/axel",
+  "goblint_args": [
+   "config=default",
+   "ana.activated+=mallocFresh"
+  ],
+  "locations": {
+   "unsafe": 362,
+   "safe": 485
+  },
+  "groups": 41,
+  "agent_vs_goblint": {
+   "race / warned": 4
+  }
+ },
+ "meta": {
+  "secs": 1496.6,
+  "cost_usd": 1.44,
+  "ended": "finished"
+ }
+}

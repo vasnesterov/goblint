@@ -1,0 +1,439 @@
+{
+ "ag-001": {
+  "script": "# AFL++ inputs for target ag-001, replayed against the TSan build\nmkenv() {\n  rm -rf env && mkdir env && cp -r /src/ag/. env/ && chmod -R u+w env\n  f=$(find env -name '*.c' | sort | head -1)\n  gzip -c \"$f\" >env/sample.gz && xz -c \"$f\" >env/sample.xz\n}\n\nrun() { mkenv; (cd env && timeout 20 \"$BIN\" \"$@\" </dev/null >/dev/null 2>&1); }\nfor i in $(seq 1 3); do\n  run -Gw -stats x .\n  run ag -F ag -FFFFFFFFFFFFFFFFFFFFFFFFFFFF x .\n  run --silent x Tow x . $'ka\\x90\\xd0' uuTh -F $'^' $'xu\\x01/a' x-Tow $'x--ackeeeeevimgrepuTh\\xcf\\xcf'\ndone\n",
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 3,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-002": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-003": {
+  "script": "# AFL++ inputs for target ag-003, replayed against the TSan build\nmkenv() {\n  rm -rf env && mkdir env && cp -r /src/ag/. env/ && chmod -R u+w env\n  f=$(find env -name '*.c' | sort | head -1)\n  gzip -c \"$f\" >env/sample.gz && xz -c \"$f\" >env/sample.xz\n}\n\nrun() { mkenv; (cd env && timeout 20 \"$BIN\" \"$@\" </dev/null >/dev/null 2>&1); }\nfor i in $(seq 1 3); do\n  run -Hwmdg -z $'xL-c!s mp\\x86aaaaaaaaaaa-A--a$$$$$$$$$$$$$$$$$$$$$$$$aaacaa-null' samplx.gz $'\\x94' .\n  run -z $'xL-c!s _plaaaaaaaaaaa-A--aaag' -u x . $'\\x1d\\xffymple.gz' x .\n  run --search-zip sample.gz\ndone\n",
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 3,
+    "of_them_seeds": 1
+   }
+  }
+ },
+ "ag-004": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-005": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-006": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-007": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-008": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-009": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-010": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-011": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-012": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-013": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-014": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-015": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-016": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-017": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-018": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-019": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-020": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-021": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-022": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ },
+ "ag-023": {
+  "script": null,
+  "meta": {
+   "secs": 2514,
+   "detail": {
+    "afl_rc": 0,
+    "help_options": 76,
+    "inputs": 716,
+    "replayed": 714,
+    "races_seen": [
+     "src/search.c:208 <-> src/search.c:208",
+     "src/search.c:240 <-> src/search.c:240",
+     "src/search.c:422 <-> src/search.c:422"
+    ],
+    "hitting_inputs": 0,
+    "of_them_seeds": 0
+   }
+  }
+ }
+}

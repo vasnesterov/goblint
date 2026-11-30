@@ -1,0 +1,502 @@
+{
+ "t0035": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe026_tso.i",
+  "folder": "pthread-wmm"
+ },
+ "t0047": {
+  "truth": "race",
+  "original": "c/goblint-regression/02-base_24-malloc_races.c",
+  "folder": "goblint-regression"
+ },
+ "t0075": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe007_power.oepc-thin001_power.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0077": {
+  "truth": "no race",
+  "original": "c/weaver/chl-simpl-str-subst.wvr.c",
+  "folder": "weaver"
+ },
+ "t0088": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe012_tso.i",
+  "folder": "pthread-wmm"
+ },
+ "t0089": {
+  "truth": "no race",
+  "original": "c/pthread/triangular-longer-1.i",
+  "folder": "pthread"
+ },
+ "t0093": {
+  "truth": "race",
+  "original": "c/weaver/popl20-more-parray-copy.wvr.c",
+  "folder": "weaver"
+ },
+ "t0123": {
+  "truth": "no race",
+  "original": "c/pthread/stateful01-2.i",
+  "folder": "pthread"
+ },
+ "t0126": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe000_pso.oepc_pso.opt_tso.oepc_tso.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0136": {
+  "truth": "no race",
+  "original": "c/goblint-regression/10-synch_01-thread_unique.c",
+  "folder": "goblint-regression"
+ },
+ "t0159": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix053_tso.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0164": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe012_power.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0192": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe022_power.oepc_power.opt_pso.oepc_pso.opt_rmo.oepc_rmo.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0201": {
+  "truth": "no race",
+  "original": "c/pthread-protocols/buffer-double.c",
+  "folder": "pthread-protocols"
+ },
+ "t0202": {
+  "truth": "race",
+  "original": "c/pthread-ext/26_stack_cas_longest-2-race.i",
+  "folder": "pthread-ext"
+ },
+ "t0205": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe011_power.oepc_pso.oepc_rmo.oepc_rmo.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0209": {
+  "truth": "no race",
+  "original": "c/pthread-locked-creation/hb-safe-create-under-lock-no-join.c",
+  "folder": "pthread-locked-creation"
+ },
+ "t0212": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe013_power.oepc_power.opt_pso.oepc_pso.opt_rmo.oepc_rmo.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0214": {
+  "truth": "race",
+  "original": "c/pthread-deagle/reorder_c11_good-20.i",
+  "folder": "pthread-deagle"
+ },
+ "t0222": {
+  "truth": "race",
+  "original": "c/pthread-race-challenges/per-thread-struct-race.i",
+  "folder": "pthread-race-challenges"
+ },
+ "t0223": {
+  "truth": "race",
+  "original": "c/pthread-ext/47_ticket_lock_hc_backoff_vs.i",
+  "folder": "pthread-ext"
+ },
+ "t0243": {
+  "truth": "no race",
+  "original": "c/pthread-ext/26_stack_cas_longer-2.i",
+  "folder": "pthread-ext"
+ },
+ "t0249": {
+  "truth": "no race",
+  "original": "c/pthread-ext/25_stack.i",
+  "folder": "pthread-ext"
+ },
+ "t0250": {
+  "truth": "no race",
+  "original": "c/weaver/test-easy6.wvr.c",
+  "folder": "weaver"
+ },
+ "t0251": {
+  "truth": "race",
+  "original": "c/pthread/singleton-b.i",
+  "folder": "pthread"
+ },
+ "t0257": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe028_rmo.i",
+  "folder": "pthread-wmm"
+ },
+ "t0260": {
+  "truth": "no race",
+  "original": "c/ldv-races/race-4_1-thread_local_vars.i",
+  "folder": "ldv-races"
+ },
+ "t0278": {
+  "truth": "race",
+  "original": "c/pthread-lit/qw2004-2.i",
+  "folder": "pthread-lit"
+ },
+ "t0285": {
+  "truth": "race",
+  "original": "c/pthread-race-challenges/thread-local-value-race.i",
+  "folder": "pthread-race-challenges"
+ },
+ "t0299": {
+  "truth": "race",
+  "original": "c/pthread-race-patterns/arg-loop-index-address-race.c",
+  "folder": "pthread-race-patterns"
+ },
+ "t0306": {
+  "truth": "no race",
+  "original": "c/goblint-regression/04-mutex_42-trylock_2mutex.c",
+  "folder": "goblint-regression"
+ },
+ "t0311": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix035_pso.opt_tso.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0333": {
+  "truth": "no race",
+  "original": "c/ldv-linux-3.14-races/linux-3.14--drivers--usb--misc--adutux.ko.cil.i",
+  "folder": "ldv-linux-3.14-races"
+ },
+ "t0339": {
+  "truth": "race",
+  "original": "c/pthread-race-challenges/thread-join-counter-outer-race-3.i",
+  "folder": "pthread-race-challenges"
+ },
+ "t0371": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix009.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0373": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_76-tricky_address3_racefree.i",
+  "folder": "goblint-regression"
+ },
+ "t0380": {
+  "truth": "no race",
+  "original": "c/pthread-ext/25_stack_longest-2.i",
+  "folder": "pthread-ext"
+ },
+ "t0388": {
+  "truth": "no race",
+  "original": "c/goblint-regression/13-privatized_29-multiple-protecting2-vesal_true.c",
+  "folder": "goblint-regression"
+ },
+ "t0415": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-misc-5.wvr.c",
+  "folder": "weaver"
+ },
+ "t0427": {
+  "truth": "no race",
+  "original": "c/goblint-regression/09-regions_12-arraycollapse_rc.c",
+  "folder": "goblint-regression"
+ },
+ "t0449": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-min-max-1.wvr.c",
+  "folder": "weaver"
+ },
+ "t0457": {
+  "truth": "no race",
+  "original": "c/pthread-ext/26_stack_cas_longest-2.i",
+  "folder": "pthread-ext"
+ },
+ "t0468": {
+  "truth": "race",
+  "original": "c/goblint-regression/09-regions_23-evilcollapse_rc.c",
+  "folder": "goblint-regression"
+ },
+ "t0513": {
+  "truth": "no race",
+  "original": "c/pthread/queue_ok_longer.i",
+  "folder": "pthread"
+ },
+ "t0537": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix011_power.oepc_pso.oepc_rmo.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0547": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/rfi005.i",
+  "folder": "pthread-wmm"
+ },
+ "t0550": {
+  "truth": "race",
+  "original": "c/pthread-protocols/cond-gate-early-close.c",
+  "folder": "pthread-protocols"
+ },
+ "t0588": {
+  "truth": "no race",
+  "original": "c/pthread-ext/08_rand_cas.i",
+  "folder": "pthread-ext"
+ },
+ "t0590": {
+  "truth": "no race",
+  "original": "c/weaver/popl20-min-max-inc-dec.wvr.c",
+  "folder": "weaver"
+ },
+ "t0591": {
+  "truth": "race",
+  "original": "c/pthread-ext/06_ticket.i",
+  "folder": "pthread-ext"
+ },
+ "t0606": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_41-trylock_racefree.i",
+  "folder": "goblint-regression"
+ },
+ "t0614": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix021_tso.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0634": {
+  "truth": "race",
+  "original": "c/pthread-race-patterns/arg-local-reused-race.c",
+  "folder": "pthread-race-patterns"
+ },
+ "t0657": {
+  "truth": "no race",
+  "original": "c/pthread-atomic-qualifier/atomic-qual-typedef.c",
+  "folder": "pthread-atomic-qualifier"
+ },
+ "t0666": {
+  "truth": "no race",
+  "original": "c/pthread/bigshot_s.i",
+  "folder": "pthread"
+ },
+ "t0679": {
+  "truth": "race",
+  "original": "c/pthread-C-DAC/pthread-demo-datarace-2.i",
+  "folder": "pthread-C-DAC"
+ },
+ "t0689": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-ticket-8.wvr.c",
+  "folder": "weaver"
+ },
+ "t0704": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe015_rmo.i",
+  "folder": "pthread-wmm"
+ },
+ "t0715": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix016_power.opt_rmo.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0728": {
+  "truth": "no race",
+  "original": "c/pthread-protocols/handshake-two-phase.c",
+  "folder": "pthread-protocols"
+ },
+ "t0729": {
+  "truth": "no race",
+  "original": "c/weaver/bench-exp2x4.wvr.c",
+  "folder": "weaver"
+ },
+ "t0746": {
+  "truth": "no race",
+  "original": "c/pthread-driver-races/char_pc8736x_gpio_pc8736x_gpio_change_pc8736x_gpio_current.i",
+  "folder": "pthread-driver-races"
+ },
+ "t0751": {
+  "truth": "race",
+  "original": "c/pthread-atomic/gcd-2.c",
+  "folder": "pthread-atomic"
+ },
+ "t0757": {
+  "truth": "no race",
+  "original": "c/pthread-barrier/norace-safe-capacity-local.c",
+  "folder": "pthread-barrier"
+ },
+ "t0766": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe029_tso.i",
+  "folder": "pthread-wmm"
+ },
+ "t0770": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-ticket-4.wvr.c",
+  "folder": "weaver"
+ },
+ "t0771": {
+  "truth": "race",
+  "original": "c/pthread-ext/36_stack_cas_p0_vs_concur-race.i",
+  "folder": "pthread-ext"
+ },
+ "t0789": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix015.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t0798": {
+  "truth": "no race",
+  "original": "c/pthread-protocols/rcu-two-copies.c",
+  "folder": "pthread-protocols"
+ },
+ "t0806": {
+  "truth": "no race",
+  "original": "c/ldv-linux-3.14-races/linux-3.14--drivers--media--platform--marvell-ccic--cafe_ccic.ko.cil-2.i",
+  "folder": "ldv-linux-3.14-races"
+ },
+ "t0811": {
+  "truth": "no race",
+  "original": "c/goblint-regression/06-symbeq_07-tricky_address2.c",
+  "folder": "goblint-regression"
+ },
+ "t0814": {
+  "truth": "race",
+  "original": "c/pthread-locked-creation/ctcs-race-create-before-recursive-relock.i",
+  "folder": "pthread-locked-creation"
+ },
+ "t0820": {
+  "truth": "no race",
+  "original": "c/ldv-linux-3.14-races/linux-3.14--drivers--spi--spi-tegra20-slink.ko.cil.i",
+  "folder": "ldv-linux-3.14-races"
+ },
+ "t0828": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix001.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0829": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix045_power.opt_pso.opt_rmo.opt_tso.oepc_tso.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t0844": {
+  "truth": "race",
+  "original": "c/pthread-divine/ring_2w1r-2.i",
+  "folder": "pthread-divine"
+ },
+ "t0856": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/rfi004.i",
+  "folder": "pthread-wmm"
+ },
+ "t0867": {
+  "truth": "no race",
+  "original": "c/goblint-regression/09-regions_19-nested_nr.c",
+  "folder": "goblint-regression"
+ },
+ "t0884": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_82-list_racefree.i",
+  "folder": "goblint-regression"
+ },
+ "t0887": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-misc-2-unrolled.wvr.c",
+  "folder": "weaver"
+ },
+ "t0904": {
+  "truth": "no race",
+  "original": "c/pthread-locked-creation/hb-safe-recursive-lock-double.i",
+  "folder": "pthread-locked-creation"
+ },
+ "t0918": {
+  "truth": "race",
+  "original": "c/goblint-regression/04-mutex_47-fun_write.c",
+  "folder": "goblint-regression"
+ },
+ "t0948": {
+  "truth": "no race",
+  "original": "c/pthread/lazy01.i",
+  "folder": "pthread"
+ },
+ "t0953": {
+  "truth": "no race",
+  "original": "c/weaver/popl20-bad-dot-product.wvr.c",
+  "folder": "weaver"
+ },
+ "t0968": {
+  "truth": "no race",
+  "original": "c/pthread/triangular-1.i",
+  "folder": "pthread"
+ },
+ "t0980": {
+  "truth": "race",
+  "original": "c/pthread-locked-creation/hb-race-conditional-main-unlock.c",
+  "folder": "pthread-locked-creation"
+ },
+ "t0999": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix003.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t1002": {
+  "truth": "race",
+  "original": "c/pthread-race-challenges/per-thread-index-bitmask-race-3.i",
+  "folder": "pthread-race-challenges"
+ },
+ "t1008": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/safe007_rmo.oepc_rmo.opt-thin001_rmo.oepc_rmo.opt.i",
+  "folder": "pthread-wmm"
+ },
+ "t1018": {
+  "truth": "no race",
+  "original": "c/pthread-atomic-qualifier/atomic-qual-static-west.c",
+  "folder": "pthread-atomic-qualifier"
+ },
+ "t1021": {
+  "truth": "no race",
+  "original": "c/pthread-protocols/token-dijkstra-ring.c",
+  "folder": "pthread-protocols"
+ },
+ "t1048": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix014_tso.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t1052": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix057_power.oepc_pso.oepc_rmo.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t1070": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_75-tricky_address2_racefree.i",
+  "folder": "goblint-regression"
+ },
+ "t1094": {
+  "truth": "no race",
+  "original": "c/pthread-wmm/mix021_power.oepc_pso.oepc_rmo.oepc.i",
+  "folder": "pthread-wmm"
+ },
+ "t1105": {
+  "truth": "no race",
+  "original": "c/weaver/chl-word-symm.wvr.c",
+  "folder": "weaver"
+ },
+ "t1109": {
+  "truth": "no race",
+  "original": "c/weaver/parallel-ticket-7.wvr.c",
+  "folder": "weaver"
+ },
+ "t1111": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_05-lockfuns_racefree.i",
+  "folder": "goblint-regression"
+ },
+ "t1115": {
+  "truth": "no race",
+  "original": "c/goblint-regression/28-race_reach_09-ptrmunge_racing.i",
+  "folder": "goblint-regression"
+ },
+ "t1176": {
+  "truth": "no race",
+  "original": "c/weaver/popl20-commit-2.wvr.c",
+  "folder": "weaver"
+ }
+}

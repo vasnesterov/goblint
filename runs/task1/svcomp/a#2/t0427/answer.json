@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "After pthread_create, the only shared writes are by t_fun to slot[i]->next (the head node for slot i, distinct per slot), done under mutex[i]. main reads slot[j]->next and p->datum under mutex[j]. If i==j both are under the same mutex. If i!=j they touch different head nodes, and datum fields are never written concurrently: the new node's datum is written before the thread publishes the node under the lock. All the setup that links shared nodes (lines 59-71) happens before thread creation."
+  }
+ },
+ "meta": {
+  "secs": 19.8,
+  "cost_usd": 0.0398022,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 19.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

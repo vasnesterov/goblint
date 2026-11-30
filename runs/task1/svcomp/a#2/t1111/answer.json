@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is `global`. Every access to it happens while `__global_lock` is held: the ++ and -- in t_fun at line 707, and the read inside the assert in main at line 714. The threads also hold `mutex` around these accesses. Only main touches `t_ids`, when it creates the threads at line 712 and when it joins them at line 716. The mutexes are only used through pthread calls. So no two accesses to the same location can happen at the same time without synchronisation."
+  }
+ },
+ "meta": {
+  "secs": 9.2,
+  "cost_usd": 0.0694222,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

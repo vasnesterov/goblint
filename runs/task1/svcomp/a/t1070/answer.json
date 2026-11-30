@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to the shared data a[i].datum (both the ++/-- writes and the read in the assert), in t_fun and in main, happens while __global_lock is held. main initialises the per-element mutexes before it creates any thread, so creation orders those writes before the threads' locks. Each thread only touches its own local variables i and p. The t_ids array is used only by main. Nothing else is shared, so no two conflicting accesses can run concurrently."
+  }
+ },
+ "meta": {
+  "secs": 14.6,
+  "cost_usd": 0.09227339999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.6,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

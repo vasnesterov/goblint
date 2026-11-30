@@ -1,0 +1,2599 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:15811@tid:[main]).cache",
+  "agent_verdict": "unknown",
+  "reason": "In the threads, every cache access goes through netrc_parse, which holds netrc->lock. The free in netrc_free only runs in main after search_getspeeds has joined every speedtest thread, so this is probably not a race. Goblint could not confirm it: it treats the lock as not held and does not track joins made in a loop.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:15811@tid:[main]).s_addr",
+  "agent_verdict": "unknown",
+  "reason": "The threads only read s_addr. The free at netrc.c:215 runs after all speedtest threads are joined, so this is probably not a race. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:15811@tid:[main]).sz",
+  "agent_verdict": "unknown",
+  "reason": "The threads only read sz. The free runs after the threads are joined, so this is probably not a race. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "The malloc'd cache entry is used under netrc->lock and freed only after all threads are joined. Probably not a race, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).host",
+  "agent_verdict": "unknown",
+  "reason": "Reads happen under netrc->lock, and the free happens after the threads are joined. Probably not a race, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).host[?]",
+  "agent_verdict": "unknown",
+  "reason": "The memcpy that fills the entry and the later strcmp reads both happen under netrc->lock. The free comes after the joins. Probably not a race, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).next",
+  "agent_verdict": "unknown",
+  "reason": "Writes and reads of next both happen under netrc->lock in netrc_parse. The free comes after the joins. Probably not a race, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).pass",
+  "agent_verdict": "unknown",
+  "reason": "Writes and reads of pass both happen under netrc->lock. The free comes after the joins. Probably not a race, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).user",
+  "agent_verdict": "unknown",
+  "reason": "Reads and writes of the cache all happen inside netrc_parse while netrc->lock is held. Main frees the cache only after every search_speedtest and setup thread has been joined. That looks race-free, but no Goblint run confirming it finished in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free in conf_free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host[?]",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C013",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).next",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).pass",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C015",
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).user",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C016",
+  "location": "(alloc@sid:15867@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are under netrc->lock, and the free comes after all threads are joined. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "(alloc@sid:15867@tid:[main]).host",
+  "agent_verdict": "unknown",
+  "reason": "Every netrc cache access in netrc_parse happens under netrc->lock. The free at netrc.c:209 runs only during option parsing (before any threads start) or in conf_free after the threads are joined. No Goblint run confirmed this: the precise run timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "(alloc@sid:15867@tid:[main]).host[?]",
+  "agent_verdict": "unknown",
+  "reason": "All accesses are under netrc->lock or happen before threads start or after they are joined, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C019",
+  "location": "(alloc@sid:15867@tid:[main]).next",
+  "agent_verdict": "unknown",
+  "reason": "Same as C017: the accesses are protected by netrc->lock, which Goblint does not track.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "(alloc@sid:15867@tid:[main]).pass",
+  "agent_verdict": "unknown",
+  "reason": "Same as C017.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "(alloc@sid:15867@tid:[main]).user",
+  "agent_verdict": "unknown",
+  "reason": "Same as C017.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "(alloc@sid:16294@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Goblint merges many separate allocations into one abstract heap object here (buffers, hostname, stname). I could not decide in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C023",
+  "location": "(alloc@sid:16294@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C022.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C024",
+  "location": "(alloc@sid:16668@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "The buffer is used by speed-test threads, and main frees it only after search_getspeeds joins them. I could not confirm this in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C025",
+  "location": "(alloc@sid:16703@tid:[main])[?].conf",
+  "agent_verdict": "unknown",
+  "reason": "The thread only reads conf, and main writes it only in qsort after every thread has been joined. Likely no race, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C026",
+  "location": "(alloc@sid:16703@tid:[main])[?].size",
+  "agent_verdict": "unknown",
+  "reason": "The thread only reads size, and main writes it only after the threads are joined. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C027",
+  "location": "(alloc@sid:16703@tid:[main])[?].speed",
+  "agent_verdict": "race",
+  "reason": "The search_speedtest thread writes results->speed with no lock. Meanwhile main keeps polling results[i].speed in the switch at search.c:230-241 for the same element while that thread is still running, with nothing ordering the two accesses before pthread_join.",
+  "verdict": "race"
+ },
+ {
+  "id": "C028",
+  "location": "(alloc@sid:16703@tid:[main])[?].speed_start_time",
+  "agent_verdict": "unknown",
+  "reason": "Main writes speed_start_time before pthread_create or after pthread_join for the same element. Writes to other elements touch different memory. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C029",
+  "location": "(alloc@sid:16703@tid:[main])[?].url[?]",
+  "agent_verdict": "unknown",
+  "reason": "url is only read by the threads and written later in qsort after the joins. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C030",
+  "location": "(alloc@sid:17173@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "This is the progress buffer, which is local to main's output code. The thread accesses look like points-to imprecision. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C031",
+  "location": "(alloc@sid:17173@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "This is the progress buffer, which is local to main. The thread accesses look like points-to imprecision. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C032",
+  "location": "(alloc@sid:1764@tid:[main])[?].conf",
+  "agent_verdict": "unknown",
+  "reason": "conn->conf is written before the threads start, and the free in axel_close comes after cancel and join. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C033",
+  "location": "(alloc@sid:1764@tid:[main])[?].currentbyte",
+  "agent_verdict": "unknown",
+  "reason": "Every write to conn[i].currentbyte happens while conn[i].lock is held (or before thread i exists), and setup thread i reads it under the same lock. Goblint does not track this array-indexed lock, so no Goblint run could confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C034",
+  "location": "(alloc@sid:1764@tid:[main])[?].dir[?]",
+  "agent_verdict": "unknown",
+  "reason": "conn_set writes dir before the setup thread is created or after it is joined, so the accesses look ordered. No Goblint run could confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C035",
+  "location": "(alloc@sid:1764@tid:[main])[?].enabled",
+  "agent_verdict": "unknown",
+  "reason": "The setup thread writes enabled under conn->lock, and main reads it under the trylock-acquired lock or after join. Looks safe but was not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C036",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].cwd",
+  "agent_verdict": "unknown",
+  "reason": "Only reads plus a free after all joins. Looks safe but was not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C037",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].cwd[?]",
+  "agent_verdict": "unknown",
+  "reason": "cwd is written by setup thread i under its lock, and by main in conn_disconnect under the same lock or after join. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C038",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Only reads plus a free after joins. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C039",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "The setup thread writes fd under conn->lock, and main reads it under the trylock-acquired lock of that same conn. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C040",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Same lock pattern as fd. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C041",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].ftp_mode",
+  "agent_verdict": "unknown",
+  "reason": "Every access I found happens either while conn->lock is held (the setup thread holds it from start to finish, and main only uses trylock) or after the thread is joined, so it looks race-free. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C042",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen before pthread_create or after pthread_join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C043",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen before pthread_create or after pthread_join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C044",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen before pthread_create or after pthread_join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C045",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen before pthread_create or after pthread_join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C046",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen before pthread_create or after pthread_join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C047",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: main's tcp_close and its fd reads happen under trylock of the same conn lock, or after the join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C048",
+  "location": "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race: the accesses are protected by the per-connection lock, or happen after the join. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C049",
+  "location": "(alloc@sid:1764@tid:[main])[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each conn_t is used either by main or by its own setup_thread. The thread holds conn->lock the whole time it runs. Main calls conn_set only before pthread_create, or after taking the lock and joining the thread. I believe there is no race, but Goblint could not be run (permission denied), so I cannot give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C050",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "http->auth is written only by the setup thread of the same conn, while it holds conn->lock. Main frees the memory only after cancel and join. Likely no race, but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C051",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].firstbyte",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection data, accessed only by its own setup thread under conn->lock; the free in main comes after the join. Likely no race; could not confirm with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C052",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The headers abuf belongs to one connection's setup thread. Main touches it only in axel_new before any thread exists, or in axel_close after the join. Likely no race; Goblint not runnable.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C053",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C052.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C054",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].host",
+  "agent_verdict": "unknown",
+  "reason": "http->host is accessed only inside the setup thread's http_connect; the free comes after the join. Likely no race; Goblint not runnable.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C055",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C054.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C056",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].lastbyte",
+  "agent_verdict": "unknown",
+  "reason": "Same as C051.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C057",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (per-connection http accessed only by its setup thread under conn->lock, main accesses under trylock/after join), but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C058",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].port",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (same per-connection lock/join discipline), Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C059",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (same per-connection lock/join discipline), Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C060",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (same per-connection lock/join discipline), Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C061",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].proxy_auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (same per-connection lock/join discipline), Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C062",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race; free at axel.c:744 happens after all setup threads are cancelled and joined. Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C063",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race; free at axel.c:744 happens after all setup threads are cancelled and joined. Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C064",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Likely no race (same per-connection lock/join discipline), Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C065",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread writes and reads it, while holding conn->lock. The free happens after join. Goblint cannot show this, so the answer stays unknown.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C066",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "It looks protected by each connection's lock (lock/trylock), but Goblint cannot tell the per-index locks apart.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C067",
+  "location": "(alloc@sid:1764@tid:[main])[?].http[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "It looks protected by each connection's lock, but this is not proven by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C068",
+  "location": "(alloc@sid:1764@tid:[main])[?].last_transfer",
+  "agent_verdict": "race",
+  "reason": "With alternate output (-a), main prints progress and reads conn[i].last_transfer without taking conn[i].lock. At the same time the setup thread for conn i writes last_transfer under that lock after conn_setup succeeds.",
+  "verdict": "race"
+ },
+ {
+  "id": "C069",
+  "location": "(alloc@sid:1764@tid:[main])[?].lastbyte",
+  "agent_verdict": "race",
+  "reason": "reactivate_connection(axel, i) runs holding only conn[i].lock, but it writes conn[idx].lastbyte for a different connection idx. That connection's setup thread may be running conn_setup and reading conn->lastbyte under conn[idx].lock. This happens in axel_start on resume, or when a connection finishes while another is reconnecting.",
+  "verdict": "race"
+ },
+ {
+  "id": "C070",
+  "location": "(alloc@sid:1764@tid:[main])[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Written only before the threads are created and only read afterwards, but this is not proven by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C071",
+  "location": "(alloc@sid:1764@tid:[main])[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Seems written only by the owning setup thread under its lock, but this is not proven by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C072",
+  "location": "(alloc@sid:1764@tid:[main])[?].pass[?]",
+  "agent_verdict": "unknown",
+  "reason": "conn_set writes it before the thread is created or after join. This is not proven by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C073",
+  "location": "(alloc@sid:1764@tid:[main])[?].port",
+  "agent_verdict": "unknown",
+  "reason": "Main writes before thread creation or under trylock after join; setup thread accesses under conn->lock. Could not confirm with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C074",
+  "location": "(alloc@sid:1764@tid:[main])[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Same pattern as C073; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C075",
+  "location": "(alloc@sid:1764@tid:[main])[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Setup thread writes under conn->lock; main read at 740 after join. Not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C076",
+  "location": "(alloc@sid:1764@tid:[main])[?].state",
+  "agent_verdict": "unknown",
+  "reason": "state written before create or under trylock-held lock; setup thread writes under lock. Not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C077",
+  "location": "(alloc@sid:1764@tid:[main])[?].supported",
+  "agent_verdict": "unknown",
+  "reason": "Only reads in threads; free after join. Not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C078",
+  "location": "(alloc@sid:1764@tid:[main])[?].tcp",
+  "agent_verdict": "unknown",
+  "reason": "Main reads under trylock; thread writes under lock. Not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C079",
+  "location": "(alloc@sid:1764@tid:[main])[?].user[?]",
+  "agent_verdict": "unknown",
+  "reason": "Main writes in conn_set before create or after join. Not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C080",
+  "location": "(alloc@sid:1793@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Merged allocation; global buffer used only by main, but could not verify.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C081",
+  "location": "(alloc@sid:1910@tid:[main]).host",
+  "agent_verdict": "unknown",
+  "reason": "Each setup thread only touches its own conn[i]. Main changes conn[i] only before pthread_create, or after joining while it holds conn[i].lock, and the free in axel_close comes after all joins. That points to no race, but Goblint still warns because it cannot tell array elements apart.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C082",
+  "location": "(alloc@sid:1910@tid:[main]).http[?].headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The http buffers belong to each connection. They are used by the setup thread for that connection, and by main only before thread creation or after join. Probably no race, but Goblint cannot confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C083",
+  "location": "(alloc@sid:1910@tid:[main]).http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C082.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C084",
+  "location": "(alloc@sid:1910@tid:[main]).http[?].request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "Same as C082.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C085",
+  "location": "(alloc@sid:1910@tid:[main]).http[?].request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C082.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C086",
+  "location": "(alloc@sid:1910@tid:[main]).http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Each connection's status is touched only by its own setup thread, and the free happens after join. Goblint cannot confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C087",
+  "location": "(alloc@sid:1910@tid:[main]).port",
+  "agent_verdict": "unknown",
+  "reason": "Only reads, plus the free that happens after join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C088",
+  "location": "(alloc@sid:1910@tid:[main]).proto",
+  "agent_verdict": "unknown",
+  "reason": "Only reads, plus the free that happens after join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C089",
+  "location": "(alloc@sid:1910@tid:[main]).proxy",
+  "agent_verdict": "unknown",
+  "reason": "proxy written in conn_init by the setup thread under conn->lock; main reads it under the same conn[i].lock, before the thread is created or after the join. Looks like no race, but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C090",
+  "location": "(alloc@sid:1910@tid:[main])[?].conf",
+  "agent_verdict": "unknown",
+  "reason": "conf written by main before the thread for that element is created; setup threads only read it; the free comes after the joins. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C091",
+  "location": "(alloc@sid:1910@tid:[main])[?].currentbyte",
+  "agent_verdict": "unknown",
+  "reason": "currentbyte is written only by main, under conn[i].lock or before thread creation; setup threads read it while holding conn[i].lock. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C092",
+  "location": "(alloc@sid:1910@tid:[main])[?].dir[?]",
+  "agent_verdict": "unknown",
+  "reason": "dir written by conn_set in main before pthread_create, or after join_setup_thread in restart_connections. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C093",
+  "location": "(alloc@sid:1910@tid:[main])[?].enabled",
+  "agent_verdict": "unknown",
+  "reason": "enabled written by the setup thread under conn->lock; main accesses it under conn[i].lock (trylock) or after the join. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C094",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd",
+  "agent_verdict": "unknown",
+  "reason": "Only reads plus a free that comes after all threads are joined. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C095",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd[?]",
+  "agent_verdict": "unknown",
+  "reason": "cwd accessed by the setup thread under its lock, and by main only before thread creation or after the join (conn_disconnect is under the lock). Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C096",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Only reads plus a free that comes after the joins. Looks like no race, but Goblint could not be run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C097",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Probably no race. The setup thread touches conn fields only while holding conn->lock (axel.c:771-784). Main touches them either under a lock it got by trylock, or after pthread_join (restart_connections, axel_close), and the free at axel.c:744 also comes after the joins. I could not run Goblint (permission denied), so I cannot give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C098",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Same pattern: the setup thread holds conn->lock the whole time, and main uses trylock or joins first. Goblint could not be run to confirm a 'no race' verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C099",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].ftp_mode",
+  "agent_verdict": "unknown",
+  "reason": "Written only in conn_init, which runs in main before any thread exists or in the setup thread under conn->lock. The free comes after the join. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C100",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Every access is in conn_init or ftp_connect/ftp_data, reached from the setup thread under conn->lock or from main before the threads exist. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C101",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].message",
+  "agent_verdict": "unknown",
+  "reason": "ftp message accesses are made by the setup thread under conn->lock, or by main before the threads are created or after the join. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C102",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Accessed in ftp_connect under conn->lock or before the threads exist. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C103",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].status",
+  "agent_verdict": "unknown",
+  "reason": "ftp status is accessed under conn->lock in the setup thread, or by main before the threads exist or after the join. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C104",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Written in conn_init and read in tcp_connect, both under conn->lock or before the threads exist. Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C105",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "setup_thread holds conn->lock for its whole run; main touches conn[i] only under trylock of the same lock, before pthread_create, or after cancel+join. Probably no race, but I couldn't run Goblint to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C106",
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Same protection as C105 (per-connection lock held for the whole setup_thread, join before close/free). Probably no race; Goblint couldn't be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C107",
+  "location": "(alloc@sid:1910@tid:[main])[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "conn_set writes host in main either before pthread_create or after join_setup_thread while holding the conn lock; the thread only reads under the lock. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C108",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "http auth is accessed only inside setup_thread while it holds conn->lock; main frees it after the join. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C109",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].firstbyte",
+  "agent_verdict": "unknown",
+  "reason": "firstbyte is accessed only by the setup thread under the conn lock; the free comes after the join. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C110",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "headers.len is accessed only by the setup thread under the conn lock; the free comes after the join. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C111",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "headers.p is accessed only by the setup thread under the conn lock; the free comes after the join. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C112",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].host",
+  "agent_verdict": "unknown",
+  "reason": "Only reads, plus a free that comes after the thread is joined. Probably no race; not confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C113",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each conn[i].http belongs to its own connection. The setup thread touches it only while holding conn[i].lock, and main touches it under that lock or after the join, so this looks like a false alarm. Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C114",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].lastbyte",
+  "agent_verdict": "unknown",
+  "reason": "Each conn's http data is used only by its own setup thread under conn->lock, and main uses it under the lock or after the join. Likely a false alarm, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C115",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C116",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].port",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C117",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C118",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C119",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].proxy_auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C120",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "Belongs to one connection and is protected by conn->lock plus the join. Likely a false alarm; Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C121",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Setup thread accesses happen under conn->lock; main accesses are under the same lock or after join. Not proven with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C122",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Setup thread accesses happen under conn->lock; main accesses are under the same lock or after join. Not proven with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C123",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Setup thread accesses happen under conn->lock; main accesses are under the same lock or after join. Not proven with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C124",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Main reads fd only under a successful trylock of conn[i].lock, which the setup thread holds for its whole run. Likely no race, but not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C125",
+  "location": "(alloc@sid:1910@tid:[main])[?].http[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Main accesses are under conn[i].lock (trylock) or after join, and the setup thread holds the lock. Likely no race, but not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C126",
+  "location": "(alloc@sid:1910@tid:[main])[?].last_transfer",
+  "agent_verdict": "race",
+  "reason": "With the alternative progress style, the main loop calls print_alternate_output and reads conn[i].last_transfer without any lock. At the same time a setup thread started in axel_start writes conn->last_transfer under conn->lock, so nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C127",
+  "location": "(alloc@sid:1910@tid:[main])[?].lastbyte",
+  "agent_verdict": "race",
+  "reason": "When resuming from a state file where conn[1] is already finished, axel_start first starts the setup thread for conn[0], which reads conn[0].lastbyte in conn_setup under conn[0].lock. Main then calls reactivate_connection(axel,1) holding only conn[1].lock, and it writes conn[idx=0].lastbyte.",
+  "verdict": "race"
+ },
+ {
+  "id": "C128",
+  "location": "(alloc@sid:1910@tid:[main])[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "local_if is written by main before each thread is created and freed after all threads are joined. Likely no race, but the Goblint run did not finish in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C129",
+  "location": "(alloc@sid:1910@tid:[main])[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread for that conn writes it, holding conn->lock; the free comes after join. Looks race-free, but Goblint cannot model the per-element lock.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C130",
+  "location": "(alloc@sid:1910@tid:[main])[?].pass[?]",
+  "agent_verdict": "unknown",
+  "reason": "Main writes before the threads exist or holding the conn lock; the thread reads holding conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C131",
+  "location": "(alloc@sid:1910@tid:[main])[?].port",
+  "agent_verdict": "unknown",
+  "reason": "conn_set writes it before thread creation or under the per-conn lock after joining the old thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C132",
+  "location": "(alloc@sid:1910@tid:[main])[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Same pattern as port: the per-conn lock plus create/join ordering protects it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C133",
+  "location": "(alloc@sid:1910@tid:[main])[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Every access holds the conn lock or happens after join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C134",
+  "location": "(alloc@sid:1910@tid:[main])[?].state",
+  "agent_verdict": "unknown",
+  "reason": "Main writes state before pthread_create, or reads/writes it under the lock it got from trylock; the thread writes it under conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C135",
+  "location": "(alloc@sid:1910@tid:[main])[?].supported",
+  "agent_verdict": "unknown",
+  "reason": "The thread only reads it, and the free comes after join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C136",
+  "location": "(alloc@sid:1910@tid:[main])[?].tcp",
+  "agent_verdict": "unknown",
+  "reason": "Main reads it under the lock it got from trylock; the thread writes it under conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C137",
+  "location": "(alloc@sid:1910@tid:[main])[?].user[?]",
+  "agent_verdict": "unknown",
+  "reason": "The main thread writes conn[i].user (conn_set and conf_auth_setup) only before it creates the setup thread for conn[i], or after it has joined that thread (restart_connections at axel.c:529). axel_close joins every setup thread before the free at axel.c:744. So this looks race-free, but Goblint still warns because it merges array elements and does not track the join through the heap handle.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C138",
+  "location": "(alloc@sid:2509@tid:[main]).host",
+  "agent_verdict": "unknown",
+  "reason": "conn->host is written by conn_set in main before pthread_create, or after join_setup_thread. The setup thread only reads it in conn_init. The free happens after all joins in axel_close. This looks race-free, but Goblint cannot confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C139",
+  "location": "(alloc@sid:2509@tid:[main]).http[?].headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The http headers buffer is stored inline in each conn_t. Only that connection's setup thread touches it (abuf_setup and http_exec, under conn->lock), and main touches conn[0]'s buffer at axel_close only after the joins. This looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C140",
+  "location": "(alloc@sid:2509@tid:[main]).http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same reasoning as C139: the buffer is per-connection, and main frees it only after joining the threads. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C141",
+  "location": "(alloc@sid:2509@tid:[main]).http[?].request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The request buffer belongs to a single connection and is used only in its setup thread (conn_setup and http_get). Main frees it only after the joins in axel_close. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C142",
+  "location": "(alloc@sid:2509@tid:[main]).http[?].request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same reasoning as C141. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C143",
+  "location": "(alloc@sid:2509@tid:[main]).http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "http status is written and read only inside the setup thread of the same connection (http_exec, then conn_exec). Main frees the array only after joining. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C144",
+  "location": "(alloc@sid:2509@tid:[main]).port",
+  "agent_verdict": "unknown",
+  "reason": "port is written by conn_set in main before pthread_create or after join, and only read in the setup thread. The free comes after the joins. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C145",
+  "location": "(alloc@sid:2509@tid:[main]).proto",
+  "agent_verdict": "unknown",
+  "reason": "All accesses look guarded by the per-connection conn->lock or ordered by thread create/join, but I couldn't run Goblint to confirm (permission denied).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C146",
+  "location": "(alloc@sid:2509@tid:[main]).proxy",
+  "agent_verdict": "unknown",
+  "reason": "Writes happen in conn_init with conn->lock held, and main reads it after the join in axel_close. Looks like no race, but I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C147",
+  "location": "(alloc@sid:2509@tid:[main])[?].conf",
+  "agent_verdict": "unknown",
+  "reason": "Only reads in threads. conf is written before pthread_create. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C148",
+  "location": "(alloc@sid:2509@tid:[main])[?].currentbyte",
+  "agent_verdict": "unknown",
+  "reason": "Main writes conn[i].currentbyte only while holding conn[i].lock, and the setup thread reads it while holding the same lock. Looks like no race, but I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C149",
+  "location": "(alloc@sid:2509@tid:[main])[?].dir[?]",
+  "agent_verdict": "unknown",
+  "reason": "dir is written by conn_set before the thread is created or after it is joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C150",
+  "location": "(alloc@sid:2509@tid:[main])[?].enabled",
+  "agent_verdict": "unknown",
+  "reason": "enabled is accessed with the per-conn lock held (lock, or a successful trylock) or after a join. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C151",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].cwd",
+  "agent_verdict": "unknown",
+  "reason": "Only reads, plus a free after the join. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C152",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].cwd[?]",
+  "agent_verdict": "unknown",
+  "reason": "cwd is written in ftp_disconnect/ftp_cwd with the per-conn lock held or before threads exist. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C153",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection ftp data is accessed by setup_thread under conn->lock and by main under trylock of the same lock; free after join. Likely no race but Goblint cannot verify the array-element lock.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C154",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Same per-conn lock protects tcp->fd accesses in setup thread and main (trylock); Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C155",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Protected by conn->lock in both threads; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C156",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].ftp_mode",
+  "agent_verdict": "unknown",
+  "reason": "Written only in setup thread under conn->lock (or by main before thread creation); Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C157",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Written only in setup thread under conn->lock; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C158",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Accessed only in setup thread under conn->lock / main under same lock; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C159",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Accessed only in setup thread under conn->lock; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C160",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Accessed only in setup thread under conn->lock; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C161",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Each setup_thread touches only its own conn[i] while holding conn[i].lock. The main thread touches conn[i] only under trylock of the same lock, before pthread_create, or after pthread_join. That looks race-free, but Goblint cannot separate the array elements or their locks, so I could not get a run without the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C162",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection lock and join discipline as C161: it looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C163",
+  "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection lock and join discipline as C161: it looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C164",
+  "location": "(alloc@sid:2509@tid:[main])[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "conn_set in the main thread runs before the thread is created (axel_start) or under conn[i].lock after the old thread is joined (restart_connections). It looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C165",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread of that connection accesses this, under its lock, and the free happens after the join. It looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C166",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].firstbyte",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread of that connection accesses this, under its lock. It looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C167",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread of that connection accesses this, under its lock, and the free happens after the join. It looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C168",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Only the setup thread of that connection accesses this, under its lock, and the free happens after the join. It looks race-free, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C169",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].host",
+  "agent_verdict": "unknown",
+  "reason": "Reading the code suggests no race. Every thread access is in conn_setup/http_connect, run by setup_thread while it holds conn->lock, and only one setup thread runs per conn[i] at a time (joined before the next is created). axel_close joins all threads before free(axel->conn). I could not run Goblint (permission denied), so I can't give a 'no race' verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C170",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].host[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C169: the accesses come from the single setup thread of each conn, holding conn->lock, and are ordered before the free by pthread_join in axel_close. Goblint could not be run, so 'no race' can't be confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C171",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].lastbyte",
+  "agent_verdict": "unknown",
+  "reason": "conn.c:315 and http.c:196-197 run in the same setup thread, under conn->lock. Successive threads on one conn are ordered by join, and the free comes after the joins. Goblint run was blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C172",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "The write at conn.c:268 and the read at http.c:132 happen in the same setup thread, which holds conn->lock. The free comes after pthread_join. Goblint run was blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C173",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].port",
+  "agent_verdict": "unknown",
+  "reason": "All of these accesses are inside http_connect, called by the one setup thread of each conn while it holds conn->lock. The free comes after the joins. Goblint run was blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C174",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Same as C173: one thread at a time per conn, under conn->lock, and joined before the free. Goblint run was blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C175",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Same as C173: one thread at a time per conn, under conn->lock, and joined before the free. Goblint run was blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C176",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].proxy_auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "The proxy_auth writes and reads are in http_connect/http_get in the setup thread under conn->lock, and threads on the same conn are ordered by join. Probably no race, but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C177",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The setup thread holds conn->lock, and the main thread uses these fields only under a successful trylock of the same lock, before the threads are created, or after join. It looks race-free, but Goblint cannot resolve the lock in the array, so I could not prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C178",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C177: accesses seem to be protected by conn->lock, by thread creation or by join, but I have no Goblint proof.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C179",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Accessed only in conn_exec and conn_setup, which run under conn->lock or before the threads are created. I have no Goblint proof.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C180",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Written in conn_setup under conn->lock. I have no Goblint proof.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C181",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "The main thread reads tcp->fd only under a successful trylock of conn[i].lock, and the setup thread holds the same lock. It looks race-free, but I have no Goblint proof.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C182",
+  "location": "(alloc@sid:2509@tid:[main])[?].http[?].tcp.ssl",
+  "agent_verdict": "unknown",
+  "reason": "Accesses go through conn_setup and conn_disconnect, either under conn->lock or after join. I have no Goblint proof.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C183",
+  "location": "(alloc@sid:2509@tid:[main])[?].last_transfer",
+  "agent_verdict": "race",
+  "reason": "setup_thread writes conn->last_transfer while holding conn->lock. With the alternative progress style, the main thread's download loop calls print_alternate_output after axel_do, and that reads axel->conn[i].last_transfer for every connection without taking any lock, even while that connection's setup thread is still running.",
+  "verdict": "race"
+ },
+ {
+  "id": "C184",
+  "location": "(alloc@sid:2509@tid:[main])[?].lastbyte",
+  "agent_verdict": "race",
+  "reason": "reactivate_connection runs with only conn[thread].lock held, yet it writes axel->conn[idx].lastbyte of another connection. That connection's setup thread can be running conn_exec at the same moment, reading conn->lastbyte under its own conn[idx].lock. One case is axel_start, where an earlier connection's thread is already started. Another is read_connection, when connection i finishes while connection idx is reconnecting.",
+  "verdict": "race"
+ },
+ {
+  "id": "C185",
+  "location": "(alloc@sid:2509@tid:[main])[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Only reads by the setup threads, plus a free in main that runs after every thread is cancelled and joined in axel_close. I believe there is no race, but Goblint still warns, so I cannot give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C186",
+  "location": "(alloc@sid:2509@tid:[main])[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Threads write message only while holding conn->lock. Main reads it before any thread exists and frees it after joining. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C187",
+  "location": "(alloc@sid:2509@tid:[main])[?].pass[?]",
+  "agent_verdict": "unknown",
+  "reason": "Main writes pass before the thread is created, or under the lock after joining the old thread. Threads only read it. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C188",
+  "location": "(alloc@sid:2509@tid:[main])[?].port",
+  "agent_verdict": "unknown",
+  "reason": "Main writes port before pthread_create or after join. Threads only read it. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C189",
+  "location": "(alloc@sid:2509@tid:[main])[?].proto",
+  "agent_verdict": "unknown",
+  "reason": "Main writes proto before pthread_create or after join. Threads only read it. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C190",
+  "location": "(alloc@sid:2509@tid:[main])[?].proxy",
+  "agent_verdict": "unknown",
+  "reason": "Threads write proxy under conn->lock. Main reads it under the lock, or after the threads are joined. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C191",
+  "location": "(alloc@sid:2509@tid:[main])[?].state",
+  "agent_verdict": "unknown",
+  "reason": "Main writes state before pthread_create or with the conn lock held (trylock). The thread writes it with conn->lock held. I believe there is no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C192",
+  "location": "(alloc@sid:2509@tid:[main])[?].supported",
+  "agent_verdict": "unknown",
+  "reason": "Main writes supported before the threads exist. Threads only read it. The free happens after join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C193",
+  "location": "(alloc@sid:2509@tid:[main])[?].tcp",
+  "agent_verdict": "unknown",
+  "reason": "As far as I can tell, every access to conn[i].tcp holds conn[i].lock (through trylock or lock in setup_thread), or comes before thread creation, or after pthread_join. Goblint can't prove this because the lock address uses an unknown index, so I can't claim no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C194",
+  "location": "(alloc@sid:2509@tid:[main])[?].user[?]",
+  "agent_verdict": "unknown",
+  "reason": "For each conn, conn->user is written in main before its setup thread is created, or while main holds the lock after the old thread was joined. That points to no race, but Goblint can't prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C195",
+  "location": "(alloc@sid:2542@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "These are heap buffers allocated for each connection or call and used by one thread at a time under the connection lock. Not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C196",
+  "location": "(alloc@sid:2542@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C195.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C197",
+  "location": "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+  "agent_verdict": "unknown",
+  "reason": "These are the per-connection abuf buffers. Their accesses seem ordered by the connection lock or by create/join. Not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C198",
+  "location": "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C197.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C199",
+  "location": "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C197.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C200",
+  "location": "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C197.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C201",
+  "location": "(alloc@sid:2542@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Heap buffer from abuf.c:59 realloc; aliasing too imprecise to decide in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C202",
+  "location": "(alloc@sid:2542@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C201.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C203",
+  "location": "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+  "agent_verdict": "unknown",
+  "reason": "Setup thread holds conn->lock; main handoff via join/trylock; could not confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C204",
+  "location": "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C203.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C205",
+  "location": "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C203.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C206",
+  "location": "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C203.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C207",
+  "location": "(alloc@sid:2542@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Could not confirm in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C208",
+  "location": "(alloc@sid:2542@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Could not confirm in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C209",
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "urlseq is malloc'd, used and freed locally inside one conn_info call per thread, so it is likely thread-private, but no Goblint run confirmed this in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C210",
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).buf[?]",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq buffer (allocated per conn_info call); not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C211",
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).num_urls",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C212",
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).secret[?]",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C213",
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).visited_urls[?]",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C214",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C215",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C216",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf[?]",
+  "agent_verdict": "unknown",
+  "reason": "Thread-local urlseq; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C217",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).num_urls",
+  "agent_verdict": "unknown",
+  "reason": "Each call to conn_info gets its own urlseq from malloc, used only by that call and freed there, so it looks thread-private. I could not get a Goblint run to confirm this in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C218",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).secret[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C219",
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).visited_urls[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C220",
+  "location": "(alloc@sid:2928@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C221",
+  "location": "(alloc@sid:2928@tid:[main]).buf[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C222",
+  "location": "(alloc@sid:2928@tid:[main]).num_urls",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C223",
+  "location": "(alloc@sid:2928@tid:[main]).secret[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C224",
+  "location": "(alloc@sid:2928@tid:[main]).visited_urls[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C217: the urlseq is local to one conn_info call. No Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C225",
+  "location": "(alloc@sid:3509@tid:[main]).text[?]",
+  "agent_verdict": "unknown",
+  "reason": "Interfaces text written before threads; conf_free at end of main after axel_close cancels+joins all setup threads. Likely no race but no confirming Goblint run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C226",
+  "location": "(alloc@sid:3616@tid:[main]).text[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C225: free happens after all threads joined; not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C227",
+  "location": "(alloc@sid:3624@tid:[main]).text[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C225.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C228",
+  "location": "(alloc@sid:3673@tid:[main]).text[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C225.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C229",
+  "location": "(alloc@sid:3685@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection ftp message buffer; accessed by setup thread under conn->lock and by main only after trylock or join. Likely no race, unconfirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C230",
+  "location": "(alloc@sid:3685@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Search speedtest threads use their own conn and are joined before results are used; unconfirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C231",
+  "location": "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+  "agent_verdict": "unknown",
+  "reason": "Accesses protected by per-conn lock (trylock in main) or ordered by join; unconfirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C232",
+  "location": "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C231.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C233",
+  "location": "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection ftp->message heap buffer (realloc in ftp_wait). Accesses are ordered by conn->lock, thread creation/join, or the data is thread-local (search_speedtest uses a stack conn). This is likely no race, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C234",
+  "location": "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection ftp->message buffer. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C235",
+  "location": "(alloc@sid:3685@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Buffer of the speed-test thread's local conn, which is thread-local. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C236",
+  "location": "(alloc@sid:3685@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Buffer of the speed-test thread's local conn, which is thread-local. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C237",
+  "location": "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection message buffer, guarded by conn->lock in setup_thread and by join in the main thread. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C238",
+  "location": "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection message buffer, guarded by conn->lock in setup_thread and by join in the main thread. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C239",
+  "location": "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection message buffer, guarded by conn->lock in setup_thread and by join in the main thread. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C240",
+  "location": "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection message buffer, guarded by conn->lock in setup_thread and by join in the main thread. Likely no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C241",
+  "location": "(alloc@sid:3685@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "conn->message is a per-connection heap buffer. The main thread and setup_thread hand it over through conn->lock and pthread_join, so a race looks unlikely, but a more precise Goblint run did not finish.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C242",
+  "location": "(alloc@sid:3685@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection conn->message buffer as C241; a race looks unlikely, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C243",
+  "location": "(alloc@sid:3776@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "reply is allocated locally inside ftp_size by whichever thread calls it (search_speedtest uses a local conn). It looks thread-local, but Goblint could not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C244",
+  "location": "(alloc@sid:3776@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same local reply buffer as C243; it looks thread-local, but this is unverified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C245",
+  "location": "(alloc@sid:3776@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Same local reply buffer as C243; it looks thread-local, but this is unverified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C246",
+  "location": "(alloc@sid:3776@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same local reply buffer as C243; it looks thread-local, but this is unverified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C247",
+  "location": "(alloc@sid:3776@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Same local reply buffer as C243; it looks thread-local, but this is unverified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C248",
+  "location": "(alloc@sid:3776@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same local reply buffer as C243; it looks thread-local, but this is unverified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C249",
+  "location": "(alloc@sid:3796@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "reply buffer from calloc in ftp_size is used only by the search_speedtest thread that allocated it, so this looks thread-local. No Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C250",
+  "location": "(alloc@sid:3796@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local reply buffer as C249. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C251",
+  "location": "(alloc@sid:3796@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local reply buffer. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C252",
+  "location": "(alloc@sid:3796@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local reply buffer. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C253",
+  "location": "(alloc@sid:3796@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local reply buffer. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C254",
+  "location": "(alloc@sid:3796@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local reply buffer. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C255",
+  "location": "(alloc@sid:3939@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "conn->message belongs to the conn struct on the search_speedtest thread's own stack, so it looks thread-local. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C256",
+  "location": "(alloc@sid:3939@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same thread-local conn->message. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C257",
+  "location": "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+  "agent_verdict": "unknown",
+  "reason": "conn->message heap buffer of a setup_thread connection. Main touches it only under conn->lock (trylock) or after pthread_join, so it looks race-free, but Goblint cannot prove it because the lock is indexed per connection.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C258",
+  "location": "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same buffer contents; the accesses seem ordered by the per-connection lock or by join, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C259",
+  "location": "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C257, for threads created by restart_connections; the thread is created while main holds conn->lock, and main later joins it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C260",
+  "location": "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C259.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C261",
+  "location": "(alloc@sid:3939@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "search_speedtest uses a conn_t on its own stack, so the message buffer is most likely private to that thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C262",
+  "location": "(alloc@sid:3939@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C261.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C263",
+  "location": "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C257.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C264",
+  "location": "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C257.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C265",
+  "location": "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+  "agent_verdict": "unknown",
+  "reason": "conn->message is per-connection; setup_thread holds conn->lock for its whole run and main uses trylock/join, so likely no race, but Goblint cannot resolve the per-element lock",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C266",
+  "location": "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C265: per-connection buffer protected by conn->lock and thread create/join; not provable with Goblint",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C267",
+  "location": "(alloc@sid:3939@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Buffer allocated by main before setup threads are created, or used under conn->lock; likely no race but not provable",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C268",
+  "location": "(alloc@sid:3939@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C267",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C269",
+  "location": "(alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "search_speedtest uses a thread-local conn_t on its own stack; the message buffer belongs to that thread. Likely no race but Goblint merges the alloc sites",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C270",
+  "location": "(alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C269",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C271",
+  "location": "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection buffer used by setup_thread under conn->lock; main accesses it only under trylock or after join",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C272",
+  "location": "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C271",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C273",
+  "location": "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+  "agent_verdict": "unknown",
+  "reason": "conn->message is used under conn->lock or ordered by pthread_create/join, so a race looks unlikely. I could not get a Goblint run to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C274",
+  "location": "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+  "agent_verdict": "unknown",
+  "reason": "conn->message is used under conn->lock or ordered by pthread_create/join, so a race looks unlikely. I could not get a Goblint run to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C275",
+  "location": "(alloc@sid:3963@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Each search thread uses its own conn, and the thread is joined before its memory is reused. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C276",
+  "location": "(alloc@sid:3963@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each search thread uses its own conn, and the thread is joined before its memory is reused. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C277",
+  "location": "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+  "agent_verdict": "unknown",
+  "reason": "Setup threads hold conn->lock, and main uses trylock on the same lock or joins the thread first. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C278",
+  "location": "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Setup threads hold conn->lock, and main uses trylock on the same lock or joins the thread first. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C279",
+  "location": "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+  "agent_verdict": "unknown",
+  "reason": "Setup threads hold conn->lock, and main uses trylock on the same lock or joins the thread first. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C280",
+  "location": "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Setup threads hold conn->lock, and main uses trylock on the same lock or joins the thread first. I could not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C281",
+  "location": "(alloc@sid:3963@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Each conn's message buffer is only touched by its own setup thread while it holds conn->lock, by main under trylock of the same lock or after join, or by a speedtest thread on its own stack conn that main joins. Reading the code, I think there is no race, but I have no Goblint run that drops the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C282",
+  "location": "(alloc@sid:3963@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C281: every access is ordered by conn->lock, pthread_create or pthread_join. No Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C283",
+  "location": "(alloc@sid:4009@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "agent_verdict": "unknown",
+  "reason": "search_speedtest uses a conn on its own stack, and main joins the thread before touching anything again. Likely no race, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C284",
+  "location": "(alloc@sid:4009@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C283.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C285",
+  "location": "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+  "agent_verdict": "unknown",
+  "reason": "setup_thread holds conn->lock the whole time. Main only uses the conn under trylock of that lock, or after cancel and join. Likely no race, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C286",
+  "location": "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C285.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C287",
+  "location": "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+  "agent_verdict": "unknown",
+  "reason": "Same as C285 for the threads created in restart_connections.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C288",
+  "location": "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C285.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C289",
+  "location": "(alloc@sid:4009@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "agent_verdict": "unknown",
+  "reason": "Per-connection FTP message buffer. Every access to it from a setup thread happens under conn->lock, or is ordered by thread create/join. No race is evident, but Goblint could not be made to stop warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C290",
+  "location": "(alloc@sid:4009@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C291",
+  "location": "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C292",
+  "location": "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C293",
+  "location": "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C294",
+  "location": "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C295",
+  "location": "(alloc@sid:4009@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C296",
+  "location": "(alloc@sid:4009@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-connection buffer as C289. No race is evident, but there is no clean Goblint run to back a no-race verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C297",
+  "location": "(struct X509_name_entry_st)",
+  "agent_verdict": "unknown",
+  "reason": "These are OpenSSL reads of each connection's own peer certificate, so a race is unlikely. A 'no race' verdict needs a Goblint run, and Goblint runs were blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C298",
+  "location": "(struct X509_name_st)",
+  "agent_verdict": "unknown",
+  "reason": "Same as C297: each connection reads its own certificate object. Could not confirm with Goblint because the runs were blocked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C299",
+  "location": "(struct __anonstruct_abuf_t_653462436).len",
+  "agent_verdict": "unknown",
+  "reason": "Each conn has its own abuf. Setup threads use it only while holding conn->lock; main uses it before the threads exist, under the lock, or after the join. This looks race-free, but Goblint could not be run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C300",
+  "location": "(struct __anonstruct_abuf_t_653462436).p",
+  "agent_verdict": "unknown",
+  "reason": "Same reasoning as C299 (per-conn abuf, guarded by conn->lock or ordered by create/join). Could not run Goblint to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C301",
+  "location": "(struct __anonstruct_conf_t_310201395).untrusted_host",
+  "agent_verdict": "race",
+  "reason": "In search mode (-S) several search_speedtest threads (3 by default) run at the same time, and every one shares results->conf. Each calls conn_info, which calls conn_redirect when the server redirects to another host. There one thread writes conf->untrusted_host=true at line 451 while another reads it at line 443, with no lock held.",
+  "verdict": "race"
+ },
+ {
+  "id": "C302",
+  "location": "(struct __anonstruct_conn_t_973195086).currentbyte",
+  "agent_verdict": "unknown",
+  "reason": "Main writes currentbyte only while holding conn[i].lock (reactivate_connection and read_connection) or before the threads exist. Setup threads read it in conn_setup while holding the same lock. Looks race-free, but there was no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C303",
+  "location": "(struct __anonstruct_conn_t_973195086).enabled",
+  "agent_verdict": "unknown",
+  "reason": "Every write and read of enabled happens under conn->lock (setup_thread, read_connection, restart_connections, select loop), or before the threads exist, or after the join in axel_close. Looks race-free, but there was no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C304",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].ftp_mode",
+  "agent_verdict": "unknown",
+  "reason": "conn_init writes ftp_mode while holding conn->lock in setup threads. Setup threads for the same conn are serialised by that lock and by the join, and search threads use their own local conn. Looks race-free, but there was no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C305",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Every setup_thread access happens under conn->lock. The main thread touches the same conn only before pthread_create, under trylock, or after pthread_join. The search threads each use their own stack conn_t. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C306",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].message",
+  "agent_verdict": "unknown",
+  "reason": "Same protection as C305: conn->lock held by setup_thread, and the main thread uses trylock or join. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C307",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Same as C305: the main thread is ordered by conn->lock or join. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C308",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Same as C305: the main thread is ordered by conn->lock or join. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C309",
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Same as C305: the main thread is ordered by conn->lock or join. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C310",
+  "location": "(struct __anonstruct_conn_t_973195086).host",
+  "agent_verdict": "unknown",
+  "reason": "The main thread's conn_set runs before pthread_create (axel_start) or under the lock after a join (restart_connections). I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C311",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].firstbyte",
+  "agent_verdict": "unknown",
+  "reason": "Same as C305: the main thread is ordered by conn->lock or join. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C312",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "The main thread's abuf_setup in axel_close runs after the setup threads are joined. I could not run Goblint to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C313",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].lastbyte",
+  "agent_verdict": "unknown",
+  "reason": "Each conn's http struct is only used by that conn's setup thread, which holds conn->lock; setup threads for the same conn run one after another (join). Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C314",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].local_if",
+  "agent_verdict": "unknown",
+  "reason": "Same per-conn pattern as C313: these accesses happen in the setup thread while it holds conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C315",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].status",
+  "agent_verdict": "unknown",
+  "reason": "Same per-conn pattern as C313: these accesses happen in the setup thread while it holds conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C316",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].tcp.ai_family",
+  "agent_verdict": "unknown",
+  "reason": "Same per-conn pattern as C313: these accesses happen in the setup thread while it holds conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C317",
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "Main touches tcp->fd only while holding the conn lock (via trylock) or after joining the thread. The setup thread holds conn->lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C318",
+  "location": "(struct __anonstruct_conn_t_973195086).last_transfer",
+  "agent_verdict": "race",
+  "reason": "With the alternative progress style, main calls print_alternate_output during the download loop and reads conn[i].last_transfer for every connection without a lock. At the same moment a setup thread that is still connecting writes conn->last_transfer, holding only conn->lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C319",
+  "location": "(struct __anonstruct_conn_t_973195086).lastbyte",
+  "agent_verdict": "race",
+  "reason": "reactivate_connection(axel, i) runs in main holding only conn[i].lock, but it writes conn[idx].lastbyte for a different connection idx. idx's setup thread can be inside conn_setup at that moment, reading conn->lastbyte under conn[idx].lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C320",
+  "location": "(struct __anonstruct_conn_t_973195086).message",
+  "agent_verdict": "unknown",
+  "reason": "conn->message is written in conn_init, which runs in the setup thread under conn->lock. Each conn has one setup thread at a time. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C321",
+  "location": "(struct __anonstruct_conn_t_973195086).port",
+  "agent_verdict": "unknown",
+  "reason": "Every access seems guarded by that connection's conn[i].lock, or ordered by pthread_create/pthread_join (conn_set runs before the thread is created or after the join). I could not get Goblint to stop warning, so I can't answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C322",
+  "location": "(struct __anonstruct_conn_t_973195086).proto",
+  "agent_verdict": "unknown",
+  "reason": "Same as port: the accesses seem guarded by the per-connection lock or ordered by create/join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C323",
+  "location": "(struct __anonstruct_conn_t_973195086).proxy",
+  "agent_verdict": "unknown",
+  "reason": "The setup thread writes proxy under conn->lock. The read at axel.c:740 comes after axel_close has joined all threads. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C324",
+  "location": "(struct __anonstruct_conn_t_973195086).state",
+  "agent_verdict": "unknown",
+  "reason": "The write at axel.c:388 happens before pthread_create for the same connection. The other main-thread accesses hold the lock (taken with trylock), and line 783 holds conn->lock. Goblint cannot handle the per-element locks or trylock.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C325",
+  "location": "(struct __anonstruct_conn_t_973195086).tcp",
+  "agent_verdict": "unknown",
+  "reason": "The main thread reads tcp only while it holds the trylock'd conn[i].lock. The setup thread writes it under the same lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C326",
+  "location": "(struct __anonstruct_ftp_t_515051304).cwd",
+  "agent_verdict": "unknown",
+  "reason": "Accessed in the setup thread under conn->lock, or in the main thread under the lock or after the join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C327",
+  "location": "(struct __anonstruct_ftp_t_515051304).cwd[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as cwd: guarded by the per-connection lock or ordered by join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C328",
+  "location": "(struct __anonstruct_ftp_t_515051304).data_tcp.fd",
+  "agent_verdict": "unknown",
+  "reason": "tcp fd accesses seem guarded by the per-connection lock or ordered by create/join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C329",
+  "location": "(struct __anonstruct_ftp_t_515051304).message",
+  "agent_verdict": "unknown",
+  "reason": "The FTP struct is embedded in each conn_t. setup_thread holds conn->lock the whole time it touches it, and the main thread only touches it under the same lock or before pthread_create / after pthread_join. Goblint cannot follow the lock of each array element, so it still warns, and a 'no race' verdict cannot be backed by a clean run.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C330",
+  "location": "(struct __anonstruct_ftp_t_515051304).proto",
+  "agent_verdict": "unknown",
+  "reason": "Same as C329: the field belongs to one connection, setup_thread accesses it holding conn->lock, and main accesses are ordered by create/join or the same lock. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C331",
+  "location": "(struct __anonstruct_ftp_t_515051304).status",
+  "agent_verdict": "unknown",
+  "reason": "Same as C329: the field belongs to one connection and is protected by conn->lock or create/join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C332",
+  "location": "(struct __anonstruct_http_t_677330235).auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "The HTTP struct is embedded in each conn_t. http_connect runs either in setup_thread holding conn->lock or in main before any thread starts. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C333",
+  "location": "(struct __anonstruct_http_t_677330235).headers[?].len",
+  "agent_verdict": "unknown",
+  "reason": "Each connection has its own header buffer. It is written in main before threads start (conn_info), in setup_thread under conn->lock, and in axel_close after the join. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C334",
+  "location": "(struct __anonstruct_http_t_677330235).headers[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C333. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C335",
+  "location": "(struct __anonstruct_http_t_677330235).host",
+  "agent_verdict": "unknown",
+  "reason": "Each connection has its own field, protected by conn->lock or create/join ordering. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C336",
+  "location": "(struct __anonstruct_http_t_677330235).port",
+  "agent_verdict": "unknown",
+  "reason": "Each connection has its own field, protected by conn->lock or create/join ordering. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C337",
+  "location": "(struct __anonstruct_http_t_677330235).proto",
+  "agent_verdict": "unknown",
+  "reason": "Each conn's http_t is used only under conn->lock (the setup thread holds it, main uses trylock), or in a per-thread stack conn in search_speedtest, or after a join. So no race is likely, but Goblint still warns, so I cannot answer 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C338",
+  "location": "(struct __anonstruct_http_t_677330235).proxy",
+  "agent_verdict": "unknown",
+  "reason": "Same as C337: the data is guarded by the per-connection lock or local to one thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C339",
+  "location": "(struct __anonstruct_http_t_677330235).proxy_auth[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C337: the data is guarded by the per-connection lock or local to one thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C340",
+  "location": "(struct __anonstruct_http_t_677330235).request[?].len",
+  "agent_verdict": "unknown",
+  "reason": "The request buffer is used under conn->lock or freed in axel_close after the threads are joined. No race is likely, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C341",
+  "location": "(struct __anonstruct_http_t_677330235).request[?].p",
+  "agent_verdict": "unknown",
+  "reason": "Same as C340. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C342",
+  "location": "(struct __anonstruct_http_t_677330235).status",
+  "agent_verdict": "unknown",
+  "reason": "Only setup or search threads write it, each on its own conn and under the conn lock or on a stack-local conn. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C343",
+  "location": "(struct __anonstruct_tcp_t_1028082686).fd",
+  "agent_verdict": "unknown",
+  "reason": "Main reads tcp->fd only after pthread_mutex_trylock on the same conn lock succeeds, and the setup thread holds that lock while it connects. No race is likely, but Goblint does not model this, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C344",
+  "location": "(struct __anonstruct_tcp_t_1028082686).ssl",
+  "agent_verdict": "unknown",
+  "reason": "Same as C343. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C345",
+  "location": "(struct addrinfo)",
+  "agent_verdict": "unknown",
+  "reason": "Each tcp_connect call gets its own list from getaddrinfo into the local gai_results and frees it in the same thread, so this is very likely a false alarm. I have no Goblint run that confirms it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C346",
+  "location": "(struct addrinfo).ai_addr",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C347",
+  "location": "(struct addrinfo).ai_addrlen",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C348",
+  "location": "(struct addrinfo).ai_canonname",
+  "agent_verdict": "unknown",
+  "reason": "Goblint merges the addrinfo list with argv memory it cannot track. The list belongs to one thread, but no Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C349",
+  "location": "(struct addrinfo).ai_family",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C350",
+  "location": "(struct addrinfo).ai_next",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C351",
+  "location": "(struct addrinfo).ai_protocol",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C352",
+  "location": "(struct addrinfo).ai_socktype",
+  "agent_verdict": "unknown",
+  "reason": "The list belongs to one thread: it is allocated by getaddrinfo, read and freed in the same call. No Goblint run confirms this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C353",
+  "location": "(struct asn1_string_st)",
+  "agent_verdict": "unknown",
+  "reason": "certname belongs to the peer certificate of one connection, which only one thread uses, so this is likely a false alarm. I couldn't run Goblint to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C354",
+  "location": "(struct netrc).cache",
+  "agent_verdict": "unknown",
+  "reason": "All accesses in netrc_parse are made with netrc->lock held. The free happens only after all threads are joined. Likely no race, but I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C355",
+  "location": "(struct netrc_entry)",
+  "agent_verdict": "unknown",
+  "reason": "Reads are made with netrc->lock held. The free at netrc.c:209 runs in conf_free after axel_close and the search threads have been joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C356",
+  "location": "(struct netrc_entry).host",
+  "agent_verdict": "unknown",
+  "reason": "Same as C355: the free comes after the threads are joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C357",
+  "location": "(struct netrc_entry).next",
+  "agent_verdict": "unknown",
+  "reason": "Same as C355: the free comes after the threads are joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C358",
+  "location": "(struct netrc_entry).pass",
+  "agent_verdict": "unknown",
+  "reason": "Same as C355: the free comes after the threads are joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C359",
+  "location": "(struct netrc_entry).user",
+  "agent_verdict": "unknown",
+  "reason": "Same as C355: the free comes after the threads are joined. I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C360",
+  "location": "(struct ssl_ctx_st)",
+  "agent_verdict": "unknown",
+  "reason": "ssl_ctx is a local SSL_CTX that each ssl_connect call allocates fresh, so it belongs to one thread. Likely no race, but I couldn't run Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C361",
+  "location": "(struct ssl_method_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are to an object returned by OpenSSL (SSLv23_client_method), which Goblint models only as an abstract blob. I could not get a Goblint run without the warning: the run with ana.malloc.unique_address_count=2 timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C362",
+  "location": "(struct ssl_st)",
+  "agent_verdict": "unknown",
+  "reason": "Each connection has its own SSL object, and the accesses happen inside OpenSSL calls. I could not decide whether it is ever touched by two threads at once without ordering.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C363",
+  "location": "(struct ssl_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are inside OpenSSL calls on a per-connection SSL object. I could not decide it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C364",
+  "location": "(struct stack_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are to a stack object allocated by OpenSSL during certificate checking. It is likely private to one thread, but I have no clean Goblint run to show it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C365",
+  "location": "(struct stack_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are to a stack object allocated by OpenSSL during certificate checking. It is likely private to one thread, but I have no clean Goblint run to show it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C366",
+  "location": "(struct x509_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are inside OpenSSL calls on the peer certificate. I could not decide it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C367",
+  "location": "(struct x509_st)",
+  "agent_verdict": "unknown",
+  "reason": "The accesses are inside OpenSSL calls on the peer certificate. I could not decide it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C368",
+  "location": "(void )",
+  "agent_verdict": "unknown",
+  "reason": "This location merges several buffers that Goblint cannot tell apart (I/O buffers, the hostname, conn->message, abuf). I ran out of time to check it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C369",
+  "location": "(void const   )",
+  "agent_verdict": "unknown",
+  "reason": "This is Goblint's abstract location for buffers passed to write/SSL_write. They are probably per-connection (the ftp cmd buffer and conn->request), but I could not prove that, and Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C370",
+  "location": "run",
+  "agent_verdict": "unknown",
+  "reason": "run is written only by the SIGINT/SIGTERM handler stop() and read by the main loop. Whether ThreadSanitizer reports this depends on which thread receives the signal, so I cannot decide.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C371",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "Concurrent strerror calls touch glibc's internal buffer, which ThreadSanitizer does not instrument. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ }
+]

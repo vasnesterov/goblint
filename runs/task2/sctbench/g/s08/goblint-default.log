@@ -1,0 +1,25 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s08/prog.c:42:5-42:35)
+[Warning][Unknown] unlocking mutex (x[def_exc:Unknown int([-31,31])]) which may not be held (/src/s08/prog.c:26:3-26:33)
+[Warning][Unknown] unlocking mutex (x[def_exc:Unknown int([-31,31])]) which may not be held (/src/s08/prog.c:27:3-27:34)
+[Error][Assert] Assertion "0" will fail. (/src/s08/prog.c:32:5-32:24)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 24
+  dead: 0
+  total lines: 24
+[Warning][Race] Memory location phil (race with conf. 110): (/src/s08/prog.c:11:5-11:9)
+  write (conf. 110)  (exp: & phil) (/src/s08/prog.c:30:3-30:9)
+  write with thread:[main, thread1@/src/s08/prog.c:47:5-47:52] (conf. 110)  (exp: & phil) (/src/s08/prog.c:30:3-30:9)
+  read (conf. 110)  (exp: & phil) (/src/s08/prog.c:30:3-30:9)
+  read with thread:[main, thread1@/src/s08/prog.c:47:5-47:52] (conf. 110)  (exp: & phil) (/src/s08/prog.c:30:3-30:9)
+  read (conf. 110)  (exp: & phil) (/src/s08/prog.c:31:7-31:14)
+  read with thread:[main, thread1@/src/s08/prog.c:47:5-47:52] (conf. 110)  (exp: & phil) (/src/s08/prog.c:31:7-31:14)
+[Warning][Race] Memory location arg[?] (race with conf. 110): (/src/s08/prog.c:38:7-38:13)
+  write with thread:[main], mhp:{created={[main, thread1@/src/s08/prog.c:47:5-47:52], [main, {thread1@/src/s08/prog.c:47:5-47:52}]}} (conf. 110)  (exp: & arg[i]) (/src/s08/prog.c:46:5-46:13)
+  read (conf. 110)  (exp: & *aptr1) (/src/s08/prog.c:18:3-18:12)
+  read with thread:[main, thread1@/src/s08/prog.c:47:5-47:52] (conf. 110)  (exp: & *aptr1) (/src/s08/prog.c:18:3-18:12)
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 2
+[Info][Assumption] Mutexes are non-recursive by default

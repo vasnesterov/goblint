@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in $(seq 1 30); do\n  \"$BIN\" -n 2000 -f 4 -h 8 -v 2>&1\ndone\n",
+ "meta": {
+  "secs": 72.5,
+  "cost_usd": 0.17514960000000002,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check: 5 of 5 runs hit the target, with TSan reporting a race between prog.c:353 and prog.c:436. test.sh runs \"$BIN\" -n 2000 -f 4 -h 8 -v 30 times. The write (line 436): allocate_thread sets a worker's state to ts_work under mtx_al, then locks that worker's mtx_st and writes qs2->a. The read (line 353): a worker that just went idle can lock mtx_st first, see ts_work, unlock and read qs->a in qsort_algo with nothing ordering it after the write. Other races were also reported and do not affect the result. Creating the script with a shell heredoc and running chmod +x were blocked for lack of approval; the file was written with the file tool and ./check ran it anyway."
+  }
+ }
+}

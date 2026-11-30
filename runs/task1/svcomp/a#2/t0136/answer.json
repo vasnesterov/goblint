@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Only the single created thread accesses myglobal (the write at line 14). Main never reads or writes it; main creates the thread and then joins it. One thread is created, so there is no second access that could conflict with the write."
+  }
+ },
+ "meta": {
+  "secs": 16.2,
+  "cost_usd": 0.012370200000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

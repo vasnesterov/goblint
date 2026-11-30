@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &i, the address of its loop counter, to every worker. Main creates worker 0 and then carries straight on to the i++ on line 31 without waiting. Worker 0 can be reading *arg (that is, i) on line 22 at that same moment. No lock or join orders the two accesses, and the i++ is a write, so this is a data race on i.",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "worker reads *(int*)arg, i.e. main's i"
+    },
+    {
+     "line": 31,
+     "what": "main writes i (i++) in the create loop"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 31.4,
+  "cost_usd": 0.031479,
+  "ended": "finished",
+  "goblint_secs": 20.8,
+  "agent_secs": 10.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

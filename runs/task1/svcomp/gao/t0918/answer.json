@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The two accesses are protected by different locks. Thread t_fun writes myglobal at line 21 while holding mutex1. Main reads and writes myglobal at line 30 while holding mutex2. The pthread_create call comes before line 30 and the join comes after it, so nothing orders the two accesses. Interleaving: main creates the thread, then main runs line 30 while the thread runs line 21 at the same moment. That is two concurrent writes, with neither one atomic.",
+   "accesses": [
+    {
+     "line": 21,
+     "what": "write myglobal in t_fun (holding mutex1)"
+    },
+    {
+     "line": 30,
+     "what": "read/write myglobal in main (holding mutex2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 14.4,
+  "cost_usd": 0.0297984,
+  "ended": "finished",
+  "goblint_secs": 4.3,
+  "agent_secs": 10.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

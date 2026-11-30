@@ -1,0 +1,54 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "setThread writes a without synchronization while checkThread, created concurrently before any join, reads a; no locks or atomics order them."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "setThread writes b without synchronization while checkThread, running concurrently, reads b; nothing orders the accesses."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s20",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 2,
+   "safe": 3
+  },
+  "groups": 2,
+  "agent_vs_goblint": {
+   "race / warned": 2
+  }
+ },
+ "meta": {
+  "secs": 52.7,
+  "cost_usd": 0.369,
+  "ended": "finished"
+ }
+}

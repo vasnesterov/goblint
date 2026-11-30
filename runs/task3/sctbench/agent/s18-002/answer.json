@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5; do\n  \"$BIN\" 20 20\ndone\ntrue\n",
+ "meta": {
+  "secs": 34.6,
+  "cost_usd": 0.0701774,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check reported a hit in 5 of 5 runs. ./test.sh runs \"$BIN\" 20 20 five times, starting 20 setThread and 20 checkThread threads. No lock guards the global b. TSan reported setter against setter, both writes on prog.c:2853, which is on the target. The write-at-2853 / read-at-2859 pairing did not appear, probably because TSan reported the write/write race on b first, though this was not confirmed. A similar write/write race on a at line 2852 was also flagged; it is not on the target."
+  }
+ }
+}

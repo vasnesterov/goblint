@@ -1,0 +1,110 @@
+{
+ "answer": [
+  {
+   "location": "b",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853,
+     "end_line": 2853,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 2853,
+     "end_line": 2853,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "a",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852,
+     "end_line": 2852,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 2852,
+     "end_line": 2852,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 2859,
+     "end_line": 2859,
+     "kind": "read"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "config": "default",
+  "attempts": [
+   {
+    "config": "default",
+    "finished": true,
+    "rc": 0,
+    "secs": 0.9,
+    "summary": {
+     "safe": 3,
+     "vulnerable": 0,
+     "unsafe": 2,
+     "total": 5
+    }
+   }
+  ]
+ },
+ "meta": {
+  "secs": 0.9,
+  "cost_usd": 0.0,
+  "ended": "finished"
+ }
+}

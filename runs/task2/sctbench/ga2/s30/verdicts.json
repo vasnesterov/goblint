@@ -1,0 +1,86 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:188@tid:[main])",
+  "agent_verdict": "race",
+  "reason": "When argv[1][0]=='b', thread1 and thread2 both run trc_end at the same time and take no lock. Both free the same list nodes, so the two frees are unordered writes to one block.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:188@tid:[main]).fmt[?]",
+  "agent_verdict": "race",
+  "reason": "After creating thread1, main calls TRC_PRINT and writes into its own record's fmt (vsprintf). At the same time thread1's trc_end frees that record without taking the hash lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:188@tid:[main]).id",
+  "agent_verdict": "race",
+  "reason": "Main's trc_thread lookup reads t->id while thread1's trc_end frees the node. Nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:188@tid:[main]).level",
+  "agent_verdict": "race",
+  "reason": "Main's trc_trace reads t->level while thread1 frees the node in trc_end without any lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:188@tid:[main]).name[?]",
+  "agent_verdict": "race",
+  "reason": "Main's trc_trace reads t->name while thread1 frees the node in trc_end without any lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:188@tid:[main]).next",
+  "agent_verdict": "race",
+  "reason": "Main's trc_thread walks the list and reads t->next while thread1 frees the nodes in trc_end without taking a lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:188@tid:[main]).on",
+  "agent_verdict": "race",
+  "reason": "Main's trc_trace reads t->on while thread1 frees the node in trc_end with no lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:188@tid:[main]).trace[?]",
+  "agent_verdict": "race",
+  "reason": "Main's trc_trace writes t->trace with sprintf while thread1 frees the node in trc_end. Nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:188@tid:[main]).wspace[?]",
+  "agent_verdict": "race",
+  "reason": "main's TRC_PRINT at line 1368 calls trc_trace, which writes into its own entry's t->wspace while holding only the read-side semaphore. At the same time thread1 runs trc_end, takes no lock at all, and frees that same entry (cur) at line 580.",
+  "verdict": "race"
+ },
+ {
+  "id": "C010",
+  "location": "_initialised",
+  "agent_verdict": "unknown",
+  "reason": "Both threads can run trc_end without a lock, but each would free main's thread entry. The second free is a double free, which may abort the program before both threads reach line 591.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "_thread[?]",
+  "agent_verdict": "unknown",
+  "reason": "The write at line 722 seems to run only if the id being removed is in the table, and tid1/tid2 are never added. I could not get Goblint to confirm this, so no verdict.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "_trc",
+  "agent_verdict": "race",
+  "reason": "thread1 calls trc_end right after it is created and writes _trc at line 569 with no synchronization. Meanwhile main reads _trc in the TRC_PRINT macro at line 1368, before it joins thread1.",
+  "verdict": "race"
+ }
+]

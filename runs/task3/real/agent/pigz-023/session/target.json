@@ -1,0 +1,36 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "g.zopts.verbose",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "zopfli/src/zopfli/util.c",
+   "line": 29,
+   "end_line": 29
+  },
+  {
+   "file": "zopfli/src/zopfli/deflate.c",
+   "line": 722,
+   "end_line": 722
+  },
+  {
+   "file": "zopfli/src/zopfli/deflate.c",
+   "line": 741,
+   "end_line": 741
+  },
+  {
+   "file": "zopfli/src/zopfli/blocksplitter.c",
+   "line": 268,
+   "end_line": 268
+  },
+  {
+   "file": "zopfli/src/zopfli/squeeze.c",
+   "line": 493,
+   "end_line": 493
+  }
+ ],
+ "id": "pigz-023"
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The spawned thread does a read-modify-write on the global myglobal: it reads it at line 1325 and writes it at line 1328. No mutex is held. After pthread_create, main runs myglobal=myglobal+1 at line 1348, also with no mutex, before it joins the thread. The mutex mymutex is declared but never used. So the thread's write at line 1328 can run concurrently with main's write (or read) at line 1348, with nothing ordering them.",
+   "accesses": [
+    {
+     "line": 1328,
+     "what": "write myglobal in thread_function_datarace"
+    },
+    {
+     "line": 1348,
+     "what": "write myglobal in main (unprotected)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.1,
+  "cost_usd": 0.14129860000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\"; done\nexit 0\n",
+ "meta": {
+  "secs": 32.2,
+  "cost_usd": 0.0769208,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "Each thread runs ++phil (prog.c:30) after it has released all its mutexes, including the global esbmc_mutex. So no happens-before edge orders one thread's increment against another's, and main joins the threads only at the end. Running $BIN three times per test made TSan report the prog.c:30 <-> prog.c:30 race in 5 of 5 ./check runs."
+  }
+ }
+}

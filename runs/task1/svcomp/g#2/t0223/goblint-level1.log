@@ -1,0 +1,88 @@
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in arithmethic conversion (/in/task.i:693:3-693:31)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (/in/task.i:704:5-704:8)
+[Warning][Integer > Overflow][CWE-190] Unsigned integer overflow in + (/in/task.i:695:3-695:12)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:72:1-76:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:82:1-86:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:87:1-91:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:92:1-96:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 713 (/in/task.i:713-713)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 706 (/in/task.i:706-706)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 7 (5 in uncalled functions)
+  total lines: 25
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:17:73-17:74)
+[Warning][Race] Memory location s (race with conf. 110): (/in/task.i:689:19-689:24)
+  write with region:{s}, descendantLockset:(lock history:{
+                                                         [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                       }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+  write with thread:[main, thr1@/in/task.i:711:34-711:64], region:{s}, descendantLockset:(lock history:{
+                                                                                                       [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                     }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+  write with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{s}, descendantLockset:(lock history:{
+                                                                                                                                                                        [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                      }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+  read with region:{s}, descendantLockset:(lock history:{
+                                                        [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                      }) (conf. 110)  (exp: & s) (/in/task.i:702:58-702:64)
+  read with thread:[main, thr1@/in/task.i:711:34-711:64], region:{s}, descendantLockset:(lock history:{
+                                                                                                      [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                    }) (conf. 110)  (exp: & s) (/in/task.i:702:58-702:64)
+  read with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{s}, descendantLockset:(lock history:{
+                                                                                                                                                                       [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                     }) (conf. 110)  (exp: & s) (/in/task.i:702:58-702:64)
+  read with region:{s}, descendantLockset:(lock history:{
+                                                        [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                      }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+  read with thread:[main, thr1@/in/task.i:711:34-711:64], region:{s}, descendantLockset:(lock history:{
+                                                                                                      [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                    }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+  read with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{s}, descendantLockset:(lock history:{
+                                                                                                                                                                       [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                     }) (conf. 110)  (exp: & s) (/in/task.i:704:5-704:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:700:7-700:8)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:702:48-702:49)
+[Warning][Race] Memory location c (race with conf. 110): (/in/task.i:697:10-697:15)
+  write with region:{c}, descendantLockset:(lock history:{
+                                                         [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                       }) (conf. 110)  (exp: & c) (/in/task.i:703:3-703:8)
+  write with thread:[main, thr1@/in/task.i:711:34-711:64], region:{c}, descendantLockset:(lock history:{
+                                                                                                       [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                     }) (conf. 110)  (exp: & c) (/in/task.i:703:3-703:8)
+  write with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{c}, descendantLockset:(lock history:{
+                                                                                                                                                                        [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                      }) (conf. 110)  (exp: & c) (/in/task.i:703:3-703:8)
+  write with region:{c}, descendantLockset:(lock history:{
+                                                         [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                       }) (conf. 110)  (exp: & c) (/in/task.i:703:73-703:78)
+  write with thread:[main, thr1@/in/task.i:711:34-711:64], region:{c}, descendantLockset:(lock history:{
+                                                                                                       [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                     }) (conf. 110)  (exp: & c) (/in/task.i:703:73-703:78)
+  write with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{c}, descendantLockset:(lock history:{
+                                                                                                                                                                        [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                      }) (conf. 110)  (exp: & c) (/in/task.i:703:73-703:78)
+  read with region:{c}, descendantLockset:(lock history:{
+                                                        [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:711:34-711:64}]}
+                                                      }) (conf. 110)  (exp: & c) (/in/task.i:703:15-703:24)
+  read with thread:[main, thr1@/in/task.i:711:34-711:64], region:{c}, descendantLockset:(lock history:{
+                                                                                                      [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:711:34-711:64]}
+                                                                                                    }) (conf. 110)  (exp: & c) (/in/task.i:703:15-703:24)
+  read with thread:[main], mhp:{created={[main, thr1@/in/task.i:711:34-711:64], [main, {thr1@/in/task.i:711:34-711:64}]}}, region:{c}, descendantLockset:(lock history:{
+                                                                                                                                                                       [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                                                     }) (conf. 110)  (exp: & c) (/in/task.i:703:15-703:24)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 3
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] s, t, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, tmp, l, __x, __x, __x, __bsx, tmp, __bsx, tmp, cond
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

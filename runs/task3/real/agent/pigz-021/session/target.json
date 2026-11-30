@@ -1,0 +1,2091 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "g.in_next",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "pigz.c",
+   "line": 3323,
+   "end_line": 3323
+  },
+  {
+   "file": "pigz.c",
+   "line": 2591,
+   "end_line": 2591
+  },
+  {
+   "file": "pigz.c",
+   "line": 2591,
+   "end_line": 2591
+  },
+  {
+   "file": "pigz.c",
+   "line": 2613,
+   "end_line": 2613
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2770,
+   "end_line": 2770
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2775,
+   "end_line": 2775
+  },
+  {
+   "file": "pigz.c",
+   "line": 2782,
+   "end_line": 2782
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2789,
+   "end_line": 2789
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2795,
+   "end_line": 2795
+  },
+  {
+   "file": "pigz.c",
+   "line": 2797,
+   "end_line": 2797
+  },
+  {
+   "file": "pigz.c",
+   "line": 2829,
+   "end_line": 2829
+  },
+  {
+   "file": "pigz.c",
+   "line": 2835,
+   "end_line": 2835
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2856,
+   "end_line": 2856
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2860,
+   "end_line": 2860
+  },
+  {
+   "file": "pigz.c",
+   "line": 2861,
+   "end_line": 2861
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2866,
+   "end_line": 2866
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2887,
+   "end_line": 2887
+  },
+  {
+   "file": "pigz.c",
+   "line": 2892,
+   "end_line": 2892
+  },
+  {
+   "file": "pigz.c",
+   "line": 2899,
+   "end_line": 2899
+  },
+  {
+   "file": "pigz.c",
+   "line": 2905,
+   "end_line": 2905
+  },
+  {
+   "file": "pigz.c",
+   "line": 2906,
+   "end_line": 2906
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2914,
+   "end_line": 2914
+  },
+  {
+   "file": "pigz.c",
+   "line": 2917,
+   "end_line": 2917
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2926,
+   "end_line": 2926
+  },
+  {
+   "file": "pigz.c",
+   "line": 2928,
+   "end_line": 2928
+  },
+  {
+   "file": "pigz.c",
+   "line": 2935,
+   "end_line": 2935
+  },
+  {
+   "file": "pigz.c",
+   "line": 2937,
+   "end_line": 2937
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2985,
+   "end_line": 2985
+  },
+  {
+   "file": "pigz.c",
+   "line": 2992,
+   "end_line": 2992
+  },
+  {
+   "file": "pigz.c",
+   "line": 3018,
+   "end_line": 3018
+  },
+  {
+   "file": "pigz.c",
+   "line": 3027,
+   "end_line": 3027
+  },
+  {
+   "file": "pigz.c",
+   "line": 3042,
+   "end_line": 3042
+  },
+  {
+   "file": "pigz.c",
+   "line": 3221,
+   "end_line": 3221
+  },
+  {
+   "file": "pigz.c",
+   "line": 3223,
+   "end_line": 3223
+  },
+  {
+   "file": "pigz.c",
+   "line": 3325,
+   "end_line": 3325
+  },
+  {
+   "file": "pigz.c",
+   "line": 3494,
+   "end_line": 3494
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3577,
+   "end_line": 3577
+  },
+  {
+   "file": "pigz.c",
+   "line": 3578,
+   "end_line": 3578
+  },
+  {
+   "file": "pigz.c",
+   "line": 3579,
+   "end_line": 3579
+  },
+  {
+   "file": "pigz.c",
+   "line": 3580,
+   "end_line": 3580
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3636,
+   "end_line": 3637
+  },
+  {
+   "file": "pigz.c",
+   "line": 3677,
+   "end_line": 3677
+  },
+  {
+   "file": "pigz.c",
+   "line": 3699,
+   "end_line": 3699
+  },
+  {
+   "file": "pigz.c",
+   "line": 3702,
+   "end_line": 3702
+  },
+  {
+   "file": "pigz.c",
+   "line": 3732,
+   "end_line": 3732
+  },
+  {
+   "file": "pigz.c",
+   "line": 3750,
+   "end_line": 3750
+  },
+  {
+   "file": "pigz.c",
+   "line": 3755,
+   "end_line": 3755
+  },
+  {
+   "file": "pigz.c",
+   "line": 3775,
+   "end_line": 3775
+  },
+  {
+   "file": "pigz.c",
+   "line": 2613,
+   "end_line": 2613
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2757,
+   "end_line": 2757
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2758,
+   "end_line": 2758
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2769,
+   "end_line": 2769
+  },
+  {
+   "file": "pigz.c",
+   "line": 2770,
+   "end_line": 2770
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2774,
+   "end_line": 2774
+  },
+  {
+   "file": "pigz.c",
+   "line": 2775,
+   "end_line": 2775
+  },
+  {
+   "file": "pigz.c",
+   "line": 2782,
+   "end_line": 2782
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2783,
+   "end_line": 2783
+  },
+  {
+   "file": "pigz.c",
+   "line": 2789,
+   "end_line": 2789
+  },
+  {
+   "file": "pigz.c",
+   "line": 2789,
+   "end_line": 2789
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2790,
+   "end_line": 2790
+  },
+  {
+   "file": "pigz.c",
+   "line": 2795,
+   "end_line": 2795
+  },
+  {
+   "file": "pigz.c",
+   "line": 2797,
+   "end_line": 2797
+  },
+  {
+   "file": "pigz.c",
+   "line": 2829,
+   "end_line": 2829
+  },
+  {
+   "file": "pigz.c",
+   "line": 2829,
+   "end_line": 2829
+  },
+  {
+   "file": "pigz.c",
+   "line": 2835,
+   "end_line": 2835
+  },
+  {
+   "file": "pigz.c",
+   "line": 2835,
+   "end_line": 2835
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2848,
+   "end_line": 2848
+  },
+  {
+   "file": "pigz.c",
+   "line": 2856,
+   "end_line": 2856
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2857,
+   "end_line": 2857
+  },
+  {
+   "file": "pigz.c",
+   "line": 2860,
+   "end_line": 2860
+  },
+  {
+   "file": "pigz.c",
+   "line": 2860,
+   "end_line": 2860
+  },
+  {
+   "file": "pigz.c",
+   "line": 2861,
+   "end_line": 2861
+  },
+  {
+   "file": "pigz.c",
+   "line": 2861,
+   "end_line": 2861
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2864,
+   "end_line": 2864
+  },
+  {
+   "file": "pigz.c",
+   "line": 2866,
+   "end_line": 2866
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2867,
+   "end_line": 2867
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2868,
+   "end_line": 2868
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2869,
+   "end_line": 2869
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2870,
+   "end_line": 2870
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2871,
+   "end_line": 2871
+  },
+  {
+   "file": "pigz.c",
+   "line": 2879,
+   "end_line": 2879
+  },
+  {
+   "file": "pigz.c",
+   "line": 2885,
+   "end_line": 2885
+  },
+  {
+   "file": "pigz.c",
+   "line": 2887,
+   "end_line": 2887
+  },
+  {
+   "file": "pigz.c",
+   "line": 2892,
+   "end_line": 2892
+  },
+  {
+   "file": "pigz.c",
+   "line": 2899,
+   "end_line": 2899
+  },
+  {
+   "file": "pigz.c",
+   "line": 2905,
+   "end_line": 2905
+  },
+  {
+   "file": "pigz.c",
+   "line": 2905,
+   "end_line": 2905
+  },
+  {
+   "file": "pigz.c",
+   "line": 2905,
+   "end_line": 2905
+  },
+  {
+   "file": "pigz.c",
+   "line": 2906,
+   "end_line": 2906
+  },
+  {
+   "file": "pigz.c",
+   "line": 2906,
+   "end_line": 2906
+  },
+  {
+   "file": "pigz.c",
+   "line": 2906,
+   "end_line": 2906
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2912,
+   "end_line": 2912
+  },
+  {
+   "file": "pigz.c",
+   "line": 2914,
+   "end_line": 2914
+  },
+  {
+   "file": "pigz.c",
+   "line": 2914,
+   "end_line": 2914
+  },
+  {
+   "file": "pigz.c",
+   "line": 2914,
+   "end_line": 2914
+  },
+  {
+   "file": "pigz.c",
+   "line": 2917,
+   "end_line": 2917
+  },
+  {
+   "file": "pigz.c",
+   "line": 2917,
+   "end_line": 2917
+  },
+  {
+   "file": "pigz.c",
+   "line": 2917,
+   "end_line": 2917
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2921,
+   "end_line": 2921
+  },
+  {
+   "file": "pigz.c",
+   "line": 2926,
+   "end_line": 2926
+  },
+  {
+   "file": "pigz.c",
+   "line": 2926,
+   "end_line": 2926
+  },
+  {
+   "file": "pigz.c",
+   "line": 2926,
+   "end_line": 2926
+  },
+  {
+   "file": "pigz.c",
+   "line": 2926,
+   "end_line": 2926
+  },
+  {
+   "file": "pigz.c",
+   "line": 2928,
+   "end_line": 2928
+  },
+  {
+   "file": "pigz.c",
+   "line": 2928,
+   "end_line": 2928
+  },
+  {
+   "file": "pigz.c",
+   "line": 2928,
+   "end_line": 2928
+  },
+  {
+   "file": "pigz.c",
+   "line": 2935,
+   "end_line": 2935
+  },
+  {
+   "file": "pigz.c",
+   "line": 2935,
+   "end_line": 2935
+  },
+  {
+   "file": "pigz.c",
+   "line": 2935,
+   "end_line": 2935
+  },
+  {
+   "file": "pigz.c",
+   "line": 2935,
+   "end_line": 2935
+  },
+  {
+   "file": "pigz.c",
+   "line": 2937,
+   "end_line": 2937
+  },
+  {
+   "file": "pigz.c",
+   "line": 2937,
+   "end_line": 2937
+  },
+  {
+   "file": "pigz.c",
+   "line": 2937,
+   "end_line": 2937
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2942,
+   "end_line": 2942
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2962,
+   "end_line": 2962
+  },
+  {
+   "file": "pigz.c",
+   "line": 2976,
+   "end_line": 2976
+  },
+  {
+   "file": "pigz.c",
+   "line": 2984,
+   "end_line": 2984
+  },
+  {
+   "file": "pigz.c",
+   "line": 2990,
+   "end_line": 2990
+  },
+  {
+   "file": "pigz.c",
+   "line": 2992,
+   "end_line": 2992
+  },
+  {
+   "file": "pigz.c",
+   "line": 3006,
+   "end_line": 3006
+  },
+  {
+   "file": "pigz.c",
+   "line": 3012,
+   "end_line": 3012
+  },
+  {
+   "file": "pigz.c",
+   "line": 3018,
+   "end_line": 3018
+  },
+  {
+   "file": "pigz.c",
+   "line": 3027,
+   "end_line": 3027
+  },
+  {
+   "file": "pigz.c",
+   "line": 3033,
+   "end_line": 3033
+  },
+  {
+   "file": "pigz.c",
+   "line": 3041,
+   "end_line": 3041
+  },
+  {
+   "file": "pigz.c",
+   "line": 3042,
+   "end_line": 3042
+  },
+  {
+   "file": "pigz.c",
+   "line": 3056,
+   "end_line": 3056
+  },
+  {
+   "file": "pigz.c",
+   "line": 3057,
+   "end_line": 3057
+  },
+  {
+   "file": "pigz.c",
+   "line": 3221,
+   "end_line": 3221
+  },
+  {
+   "file": "pigz.c",
+   "line": 3223,
+   "end_line": 3223
+  },
+  {
+   "file": "pigz.c",
+   "line": 3223,
+   "end_line": 3223
+  },
+  {
+   "file": "pigz.c",
+   "line": 3258,
+   "end_line": 3258
+  },
+  {
+   "file": "pigz.c",
+   "line": 3268,
+   "end_line": 3268
+  },
+  {
+   "file": "pigz.c",
+   "line": 3279,
+   "end_line": 3279
+  },
+  {
+   "file": "pigz.c",
+   "line": 3283,
+   "end_line": 3283
+  },
+  {
+   "file": "pigz.c",
+   "line": 3310,
+   "end_line": 3310
+  },
+  {
+   "file": "pigz.c",
+   "line": 3323,
+   "end_line": 3323
+  },
+  {
+   "file": "pigz.c",
+   "line": 3325,
+   "end_line": 3325
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3511,
+   "end_line": 3511
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3512,
+   "end_line": 3512
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3513,
+   "end_line": 3513
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3553,
+   "end_line": 3553
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3560,
+   "end_line": 3560
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3561,
+   "end_line": 3561
+  },
+  {
+   "file": "pigz.c",
+   "line": 3577,
+   "end_line": 3577
+  },
+  {
+   "file": "pigz.c",
+   "line": 3577,
+   "end_line": 3577
+  },
+  {
+   "file": "pigz.c",
+   "line": 3578,
+   "end_line": 3578
+  },
+  {
+   "file": "pigz.c",
+   "line": 3578,
+   "end_line": 3578
+  },
+  {
+   "file": "pigz.c",
+   "line": 3579,
+   "end_line": 3579
+  },
+  {
+   "file": "pigz.c",
+   "line": 3579,
+   "end_line": 3579
+  },
+  {
+   "file": "pigz.c",
+   "line": 3580,
+   "end_line": 3580
+  },
+  {
+   "file": "pigz.c",
+   "line": 3580,
+   "end_line": 3580
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3587,
+   "end_line": 3587
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3588,
+   "end_line": 3588
+  },
+  {
+   "file": "pigz.c",
+   "line": 3636,
+   "end_line": 3637
+  },
+  {
+   "file": "pigz.c",
+   "line": 3636,
+   "end_line": 3637
+  },
+  {
+   "file": "pigz.c",
+   "line": 3677,
+   "end_line": 3677
+  },
+  {
+   "file": "pigz.c",
+   "line": 3677,
+   "end_line": 3677
+  },
+  {
+   "file": "pigz.c",
+   "line": 3699,
+   "end_line": 3699
+  },
+  {
+   "file": "pigz.c",
+   "line": 3699,
+   "end_line": 3699
+  },
+  {
+   "file": "pigz.c",
+   "line": 3702,
+   "end_line": 3702
+  },
+  {
+   "file": "pigz.c",
+   "line": 3702,
+   "end_line": 3702
+  },
+  {
+   "file": "pigz.c",
+   "line": 3732,
+   "end_line": 3732
+  },
+  {
+   "file": "pigz.c",
+   "line": 3750,
+   "end_line": 3750
+  },
+  {
+   "file": "pigz.c",
+   "line": 3750,
+   "end_line": 3750
+  },
+  {
+   "file": "pigz.c",
+   "line": 3755,
+   "end_line": 3755
+  },
+  {
+   "file": "pigz.c",
+   "line": 3755,
+   "end_line": 3755
+  },
+  {
+   "file": "pigz.c",
+   "line": 3775,
+   "end_line": 3775
+  }
+ ],
+ "id": "pigz-021"
+}

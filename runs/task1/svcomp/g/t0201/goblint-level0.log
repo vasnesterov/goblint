@@ -1,0 +1,26 @@
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:23:74-23:132)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:24:71-24:129)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:25:7-25:68)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:34:79-34:137)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:36:75-36:133)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:37:7-37:68)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr___0 (/in/task.c:38:7-38:68)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 0
+  total lines: 18
+[Warning][Race] Memory location buf1 (race with conf. 110): (/in/task.c:18:11-18:15)
+  write with thread:[main], mhp:{created={[main, display@/in/task.c:32:3-32:36]}}, region:{buf1} (conf. 110)  (exp: & buf1) (/in/task.c:35:57-35:87)
+  read with thread:[main, display@/in/task.c:32:3-32:36], region:{buf1} (conf. 110)  (exp: & buf1) (/in/task.c:24:52-24:63)
+[Warning][Race] Memory location buf0 (race with conf. 110): (/in/task.c:18:5-18:9)
+  write with thread:[main], mhp:{created={[main, display@/in/task.c:32:3-32:36]}}, region:{buf0} (conf. 110)  (exp: & buf0) (/in/task.c:35:20-35:50)
+  read with thread:[main, display@/in/task.c:32:3-32:36], region:{buf0} (conf. 110)  (exp: & buf0) (/in/task.c:24:34-24:45)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

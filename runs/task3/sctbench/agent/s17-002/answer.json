@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20 >/dev/null 2>&1; done\n",
+ "meta": {
+  "secs": 24.4,
+  "cost_usd": 0.066271,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./test.sh runs \"$BIN\" 20 20 three times (20 set threads and 20 check threads each time). ./check hit the target in 5 of 5 runs. TSan reported a write/write race on b at prog.c:2853 <-> prog.c:2853, between set threads that write b = -1 with no lock. Both accesses are on a claimed line, so this counts as a hit. The write-at-2853 vs read-at-2859 pair was not reported in these runs. TSan also reported a same-line race on a at prog.c:2852, which is not the target. Every run exited with 66, TSan's code for a detected race. The chmod +x on test.sh was blocked by the permission system, but ./check ran the script anyway."
+  }
+ }
+}

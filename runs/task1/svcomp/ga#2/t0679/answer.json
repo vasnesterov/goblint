@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The main thread creates thread_function_datarace and then, before it joins it, increments myglobal at line 1348 twenty times without holding any lock. During the same period the worker thread reads myglobal at line 1325 and writes it at line 1328, also without a lock. The mutex mymutex is declared but never used. So one possible interleaving is: right after pthread_create, the worker writes myglobal=j at line 1328 while main runs myglobal=myglobal+1 at line 1348. Nothing orders these two writes, which is a data race.",
+   "accesses": [
+    {
+     "line": 1328,
+     "what": "write of myglobal in thread_function_datarace"
+    },
+    {
+     "line": 1348,
+     "what": "write (read-modify-write) of myglobal in main before join"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.1,
+  "cost_usd": 0.0251112,
+  "ended": "finished",
+  "goblint_secs": 6.5,
+  "agent_secs": 9.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

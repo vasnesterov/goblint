@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "The set and check threads are created and running at the same time. setThread writes a without a lock while checkThread reads it without a lock, and nothing orders the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "The set and check threads run at the same time. setThread writes b without a lock while checkThread reads it without a lock, and nothing orders the two.",
+  "verdict": "race"
+ }
+]

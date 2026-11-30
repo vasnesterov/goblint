@@ -1,0 +1,20 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "statistics.latency / statistics.requests -> stats->max (heap stats object)",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/stats.c",
+   "line": 27
+  },
+  {
+   "file": "src/stats.c",
+   "line": 29
+  }
+ ],
+ "id": "wrk-003"
+}

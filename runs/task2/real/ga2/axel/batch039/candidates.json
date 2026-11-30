@@ -1,0 +1,1175 @@
+[
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].local_if",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->ftp[0].local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->ftp[0].local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->ftp[0].local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->ftp[0].local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 57,
+    "end_line": 58,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 57,
+    "end_line": 58,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 57,
+    "end_line": 58,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 57,
+    "end_line": 58,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 267,
+    "end_line": 269,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 267,
+    "end_line": 269,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 267,
+    "end_line": 269,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 267,
+    "end_line": 269,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C305"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].message",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C306"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].status",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 304,
+    "end_line": 305,
+    "exp": "& conn->ftp[0].status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 304,
+    "end_line": 305,
+    "exp": "& conn->ftp[0].status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 304,
+    "end_line": 305,
+    "exp": "& conn->ftp[0].status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 304,
+    "end_line": 305,
+    "exp": "& conn->ftp[0].status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C307"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.ai_family",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->ftp[0].tcp.ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->ftp[0].tcp.ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->ftp[0].tcp.ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->ftp[0].tcp.ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C308"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 291,
+    "end_line": 291,
+    "exp": "& conn->ftp[0].tcp.fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 291,
+    "end_line": 291,
+    "exp": "& conn->ftp[0].tcp.fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 291,
+    "end_line": 291,
+    "exp": "& conn->ftp[0].tcp.fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 291,
+    "end_line": 291,
+    "exp": "& conn->ftp[0].tcp.fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C309"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).host",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C310"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].firstbyte",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 197,
+    "end_line": 199,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 197,
+    "end_line": 199,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 197,
+    "end_line": 199,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 197,
+    "end_line": 199,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 201,
+    "end_line": 202,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 201,
+    "end_line": 202,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 201,
+    "end_line": 202,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 201,
+    "end_line": 202,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C311"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).http[?].headers[?].p",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C312"
+ }
+]

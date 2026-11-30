@@ -1,0 +1,869 @@
+[
+ {
+  "location": "(alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).user",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).host[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "(char const   *)(e->host)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "& e->next",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).pass",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "& e->pass",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).user",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& e->user",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "(alloc@sid:15867@tid:[main])",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "& *e",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "e",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C016"
+ }
+]

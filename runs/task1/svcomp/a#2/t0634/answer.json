@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &quota (a local in main) to the thread, then writes quota at line 35 (quota = quota * 1024) before the join and without holding any lock. The thread reads *arg (that same quota) at line 22, also without a lock. If main runs line 35 right after pthread_create while the new thread runs line 22, the two unsynchronised accesses are concurrent and one of them is a write.",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "read of quota (via *(int*)arg) in apply_quota thread"
+    },
+    {
+     "line": 35,
+     "what": "write of quota in main after pthread_create, before join"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.0,
+  "cost_usd": 0.0174262,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

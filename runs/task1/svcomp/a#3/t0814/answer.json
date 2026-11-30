@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "t2 does `global++` without holding any lock. Suppose t1 has not taken the mutex yet. Main locks the mutex (line 703), creates t2 (line 704), locks it again and unlocks it twice (lines 705\u2013707; it is a recursive mutex), so the mutex is now free. t2 has not run yet. t1 then locks the mutex and runs `global++` (line 689) while t2 runs `global++` (line 694) at the same time. Nothing orders these two accesses: t2 never takes the mutex, and main joins t2 only after both have run. So two non-atomic read-modify-writes of `global` happen concurrently.",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "global++ in t1 (holding mutex)"
+    },
+    {
+     "line": 694,
+     "what": "global++ in t2 (no lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 12.2,
+  "cost_usd": 0.0527848,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

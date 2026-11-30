@@ -1,0 +1,59 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write a and the check thread reads it. All of them run at the same time after being created, with no lock, so nothing orders the write and the read. Several set threads also write a against each other."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write b and the check thread reads it at the same time, with no synchronisation between them."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 13.1,
+    "cost_usd": 0.0497696,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 14.0,
+  "cost_usd": 0.05,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

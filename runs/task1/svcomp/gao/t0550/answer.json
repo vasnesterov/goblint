@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Take rounds >= 2. In round 1, main opens the round and both workers increment `entered` under the lock. Each worker then unlocks m (line 29) and reads setting_a and setting_b at line 30 with no lock held. Main waits only for entered >= 2. It never waits for inside to drop back to 0. So once both workers have entered, main wakes up, sets round_open = 0, unlocks, and starts round 2. There it writes setting_a at line 48 without holding m. A worker that has not yet done its line-30 read of round 1 is reading setting_a at the same moment. Nothing orders the two accesses: the worker's next lock is only at line 31, after the read. That is a write/read race on setting_a, and the same holds for setting_b at line 49.",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "main writes setting_a in round 2 without holding m"
+    },
+    {
+     "line": 30,
+     "what": "worker reads setting_a in round 1 without holding m"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 193.1,
+  "cost_usd": 0.039675,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

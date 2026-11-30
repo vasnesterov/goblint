@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "By default 9 set threads and 1 check thread run at the same time. Set threads write a at line 2852 and the check thread reads it at line 2859; none of them take a lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "The set threads write b at line 2853 and the check thread reads it at line 2859, all running at the same time with no locks.",
+  "verdict": "race"
+ }
+]

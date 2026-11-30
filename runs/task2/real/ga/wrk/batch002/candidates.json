@@ -1,0 +1,176 @@
+[
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].finalizerProc",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "& te->finalizerProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].id",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].timeProc",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& te->timeProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].when_ms",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *ms",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].when_sec",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 199,
+    "end_line": 199,
+    "exp": "& *sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, {script_thread_index@/src/wrk/src/script.c:58:5-58:37}])",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zmalloc.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& *((size_t *)ptr)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "(alloc@sid:5788@tid:[main, {script_thread_newindex@/src/wrk/src/script.c:58:5-58:37}])",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zmalloc.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& *((size_t *)ptr)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C016"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# The claimed race (arg[i] written at prog.c:69, read at prog.c:22) cannot happen:\n# arg[i] is written before pthread_create of the only thread that reads it.\nfor k in 1 2 3 4 5; do \"$BIN\"; done\nexit 0\n",
+ "meta": {
+  "secs": 40.8,
+  "cost_usd": 0.0899162,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "This race can't happen. The program's synchronisation rules it out under every thread schedule.\n\n- **Line 69 against line 22:** `main` writes `arg[i] = i` at line 69, then calls `pthread_create` for thread i at line 70, passing `&arg[i]`. Only thread i reads `arg[i]`, at line 22. Thread creation guarantees that everything `main` did before the call is visible to the new thread, so the write always comes before the read. Writes to other elements touch different 4-byte locations, which TSan tracks separately, so they can't be reported as racing with this read either.\n- **Line 22 against line 22:** a pair from that line would be two reads, and two reads are never a data race. Each element is also read by only one thread.\n\nI wrote `./test.sh` to run the program 5 times. `./check` reported 0 of 5 runs hitting the target, and TSan reported no race at all in the program's own code. In every run the process aborts on the assertion at line 28: thread 26 gets `i = 26 % 32 = 26`, which fails `i < NUMBLOCKS` (26). That crash doesn't create any unsynchronised access to `arg`."
+  }
+ }
+}

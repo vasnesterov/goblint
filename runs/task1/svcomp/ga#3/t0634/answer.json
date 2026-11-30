@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 35,
+     "what": "main writes local variable quota (quota = quota * 1024)"
+    },
+    {
+     "line": 22,
+     "what": "apply_quota reads *(int*)arg, which is &quota"
+    }
+   ],
+   "explanation": "At line 34, main passes the address of its local variable quota to the new thread. Right after the create, main writes quota at line 35, before it joins the thread at line 36. The thread reads the same location through *(int*)arg at line 22 without taking any lock. Interleaving: main creates the thread, then main runs line 35 while the thread runs line 22. No mutex, join or other synchronisation orders these two accesses, so they are concurrent and one of them is a write."
+  }
+ },
+ "meta": {
+  "secs": 18.3,
+  "cost_usd": 0.0191232,
+  "ended": "finished",
+  "goblint_secs": 6.3,
+  "agent_secs": 12.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

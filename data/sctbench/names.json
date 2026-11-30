@@ -1,0 +1,157 @@
+{
+ "s01": {
+  "name": "account_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 4
+ },
+ "s02": {
+  "name": "arithmetic_prog_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s03": {
+  "name": "bluetooth_driver_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 2
+ },
+ "s04": {
+  "name": "carter01_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 5
+ },
+ "s05": {
+  "name": "circular_buffer_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s06": {
+  "name": "deadlock01_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s07": {
+  "name": "din_phil2_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s08": {
+  "name": "din_phil3_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 4
+ },
+ "s09": {
+  "name": "din_phil4_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 5
+ },
+ "s10": {
+  "name": "din_phil5_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 6
+ },
+ "s11": {
+  "name": "din_phil6_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 7
+ },
+ "s12": {
+  "name": "din_phil7_sat",
+  "group": "concurrent-software-benchmarks",
+  "threads": 8
+ },
+ "s13": {
+  "name": "fsbench_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 28
+ },
+ "s14": {
+  "name": "lazy01_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 4
+ },
+ "s15": {
+  "name": "phase01_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s16": {
+  "name": "queue_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s17": {
+  "name": "reorder_10_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 11
+ },
+ "s18": {
+  "name": "reorder_20_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 21
+ },
+ "s19": {
+  "name": "reorder_3_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 4
+ },
+ "s20": {
+  "name": "reorder_4_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 5
+ },
+ "s21": {
+  "name": "reorder_5_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 6
+ },
+ "s22": {
+  "name": "stack_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s23": {
+  "name": "sync01_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s24": {
+  "name": "sync02_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s25": {
+  "name": "token_ring_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 5
+ },
+ "s26": {
+  "name": "twostage_100_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 101
+ },
+ "s27": {
+  "name": "twostage_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 3
+ },
+ "s28": {
+  "name": "wronglock_3_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 5
+ },
+ "s29": {
+  "name": "wronglock_bad",
+  "group": "concurrent-software-benchmarks",
+  "threads": 9
+ },
+ "s30": {
+  "name": "ctrace-test",
+  "group": "inspect_examples",
+  "threads": 3
+ },
+ "s31": {
+  "name": "qsort_mt",
+  "group": "inspect_benchmarks",
+  "threads": 3
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 4,
+  "total": 4
+ },
+ "warnings": [
+  {
+   "location": "copy1_val",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 44,
+     "end_line": 44,
+     "exp": "& copy1_val",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 30,
+     "end_line": 30,
+     "exp": "& copy1_val",
+     "locks": [],
+     "thread": "[main, reader@/in/task.c:38:3-38:35]"
+    }
+   ]
+  },
+  {
+   "location": "copy0_val",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 43,
+     "end_line": 43,
+     "exp": "& copy0_val",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 29,
+     "end_line": 29,
+     "exp": "& copy0_val",
+     "locks": [],
+     "thread": "[main, reader@/in/task.c:38:3-38:35]"
+    }
+   ]
+  },
+  {
+   "location": "copy1_key",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 44,
+     "end_line": 44,
+     "exp": "& copy1_key",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 30,
+     "end_line": 30,
+     "exp": "& copy1_key",
+     "locks": [],
+     "thread": "[main, reader@/in/task.c:38:3-38:35]"
+    }
+   ]
+  },
+  {
+   "location": "copy0_key",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 43,
+     "end_line": 43,
+     "exp": "& copy0_key",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 29,
+     "end_line": 29,
+     "exp": "& copy0_key",
+     "locks": [],
+     "thread": "[main, reader@/in/task.c:38:3-38:35]"
+    }
+   ]
+  }
+ ]
+}

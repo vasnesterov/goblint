@@ -1,0 +1,79 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 46,
+     "end_line": 46,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "phil",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "++phil runs after the unlock of esbmc_mutex with no lock held. Two of the three concurrently created thread1 instances can run the read-modify-write at the same time."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 32.9,
+    "cost_usd": 0.06087899999999999,
+    "tool_calls": 5,
+    "error": null,
+    "args": null,
+    "warnings_before": 2,
+    "warnings_after": 2
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 28.4,
+    "cost_usd": 0.0794364,
+    "tool_calls": 6,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 1,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 212.2,
+  "cost_usd": 0.14,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

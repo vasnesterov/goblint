@@ -1,0 +1,1282 @@
+[
+ {
+  "location": "(struct zfile).stream.gz.next_out",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& cookie->stream.gz",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 231,
+    "end_line": 232,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 231,
+    "end_line": 232,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 233,
+    "end_line": 234,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 233,
+    "end_line": 234,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 272,
+    "end_line": 273,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 272,
+    "end_line": 273,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 325,
+    "end_line": 325,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 325,
+    "end_line": 325,
+    "exp": "& cookie->stream.gz.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C065"
+ },
+ {
+  "location": "(struct zfile).stream.lzma",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C066"
+ },
+ {
+  "location": "(struct zfile).stream.lzma.avail_in",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "& cookie->stream.lzma.avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& cookie->stream.lzma.avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& cookie->stream.lzma.avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 282,
+    "end_line": 282,
+    "exp": "& cookie->stream.lzma.avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 282,
+    "end_line": 282,
+    "exp": "& cookie->stream.lzma.avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C067"
+ },
+ {
+  "location": "(struct zfile).stream.lzma.avail_out",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& cookie->stream.lzma.avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "& cookie->stream.lzma.avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "& cookie->stream.lzma.avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C068"
+ },
+ {
+  "location": "(struct zfile).stream.lzma.next_in",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& cookie->stream.lzma.next_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& cookie->stream.lzma.next_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& cookie->stream.lzma.next_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C069"
+ },
+ {
+  "location": "(struct zfile).stream.lzma.next_out",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& cookie->stream.lzma",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 112,
+    "end_line": 112,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 231,
+    "end_line": 232,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 231,
+    "end_line": 232,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 233,
+    "end_line": 234,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 233,
+    "end_line": 234,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 325,
+    "end_line": 325,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 325,
+    "end_line": 325,
+    "exp": "& cookie->stream.lzma.next_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C070"
+ },
+ {
+  "location": "(void )",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C071"
+ },
+ {
+  "location": "opts.color_line_number",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& opts.color_line_number",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& opts.color_line_number",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& opts.color_line_number",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& opts.color_line_number",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& opts.color_line_number",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& opts.color_line_number",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& opts.color_line_number",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C072"
+ }
+]

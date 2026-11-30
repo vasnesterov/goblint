@@ -1,0 +1,166 @@
+[
+ {
+  "location": "wordchar_table[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 447,
+    "end_line": 451,
+    "exp": "& wordchar_table[i]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 456,
+    "end_line": 456,
+    "exp": "& wordchar_table[(unsigned char )ch]",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C241"
+ },
+ {
+  "location": "work_queue",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 460,
+    "end_line": 460,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 649,
+    "end_line": 649,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "& work_queue",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 451,
+    "end_line": 451,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 459,
+    "end_line": 459,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 460,
+    "end_line": 460,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 461,
+    "end_line": 461,
+    "exp": "& work_queue",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   }
+  ],
+  "id": "C242"
+ },
+ {
+  "location": "work_queue_tail",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "& work_queue_tail",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& work_queue_tail",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "& work_queue_tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 648,
+    "end_line": 648,
+    "exp": "& work_queue_tail",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 651,
+    "end_line": 651,
+    "exp": "& work_queue_tail",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   }
+  ],
+  "id": "C243"
+ }
+]

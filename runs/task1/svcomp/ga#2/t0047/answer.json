@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main creates t_fun, then takes m, reads *x and releases m. It then reads *y at line 44 without holding the mutex. If t_fun takes m after main releases it, its write *y = 8 at line 28 (under m) can happen at the same time as main's unprotected read of *y at line 44. No lock or join orders these two accesses to the same heap cell, so this is a race.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y = 8 in t_fun (holding m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (no mutex held)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 14.9,
+  "cost_usd": 0.0193556,
+  "ended": "finished",
+  "goblint_secs": 5.0,
+  "agent_secs": 9.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

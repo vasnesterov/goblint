@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main thread (BCSP_PnpAdd) reads stoppingFlag=0 and lp=pendingIo=1 in IoIncrement. Then the stop thread sets stoppingFlag=1, decrements pendingIo to 0, sets stoppingEvent=1, reads stoppingEvent=1 and passes assume. Main writes pendingIo=2, gets status 0, and reaches the non-atomic read of `stopped` at line 737 while the stop thread does the non-atomic write `stopped = 1` at line 751. No mutex or join orders them.",
+   "accesses": [
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop (created thread)"
+    },
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.8,
+  "cost_usd": 0.0935486,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

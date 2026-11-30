@@ -1,0 +1,19 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+ "sources": [
+  "a"
+ ],
+ "accesses": [
+  {
+   "file": "src/script.c",
+   "line": 405
+  },
+  {
+   "file": "src/script.c",
+   "line": 154
+  }
+ ],
+ "id": "wrk-006"
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Before creating the threads, main picks two arbitrary slots with lookup and runs p1->next = p2->next. Take h1=1 and h2=2. Then p1, the first node of slot 1, now points to the second node of slot 2, so the list of slot 1 runs into the nodes of slot 2. Thread t1 picks j=1 and locks slots_mutex[1]. Walking slot 1, it reaches the nodes of slot 2 and increments their datum at line 86 (pos->datum++). It never gets back to &c.slot[1], so it keeps looping through slot 2's nodes. Thread t2 picks j=2, locks slots_mutex[2], and increments the datum of the same slot-2 nodes at line 86. The two threads hold different mutexes, so nothing orders these writes to the same node's datum. That is a data race, and it can happen before main returns.",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread t1 (j=1, holding slots_mutex[1]) on a node of slot 2 reached through the corrupted p1->next"
+    },
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread t2 (j=2, holding slots_mutex[2]) on the same slot-2 node"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.1,
+  "cost_usd": 0.042010200000000004,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 18.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

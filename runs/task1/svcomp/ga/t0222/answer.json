@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main allocates one struct thread `t` and passes the same pointer to every thread it creates. If threads_total >= 2, threads 1 and 2 are both created before any join happens. Each one then runs `t->data = __VERIFIER_nondet_int();` at line 1058 without holding a lock, so two writes to the same location run concurrently.",
+   "accesses": [
+    {
+     "line": 1058,
+     "what": "write t->data in thread instance 1"
+    },
+    {
+     "line": 1058,
+     "what": "write t->data in thread instance 2 (same shared struct)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 204.9,
+  "cost_usd": 0.023160399999999998,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 24.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

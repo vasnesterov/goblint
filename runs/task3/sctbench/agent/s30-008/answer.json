@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5 6 7 8; do\n  timeout 3 \"$BIN\" 2 >/dev/null 2>>tsan.log\ndone\ncat tsan.log >&2\nexit 0\n",
+ "meta": {
+  "secs": 36.8,
+  "cost_usd": 0.114348,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "Untested: I wasn't allowed to run chmod or ./check, so there are no run results. test.sh runs \"$BIN\" 2 eight times. Reading the code: thread1 calls TRC_END -> trc_end, which frees main's trace record (prog.c:580) without any lock. Meanwhile main's TRC_PRINT/TRC_ERROR -> trc_trace reads t->level (prog.c:1183) on that same record, and nothing synchronizes the two, so the race should happen in normal runs."
+  }
+ }
+}

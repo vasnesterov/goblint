@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared data that gets written is a[i].datum. Every read and write of it, in both t_fun (line 944) and main (line 955), happens while __global_lock is held. The mutexes a[i].mutex are initialised in main before any thread is created, and after that they are only used through lock and unlock calls, which are synchronisation operations. Each thread's i and p are local to that thread. So no two conflicting accesses can happen at the same time."
+  }
+ },
+ "meta": {
+  "secs": 13.5,
+  "cost_usd": 0.0855408,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

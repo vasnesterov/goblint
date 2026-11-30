@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "main finishes init and then starts two threads, pc8736x_gpio_current and pc8736x_gpio_change (change calls current and then set). The only shared location either thread writes is pc8736x_gpio_shadow[port], at line 6869. Every access to it in thread code (lines 6869, 6872, 6882, 6885) sits inside a __VERIFIER_atomic_begin/end block, so all of those accesses are atomic. The other shared globals (whoop_int, pc8736x_gpio_base, port_offset) are written only by main before the threads are created, and the threads only read them. inb_p just returns a nondeterministic value and outb_p does nothing, so neither touches shared state. Because minor is masked with 0x1f, port is at most 3 and stays inside the arrays, so no access strays into other memory. I reached this by reading the code; I did not run Goblint."
+  }
+ },
+ "meta": {
+  "secs": 22.1,
+  "cost_usd": 0.1173392,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 22.1,
+  "turns": 7,
+  "tool_calls": 6
+ }
+}

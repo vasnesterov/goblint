@@ -1,0 +1,152 @@
+{
+ "answer": [
+  {
+   "location": "_hashmutex (destroyed in trc_end while main locks it)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 584
+    },
+    {
+     "file": "prog.c",
+     "line": 1137
+    }
+   ],
+   "reason": "thread1 calls trc_end and runs pthread_mutex_destroy at the same time as main runs TRC_PRINT (line 1368). trc_varargs then locks _hashmutex through HASH_READ_ENTER, and nothing orders the destroy against the lock."
+  },
+  {
+   "location": "_hashsem (destroyed in trc_end while main uses it)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 585
+    },
+    {
+     "file": "prog.c",
+     "line": 1137
+    },
+    {
+     "file": "prog.c",
+     "line": 1173
+    },
+    {
+     "file": "prog.c",
+     "line": 716
+    },
+    {
+     "file": "prog.c",
+     "line": 739
+    }
+   ]
+  },
+  {
+   "location": "_initialised (global)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 591
+    },
+    {
+     "file": "prog.c",
+     "line": 591
+    }
+   ],
+   "reason": "With argv[1][0]=='b', thread1 and thread2 both run trc_end at the same time. Both write _initialised = 0 with no synchronization. (The read at line 516 happens before the threads are created.)"
+  },
+  {
+   "location": "_startclient semaphore (destroyed by both threads)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 586
+    },
+    {
+     "file": "prog.c",
+     "line": 586
+    }
+   ]
+  },
+  {
+   "location": "_trc (global trace enable flag)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 569
+    },
+    {
+     "file": "prog.c",
+     "line": 1368
+    }
+   ],
+   "reason": "thread1 writes _trc = TRC_DISABLED in trc_end without a lock. At the same time main reads _trc in the TRC_PRINT macro at line 1368. Nothing orders the two accesses."
+  },
+  {
+   "location": "heap tthread_t objects (main thread's entry: next, id, on, level, name, fmt, wspace, trace), freed in trc_end",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 580
+    },
+    {
+     "file": "prog.c",
+     "line": 1141
+    }
+   ],
+   "reason": "thread1's trc_end frees main's tthread_t entry without holding the hash lock or semaphore. Concurrently, main in TRC_PRINT (line 1368) looks the entry up and writes t->fmt in trc_varargs."
+  },
+  {
+   "location": "_trc written by both thread1 and thread2 in trc_end",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 569
+    },
+    {
+     "file": "prog.c",
+     "line": 569
+    }
+   ],
+   "reason": "With input 'b', both threads write _trc in trc_end at the same time without synchronization.",
+   "extra": true
+  }
+ ],
+ "detail": {
+  "candidates": 8,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 33.3,
+    "cost_usd": 0.1771952,
+    "tool_calls": 3
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 60.0,
+    "cost_usd": 0.22564040000000002,
+    "tool_calls": 5,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 4,
+   "unknown": 2,
+   "no race": 2
+  }
+ },
+ "meta": {
+  "secs": 113.3,
+  "cost_usd": 0.403,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

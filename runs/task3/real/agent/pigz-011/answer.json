@@ -1,0 +1,13 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 38.5,
+  "cost_usd": 0.1300022,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Only the main thread ever reads or writes g.hname. The pointer is set to NULL in main (4618), freed in load_end (2653) and get_header (2824), assigned in get_header (2877, and 2926 through GETZC\u2192vmemcpy at 981/984/987), and read in show_info (3113/3120) and process (4112/4114). All of these functions are reached only from main \u2192 process \u2192 list_info/infchk/get_header, and from main's own argument loop (4705\u20134722). pigz starts five kinds of thread: compress_thread, write_thread, load_read, outb_write and outb_check. None of them touches g.hname or calls get_header, show_info, load_end or process. The only shared input-side state, in_buf, in_len and load_state, is handed between threads under a lock. The SIGINT handler (cut_short) and THREADABORT only touch g.outf and g.outd, then call _exit. vmemcpy is also called from other places through vstrcpy, but on different memory (g.inf, roll), and also on the main thread. With every access on one thread, TSan cannot report a race on g.hname. I did not write a ./test.sh because there is nothing to trigger."
+  }
+ }
+}

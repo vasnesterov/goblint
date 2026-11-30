@@ -1,0 +1,68 @@
+{
+ "config": "default",
+ "summary": {
+  "safe": 1,
+  "vulnerable": 0,
+  "unsafe": 2,
+  "total": 3
+ },
+ "warnings": [
+  {
+   "location": "total",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 45,
+     "end_line": 45,
+     "exp": "& total",
+     "locks": [
+      "m"
+     ],
+     "thread": "[main, thread2@/src/s02/prog.c:73:3-73:37]"
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 54,
+     "end_line": 54,
+     "exp": "& total",
+     "locks": [],
+     "thread": "[main, thread2@/src/s02/prog.c:73:3-73:37]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 79,
+     "end_line": 79,
+     "exp": "& total",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  },
+  {
+   "location": "flag",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 56,
+     "end_line": 56,
+     "exp": "& flag",
+     "locks": [],
+     "thread": "[main, thread2@/src/s02/prog.c:73:3-73:37]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 78,
+     "end_line": 78,
+     "exp": "& flag",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Every worker gets a pointer to main's loop variable `i` (&i). Main creates thread 0 and goes straight on to `i++` in the loop header at line 31. Thread 0 can read `*(int*)arg` at line 22 at the same moment. No synchronisation orders the two: the read comes after the create, and the join only happens later. So a write and a read of `i` are concurrent, and neither is atomic. The same thing can happen with the `i++` and `i = 0` writes in the join loop at line 34.",
+   "accesses": [
+    {
+     "line": 31,
+     "what": "main writes i (i++) after creating thread 0"
+    },
+    {
+     "line": 22,
+     "what": "worker reads *(int*)arg, which is i"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 11.0,
+  "cost_usd": 0.017609800000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "C001",
+  "location": "_fp / FILE object (fclose in trc_end vs fprintf in trc_trace)",
+  "agent_verdict": "no race",
+  "reason": "trc_init is called with file NULL, so _fp = stdout. SYSFILE(_fp) is therefore true and fclose is never executed. After the threads start, _fp is only read, and fprintf on stdout locks the stream internally.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "_hashmutex (destroyed in trc_end while main locks it)",
+  "agent_verdict": "race",
+  "reason": "thread1 calls trc_end and runs pthread_mutex_destroy at the same time as main runs TRC_PRINT (line 1368). trc_varargs then locks _hashmutex through HASH_READ_ENTER, and nothing orders the destroy against the lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "_hashsem (destroyed in trc_end while main uses it)",
+  "agent_verdict": "unknown",
+  "reason": "thread1's sem_destroy is not ordered with main's sem_wait/sem_post. However, ThreadSanitizer does not model sem_destroy as a memory write.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "_initialised (global)",
+  "agent_verdict": "race",
+  "reason": "With argv[1][0]=='b', thread1 and thread2 both run trc_end at the same time. Both write _initialised = 0 with no synchronization. (The read at line 516 happens before the threads are created.)",
+  "verdict": "race"
+ },
+ {
+  "id": "C005",
+  "location": "_startclient semaphore (destroyed by both threads)",
+  "agent_verdict": "unknown",
+  "reason": "With input 'b', both threads call sem_destroy on _startclient without synchronization. ThreadSanitizer does not instrument sem_destroy as a write, though.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "_thread[] hash table slots",
+  "agent_verdict": "no race",
+  "reason": "_thread[] slots are written only in trc_init before the threads are created, and in add/remove. main's remove calls look up tid1/tid2, which were never added, so they write nothing. After the threads are created, the slots are only read.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C007",
+  "location": "_trc (global trace enable flag)",
+  "agent_verdict": "race",
+  "reason": "thread1 writes _trc = TRC_DISABLED in trc_end without a lock. At the same time main reads _trc in the TRC_PRINT macro at line 1368. Nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C008",
+  "location": "heap tthread_t objects (main thread's entry: next, id, on, level, name, fmt, wspace, trace), freed in trc_end",
+  "agent_verdict": "race",
+  "reason": "thread1's trc_end frees main's tthread_t entry without holding the hash lock or semaphore. Concurrently, main in TRC_PRINT (line 1368) looks the entry up and writes t->fmt in trc_varargs.",
+  "verdict": "race"
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "Every thread runs ++phil after it has released esbmc_mutex and holds no lock. So two philosopher threads can increment phil at the same time, with no ordering between them.",
+  "verdict": "race"
+ }
+]

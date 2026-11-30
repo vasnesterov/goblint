@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5 6 7 8; do\n  \"$BIN\" b >/dev/null\n  \"$BIN\" 2 >/dev/null\ndone\n",
+ "meta": {
+  "secs": 31.9,
+  "cost_usd": 0.080553,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "thread1 always calls TRC_END(), which writes _trc = TRC_DISABLED at prog.c:569 without a lock. At the same time, main reads _trc in the TRC_PRINT, TRC_ERROR and TRC_RETURN macros (lines 1368, 1369 and 1376). With the argument 'b', thread2 also calls TRC_END(), so two threads write line 569 at once. test.sh runs \"$BIN\" b and \"$BIN\" 2 eight times each. ./check hit the target in 5 of 5 runs, seeing both 569<->569 and 1368<->569. chmod +x test.sh was blocked because it needed approval, but ./check ran the script anyway."
+  }
+ }
+}

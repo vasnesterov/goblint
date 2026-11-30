@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Arg 'b' makes thread2 also call trc_end(), racing thread1 on _trc (prog.c:569).\nfor i in 1 2 3; do\n  \"$BIN\" b >/dev/null 2>>err.log\ndone\ncat err.log >&2\nexit 0\n",
+ "meta": {
+  "secs": 30.4,
+  "cost_usd": 0.0986622,
+  "ended": "finished",
+  "tool_calls": 8,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "Running the program with argument 'b' makes both thread1 and thread2 call trc_end(), and both write _trc = TRC_DISABLED at prog.c:569 without a lock. test.sh runs \"$BIN\" b three times. ./check hit the target in 5 of 5 runs (prog.c:569 <-> prog.c:569). The same runs also showed races at prog.c:584 and prog.c:591."
+  }
+ }
+}

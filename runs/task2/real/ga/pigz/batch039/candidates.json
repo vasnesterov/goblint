@@ -1,0 +1,428 @@
+[
+ {
+  "location": "g.zip64",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2767,
+    "end_line": 2767,
+    "exp": "& g.zip64",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2855,
+    "end_line": 2855,
+    "exp": "& g.zip64",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3516,
+    "end_line": 3548,
+    "exp": "& g.zip64",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3559,
+    "end_line": 3559,
+    "exp": "& g.zip64",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C305"
+ },
+ {
+  "location": "g.zip_clen",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2774,
+    "end_line": 2774,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2868,
+    "end_line": 2868,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3512,
+    "end_line": 3512,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3552,
+    "end_line": 3552,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2773,
+    "end_line": 2773,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3209,
+    "end_line": 3209,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3516,
+    "end_line": 3548,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3551,
+    "end_line": 3551,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3570,
+    "end_line": 3571,
+    "exp": "& g.zip_clen",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C306"
+ },
+ {
+  "location": "g.zip_crc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2867,
+    "end_line": 2867,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3511,
+    "end_line": 3511,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3551,
+    "end_line": 3551,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3210,
+    "end_line": 3210,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3516,
+    "end_line": 3548,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3567,
+    "end_line": 3567,
+    "exp": "& g.zip_crc",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C307"
+ },
+ {
+  "location": "g.zip_ulen",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2769,
+    "end_line": 2769,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2869,
+    "end_line": 2869,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3513,
+    "end_line": 3513,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3553,
+    "end_line": 3553,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3560,
+    "end_line": 3560,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2768,
+    "end_line": 2768,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3210,
+    "end_line": 3210,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3516,
+    "end_line": 3548,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3552,
+    "end_line": 3552,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3570,
+    "end_line": 3571,
+    "exp": "& g.zip_ulen",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C308"
+ },
+ {
+  "location": "g.zopts.blocksplitting",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4492,
+    "end_line": 4492,
+    "exp": "& g.zopts.blocksplitting",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "& options->blocksplitting",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 846,
+    "end_line": 846,
+    "exp": "& options->blocksplitting",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 873,
+    "end_line": 873,
+    "exp": "& options->blocksplitting",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C309"
+ },
+ {
+  "location": "g.zopts.blocksplittinglast",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4474,
+    "end_line": 4474,
+    "exp": "& g.zopts.blocksplittinglast",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/util.c",
+    "line": 33,
+    "end_line": 33,
+    "exp": "& options->blocksplittinglast",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C310"
+ },
+ {
+  "location": "g.zopts.blocksplittingmax",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4577,
+    "end_line": 4577,
+    "exp": "& g.zopts.blocksplittingmax",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/util.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "& options->blocksplittingmax",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 847,
+    "end_line": 849,
+    "exp": "& options->blocksplittingmax",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 878,
+    "end_line": 879,
+    "exp": "& options->blocksplittingmax",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C311"
+ },
+ {
+  "location": "g.zopts.numiterations",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4575,
+    "end_line": 4575,
+    "exp": "& g.zopts.numiterations",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/util.c",
+    "line": 31,
+    "end_line": 31,
+    "exp": "& options->numiterations",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 862,
+    "end_line": 862,
+    "exp": "& options->numiterations",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C312"
+ }
+]

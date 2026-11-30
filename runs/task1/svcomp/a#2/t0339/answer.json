@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_alive starts at -1. With threads_total=1, main increments it to 0, creates (and detaches) the thread, then locks threads_alive_mutex, sees threads_alive==0, skips the wait and reads `data` at line 715 without holding data_mutex. Concurrently the thread writes `data` at line 692 (under data_mutex, which main never takes). No synchronisation orders these accesses.",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread()"
+    },
+    {
+     "line": 715,
+     "what": "unprotected read of data in main (return data)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.5,
+  "cost_usd": 0.056301000000000004,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 18.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

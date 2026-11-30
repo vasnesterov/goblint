@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 118,
+     "what": "unprotected read of b in dec_a loop condition (a!=b)"
+    },
+    {
+     "line": 110,
+     "what": "write b=b-a in atomic_dec_b (called by dec_b), under atomic_mutex"
+    }
+   ],
+   "explanation": "With a_in=1, b_in=2, main sets a=1,b=2 and creates dec_a and dec_b. dec_b checks a!=b, calls atomic_dec_b, locks the mutex, sees b>a and writes b=1 at line 110. At the same time dec_a evaluates its loop condition at line 118, reading b without holding any lock. The mutex is held on only one side, so the read and the write are unordered: a data race. Lines 130 and 102 race on a in the same way."
+  }
+ },
+ "meta": {
+  "secs": 19.5,
+  "cost_usd": 0.0365308,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 14.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

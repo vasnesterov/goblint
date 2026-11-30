@@ -1,0 +1,662 @@
+[
+ {
+  "location": "(alloc@sid:3267@tid:main)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:main)[?].end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& (matches + 0)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:main)[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 285,
+    "end_line": 285,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& (matches + 0)->start",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:search_file_worker)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?].end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& (matches + 0)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& (matches + cur_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 285,
+    "end_line": 285,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& (matches + cur_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 228,
+    "end_line": 228,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 349,
+    "end_line": 349,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& (matches + 0)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "(alloc@sid:3281@tid:main)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C016"
+ }
+]

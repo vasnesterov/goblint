@@ -1,0 +1,1472 @@
+[
+ {
+  "location": "(alloc@sid:1910@tid:[main]).proxy",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 249,
+    "end_line": 249,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 249,
+    "end_line": 249,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 249,
+    "end_line": 249,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 249,
+    "end_line": 249,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 740,
+    "end_line": 740,
+    "exp": "& (axel->conn)->proxy",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 251,
+    "end_line": 251,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 251,
+    "end_line": 251,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 251,
+    "end_line": 251,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 251,
+    "end_line": 251,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C089"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].conf",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 236,
+    "end_line": 236,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 236,
+    "end_line": 236,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 236,
+    "end_line": 236,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 236,
+    "end_line": 236,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 255,
+    "end_line": 257,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 255,
+    "end_line": 257,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 255,
+    "end_line": 257,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 255,
+    "end_line": 257,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 270,
+    "end_line": 272,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 270,
+    "end_line": 272,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 270,
+    "end_line": 272,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 270,
+    "end_line": 272,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C090"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].currentbyte",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (axel->conn + thread)->currentbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (axel->conn + thread)->currentbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 487,
+    "end_line": 487,
+    "exp": "& (axel->conn + i)->currentbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 302,
+    "end_line": 303,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 302,
+    "end_line": 303,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 302,
+    "end_line": 303,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 302,
+    "end_line": 303,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C091"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].dir[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "__s",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "conn->dir",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C092"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].enabled",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 776,
+    "end_line": 776,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 776,
+    "end_line": 776,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 776,
+    "end_line": 776,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 776,
+    "end_line": 776,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& conn->enabled",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 327,
+    "end_line": 328,
+    "exp": "& (axel->conn + thread)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 327,
+    "end_line": 328,
+    "exp": "& (axel->conn + thread)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 525,
+    "end_line": 526,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 648,
+    "end_line": 648,
+    "exp": "& (axel->conn + i)->enabled",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C093"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C094"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)(conn->cwd)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)(conn->cwd)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)(conn->cwd)",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)(conn->cwd)",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& conn->cwd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C095"
+ },
+ {
+  "location": "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.ai_family",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C096"
+ }
+]

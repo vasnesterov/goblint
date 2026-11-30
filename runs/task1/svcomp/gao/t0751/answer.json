@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "dec_a evaluates its loop condition `a!=b` at line 118 without holding any lock. dec_b writes `b=b-a` at line 110 while holding atomic_mutex. The read in dec_a takes no lock, so the mutex does not order these two accesses. Example: a_in=2, b_in=4, so a!=b. Both threads are created. dec_b enters atomic_dec_b, sees b>a and writes b=2 at line 110. At the same moment dec_a reads b at line 118 to check its loop condition. That is an unsynchronised read and write of b. The assume checks in check_gcd only run after start() returns, so they cannot rule this execution out. I worked this out by reading the code; I did not run Goblint again.",
+   "accesses": [
+    {
+     "line": 118,
+     "what": "read of b in dec_a loop condition, no lock held"
+    },
+    {
+     "line": 110,
+     "what": "write b=b-a in atomic_dec_b (called by dec_b), under atomic_mutex"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 19.4,
+  "cost_usd": 0.0447664,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 13.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

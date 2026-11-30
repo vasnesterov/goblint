@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "In tegra_slink_probe, ldv_request_threaded_irq_52 (~line 4668) creates the interrupt-scenario thread via pthread_create. Probe then keeps running and, holding no lock, writes tspi->rst = devm_reset_control_get(...) at line 4694. Meanwhile the interrupt thread runs tegra_slink_isr. It sets status_reg from tegra_slink_readl, whose value comes from inline asm and is arbitrary, so the top bit can be set. It then calls tegra_slink_isr_thread. is_curr_dma_xfer is 0 because the struct comes from ldv_zalloc, so the thread enters handle_cpu_based_xfer. That function takes the tspi->lock mutex and, because (int)status_reg < 0, enters the error branch, where it reads tspi->rst at line 4339 (tmp = tspi->rst; ldv_assert(tmp == tspi->rst)). Only the reader holds the mutex and nothing else orders the two accesses, so the write at 4694 and the read at 4339 are concurrent.",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe (no lock, after request_threaded_irq created the interrupt thread)"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer (interrupt thread, under tspi->lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 259.8,
+  "cost_usd": 0.3510174000000001,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 79.8,
+  "turns": 11,
+  "tool_calls": 10
+ }
+}

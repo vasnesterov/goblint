@@ -1,0 +1,33 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.i:951:5-951:49)
+[Warning][Unknown] unlocking mutex (a[⊤].mutex) which may not be held (/in/task.i:946:3-946:34)
+[Warning][Unknown] unlocking mutex (a[⊤].mutex) which may not be held (/in/task.i:957:3-957:36)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:82:1-86:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 26
+  dead: 5 (5 in uncalled functions)
+  total lines: 31
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:945:396-945:398)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:945:409-945:411)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:956:146-956:148)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:928:73-928:74)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:956:254-956:256)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:956:267-956:269)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:956:402-956:404)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:956:415-956:417)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:945:144-945:146)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:945:250-945:252)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:945:263-945:265)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 1
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

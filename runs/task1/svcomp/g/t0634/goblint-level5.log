@@ -1,0 +1,19 @@
+[Info][Imprecise] Invalidating expressions: & tmp___1 (/in/task.c:34:3-34:71)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in * (/in/task.c:23:7-23:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in * (/in/task.c:35:3-35:23)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 19
+  dead: 0
+  total lines: 19
+[Warning][Race] Memory location quota (race with conf. 110): (/in/task.c:32:7-32:38)
+  write with thread:[main], mhp:{created={[main, apply_quota@/in/task.c:34:3-34:71]}} (conf. 110)  (exp: & quota) (/in/task.c:35:3-35:23)
+  read with thread:[main, apply_quota@/in/task.c:34:3-34:71] (conf. 110)  (exp: & *((int *)arg)) (/in/task.c:22:7-22:24)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

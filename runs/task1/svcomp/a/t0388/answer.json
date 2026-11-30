@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is g2. Every access to it happens while __global_lock is held: lines 24 and 27 in t2_fun, and lines 39, 40 and 45 in main. So mutual exclusion orders all of these accesses, and none of them can happen concurrently. The mutex variables themselves are only used through pthread calls, which are synchronisation operations."
+  }
+ },
+ "meta": {
+  "secs": 11.0,
+  "cost_usd": 0.0235286,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

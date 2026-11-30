@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is `data`. Every access to it happens while the thread holds the same global `mutex`: line 707 in thread1, line 714 in thread2 and line 721 in thread3. `main` never touches `data`; it only initialises the mutex before creating the threads, then creates and joins them. If thread3 calls abort() while holding the mutex, the whole execution ends, so no access can happen afterwards. No two accesses to `data` can therefore be concurrent."
+  }
+ },
+ "meta": {
+  "secs": 9.3,
+  "cost_usd": 0.07447659999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

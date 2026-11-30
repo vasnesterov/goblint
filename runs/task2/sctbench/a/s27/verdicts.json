@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "data1Value",
+  "agent_verdict": "race",
+  "reason": "Line 24 reads data1Value while holding only data2Lock, not data1Lock. Run with ./prog 2 1 so there are two funcA threads. A1 writes at line 20 and releases data1Lock. A2 then takes data1Lock and writes at line 20 while A1 reads at line 24, and nothing orders A1's read against A2's write.",
+  "verdict": "race"
+ }
+]

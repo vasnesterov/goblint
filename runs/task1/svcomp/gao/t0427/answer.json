@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Everything main does before pthread_create (setting up the lists and both list_add calls with p) is ordered before the thread by thread creation. After that, the thread writes the head node slot[i]->next (line 40) while holding mutex[i], and it writes the next field of its own freshly allocated node (line 41). Main reads slot[j]->next (line 76) while holding mutex[j]. If i == j, both accesses are under the same mutex. If i != j, slot[i] and slot[j] are different heap nodes, each made by its own new() call, so the accesses touch different memory. Nobody writes the slot[] array after the thread starts, and the read of p->datum at line 77 is under mutex[j] and only reaches the thread's node when i == j. Goblint warns because it does not tell the array mutexes apart by index, so these warnings are false alarms. I did not run Goblint again, so this answer has no Goblint proof behind it."
+  }
+ },
+ "meta": {
+  "secs": 21.5,
+  "cost_usd": 0.04590280000000001,
+  "ended": "finished",
+  "goblint_secs": 6.6,
+  "agent_secs": 14.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

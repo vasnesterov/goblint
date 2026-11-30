@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hi > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\nsleep 0.3\ncat > s.lua <<'L'\nlocal prev = nil\nfunction setup(t)\n  if prev then\n    local t0 = os.clock()\n    while os.clock() - t0 < 0.4 do end\n    prev:stop()\n  end\n  prev = t\nend\nL\nexport TSAN_OPTIONS=\"${TSAN_OPTIONS:+$TSAN_OPTIONS:}flush_memory_ms=50\"\n\"$BIN\" -t 6 -c 6 -d 1s -s s.lua http://127.0.0.1:18080/\nkill $HP\n",
+ "meta": {
+  "secs": 144.0,
+  "cost_usd": 0.32689239999999997,
+  "ended": "finished",
+  "tool_calls": 11,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "Lua setup() keeps the previous thread object and, in the next setup() call (after the previous worker is already in aeMain), busy-waits ~0.4s then calls prev:stop(), so the main thread's aeStop write (ae.c:132) races with the worker's loop read (ae.c:452). TSan initially reported it against the worker's 451 write, and it reports only one race per address. TSAN_OPTIONS flush_memory_ms=50 clears TSan's access history, so the worker's next recorded access is the 452 read. ./check: 5/5 runs hit."
+  }
+ }
+}

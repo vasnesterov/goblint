@@ -1,0 +1,275 @@
+[
+ {
+  "location": "(struct ssl_ctx_st)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "call",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C041"
+ },
+ {
+  "location": "(void )",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C042"
+ },
+ {
+  "location": "cfg.delay",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C043"
+ },
+ {
+  "location": "cfg.dynamic",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 114,
+    "end_line": 114,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 208,
+    "end_line": 208,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 208,
+    "end_line": 208,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C044"
+ },
+ {
+  "location": "stop",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& stop",
+    "locks": [],
+    "thread": "[main, handler@/src/wrk/src/wrk.c:135:5-135:32]"
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& stop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C045"
+ }
+]

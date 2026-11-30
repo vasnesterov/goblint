@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www && echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www </dev/null >/dev/null 2>&1 &\nSRV=$!\nsleep 0.5\ncat > s.lua <<'LUA'\nlocal threads = {}\nfunction setup(thread)\n  table.insert(threads, thread)\n  if #threads > 1 then\n    for i = 1, 3000 do\n      local a = threads[1].addr\n    end\n  end\nend\nfunction request()\n  local t = wrk.thread\n  for i = 1, 50 do t.addr = t.addr end\n  return wrk.format()\nend\nLUA\ntimeout -s INT 30 \"$BIN\" -t 3 -c 3 -d 1 -s s.lua http://127.0.0.1:18080/ 2>&1 | tail -n 5\nkill $SRV 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 326.6,
+  "cost_usd": 0.28531259999999997,
+  "ended": "finished",
+  "tool_calls": 13,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target race (src/script.c:310 <-> src/script.c:310) in 5 of 5 runs, all exiting 0; the 20-run final check has not been run. Cause: script_addr_copy does '*dst = *src;' unguarded on a thread's addr struct. A worker's request() runs 'wrk.thread.addr = wrk.thread.addr', which goes through script_thread_newindex -> script_addr_copy and writes *t->addr. At the same time the main thread runs setup() for a later thread, and that setup() reads a saved earlier thread's .addr, which goes through script_thread_index -> script_addr_clone -> script_addr_copy and reads *t->addr. test.sh starts busybox httpd on 127.0.0.1:18080 and writes a Lua script: setup() reads threads[1].addr 3000 times, and request() reassigns its own addr 50 times per request. It runs $BIN -t 3 -c 3 -d 1 -s s.lua under a 30 s timeout."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "data is thread-local but ptr is a shared global. With 2 threads: A sets ptr=&data_A (line 1075) and unlocks; B sets ptr=&data_B, unlocks, does *ptr=2 under the mutex, then enters the loop writing data_B = 1 (line 1081) without a lock. A then takes the mutex and executes *ptr=2 (line 1078), writing data_B. B's unprotected write at line 1081 and A's write at line 1078 hit the same location, and only A holds a lock, so this is a data race.",
+   "accesses": [
+    {
+     "line": 1078,
+     "what": "thread A writes *ptr (= &data of thread B) under ptr_mutex"
+    },
+    {
+     "line": 1081,
+     "what": "thread B writes its own thread-local data without lock in the loop"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 200.9,
+  "cost_usd": 0.17667940000000001,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 20.9,
+  "turns": 5,
+  "tool_calls": 4
+ }
+}

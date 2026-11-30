@@ -1,0 +1,37 @@
+{
+ "hits": 12,
+ "runs": 20,
+ "races": {
+  "src/search.c:230 <-> src/search.c:297": 20,
+  "src/conf.c:408 <-> src/conn.c:451": 12,
+  "src/conn.c:451 <-> src/conn.c:451": 1,
+  "src/conn.c:322 <-> src/conn.c:451": 1
+ },
+ "hit_races": [
+  "src/conf.c:408 <-> src/conn.c:451",
+  "src/conn.c:322 <-> src/conn.c:451",
+  "src/conn.c:451 <-> src/conn.c:451"
+ ],
+ "exit_codes": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+}

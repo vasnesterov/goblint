@@ -1,0 +1,317 @@
+[
+ {
+  "location": "(struct aeFiredEvent).fd",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 402,
+    "end_line": 402,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 404,
+    "end_line": 404,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFiredEvent).fd"
+  ],
+  "id": "C017"
+ },
+ {
+  "location": "(struct aeFiredEvent).mask",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFiredEvent).mask"
+  ],
+  "id": "C018"
+ },
+ {
+  "location": "(struct aeTimeEvent).id",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 293,
+    "end_line": 293,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 321,
+    "end_line": 321,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).id"
+  ],
+  "id": "C019"
+ },
+ {
+  "location": "(struct aeTimeEvent).next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 280,
+    "end_line": 280,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& prev->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 331,
+    "end_line": 331,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).next"
+  ],
+  "id": "C020"
+ },
+ {
+  "location": "(struct aeTimeEvent).when_sec",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 376,
+    "end_line": 378,
+    "exp": "& shortest->when_sec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).when_sec"
+  ],
+  "id": "C021"
+ },
+ {
+  "location": "(struct connection).delayed",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& c->delayed",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).delayed"
+  ],
+  "id": "C022"
+ },
+ {
+  "location": "(struct connection).fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& c->fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).fd"
+  ],
+  "id": "C023"
+ },
+ {
+  "location": "(struct connection).length",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "& c->length",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).length"
+  ],
+  "id": "C024"
+ }
+]

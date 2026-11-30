@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 721,
+     "what": "write of now_serving (now_serving++ in release_lock, by thread A)"
+    },
+    {
+     "line": 713,
+     "what": "read of now_serving in the spin loop of acquire_lock (by thread B)"
+    }
+   ],
+   "explanation": "main creates thr1 threads without limit. Thread A takes ticket 0 inside the atomic block (next_ticket becomes 1). Thread B then takes ticket 1 (next_ticket becomes 2) and starts spinning at line 713, reading now_serving with a plain, non-atomic read. Because now_serving == 0, A passes its own spin check, runs c++ and c--, and calls release_lock. There it does now_serving++ at line 721, a plain non-atomic write. B's spin read at line 713 can happen at the same moment as that write. No mutex or atomic section orders the two accesses (volatile is not synchronisation), so they are concurrent and form a data race on now_serving."
+  }
+ },
+ "meta": {
+  "secs": 22.6,
+  "cost_usd": 0.0475598,
+  "ended": "finished",
+  "goblint_secs": 6.8,
+  "agent_secs": 15.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

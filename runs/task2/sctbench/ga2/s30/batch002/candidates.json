@@ -1,0 +1,170 @@
+[
+ {
+  "location": "(alloc@sid:188@tid:[main]).wspace[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 1195,
+    "end_line": 1195,
+    "exp": "& t->wspace[64 - n]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 1215,
+    "end_line": 1215,
+    "exp": "& t->wspace[64 - n]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 1202,
+    "end_line": 1202,
+    "exp": "t->wspace",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 1208,
+    "end_line": 1208,
+    "exp": "t->wspace",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "prog.c",
+    "line": 580,
+    "end_line": 580,
+    "exp": "cur",
+    "locks": [],
+    "thread": "[main, thread1@/src/s30/prog.c:1362:6-1362:45]"
+   },
+   {
+    "kind": "free",
+    "file": "prog.c",
+    "line": 580,
+    "end_line": 580,
+    "exp": "cur",
+    "locks": [],
+    "thread": "[main, thread2@/src/s30/prog.c:1365:6-1365:45]"
+   }
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "_initialised",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 591,
+    "end_line": 591,
+    "exp": "& _initialised",
+    "locks": [],
+    "thread": "[main, thread1@/src/s30/prog.c:1362:6-1362:45]"
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 591,
+    "end_line": 591,
+    "exp": "& _initialised",
+    "locks": [],
+    "thread": "[main, thread2@/src/s30/prog.c:1365:6-1365:45]"
+   }
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "_thread[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 722,
+    "end_line": 722,
+    "exp": "& _thread[i]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 578,
+    "end_line": 578,
+    "exp": "& _thread[i]",
+    "locks": [],
+    "thread": "[main, thread1@/src/s30/prog.c:1362:6-1362:45]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 578,
+    "end_line": 578,
+    "exp": "& _thread[i]",
+    "locks": [],
+    "thread": "[main, thread2@/src/s30/prog.c:1365:6-1365:45]"
+   }
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "_trc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 569,
+    "end_line": 569,
+    "exp": "& _trc",
+    "locks": [],
+    "thread": "[main, thread1@/src/s30/prog.c:1362:6-1362:45]"
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 569,
+    "end_line": 569,
+    "exp": "& _trc",
+    "locks": [],
+    "thread": "[main, thread2@/src/s30/prog.c:1365:6-1365:45]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 1368,
+    "end_line": 1368,
+    "exp": "& _trc",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 1369,
+    "end_line": 1369,
+    "exp": "& _trc",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 1376,
+    "end_line": 1376,
+    "exp": "& _trc",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C012"
+ }
+]

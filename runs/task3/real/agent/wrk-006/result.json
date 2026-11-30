@@ -1,0 +1,34 @@
+{
+ "hits": 0,
+ "runs": 20,
+ "races": {
+  "src/wrk.c:110 <-> src/wrk.c:397": 20,
+  "src/script.c:404 <-> src/wrk.c:397": 16,
+  "src/wrk.c:147 <-> src/wrk.c:286": 6,
+  "src/stats.c:26 <-> src/stats.c:28": 11,
+  "src/stats.c:27 <-> src/stats.c:29": 5
+ },
+ "hit_races": [],
+ "exit_codes": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+}

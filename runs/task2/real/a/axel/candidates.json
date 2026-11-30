@@ -1,0 +1,70 @@
+[
+ {
+  "location": "conf_t.untrusted_host (shared conf among search speed-test threads)",
+  "accesses": [
+   {
+    "file": "src/conn.c",
+    "line": 451
+   },
+   {
+    "file": "src/conn.c",
+    "line": 443
+   },
+   {
+    "file": "src/conn.c",
+    "line": 322
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "conn_t.last_transfer",
+  "accesses": [
+   {
+    "file": "src/axel.c",
+    "line": 773
+   },
+   {
+    "file": "src/axel.c",
+    "line": 775
+   },
+   {
+    "file": "src/text.c",
+    "line": 723
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "conn_t.lastbyte (axel->conn[idx].lastbyte written by reactivate_connection without idx's lock)",
+  "accesses": [
+   {
+    "file": "src/axel.c",
+    "line": 346
+   },
+   {
+    "file": "src/conn.c",
+    "line": 315
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "search_t.speed (results[i].speed)",
+  "accesses": [
+   {
+    "file": "src/search.c",
+    "line": 297
+   },
+   {
+    "file": "src/search.c",
+    "line": 299
+   },
+   {
+    "file": "src/search.c",
+    "line": 230
+   }
+  ],
+  "id": "C004"
+ }
+]

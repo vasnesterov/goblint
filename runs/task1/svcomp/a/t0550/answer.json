@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "main writes setting_a (round 2) without holding m"
+    },
+    {
+     "line": 30,
+     "what": "worker w2 reads setting_a (round 1) without holding m"
+    }
+   ],
+   "explanation": "Take rounds >= 2. In round 1, both workers go through lines 27-28, so entered becomes 2, and then each unlocks m. Worker w1 reads the settings at line 30, decrements inside and broadcasts at line 33. That broadcast wakes main, which sees entered == 2. Main sets round_open = 0, unlocks m and starts round 2, writing setting_a at line 48 without holding the lock. Meanwhile w2 has only just unlocked m at line 29 and has not yet done its read at line 30. Main waits for entered == 2, not for inside == 0, so nothing orders w2's unlocked read of setting_a after main's unlocked write of it. These two accesses are concurrent and one is a write, so this is a data race."
+  }
+ },
+ "meta": {
+  "secs": 17.8,
+  "cost_usd": 0.0328326,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 17.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

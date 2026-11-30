@@ -1,0 +1,38 @@
+{
+ "hits": 20,
+ "runs": 20,
+ "races": {
+  "src/search.c:240 <-> src/search.c:240": 20,
+  "src/search.c:287 <-> src/search.c:440": 19,
+  "src/search.c:287 <-> src/zfile.c:397": 19,
+  "src/search.c:440 <-> src/zfile.c:397": 6,
+  "src/search.c:440 <-> src/search.c:440": 6,
+  "src/search.c:287 <-> src/search.c:359": 1,
+  "src/zfile.c:397 <-> src/zfile.c:397": 4
+ },
+ "hit_races": [
+  "src/search.c:240 <-> src/search.c:240"
+ ],
+ "exit_codes": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "124",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+}

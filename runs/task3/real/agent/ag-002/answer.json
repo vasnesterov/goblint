@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# opts.after = (size_t)-1 makes print_trailing_context's condition true for every\n# line of a stream search, so print.c:88 reads opts.print_path without print_mtx.\n# Main thread stream-searches big.gz (depth-0 file) while workers search dir/,\n# where a match makes a worker write opts.print_path at print.c:162.\nmkdir -p d\necho \"zzzz needle\" > d/m.txt\npython3 -c \"\nimport sys\nfor i in range(200000): sys.stdout.write('line %d nothing here\\n' % i)\n\" | gzip -1 > big.gz\nfor k in 1 2 3; do\n  \"$BIN\" --group -z --search-binary -A -1 --workers 4 needle d big.gz < /dev/null > /dev/null\ndone\ntrue\n",
+ "meta": {
+  "secs": 224.2,
+  "cost_usd": 0.6837845999999999,
+  "ended": "finished",
+  "tool_calls": 34,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real. `./check` reported it in all 5 of 5 runs (src/print.c:162 <-> src/print.c:88). The read at line 88 in `print_trailing_context` takes no lock. The write at line 162 in `print_file_matches` holds `print_mtx`, but nothing orders the two accesses against each other.\n\nHow `./test.sh` triggers it:\n- `-A -1`: `strtol` returns -1, which becomes SIZE_MAX in the `size_t` field `opts.after`. The check `lines_since_last_match (INT_MAX) <= opts.after` is then always true, so line 88 runs for every line of a stream search, even with no match in that stream.\n- `-z --search-binary` with `big.gz`, a large gzip file given directly on the command line. Because it is a top-level file, the main thread searches it itself, as a stream, through `search_dir`, `search_file` and `search_stream` (search.c:592). It reads `opts.print_path` at line 88 on each of its 200,000 lines.\n- `d/` holds a single matching file. The main thread queues it before starting on `big.gz`, so the only lock ordering runs from main to the worker. A worker then searches it, finds the match and writes `opts.print_path = PATH_PRINT_TOP` at line 162. No lock afterwards orders that write before the main thread's later reads.\n- `--group` and `< /dev/null` keep `opts.print_path` at `PATH_PRINT_DEFAULT`. Without `--group`, output to a non-tty switches ag to each-line mode, so the write moves to line 164. If stdin is a pipe or file, `print_path` is forced to `NOTHING`.\n- The script runs ag 3 times per invocation."
+  }
+ }
+}

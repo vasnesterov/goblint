@@ -1,0 +1,12 @@
+{
+ "id": "s31",
+ "kind": "file",
+ "src": "data/sctbench/items/s31/src",
+ "mount": "/src/s31",
+ "goblint_input": "prog.c",
+ "goblint_libs": [],
+ "binary": "prog",
+ "tsan_dir": "data/sctbench/items/s31/tsan",
+ "plain_dir": "data/sctbench/items/s31/plain",
+ "run_args": "-n 32 -f 4 -h 3 -v"
+}

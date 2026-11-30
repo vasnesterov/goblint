@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main -> ldv_main_10 creates insmod thread (ldv_insmod_5). It calls cafe_init -> pci_register_driver, which spawns the PCI scenario thread (ldv_pci_scenario_3) and returns 0. The insmod thread then executes line 6160 `alloc_bufs_at_read = ldv_undef_int();` without any lock, while the PCI thread (joined only later in cafe_exit) concurrently runs cafe_pci_probe -> mccic_register, where buffer_mode stays 0 (global buffer_mode=-1) and, with nondet stubs succeeding, reaches line 9694 reading `alloc_bufs_at_read` (only cam->s_mutex held, which the writer does not take). No synchronization orders these accesses.",
+   "accesses": [
+    {
+     "line": 6160,
+     "what": "write of global alloc_bufs_at_read in ldv_insmod_5 after cafe_init spawned the PCI thread"
+    },
+    {
+     "line": 9694,
+     "what": "read of alloc_bufs_at_read in mccic_register (cafe_pci_probe) in PCI scenario thread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 147.1,
+  "cost_usd": 0.6510518,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 147.1,
+  "turns": 24,
+  "tool_calls": 23
+ }
+}

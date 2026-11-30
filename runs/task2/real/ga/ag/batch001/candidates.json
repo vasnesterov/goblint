@@ -1,0 +1,527 @@
+[
+ {
+  "location": "(alloc@sid:1033)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 605,
+    "end_line": 605,
+    "exp": "& *(dir_list + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "(void *)names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 36,
+    "end_line": 36,
+    "exp": "tmp_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 74,
+    "end_line": 74,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 694,
+    "end_line": 694,
+    "exp": "dir_list",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(alloc@sid:1033)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 605,
+    "end_line": 605,
+    "exp": "& *(dir_list + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/scandir.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "& *(names + results_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "(void *)names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 36,
+    "end_line": 36,
+    "exp": "tmp_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 74,
+    "end_line": 74,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 694,
+    "end_line": 694,
+    "exp": "dir_list",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(alloc@sid:1052)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 605,
+    "end_line": 605,
+    "exp": "& *(dir_list + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "(void *)names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 36,
+    "end_line": 36,
+    "exp": "tmp_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 74,
+    "end_line": 74,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 694,
+    "end_line": 694,
+    "exp": "dir_list",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(alloc@sid:1052)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 605,
+    "end_line": 605,
+    "exp": "& *(dir_list + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/scandir.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "& *(names + results_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "(void *)names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 34,
+    "end_line": 34,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 36,
+    "end_line": 36,
+    "exp": "tmp_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 74,
+    "end_line": 74,
+    "exp": "names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 694,
+    "end_line": 694,
+    "exp": "dir_list",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(alloc@sid:1059)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 684,
+    "end_line": 684,
+    "exp": "dir",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "*(names + i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "(alloc@sid:1059).d_name",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 664,
+    "end_line": 664,
+    "exp": "(char const   *)(dir->d_name)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 684,
+    "end_line": 684,
+    "exp": "dir",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "*(names + i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "(alloc@sid:1059).d_name[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(dirname + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 664,
+    "end_line": 664,
+    "exp": "(char const   *)(dir->d_name)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 684,
+    "end_line": 684,
+    "exp": "dir",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "*(names + i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "(alloc@sid:1059).d_type",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 474,
+    "end_line": 474,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 474,
+    "end_line": 474,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 475,
+    "end_line": 475,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 504,
+    "end_line": 504,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "& d->d_type",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 684,
+    "end_line": 684,
+    "exp": "dir",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/scandir.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "*(names + i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C008"
+ }
+]

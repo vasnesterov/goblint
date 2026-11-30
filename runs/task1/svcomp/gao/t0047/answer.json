@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y in t_fun (holding m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (not holding m)"
+    }
+   ],
+   "explanation": "Main creates the thread, then locks m, reads *x and unlocks m. After that it reads *y at line 44 without holding the mutex. The thread can take m after main releases it and write *y at line 28 while main reads *y at line 44. Only one of the two accesses holds m, and no join orders them, so they can run at the same time: a write/read race on the heap block y points to."
+  }
+ },
+ "meta": {
+  "secs": 15.2,
+  "cost_usd": 0.0310168,
+  "ended": "finished",
+  "goblint_secs": 5.0,
+  "agent_secs": 10.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

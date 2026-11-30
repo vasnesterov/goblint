@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main locks the mutex and creates t1. If the nondeterministic value `maybe` is nonzero, main unlocks the mutex at line 29. t1 can then take the mutex at line 19 and run global++ at line 20, while main runs global++ at line 31 without holding the mutex. Both accesses are writes to `global`, and no lock or join orders them, so they are concurrent.",
+   "accesses": [
+    {
+     "line": 20,
+     "what": "write global++ in t1 (holds mutex)"
+    },
+    {
+     "line": 31,
+     "what": "write global++ in main (mutex released when maybe != 0)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.3,
+  "cost_usd": 0.0307336,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 11.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

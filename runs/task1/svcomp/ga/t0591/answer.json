@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 721,
+     "what": "write of now_serving (now_serving++ in release_lock, not atomic)"
+    },
+    {
+     "line": 713,
+     "what": "read of now_serving in the spin loop of acquire_lock (not atomic)"
+    }
+   ],
+   "explanation": "main creates thr1 threads in a loop. Thread A calls fetch_and_increment and gets ticket 0. Since now_serving is 0, A enters the critical section. Thread B then gets ticket 1 and spins at line 713, reading now_serving outside any atomic section. When A finishes, it runs now_serving++ at line 721, a plain non-atomic write. B can be doing its read at that same moment. Nothing orders the two accesses: no mutex is held and neither is atomic. Being volatile does not make them atomic, so this is a data race on now_serving. I am not claiming a race on c: when I traced the ticket values by hand, the lock kept the c++ / c-- section mutually exclusive."
+  }
+ },
+ "meta": {
+  "secs": 25.2,
+  "cost_usd": 0.050432199999999996,
+  "ended": "finished",
+  "goblint_secs": 6.8,
+  "agent_secs": 18.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

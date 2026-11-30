@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main passes the address of its own loop variable i (&i) to every worker. Interleaving: main creates thread 0 at line 32. Before thread 0 runs line 22 (`*(int*)arg`, a read of i), main runs the `i++` at line 31, a write of i. No mutex protects i, and the read and the write are not ordered by any synchronisation, so they race. The join loop's writes to i at line 34 (`i = 0` and `i++`) can also race with late workers that have not read i yet.",
+   "accesses": [
+    {
+     "line": 31,
+     "what": "write of i (i++) in main's create loop"
+    },
+    {
+     "line": 22,
+     "what": "read of i through *(int*)arg in worker"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 31.0,
+  "cost_usd": 0.0188512,
+  "ended": "finished",
+  "goblint_secs": 20.8,
+  "agent_secs": 10.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,30 @@
+[
+ {
+  "location": "arg[] (main's stack array, element read by each thread)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 48
+   },
+   {
+    "file": "prog.c",
+    "line": 18
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "phil",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 31
+   },
+   {
+    "file": "prog.c",
+    "line": 32
+   }
+  ],
+  "id": "C002"
+ }
+]

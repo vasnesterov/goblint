@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\nsleep 0.3\ncat > s.lua <<'L'\nfunction setup(thread)\n  local t = os.clock()\n  while os.clock() - t < 0.02 do end\nend\nfunction request()\n  wrk.thread:stop()\n  return wrk.format()\nend\nL\nfor i in 1 2 3; do\n  timeout 20 \"$BIN\" -t 40 -c 40 -d 2 -s s.lua http://127.0.0.1:18080/ >/dev/null 2>>err.txt\ndone\ncat err.txt >&2\nkill $HP\n",
+ "meta": {
+  "secs": 249.5,
+  "cost_usd": 0.5769752000000001,
+  "ended": "finished",
+  "tool_calls": 19,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "The race can't happen: no two threads ever access the same `timeEventHead` without synchronisation between them.\n\n- **One loop per thread.** The main thread creates each `aeEventLoop` in `main` (`aeCreateEventLoop` at wrk.c:106, which is ae.c:67/73). Only after that does it call `pthread_create` (wrk.c:123), so the start of thread_main is ordered after that setup.\n- **Only the owning thread touches the list.** All the other listed lines (ae.c:217/218 `aeCreateTimeEvent`, 248 `aeSearchNearestTimer`, 277/286/296 `processTimeEvents`) run only from that thread's own `thread_main`/`aeMain`, its callbacks (`record_rate`, `delay_request`, `socket_writeable`) and its own Lua state.\n- **The main thread never touches a loop again after creating it.** The only other way to reach `t->loop` is the Lua `thread:stop()` call (script.c:411). That calls `aeStop`, which writes only `eventLoop->stop`, never `timeEventHead`.\n- **Lua can't pass a thread to another thread.** `script_copy_value` refuses userdata, so a `wrk.thread` handle can't be sent to a different thread's Lua state.\n- **Memory reuse doesn't create a race either.** A loop's memory is freed only at the end of its own thread (`aeDeleteEventLoop`). If the main thread later reuses that memory at ae.c:67, the TSan runtime (GCC 13 libtsan) overwrites the shadow memory on both `free` and `malloc`. Stale accesses from the dead thread are erased, and the new owner is again ordered after the main thread by `pthread_create`.\n\n**Empirical check:** I tried to force that reuse case. A Lua script made 40 threads call `wrk.thread:stop()` on their first request, and `setup()` busy-waited about 20 ms per thread so earlier threads would exit and free their loop while later loops were being allocated. `./check` ran it 5 times: 0 hits, and TSan reported no races at all in the program's own code. A normal run without the script does show TSan working (races in stats.c and on the global `stop` at wrk.c:147/286), but none on `timeEventHead`.\n\n`./test.sh` is that failed stop-early attempt."
+  }
+ }
+}

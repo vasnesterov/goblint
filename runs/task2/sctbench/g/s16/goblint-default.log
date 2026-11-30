@@ -1,0 +1,17 @@
+[Success][Assert] Assertion "tmp == -1" will succeed (/src/s16/prog.c:141:3-141:39)
+[Info][Assumption] Mutexes are non-recursive by default (/src/s16/prog.c:143:3-143:28)
+[Success][Assert] Assertion "tmp___0" will succeed (/src/s16/prog.c:91:3-91:41)
+[Warning][Assert] Assertion "tmp___2" is unknown. (/src/s16/prog.c:93:3-93:34)
+[Warning][Assert] Assertion "tmp == stored_elements[i]" is unknown. (/src/s16/prog.c:122:7-122:58)
+[Warning][Deadcode] Function 'full' is uncalled: 4 LLoC (/src/s16/prog.c:42:1-51:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 61
+  dead: 4 (4 in uncalled functions)
+  total lines: 65
+[Warning][Deadcode][CWE-570] condition 'tmp' (possibly inserted by CIL) is always false (/src/s16/prog.c:91:3-91:41)
+[Info][Race] Memory locations race summary:
+  safe: 7
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 7
+[Info][Assumption] Mutexes are non-recursive by default

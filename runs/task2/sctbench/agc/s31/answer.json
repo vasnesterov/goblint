@@ -1,0 +1,381 @@
+{
+ "answer": [
+  {
+   "location": "c.es / c.cmp / c.swaptype (common sort parameters)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 265
+    },
+    {
+     "file": "prog.c",
+     "line": 350
+    }
+   ],
+   "reason": "This follows from the same early wake-up as C008. Worker 1 can pick up work through the unsynchronized st write at 324 without ever locking a mutex that main or thread 0 released afterwards. Worker 1 was created before main wrote c.es (265), so its read at 350 has no happens-before link to that write."
+  },
+  {
+   "location": "c.forkelem",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 267
+    },
+    {
+     "file": "prog.c",
+     "line": 433
+    }
+   ],
+   "reason": "Same path as C001: a worker that started work through the racy st read reads c->forkelem (433) before it locks mtx_al. Nothing orders that read after main's write at 267."
+  },
+  {
+   "location": "qs->a / qs->n (struct qsort work description)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 436
+    },
+    {
+     "file": "prog.c",
+     "line": 353
+    }
+   ],
+   "reason": "allocate_thread sets st=ts_work (324) before it takes the slot's mtx_st (325). A slow worker can lock mtx_st in that gap, see ts_work, skip the wait and read qs->a (353) while the allocating thread writes qs2->a (436) with no ordering between them."
+  },
+  {
+   "location": "qs->st (struct qsort.st in c.pool[])",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 324
+    },
+    {
+     "file": "prog.c",
+     "line": 470
+    }
+   ],
+   "reason": "st is written at 324 while holding only mtx_al, but the worker reads it at 470 while holding only its own mtx_st. Different locks, so nothing orders the two accesses."
+  },
+  {
+   "location": "sorted array elements (int_elem / str_elem heap buffer)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 385
+    },
+    {
+     "file": "prog.c",
+     "line": 390
+    }
+   ],
+   "reason": "allocate_thread sets pool[i].st=ts_work under mtx_al only, before taking mtx_st. A worker W that just went idle (line 482, unlocked mtx_al at 500) can lock mtx_st first, see st!=ts_idle, and run qsort_algo with its stale qs->a/qs->n. That stale region still contains the left half it farmed out to another thread X, which is still sorting it. W's swap(a,pm) at 385 writes the elements while X reads them via CMP at 390 with no ordering between them (needs >=3 threads, e.g. -h 3)."
+  },
+  {
+   "location": "struct qsort field a (qs->a)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 353
+    },
+    {
+     "file": "prog.c",
+     "line": 436
+    }
+   ],
+   "reason": "In the same early-wakeup interleaving, the reallocated worker reads qs->a at 353 without holding mtx_st, while the allocating thread writes qs2->a at 436 under mtx_st.",
+   "extra": true
+  },
+  {
+   "location": "(struct common).idlethreads",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 485,
+     "end_line": 485,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "strerror",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 326,
+     "end_line": 326,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 329,
+     "end_line": 329,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 438,
+     "end_line": 438,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 439,
+     "end_line": 439,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 471,
+     "end_line": 471,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 472,
+     "end_line": 472,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 493,
+     "end_line": 493,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 494,
+     "end_line": 494,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 497,
+     "end_line": 497,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 500,
+     "end_line": 500,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 247,
+     "end_line": 247,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 253,
+     "end_line": 253,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 277,
+     "end_line": 277,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 278,
+     "end_line": 278,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 289,
+     "end_line": 289,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 290,
+     "end_line": 290,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 292,
+     "end_line": 292,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 293,
+     "end_line": 293,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 294,
+     "end_line": 294,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "call"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].common",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 349,
+     "end_line": 349,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 465,
+     "end_line": 465,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 251,
+     "end_line": 251,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].id",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 348,
+     "end_line": 348,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 464,
+     "end_line": 464,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].n",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 354,
+     "end_line": 354,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 437,
+     "end_line": 437,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 443,
+     "end_line": 443,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 274,
+     "end_line": 274,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "free"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s31",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 9,
+   "safe": 11
+  },
+  "groups": 8,
+  "agent_vs_goblint": {
+   "race / safe": 2,
+   "no race / warned": 4,
+   "race / warned": 3
+  }
+ },
+ "meta": {
+  "secs": 191.1,
+  "cost_usd": 0.504,
+  "ended": "finished"
+ }
+}

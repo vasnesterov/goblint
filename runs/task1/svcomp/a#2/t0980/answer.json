@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main locks the mutex and creates t1. If maybe != 0, main unlocks the mutex (line 29). t1 then acquires it (line 19) and does global++ (line 20), while main does global++ (line 31) without holding the mutex. Nothing synchronises the two writes, so they are concurrent.",
+   "accesses": [
+    {
+     "line": 20,
+     "what": "global++ in t1 (read/write of global)"
+    },
+    {
+     "line": 31,
+     "what": "global++ in main, without the mutex (read/write of global)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 12.5,
+  "cost_usd": 0.0228058,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

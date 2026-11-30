@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "If threads_total >= 2 (e.g. 2), main starts two threads and passes both the same heap object t. Each thread does an unsynchronised write t->data = nondet() at line 1058. Nothing orders the two threads before main joins them, so the two writes to t->data are concurrent, non-atomic writes to the same location.",
+   "accesses": [
+    {
+     "line": 1058,
+     "what": "write t->data in thread 1"
+    },
+    {
+     "line": 1058,
+     "what": "write t->data in thread 2 (same struct t shared by all threads)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 11.6,
+  "cost_usd": 0.1051128,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared written data is a[i].datum. Every access to it, in t_fun at line 945 and in main at line 956, happens while __global_lock is held, so the accesses are mutually exclusive. The per-element mutexes are initialised at line 951, before any thread is created, and afterwards are used only through lock and unlock calls. t_ids and the loop variables are local to main. No other shared memory is accessed."
+  }
+ },
+ "meta": {
+  "secs": 16.3,
+  "cost_usd": 0.0984174,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

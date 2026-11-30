@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "By default 4 set threads and 1 check thread are all created before any join. setThread writes a and checkThread reads it, and neither holds a lock or uses any other synchronization.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "setThread writes b and checkThread reads it at the same time, with no lock. The threads run concurrently because all of them are created before any join.",
+  "verdict": "race"
+ }
+]

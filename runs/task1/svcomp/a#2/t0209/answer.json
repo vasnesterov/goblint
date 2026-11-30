@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "main increments global (line 32) while holding mutex, before unlocking at line 33. t1 must acquire the same mutex (line 22) before creating t2 (line 24), so main's write happens-before the unlock\u2192lock\u2192pthread_create chain, which happens-before t2's increment (line 17). The two writes are always ordered. id1/id2 are written only by pthread_create and never read concurrently."
+  }
+ },
+ "meta": {
+  "secs": 13.3,
+  "cost_usd": 0.024153799999999996,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

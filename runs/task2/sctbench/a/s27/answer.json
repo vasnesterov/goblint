@@ -1,0 +1,51 @@
+{
+ "answer": [
+  {
+   "location": "data1Value",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 20
+    },
+    {
+     "file": "prog.c",
+     "line": 24
+    }
+   ],
+   "reason": "Line 24 reads data1Value while holding only data2Lock, not data1Lock. Run with ./prog 2 1 so there are two funcA threads. A1 writes at line 20 and releases data1Lock. A2 then takes data1Lock and writes at line 20 while A1 reads at line 24, and nothing orders A1's read against A2's write."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 13.4,
+    "cost_usd": 0.0393632,
+    "tool_calls": 3
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 13.6,
+    "cost_usd": 0.0408448,
+    "tool_calls": 2,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 27.0,
+  "cost_usd": 0.08,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

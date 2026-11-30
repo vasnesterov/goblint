@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\ncat > srv.py <<'PY'\nimport socket, threading, time, sys\ns = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\ns.bind(('127.0.0.1', 0)); s.listen(100)\nopen('port.tmp','w').write(str(s.getsockname()[1]))\nimport os; os.rename('port.tmp','port')\nn = [0]\ndef h(c):\n    n[0] += 1\n    k = n[0]\n    try:\n        c.recv(4096)\n        if k == 1:\n            c.sendall(b\"HTTP/1.1 206 Partial Content\\r\\nContent-Length: 10000000\\r\\nContent-Range: bytes 0-9999999/10000000\\r\\nAccept-Ranges: bytes\\r\\n\\r\\n\")\n            time.sleep(0.05); c.close(); return\n        time.sleep(30)\n    except Exception: pass\nwhile True:\n    c, _ = s.accept()\n    threading.Thread(target=h, args=(c,), daemon=True).start()\nPY\npython3 srv.py & SP=$!\nfor i in $(seq 50); do [ -s port ] && break; sleep 0.1; done\nP=$(cat port)\nfor r in 1 2 3; do\n  \"$BIN\" -n 16 -T 1 -o out$r http://127.0.0.1:$P/f & AP=$!\n  sleep 0.$((RANDOM%9+1))\n  kill -INT $AP\n  wait $AP\ndone\nkill $SP\n",
+ "meta": {
+  "secs": 113.3,
+  "cost_usd": 0.4601246,
+  "ended": "finished",
+  "tool_calls": 15,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "Not verified. Partway through the session all Bash calls were denied automatically, including chmod +x on test.sh and ./check, so the script was never run. ./test.sh was written: a local Python server answers axel's first size-probe request with a 10 MB range-capable 206 response and lets later connections hang. axel then runs with -n 16 and gets SIGINT after a random 0.1-0.9 s, so axel_close cancels and joins setup threads that are still in http_connect/http_get, right before free(axel->conn) at src/axel.c:744. Target lines: http.c:115 is strlcpy into http->host; tcp.c:70 is is_ipv6_addr reading http->host (called from http.c:163); axel.c:744 is free(axel->conn). Reading the code found no clear bug: main-loop access to conn[i] uses trylock, and every cancel is followed by a join. The likeliest reported pair is a setup-thread host access against that free. My unconfirmed guess is that TSan doesn't register the ordering from a join after an asynchronous cancel."
+  }
+ }
+}

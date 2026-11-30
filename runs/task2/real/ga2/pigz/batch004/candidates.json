@@ -1,0 +1,944 @@
+[
+ {
+  "location": "(alloc@sid:7866@tid:main).value",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 175,
+    "end_line": 175,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 198,
+    "end_line": 198,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C025"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C026"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).done",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& match->done",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 377,
+    "end_line": 377,
+    "exp": "& match->done",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& th->done",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 352,
+    "end_line": 352,
+    "exp": "& match->done",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 352,
+    "end_line": 352,
+    "exp": "& match->done",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C027"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).file",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& capsule->file",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& capsule->file",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& capsule->file",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C028"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).id",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& match->id",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 386,
+    "end_line": 386,
+    "exp": "& match->id",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "(pthread_t * __restrict  )(& th->id)",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "& *((pthread_t * __restrict  )(& th->id))",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& ally->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& ally->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C029"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).line",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 303,
+    "end_line": 303,
+    "exp": "& capsule->line",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& capsule->line",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& capsule->line",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C030"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).next",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& match->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& match->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 343,
+    "end_line": 343,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 343,
+    "end_line": 343,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 343,
+    "end_line": 343,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 376,
+    "end_line": 376,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& match->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& th->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& match->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& match->next",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C031"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).payload",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& capsule->payload",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C032"
+ }
+]

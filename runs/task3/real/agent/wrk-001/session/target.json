@@ -1,0 +1,20 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "aeEventLoop->stop of a worker thread's loop (set via Lua thread:stop() from main-thread setup())",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/ae.c",
+   "line": 132
+  },
+  {
+   "file": "src/ae.c",
+   "line": 452
+  }
+ ],
+ "id": "wrk-001"
+}

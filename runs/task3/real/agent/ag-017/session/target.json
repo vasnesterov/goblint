@@ -1,0 +1,76 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "(alloc@sid:6444)[?]",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 296,
+   "end_line": 296
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 291,
+   "end_line": 291
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+   "line": 39,
+   "end_line": 39
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/util.c",
+   "line": 32,
+   "end_line": 32
+  },
+  {
+   "file": "src/util.c",
+   "line": 32,
+   "end_line": 32
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 372,
+   "end_line": 372
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 383,
+   "end_line": 383
+  }
+ ],
+ "id": "ag-017"
+}

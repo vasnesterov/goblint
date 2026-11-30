@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates 20 setThreads and a checkThread, joining them only at the end. checkThread reads `a` at line 695 (the first operand `a == 0` is always evaluated) outside any atomic section, while a setThread writes `a = 1` at line 687 inside an atomic section. Only one access is atomic and nothing orders them, so a setThread write at 687 can be concurrent with the checkThread read at 695.",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "write a = 1 in setThread (atomic)"
+    },
+    {
+     "line": 695,
+     "what": "non-atomic read of a in checkThread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 14.9,
+  "cost_usd": 0.0838206,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

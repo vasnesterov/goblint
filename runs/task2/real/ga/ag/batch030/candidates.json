@@ -1,0 +1,831 @@
+[
+ {
+  "location": "stats.time_start.tv_sec",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "(struct timeval * __restrict  )(& stats.time_start)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 213,
+    "end_line": 214,
+    "exp": "& stats.time_start.tv_sec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C233"
+ },
+ {
+  "location": "stats.time_start.tv_usec",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "(struct timeval * __restrict  )(& stats.time_start)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 213,
+    "end_line": 214,
+    "exp": "& stats.time_start.tv_usec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C234"
+ },
+ {
+  "location": "stats.total_bytes",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& stats.total_bytes",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& stats.total_bytes",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_bytes",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C235"
+ },
+ {
+  "location": "stats.total_file_matches",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "& stats.total_file_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "& stats.total_file_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_file_matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C236"
+ },
+ {
+  "location": "stats.total_files",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 183,
+    "end_line": 183,
+    "exp": "& stats.total_files",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 183,
+    "end_line": 183,
+    "exp": "& stats.total_files",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_files",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C237"
+ },
+ {
+  "location": "stats.total_matches",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& stats.total_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& stats.total_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C238"
+ },
+ {
+  "location": "strerror",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 290,
+    "end_line": 290,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 361,
+    "end_line": 361,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 594,
+    "end_line": 594,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/main.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/main.c",
+    "line": 166,
+    "end_line": 166,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C239"
+ },
+ {
+  "location": "symhash",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& symhash",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C240"
+ }
+]

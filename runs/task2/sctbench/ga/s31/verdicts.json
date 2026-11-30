@@ -1,0 +1,65 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:101@tid:[main])[?].a",
+  "agent_verdict": "race",
+  "reason": "Thread Y in allocate_thread sets pool[X].st=ts_work at line 324 holding only mtx_al. Idle thread X can take mtx_st first, see ts_work at line 470, unlock and read qs->a at line 353. Y then locks mtx_st and writes qs2->a at line 436, and nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:101@tid:[main])[?].common",
+  "agent_verdict": "unknown",
+  "reason": "The write at line 251 happens before pthread_create, so the reads look ordered, but I did not run Goblint to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:101@tid:[main])[?].id",
+  "agent_verdict": "unknown",
+  "reason": "pthread_create writes qs->id while the new thread reads it at line 464. Whether ThreadSanitizer would report this is unclear, because libc does that write and TSan does not instrument it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:101@tid:[main])[?].n",
+  "agent_verdict": "race",
+  "reason": "Same as for a: thread X sees st==ts_work too early, after line 324 but before Y locks mtx_st. X reads qs->n at line 354 while Y writes qs2->n at line 437, with no common lock and no other ordering.",
+  "verdict": "race"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:101@tid:[main])[?].st",
+  "agent_verdict": "race",
+  "reason": "Thread Y writes pool[X].st at line 324 holding only mtx_al. Thread X reads its own st at line 470 holding only its mtx_st, for example right after it goes idle and releases mtx_al. The two accesses share no lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:811@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "The threads seem to sort disjoint parts of the array, but I could not prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:811@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "The threads seem to sort disjoint subarrays, but the early hand-off bug on a and n might let them overlap. Not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(struct common).idlethreads",
+  "agent_verdict": "unknown",
+  "reason": "Every listed access holds c->mtx_al, but I did not confirm this with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "Goblint treats strerror as accessing a shared static buffer. The calls are on error paths and can run in several threads. But ThreadSanitizer does not instrument glibc internals, and strerror returns constant strings for known errno values, so a reportable race is unlikely. A Goblint run is unlikely to drop this warning, so I cannot give a sound no-race verdict.",
+  "verdict": "unknown"
+ }
+]

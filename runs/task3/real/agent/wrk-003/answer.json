@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www\necho hello > www/index.html\nPORT=$((20000 + RANDOM % 20000))\nbusybox httpd -f -p 127.0.0.1:$PORT -h www &\nSRV=$!\nsleep 0.5\n\"$BIN\" -t8 -c32 -d4s http://127.0.0.1:$PORT/index.html\nkill $SRV 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 57.0,
+  "cost_usd": 0.10406420000000001,
+  "ended": "finished",
+  "tool_calls": 8,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target in 5 of 5 runs, reporting src/stats.c:27 <-> src/stats.c:29. test.sh starts a busybox httpd on loopback and runs \"$BIN\" -t8 -c32 -d4s against it. Each thread calls stats_record on the shared statistics.latency object after every response. Line 27 reads stats->max with a plain load while another thread updates it with the compare-and-swap on line 29, and TSan flags that pair. The final 20-run check was not run."
+  }
+ }
+}

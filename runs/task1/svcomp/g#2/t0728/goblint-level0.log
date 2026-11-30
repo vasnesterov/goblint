@@ -1,0 +1,22 @@
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:24:79-24:137)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:24:101-24:159)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:26:7-26:68)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:34:75-34:133)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:35:74-35:132)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:37:7-37:68)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 17
+  dead: 0
+  total lines: 17
+[Warning][Race] Memory location bus (race with conf. 110): (/in/task.c:18:5-18:8)
+  write with thread:[main], mhp:{created={[main, receiver@/in/task.c:32:3-32:37]}}, region:{bus} (conf. 110)  (exp: & bus) (/in/task.c:36:5-36:34)
+  read with thread:[main, receiver@/in/task.c:32:3-32:37], region:{bus} (conf. 110)  (exp: & bus) (/in/task.c:25:5-25:20)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

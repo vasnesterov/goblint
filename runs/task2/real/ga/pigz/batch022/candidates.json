@@ -1,0 +1,4820 @@
+[
+ {
+  "location": "(alloc@sid:9454)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "bl_count",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C169"
+ },
+ {
+  "location": "(alloc@sid:9454)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 44,
+    "end_line": 44,
+    "exp": "& *(bl_count + bits)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 48,
+    "end_line": 48,
+    "exp": "& *(bl_count + *(lengths + i))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(bl_count + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 48,
+    "end_line": 48,
+    "exp": "& *(bl_count + *(lengths + i))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "& *(bl_count + (bits - 1U))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "bl_count",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C170"
+ },
+ {
+  "location": "(alloc@sid:9456)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "next_code",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C171"
+ },
+ {
+  "location": "(alloc@sid:9456)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "& *(next_code + bits)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "& *(next_code + len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& *(next_code + len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "& *(next_code + len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/tree.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "next_code",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C172"
+ },
+ {
+  "location": "(alloc@sid:966)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2287,
+    "end_line": 2287,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1122,
+    "end_line": 1133,
+    "exp": "(char const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1136,
+    "end_line": 1137,
+    "exp": "(char const   *)tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1177,
+    "end_line": 1177,
+    "exp": "(char const   *)g.name",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1202,
+    "end_line": 1220,
+    "exp": "(char const   *)tmp___4",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1223,
+    "end_line": 1224,
+    "exp": "(char const   *)tmp___10",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4115,
+    "end_line": 4115,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1093,
+    "end_line": 1093,
+    "exp": "& *tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1098,
+    "end_line": 1098,
+    "exp": "& *tmp___7",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 95,
+    "end_line": 96,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 57,
+    "end_line": 57,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 59,
+    "end_line": 59,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 931,
+    "end_line": 931,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 995,
+    "end_line": 995,
+    "exp": "(char const   *)cpy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3072,
+    "end_line": 3072,
+    "exp": "(char const   *)nm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3114,
+    "end_line": 3114,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3174,
+    "end_line": 3174,
+    "exp": "(char const   *)g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3849,
+    "end_line": 3849,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3862,
+    "end_line": 3862,
+    "exp": "(char const   * __restrict  )from",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3866,
+    "end_line": 3866,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3869,
+    "end_line": 3869,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3876,
+    "end_line": 3876,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3888,
+    "end_line": 3888,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3936,
+    "end_line": 3936,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3940,
+    "end_line": 3940,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3948,
+    "end_line": 3948,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3960,
+    "end_line": 3960,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3990,
+    "end_line": 3990,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4190,
+    "end_line": 4190,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4220,
+    "end_line": 4220,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 932,
+    "end_line": 932,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 981,
+    "end_line": 981,
+    "exp": "*mem",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 1106,
+    "end_line": 1106,
+    "exp": "wrap",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2288,
+    "end_line": 2288,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2289,
+    "end_line": 2289,
+    "exp": "out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2290,
+    "end_line": 2290,
+    "exp": "next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2291,
+    "end_line": 2291,
+    "exp": "in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2653,
+    "end_line": 2653,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2654,
+    "end_line": 2654,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2824,
+    "end_line": 2824,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2825,
+    "end_line": 2825,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 3037,
+    "end_line": 3037,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4013,
+    "end_line": 4013,
+    "exp": "roll",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4156,
+    "end_line": 4156,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4191,
+    "end_line": 4191,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4226,
+    "end_line": 4226,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4732,
+    "end_line": 4732,
+    "exp": "g.inf",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C173"
+ },
+ {
+  "location": "(alloc@sid:966).avail_in",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2287,
+    "end_line": 2287,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2420,
+    "end_line": 2420,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2427,
+    "end_line": 2427,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1122,
+    "end_line": 1133,
+    "exp": "(char const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1136,
+    "end_line": 1137,
+    "exp": "(char const   *)tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1177,
+    "end_line": 1177,
+    "exp": "(char const   *)g.name",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1202,
+    "end_line": 1220,
+    "exp": "(char const   *)tmp___4",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1223,
+    "end_line": 1224,
+    "exp": "(char const   *)tmp___10",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2421,
+    "end_line": 2421,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2421,
+    "end_line": 2421,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2429,
+    "end_line": 2429,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2429,
+    "end_line": 2429,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "& strm->avail_in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4115,
+    "end_line": 4115,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1093,
+    "end_line": 1093,
+    "exp": "& *tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1098,
+    "end_line": 1098,
+    "exp": "& *tmp___7",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 95,
+    "end_line": 96,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 57,
+    "end_line": 57,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 59,
+    "end_line": 59,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 931,
+    "end_line": 931,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 995,
+    "end_line": 995,
+    "exp": "(char const   *)cpy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3072,
+    "end_line": 3072,
+    "exp": "(char const   *)nm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3114,
+    "end_line": 3114,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3174,
+    "end_line": 3174,
+    "exp": "(char const   *)g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3849,
+    "end_line": 3849,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3862,
+    "end_line": 3862,
+    "exp": "(char const   * __restrict  )from",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3866,
+    "end_line": 3866,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3869,
+    "end_line": 3869,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3876,
+    "end_line": 3876,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3888,
+    "end_line": 3888,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3936,
+    "end_line": 3936,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3940,
+    "end_line": 3940,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3948,
+    "end_line": 3948,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3960,
+    "end_line": 3960,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3990,
+    "end_line": 3990,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4190,
+    "end_line": 4190,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4220,
+    "end_line": 4220,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 932,
+    "end_line": 932,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 981,
+    "end_line": 981,
+    "exp": "*mem",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 1106,
+    "end_line": 1106,
+    "exp": "wrap",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2288,
+    "end_line": 2288,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2289,
+    "end_line": 2289,
+    "exp": "out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2290,
+    "end_line": 2290,
+    "exp": "next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2291,
+    "end_line": 2291,
+    "exp": "in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2653,
+    "end_line": 2653,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2654,
+    "end_line": 2654,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2824,
+    "end_line": 2824,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2825,
+    "end_line": 2825,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 3037,
+    "end_line": 3037,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4013,
+    "end_line": 4013,
+    "exp": "roll",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4156,
+    "end_line": 4156,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4191,
+    "end_line": 4191,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4226,
+    "end_line": 4226,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4732,
+    "end_line": 4732,
+    "exp": "g.inf",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C174"
+ },
+ {
+  "location": "(alloc@sid:966).avail_out",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2287,
+    "end_line": 2287,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1122,
+    "end_line": 1133,
+    "exp": "(char const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1136,
+    "end_line": 1137,
+    "exp": "(char const   *)tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1177,
+    "end_line": 1177,
+    "exp": "(char const   *)g.name",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1202,
+    "end_line": 1220,
+    "exp": "(char const   *)tmp___4",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1223,
+    "end_line": 1224,
+    "exp": "(char const   *)tmp___10",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "& strm->avail_out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4115,
+    "end_line": 4115,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1093,
+    "end_line": 1093,
+    "exp": "& *tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1098,
+    "end_line": 1098,
+    "exp": "& *tmp___7",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 95,
+    "end_line": 96,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 57,
+    "end_line": 57,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 59,
+    "end_line": 59,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 931,
+    "end_line": 931,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 995,
+    "end_line": 995,
+    "exp": "(char const   *)cpy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3072,
+    "end_line": 3072,
+    "exp": "(char const   *)nm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3114,
+    "end_line": 3114,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3174,
+    "end_line": 3174,
+    "exp": "(char const   *)g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3849,
+    "end_line": 3849,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3862,
+    "end_line": 3862,
+    "exp": "(char const   * __restrict  )from",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3866,
+    "end_line": 3866,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3869,
+    "end_line": 3869,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3876,
+    "end_line": 3876,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3888,
+    "end_line": 3888,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3936,
+    "end_line": 3936,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3940,
+    "end_line": 3940,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3948,
+    "end_line": 3948,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3960,
+    "end_line": 3960,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3990,
+    "end_line": 3990,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4190,
+    "end_line": 4190,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4220,
+    "end_line": 4220,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 932,
+    "end_line": 932,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 981,
+    "end_line": 981,
+    "exp": "*mem",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 1106,
+    "end_line": 1106,
+    "exp": "wrap",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2288,
+    "end_line": 2288,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2289,
+    "end_line": 2289,
+    "exp": "out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2290,
+    "end_line": 2290,
+    "exp": "next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2291,
+    "end_line": 2291,
+    "exp": "in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2653,
+    "end_line": 2653,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2654,
+    "end_line": 2654,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2824,
+    "end_line": 2824,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2825,
+    "end_line": 2825,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 3037,
+    "end_line": 3037,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4013,
+    "end_line": 4013,
+    "exp": "roll",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4156,
+    "end_line": 4156,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4191,
+    "end_line": 4191,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4226,
+    "end_line": 4226,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4732,
+    "end_line": 4732,
+    "exp": "g.inf",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C175"
+ },
+ {
+  "location": "(alloc@sid:966).buf",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2309,
+    "end_line": 2309,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2422,
+    "end_line": 2422,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2435,
+    "end_line": 2435,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2438,
+    "end_line": 2438,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2445,
+    "end_line": 2445,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2449,
+    "end_line": 2449,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2454,
+    "end_line": 2454,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2457,
+    "end_line": 2457,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2287,
+    "end_line": 2287,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1309,
+    "end_line": 1309,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 1313,
+    "end_line": 1313,
+    "exp": "buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2323,
+    "end_line": 2323,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2324,
+    "end_line": 2324,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2416,
+    "end_line": 2416,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2436,
+    "end_line": 2436,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2441,
+    "end_line": 2441,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 2443,
+    "end_line": 2443,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3323,
+    "end_line": 3323,
+    "exp": "& *buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1122,
+    "end_line": 1133,
+    "exp": "(char const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1136,
+    "end_line": 1137,
+    "exp": "(char const   *)tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1177,
+    "end_line": 1177,
+    "exp": "(char const   *)g.name",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1202,
+    "end_line": 1220,
+    "exp": "(char const   *)tmp___4",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1223,
+    "end_line": 1224,
+    "exp": "(char const   *)tmp___10",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4115,
+    "end_line": 4115,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1093,
+    "end_line": 1093,
+    "exp": "& *tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1098,
+    "end_line": 1098,
+    "exp": "& *tmp___7",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1494,
+    "end_line": 1494,
+    "exp": "& space->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 95,
+    "end_line": 96,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 57,
+    "end_line": 57,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+    "line": 59,
+    "end_line": 59,
+    "exp": "__path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 931,
+    "end_line": 931,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 995,
+    "end_line": 995,
+    "exp": "(char const   *)cpy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2099,
+    "end_line": 2099,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2102,
+    "end_line": 2102,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2118,
+    "end_line": 2118,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2132,
+    "end_line": 2132,
+    "exp": "& curr->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2133,
+    "end_line": 2133,
+    "exp": "& curr->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2145,
+    "end_line": 2145,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2152,
+    "end_line": 2152,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2156,
+    "end_line": 2156,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2170,
+    "end_line": 2170,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2173,
+    "end_line": 2173,
+    "exp": "& curr->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2173,
+    "end_line": 2173,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2175,
+    "end_line": 2175,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2187,
+    "end_line": 2187,
+    "exp": "& curr->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2187,
+    "end_line": 2187,
+    "exp": "& next___0->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2215,
+    "end_line": 2215,
+    "exp": "& dict->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2216,
+    "end_line": 2216,
+    "exp": "& curr->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2216,
+    "end_line": 2216,
+    "exp": "& dict->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3072,
+    "end_line": 3072,
+    "exp": "(char const   *)nm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3114,
+    "end_line": 3114,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3174,
+    "end_line": 3174,
+    "exp": "(char const   *)g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3849,
+    "end_line": 3849,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3862,
+    "end_line": 3862,
+    "exp": "(char const   * __restrict  )from",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3866,
+    "end_line": 3866,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3869,
+    "end_line": 3869,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3876,
+    "end_line": 3876,
+    "exp": "(char const   *)to",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3888,
+    "end_line": 3888,
+    "exp": "(char const   *)path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3936,
+    "end_line": 3936,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3940,
+    "end_line": 3940,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3948,
+    "end_line": 3948,
+    "exp": "(char const   * __restrict  )g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3960,
+    "end_line": 3960,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3990,
+    "end_line": 3990,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4190,
+    "end_line": 4190,
+    "exp": "(char const   *)g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4220,
+    "end_line": 4220,
+    "exp": "(char const   *)g.inf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 763,
+    "end_line": 763,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 932,
+    "end_line": 932,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 981,
+    "end_line": 981,
+    "exp": "*mem",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 1106,
+    "end_line": 1106,
+    "exp": "wrap",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2288,
+    "end_line": 2288,
+    "exp": "strm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2289,
+    "end_line": 2289,
+    "exp": "out",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2290,
+    "end_line": 2290,
+    "exp": "next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2291,
+    "end_line": 2291,
+    "exp": "in",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2653,
+    "end_line": 2653,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2654,
+    "end_line": 2654,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2824,
+    "end_line": 2824,
+    "exp": "g.hname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2825,
+    "end_line": 2825,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 3037,
+    "end_line": 3037,
+    "exp": "g.hcomm",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4013,
+    "end_line": 4013,
+    "exp": "roll",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4156,
+    "end_line": 4156,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4191,
+    "end_line": 4191,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4226,
+    "end_line": 4226,
+    "exp": "g.outf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 4732,
+    "end_line": 4732,
+    "exp": "g.inf",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C176"
+ }
+]

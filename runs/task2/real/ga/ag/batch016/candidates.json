@@ -1,0 +1,428 @@
+[
+ {
+  "location": "(struct ignores).names_len",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "& ig->names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "& ig->names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "& ig->names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& ig->names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "& ig->names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C121"
+ },
+ {
+  "location": "(struct ignores).parent",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "& parent->parent",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& parent->parent",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 378,
+    "end_line": 378,
+    "exp": "& ig->parent",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C122"
+ },
+ {
+  "location": "(struct ignores).regexes",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& ig->regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& ig->regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& ig->regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& ig->regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C123"
+ },
+ {
+  "location": "(struct ignores).regexes_len",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "& ig->regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& ig->regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& ig->regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C124"
+ },
+ {
+  "location": "(struct ignores).slash_names",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& ig->slash_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& ig->slash_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& ig->slash_names",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C125"
+ },
+ {
+  "location": "(struct ignores).slash_names_len",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "& ig->slash_names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& ig->slash_names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& ig->slash_names_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C126"
+ },
+ {
+  "location": "(struct ignores).slash_regexes",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "& ig->slash_regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 159,
+    "end_line": 159,
+    "exp": "& *patterns_p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& ig->slash_regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& ig->slash_regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& ig->slash_regexes",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C127"
+ },
+ {
+  "location": "(struct ignores).slash_regexes_len",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "& ig->slash_regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "& ig->slash_regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& ig->slash_regexes_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ignore.c",
+    "line": 96,
+    "end_line": 96,
+    "exp": "ig",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C128"
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Every worker gets the address of main's loop variable `i` (&i). Thread 1 is created with i == 0. Before it runs line 22 (`*(int *)arg`, a read of i), main can go on to the loop increment `i++` on line 31, which writes i. Nothing synchronises the two accesses: thread creation orders only what main did before the create, not the later increment, and no mutex is used. So the read and the write are concurrent, and neither is atomic.",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "worker reads i through *(int*)arg"
+    },
+    {
+     "line": 31,
+     "what": "main writes i in i++ of the creation loop"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.4,
+  "cost_usd": 0.0173382,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

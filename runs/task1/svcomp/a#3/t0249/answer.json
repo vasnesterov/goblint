@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "top=0 in EBStack_init happens only in the first thread to lock m2 while state==0. That thread sets state=1 before unlocking m2, so the write is ordered before every other thread's accesses. The write top=newTop is atomic and under m. The read oldTop=top is under m. The read in isEmpty is inside the atomic function __VERIFIER_atomic_assert, so it only meets atomic writes. state is only accessed under m2 and next_alloc_idx only under m. Each memory slot pair is handed out once under m and written only by its owning thread; memory is never read. No race."
+  }
+ },
+ "meta": {
+  "secs": 20.1,
+  "cost_usd": 0.09526620000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 20.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

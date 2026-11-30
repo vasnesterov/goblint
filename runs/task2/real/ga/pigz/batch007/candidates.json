@@ -1,0 +1,347 @@
+[
+ {
+  "location": "(alloc@sid:10921)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 77,
+    "end_line": 77,
+    "exp": "h->prev",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C049"
+ },
+ {
+  "location": "(alloc@sid:10921)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "& *(h->prev + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "& *(h->prev + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& *(h->prev + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 458,
+    "end_line": 458,
+    "exp": "& *(hprev + pp)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& *(hprev + pp)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "& *(hprev + p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 77,
+    "end_line": 77,
+    "exp": "h->prev",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C050"
+ },
+ {
+  "location": "(alloc@sid:10923)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 78,
+    "end_line": 78,
+    "exp": "h->hashval",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C051"
+ },
+ {
+  "location": "(alloc@sid:10923)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "& *(h->hashval + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& *(h->hashval + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 470,
+    "end_line": 470,
+    "exp": "& *(hhashval + p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& *(h->hashval + *(h->head + h->val))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 78,
+    "end_line": 78,
+    "exp": "h->hashval",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C052"
+ },
+ {
+  "location": "(alloc@sid:10925)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "h->same",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C053"
+ },
+ {
+  "location": "(alloc@sid:10925)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 59,
+    "end_line": 59,
+    "exp": "& *(h->same + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 125,
+    "end_line": 125,
+    "exp": "& *(h->same + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 483,
+    "end_line": 483,
+    "exp": "& *(h->same + (pos & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 485,
+    "end_line": 485,
+    "exp": "& *(h->same + ((pos - (size_t )dist) & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 512,
+    "end_line": 513,
+    "exp": "& *(h->same + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "& *(h->same + ((pos - 1UL) & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 119,
+    "end_line": 119,
+    "exp": "& *(h->same + ((pos - 1UL) & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& *(h->same + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 254,
+    "end_line": 258,
+    "exp": "& *(h->same + (i & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 254,
+    "end_line": 258,
+    "exp": "& *(h->same + ((i - 258UL) & 32767UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "h->same",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C054"
+ },
+ {
+  "location": "(alloc@sid:10927)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 81,
+    "end_line": 81,
+    "exp": "h->head2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C055"
+ },
+ {
+  "location": "(alloc@sid:10927)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& *(h->head2 + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "& *(h->head2 + h->val2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "& *(h->head2 + h->val2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "& *(h->head2 + h->val2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& *(h->head2 + h->val2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 81,
+    "end_line": 81,
+    "exp": "h->head2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C056"
+ }
+]

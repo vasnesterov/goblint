@@ -1,0 +1,597 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:1655@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks like a false alarm: print_context is __thread (thread-local), getline writes to per-call local buffers, and the ignore and paths data is only touched by main. But Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:1655@tid:search_file_worker)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C001: the writes go to thread-local print_context buffers and to local getline buffers. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:3187@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Only main reads or frees paths (main.c), and that happens after the workers are joined. Goblint still warns because it does not separate the __thread print_context from other memory.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:3189@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Only main uses base_paths. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:3233@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Main frees paths after the pthread_join calls. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:3233@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Only main reads paths. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:3235@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Main frees base_paths after the joins. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:3235@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Only main reads base_paths. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:3267@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The matches buffer is malloc'd and freed inside one search_buf call (a local variable), so it looks thread-local. Goblint still warns even with unique_address_count/unique_thread_id_count.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "(alloc@sid:3267@tid:main)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "Same buffer: only the calling thread uses it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "(alloc@sid:3267@tid:main)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Same buffer: only the calling thread uses it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "(alloc@sid:3267@tid:search_file_worker)",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call has its own matches buffer. Goblint can't tell worker threads apart, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C013",
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call has its own matches buffer. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call has its own matches buffer. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C015",
+  "location": "(alloc@sid:3267@tid:search_file_worker)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Each search_buf call has its own matches buffer. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C016",
+  "location": "(alloc@sid:3281@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The buffer is local to one search_buf call. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "(alloc@sid:3281@tid:main)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "matches is a local heap buffer allocated, used and freed inside one search_buf call, so it looks thread-local. But Goblint still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "(alloc@sid:3281@tid:main)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Same as C017: a per-call local matches buffer. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C019",
+  "location": "(alloc@sid:3281@tid:search_file_worker)",
+  "agent_verdict": "unknown",
+  "reason": "Each worker allocates and frees its own matches buffer. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each worker's matches buffer is thread-local. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "Each worker's matches buffer is thread-local. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "(alloc@sid:3281@tid:search_file_worker)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "Each worker's matches buffer is thread-local. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C023",
+  "location": "(alloc@sid:3618@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "buf in search_file is a per-call local allocation, freed at cleanup. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C024",
+  "location": "(alloc@sid:3618@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "buf in search_file is a per-call local allocation. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C025",
+  "location": "(alloc@sid:3618@tid:search_file_worker)",
+  "agent_verdict": "unknown",
+  "reason": "Each worker allocates buf as its own local buffer in search_file; it looks thread-local, but Goblint still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C026",
+  "location": "(alloc@sid:3618@tid:search_file_worker)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-worker buf as C025. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C027",
+  "location": "(alloc@sid:4637@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The queue item is handed over under work_queue_mtx, and only the worker that takes it frees it. This looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C028",
+  "location": "(alloc@sid:4637@tid:main).next",
+  "agent_verdict": "unknown",
+  "reason": "The next field is written and read under work_queue_mtx, and the free happens after the item has been taken off the queue. Looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C029",
+  "location": "(alloc@sid:4637@tid:main).path",
+  "agent_verdict": "unknown",
+  "reason": "The path is handed over through the mutex-protected queue, and print_context is __thread (one per thread). Looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C030",
+  "location": "(alloc@sid:4968@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "find_skip_lookup is freed only after all workers have been joined. Looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C031",
+  "location": "(alloc@sid:527@tid:main).abs_path",
+  "agent_verdict": "unknown",
+  "reason": "The ignores struct is only used by the main thread (search_dir and cleanup_ignore). Looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C032",
+  "location": "(alloc@sid:5294@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "matches is a local allocation inside each search_buf call. Looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C033",
+  "location": "(alloc@sid:5294@tid:main)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "From the source, matches is a local buffer that each search_buf call allocates and frees for itself, so each thread has its own. Goblint still warned in every run, so a no-race verdict cannot be confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C034",
+  "location": "(alloc@sid:5294@tid:main)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "matches is local to each search_buf call, so each thread has its own. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C035",
+  "location": "(alloc@sid:5294@tid:search_file_worker)",
+  "agent_verdict": "unknown",
+  "reason": "matches is local to each search_buf call, so each thread has its own. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C036",
+  "location": "(alloc@sid:5294@tid:search_file_worker)[?]",
+  "agent_verdict": "unknown",
+  "reason": "matches is local to each search_buf call, so each thread has its own. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C037",
+  "location": "(alloc@sid:5294@tid:search_file_worker)[?].end",
+  "agent_verdict": "unknown",
+  "reason": "matches is local to each search_buf call, so each thread has its own. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C038",
+  "location": "(alloc@sid:5294@tid:search_file_worker)[?].start",
+  "agent_verdict": "unknown",
+  "reason": "matches is local to each search_buf call, so each thread has its own. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C039",
+  "location": "(alloc@sid:563@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Only main uses the ignores structures, and asprintf buffers are fresh for each call. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C040",
+  "location": "(alloc@sid:5901@tid:main)[?].id",
+  "agent_verdict": "unknown",
+  "reason": "main writes workers[i].id before the pthread_create for that worker and frees the array after joining all workers, and each worker reads only its own element. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C041",
+  "location": "(alloc@sid:656@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "print_context is __thread, so each thread has its own context_prev_lines buffer and this looks thread-local. Goblint still warns, so I can't give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C042",
+  "location": "(alloc@sid:656@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Ignore patterns are loaded and read only by the main thread (search_dir), and context_prev_lines is thread-local. This looks like no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C043",
+  "location": "(char *)",
+  "agent_verdict": "unknown",
+  "reason": "Every string here belongs to one thread: lines from getline, asprintf buffers, the thread-local context lines and the main-thread ignore data. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C044",
+  "location": "(struct __anonstruct_match_t_73278319).end",
+  "agent_verdict": "unknown",
+  "reason": "The matches array is allocated locally on each search_buf call and is used only by the calling thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C045",
+  "location": "(struct __anonstruct_match_t_73278319).start",
+  "agent_verdict": "unknown",
+  "reason": "The matches array is allocated locally on each search_buf call and is used only by the calling thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C046",
+  "location": "(struct ignores).abs_path",
+  "agent_verdict": "unknown",
+  "reason": "Ignores structures are created, used and freed only by the main thread in search_dir; worker threads never touch them. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C047",
+  "location": "(struct work_queue_t)",
+  "agent_verdict": "unknown",
+  "reason": "A queue item is freed only after a worker has taken it off the queue under work_queue_mtx, and the tail is reset to NULL when the queue empties. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C048",
+  "location": "(struct work_queue_t).next",
+  "agent_verdict": "unknown",
+  "reason": "Both the write to next and the read of next hold work_queue_mtx. The free happens after the item is taken off the queue, so no other thread can still reach it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C049",
+  "location": "(struct work_queue_t).path",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free: print_context is __thread, and work queue items are handed over under work_queue_mtx and then used by only one worker. But Goblint still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C050",
+  "location": "(struct zfile)",
+  "agent_verdict": "unknown",
+  "reason": "Each zfile cookie is malloc'd per file inside search_file and used only by the thread that opened it, so this looks race-free. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C051",
+  "location": "(struct zfile).actual_len",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C052",
+  "location": "(struct zfile).ctype",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C053",
+  "location": "(struct zfile).decode_offset",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C054",
+  "location": "(struct zfile).eof",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C055",
+  "location": "(struct zfile).in",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C056",
+  "location": "(struct zfile).inbuf",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread; Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C057",
+  "location": "(struct zfile).logic_offset",
+  "agent_verdict": "unknown",
+  "reason": "Each cookie is malloc'd in decompress_open and only used by the one worker thread that opened that FILE, so this looks thread-local. Goblint still warns, though, so I cannot give no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C058",
+  "location": "(struct zfile).outbuf",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread (per-file FILE stream), but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C059",
+  "location": "(struct zfile).outbuf_start",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C060",
+  "location": "(struct zfile).stream.gz",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C061",
+  "location": "(struct zfile).stream.gz.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C062",
+  "location": "(struct zfile).stream.gz.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C063",
+  "location": "(struct zfile).stream.gz.msg",
+  "agent_verdict": "unknown",
+  "reason": "Goblint mixes in unrelated accesses here; the zfile cookie itself looks thread-local, but I did not check the rest.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C064",
+  "location": "(struct zfile).stream.gz.next_in",
+  "agent_verdict": "unknown",
+  "reason": "The cookie belongs to one thread, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C065",
+  "location": "(struct zfile).stream.gz.next_out",
+  "agent_verdict": "unknown",
+  "reason": "Each zfile cookie is malloc'd per decompress_open call in one worker and used only by that FILE stream. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C066",
+  "location": "(struct zfile).stream.lzma",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C067",
+  "location": "(struct zfile).stream.lzma.avail_in",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C068",
+  "location": "(struct zfile).stream.lzma.avail_out",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C069",
+  "location": "(struct zfile).stream.lzma.next_in",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C070",
+  "location": "(struct zfile).stream.lzma.next_out",
+  "agent_verdict": "unknown",
+  "reason": "Per-file cookie used by a single thread. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C071",
+  "location": "(void )",
+  "agent_verdict": "unknown",
+  "reason": "Generic heap blob. Cannot decide precisely.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C072",
+  "location": "opts.color_line_number",
+  "agent_verdict": "unknown",
+  "reason": "The writes happen in init_options/parse_options before pthread_create, and the free in cleanup_options runs after the join loop. Likely no race, but Goblint still warns because it cannot track joins done in a loop.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C073",
+  "location": "opts.color_match",
+  "agent_verdict": "unknown",
+  "reason": "It looks like no race: the value is set while options are parsed, before the threads start, and freed in cleanup_options after the join. The getline write is Goblint pointer imprecision. Goblint still warns, so I cannot answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C074",
+  "location": "opts.color_path",
+  "agent_verdict": "unknown",
+  "reason": "Same as C073: set before the threads are created and freed after they are joined. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C075",
+  "location": "opts.match_found",
+  "agent_verdict": "race",
+  "reason": "Two worker threads (search_file_worker -> search_file -> search_buf) that each find a match in a different file both run `opts.match_found = 1` after unlocking print_mtx. No lock covers these writes.",
+  "verdict": "race"
+ },
+ {
+  "id": "C076",
+  "location": "opts.pager",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread reads it, after the join. The getline write is pointer imprecision. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C077",
+  "location": "opts.print_line_numbers",
+  "agent_verdict": "unknown",
+  "reason": "The write at search.c:589 happens only for a single file path at depth 0, when no work is queued and the workers are idle. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C078",
+  "location": "opts.print_path",
+  "agent_verdict": "unknown",
+  "reason": "The writes at print.c:162/164 hold print_mtx and only change the DEFAULT value once. The write at search.c:585 happens only when there is a single file path and the workers are idle. Probably no race, but I am not certain and Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C079",
+  "location": "opts.query",
+  "agent_verdict": "unknown",
+  "reason": "Set before the threads are created and freed after they are joined; the worker accesses are reads. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C080",
+  "location": "opts.stream_line_num",
+  "agent_verdict": "race",
+  "reason": "search_stream is called from worker threads for FIFOs and zipped files (-z). Two workers stream-searching two such files at once both write opts.stream_line_num with no lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C081",
+  "location": "stats.total_bytes",
+  "agent_verdict": "unknown",
+  "reason": "The workers write it under stats_mtx, and main reads it only after joining every worker (a failed join calls die), so in practice there is no race. Goblint cannot follow joins done in a loop, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C082",
+  "location": "stats.total_file_matches",
+  "agent_verdict": "unknown",
+  "reason": "The workers write it under stats_mtx, and main reads it only after joining every worker, so in practice there is no race. Goblint cannot follow joins done in a loop, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C083",
+  "location": "stats.total_files",
+  "agent_verdict": "unknown",
+  "reason": "The workers write it under stats_mtx, and main reads it only after joining every worker, so in practice there is no race. Goblint cannot follow joins done in a loop, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C084",
+  "location": "stats.total_matches",
+  "agent_verdict": "unknown",
+  "reason": "The workers write it under stats_mtx, and main reads it only after joining every worker, so in practice there is no race. Goblint cannot follow joins done in a loop, so it still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C085",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "Several workers can call strerror at the same time. With glibc, known errno values give back constant strings, and ThreadSanitizer does not report strerror calls, so it is unclear whether this counts as a race.",
+  "verdict": "unknown"
+ }
+]

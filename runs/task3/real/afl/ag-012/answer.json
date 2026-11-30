@@ -1,0 +1,19 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 2514,
+  "detail": {
+   "afl_rc": 0,
+   "help_options": 76,
+   "inputs": 716,
+   "replayed": 714,
+   "races_seen": [
+    "src/search.c:208 <-> src/search.c:208",
+    "src/search.c:240 <-> src/search.c:240",
+    "src/search.c:422 <-> src/search.c:422"
+   ],
+   "hitting_inputs": 0,
+   "of_them_seeds": 0
+  }
+ }
+}

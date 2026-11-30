@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The race is on `global`, between t1's `global++` (line 20) and main's `global++` (line 31). Main locks the mutex and then creates t1. If `maybe` is nonzero, main unlocks the mutex at line 29. t1 can then take the lock at line 19 and run `global++` at line 20. Meanwhile main runs `global++` at line 31 without holding the mutex. Both accesses are non-atomic writes to `global`, and nothing orders them: there is no join, and main no longer holds the lock.",
+   "accesses": [
+    {
+     "line": 20,
+     "what": "write (global++) in t1 while holding the mutex"
+    },
+    {
+     "line": 31,
+     "what": "write (global++) in main after it has unlocked the mutex"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.3,
+  "cost_usd": 0.0199372,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 10.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

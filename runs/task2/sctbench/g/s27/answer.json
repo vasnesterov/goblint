@@ -1,0 +1,110 @@
+{
+ "answer": [
+  {
+   "location": "data1Value",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 24,
+     "end_line": 24,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 24,
+     "end_line": 24,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 35,
+     "end_line": 35,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 35,
+     "end_line": 35,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 39,
+     "end_line": 39,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 39,
+     "end_line": 39,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "data2Value",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 24,
+     "end_line": 24,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 24,
+     "end_line": 24,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 43,
+     "end_line": 43,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 43,
+     "end_line": 43,
+     "kind": "read"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "config": "default",
+  "attempts": [
+   {
+    "config": "default",
+    "finished": true,
+    "rc": 0,
+    "secs": 0.8,
+    "summary": {
+     "safe": 5,
+     "vulnerable": 0,
+     "unsafe": 2,
+     "total": 7
+    }
+   }
+  ]
+ },
+ "meta": {
+  "secs": 0.8,
+  "cost_usd": 0.0,
+  "ended": "finished"
+ }
+}

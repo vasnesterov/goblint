@@ -1,0 +1,824 @@
+[
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].cs",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& thread___0->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& thread___0->start",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(alloc@sid:4875@tid:[main])[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_addr_gc@/src/wrk/src/script.c:54:5-54:35]"
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(struct __anonstruct_stats_804253929 *)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *ptr",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": "[main, script_stats_call@/src/wrk/src/script.c:56:5-56:36]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": "[main, script_stats_len@/src/wrk/src/script.c:56:5-56:36]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": "[main, script_stats_index@/src/wrk/src/script.c:56:5-56:36]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": "[main, script_stats_index@/src/wrk/src/script.c:56:5-56:36, script_stats_percentile@/src/wrk/src/script.c:375:9-375:58]"
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "(struct __anonstruct_thread_238483422 *)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& *ptr",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37, script_thread_get@/src/wrk/src/script.c:418:30-418:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37, script_thread_set@/src/wrk/src/script.c:419:30-419:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37, script_thread_stop@/src/wrk/src/script.c:420:31-420:75]"
+   }
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "(struct __anonstruct_thread_238483422).addr",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 421,
+    "end_line": 421,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 421,
+    "end_line": 421,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   }
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "(struct addrinfo)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *addr",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   }
+  ],
+  "id": "C008"
+ }
+]

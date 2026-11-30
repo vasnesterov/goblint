@@ -1,0 +1,66 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "setThread writes a with no lock while checkThread threads, running at the same time (all created before any join), read a with no synchronization."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "setThread writes b with no lock while checkThread threads, running at the same time, read b with no synchronization."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 22.1,
+    "cost_usd": 0.2782238,
+    "tool_calls": 4
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 16.3,
+    "cost_usd": 0.035073599999999996,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 38.4,
+  "cost_usd": 0.313,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

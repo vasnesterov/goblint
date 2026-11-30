@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Main leaves the trylock loop only once pthread_mutex_trylock(&mutex2) succeeds. Each pass of the loop ends by locking mutex1 again (line 32), so main holds both mutex1 and mutex2 at line 35. The thread accesses g1 only while holding mutex1 (line 16) and g2 only while holding mutex2 (line 20). Every access to g1 is therefore protected by mutex1 and every access to g2 by mutex2, so no two accesses to the same variable can run concurrently."
+  }
+ },
+ "meta": {
+  "secs": 10.6,
+  "cost_usd": 0.0180542,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

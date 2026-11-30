@@ -1,0 +1,35 @@
+[
+ {
+  "location": "arg[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 48,
+    "end_line": 48,
+    "exp": "& arg[i]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 18,
+    "end_line": 18,
+    "exp": "& *aptr1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 18,
+    "end_line": 18,
+    "exp": "& *aptr1",
+    "locks": [],
+    "thread": "[main, thread1@/src/s12/prog.c:49:5-49:52]"
+   }
+  ],
+  "id": "C001"
+ }
+]

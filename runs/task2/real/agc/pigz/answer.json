@@ -1,0 +1,5403 @@
+{
+ "answer": [
+  {
+   "location": "g.outd (output descriptor, written in cut_short from worker thread/signal)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 933
+    },
+    {
+     "file": "pigz.c",
+     "line": 2002
+    }
+   ],
+   "reason": "cut_short is installed as the SIGINT handler (line 4627). If the user interrupts a parallel compression of a named file (outd is a real fd), the handler runs on the main thread and writes g.outd = -1 (933). Meanwhile write_thread reads g.outd in writen(g.outd, ...) (2002), and nothing orders the two."
+  },
+  {
+   "location": "log_lock pointer (PIGZ_DEBUG)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 887
+    },
+    {
+     "file": "pigz.c",
+     "line": 825
+    }
+   ],
+   "reason": "In a PIGZ_DEBUG build, if the write thread hits a write error (e.g. output to /dev/full), THREADABORT calls cut_short, then log_dump and log_free. log_free sets log_lock = NULL without holding a lock. Meanwhile the main thread and the compress threads are still running and read log_lock in log_add (with -vvv) before they lock it, so nothing orders the two accesses."
+  },
+  {
+   "location": "log_tail (PIGZ_DEBUG trace log)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 897
+    },
+    {
+     "file": "pigz.c",
+     "line": 828
+    }
+   ],
+   "reason": "When the write thread aborts (e.g. write error on /dev/full), it runs log_dump, which reads log_tail without holding log_lock. At the same time other threads (main reader, compress threads, with -vvv) write log_tail in log_add under log_lock. The unlocked read is not ordered with those writes."
+  },
+  {
+   "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 902
+    },
+    {
+     "file": "pigz.c",
+     "line": 678
+    }
+   ],
+   "reason": "log_dump reads mem_track.num at line 902 without the lock, after its last use of mem_track.lock in log_free. This happens in the aborting write thread while the other threads keep allocating through insert_track, which writes mem_track.num under mem_track.lock. Nothing orders the two accesses."
+  },
+  {
+   "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "yarn.c",
+     "line": 103
+    },
+    {
+     "file": "yarn.c",
+     "line": 111
+    }
+   ],
+   "reason": "log_free, run in the aborting write thread through cut_short, calls yarn_mem(malloc, free), which writes my_malloc_f without a lock. At the same time the main thread in parallel_compress keeps calling new_lock for each job, and my_malloc reads my_malloc_f, also without a lock."
+  },
+  {
+   "location": "log_head (PIGZ_DEBUG)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 880
+    },
+    {
+     "file": "pigz.c",
+     "line": 851
+    },
+    {
+     "file": "pigz.c",
+     "line": 844
+    },
+    {
+     "file": "pigz.c",
+     "line": 827
+    }
+   ]
+  },
+  {
+   "location": "out_copy (static buffer, decompression output copy)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3422
+    },
+    {
+     "file": "pigz.c",
+     "line": 3357
+    },
+    {
+     "file": "pigz.c",
+     "line": 3381
+    }
+   ]
+  },
+  {
+   "location": "struct job .check",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 1936
+    },
+    {
+     "file": "pigz.c",
+     "line": 2011
+    }
+   ]
+  },
+  {
+   "location": "struct job .next",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2235
+    },
+    {
+     "file": "pigz.c",
+     "line": 1734
+    },
+    {
+     "file": "pigz.c",
+     "line": 1919
+    },
+    {
+     "file": "pigz.c",
+     "line": 1990
+    }
+   ]
+  },
+  {
+   "location": "struct job .out / .lens / .in / .more (job payload passed main -> compress -> write)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 1775
+    },
+    {
+     "file": "pigz.c",
+     "line": 2206
+    },
+    {
+     "file": "pigz.c",
+     "line": 1757
+    },
+    {
+     "file": "pigz.c",
+     "line": 1904
+    },
+    {
+     "file": "pigz.c",
+     "line": 2044
+    },
+    {
+     "file": "pigz.c",
+     "line": 1788
+    },
+    {
+     "file": "pigz.c",
+     "line": 2199
+    },
+    {
+     "file": "pigz.c",
+     "line": 2203
+    },
+    {
+     "file": "pigz.c",
+     "line": 1994
+    },
+    {
+     "file": "pigz.c",
+     "line": 1995
+    },
+    {
+     "file": "pigz.c",
+     "line": 1998
+    },
+    {
+     "file": "pigz.c",
+     "line": 2002
+    }
+   ]
+  },
+  {
+   "location": "struct job .seq",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2222
+    },
+    {
+     "file": "pigz.c",
+     "line": 1732
+    },
+    {
+     "file": "pigz.c",
+     "line": 1915
+    },
+    {
+     "file": "pigz.c",
+     "line": 1921
+    },
+    {
+     "file": "pigz.c",
+     "line": 1991
+    }
+   ]
+  },
+  {
+   "location": "33 locations: threads_lock.value; (alloc@sid:7866@tid:inb); (alloc@sid:7866@tid:inb).done; (alloc@sid:7866@tid:inb).file; (alloc@sid:7866@tid:inb).id; (alloc@sid:7866@tid:inb).line ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "yarn.c",
+     "line": 210,
+     "end_line": 210,
+     "kind": "free"
+    },
+    {
+     "file": "yarn.c",
+     "line": 356,
+     "end_line": 356,
+     "kind": "free"
+    },
+    {
+     "file": "yarn.c",
+     "line": 268,
+     "end_line": 268,
+     "kind": "free"
+    },
+    {
+     "file": "yarn.c",
+     "line": 343,
+     "end_line": 343,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 354,
+     "end_line": 354,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 391,
+     "end_line": 391,
+     "kind": "free"
+    },
+    {
+     "file": "yarn.c",
+     "line": 168,
+     "end_line": 168,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 151,
+     "end_line": 151,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 247,
+     "end_line": 247,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 258,
+     "end_line": 258,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 335,
+     "end_line": 335,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 352,
+     "end_line": 352,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 354,
+     "end_line": 354,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 244,
+     "end_line": 244,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 264,
+     "end_line": 264,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 318,
+     "end_line": 318,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 376,
+     "end_line": 376,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 390,
+     "end_line": 390,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 153,
+     "end_line": 153,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 153,
+     "end_line": 153,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 175,
+     "end_line": 175,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 198,
+     "end_line": 198,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 248,
+     "end_line": 248,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 256,
+     "end_line": 256,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 258,
+     "end_line": 258,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 259,
+     "end_line": 259,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 300,
+     "end_line": 300,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 301,
+     "end_line": 301,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 302,
+     "end_line": 302,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 303,
+     "end_line": 303,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 326,
+     "end_line": 326,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 353,
+     "end_line": 353,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 353,
+     "end_line": 353,
+     "kind": "write"
+    },
+    {
+     "file": "yarn.c",
+     "line": 377,
+     "end_line": 377,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 386,
+     "end_line": 386,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 390,
+     "end_line": 390,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2584,
+     "end_line": 2584,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2604,
+     "end_line": 2604,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3408,
+     "end_line": 3408,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3409,
+     "end_line": 3409,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3430,
+     "end_line": 3430,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3431,
+     "end_line": 3431,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2093,
+     "end_line": 2093,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2244,
+     "end_line": 2244,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2245,
+     "end_line": 2245,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2643,
+     "end_line": 2643,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 389,
+     "end_line": 389,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 389,
+     "end_line": 389,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "81 locations: (alloc@sid:8238@tid:main); (alloc@sid:8238@tid:main)[?]; (alloc@sid:966@tid:main); (alloc@sid:966@tid:main).avail_in; (alloc@sid:966@tid:main).avail_out; (alloc@sid:966@tid:main).buf ...",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 658,
+     "end_line": 658,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 40,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 68,
+     "end_line": 68,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 652,
+     "end_line": 652,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 653,
+     "end_line": 653,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 654,
+     "end_line": 654,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 655,
+     "end_line": 655,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1024,
+     "end_line": 1024,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2912,
+     "end_line": 2912,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 931,
+     "end_line": 931,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2769,
+     "end_line": 2769,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2774,
+     "end_line": 2774,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2783,
+     "end_line": 2783,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2790,
+     "end_line": 2790,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2864,
+     "end_line": 2864,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2867,
+     "end_line": 2867,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2868,
+     "end_line": 2868,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2869,
+     "end_line": 2869,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2962,
+     "end_line": 2962,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3511,
+     "end_line": 3511,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3512,
+     "end_line": 3512,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3513,
+     "end_line": 3513,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3553,
+     "end_line": 3553,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3560,
+     "end_line": 3560,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3561,
+     "end_line": 3561,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3587,
+     "end_line": 3587,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3588,
+     "end_line": 3588,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 932,
+     "end_line": 932,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2921,
+     "end_line": 2921,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2489,
+     "end_line": 2489,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2489,
+     "end_line": 2489,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2491,
+     "end_line": 2491,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2501,
+     "end_line": 2501,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 40,
+     "end_line": 40,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 40,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 52,
+     "end_line": 52,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 52,
+     "end_line": 52,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 68,
+     "end_line": 68,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 68,
+     "end_line": 68,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 69,
+     "end_line": 69,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 69,
+     "end_line": 69,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 652,
+     "end_line": 652,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 652,
+     "end_line": 652,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 653,
+     "end_line": 653,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 653,
+     "end_line": 653,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 654,
+     "end_line": 654,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 654,
+     "end_line": 654,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 655,
+     "end_line": 655,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 655,
+     "end_line": 655,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 658,
+     "end_line": 658,
+     "kind": "free"
+    },
+    {
+     "file": "zopfli/src/zopfli/deflate.c",
+     "line": 658,
+     "end_line": 658,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2757,
+     "end_line": 2757,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2758,
+     "end_line": 2758,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2848,
+     "end_line": 2848,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2857,
+     "end_line": 2857,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2870,
+     "end_line": 2870,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2871,
+     "end_line": 2871,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2942,
+     "end_line": 2942,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 36,
+     "end_line": 37,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 36,
+     "end_line": 37,
+     "kind": "write"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 79,
+     "end_line": 79,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2422,
+     "end_line": 2422,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2435,
+     "end_line": 2435,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2438,
+     "end_line": 2438,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2445,
+     "end_line": 2445,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2449,
+     "end_line": 2449,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2454,
+     "end_line": 2454,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2457,
+     "end_line": 2457,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2926,
+     "end_line": 2926,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2935,
+     "end_line": 2935,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3323,
+     "end_line": 3323,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 763,
+     "end_line": 763,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 763,
+     "end_line": 763,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 85,
+     "end_line": 86,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+     "line": 85,
+     "end_line": 86,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2769,
+     "end_line": 2769,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2774,
+     "end_line": 2774,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2783,
+     "end_line": 2783,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2790,
+     "end_line": 2790,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2864,
+     "end_line": 2864,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2867,
+     "end_line": 2867,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2868,
+     "end_line": 2868,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2869,
+     "end_line": 2869,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2905,
+     "end_line": 2905,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2906,
+     "end_line": 2906,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2912,
+     "end_line": 2912,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2928,
+     "end_line": 2928,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2937,
+     "end_line": 2937,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2962,
+     "end_line": 2962,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3511,
+     "end_line": 3511,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3512,
+     "end_line": 3512,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3513,
+     "end_line": 3513,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3553,
+     "end_line": 3553,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3560,
+     "end_line": 3560,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3561,
+     "end_line": 3561,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3587,
+     "end_line": 3587,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3588,
+     "end_line": 3588,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4071,
+     "end_line": 4071,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4173,
+     "end_line": 4173,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 21,
+     "end_line": 21,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 40,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 42,
+     "end_line": 42,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 42,
+     "end_line": 42,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 43,
+     "end_line": 43,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 43,
+     "end_line": 43,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 44,
+     "end_line": 44,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 44,
+     "end_line": 44,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 62,
+     "end_line": 62,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 62,
+     "end_line": 62,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    },
+    {
+     "file": "try.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "write"
+    },
+    {
+     "file": "try.c",
+     "line": 72,
+     "end_line": 72,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1309,
+     "end_line": 1309,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1309,
+     "end_line": 1309,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1309,
+     "end_line": 1309,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1309,
+     "end_line": 1309,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1313,
+     "end_line": 1313,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1313,
+     "end_line": 1313,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1313,
+     "end_line": 1313,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1313,
+     "end_line": 1313,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2422,
+     "end_line": 2422,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2435,
+     "end_line": 2435,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2438,
+     "end_line": 2438,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2445,
+     "end_line": 2445,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2449,
+     "end_line": 2449,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2454,
+     "end_line": 2454,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2457,
+     "end_line": 2457,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2789,
+     "end_line": 2789,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2829,
+     "end_line": 2829,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2835,
+     "end_line": 2835,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2860,
+     "end_line": 2860,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2861,
+     "end_line": 2861,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2914,
+     "end_line": 2914,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2917,
+     "end_line": 2917,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3577,
+     "end_line": 3577,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3578,
+     "end_line": 3578,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3579,
+     "end_line": 3579,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3580,
+     "end_line": 3580,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2921,
+     "end_line": 2921,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3636,
+     "end_line": 3637,
+     "kind": "read"
+    },
+    {
+     "file": "yarn.c",
+     "line": 62,
+     "end_line": 62,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 79,
+     "end_line": 79,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 995,
+     "end_line": 995,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1093,
+     "end_line": 1093,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1098,
+     "end_line": 1098,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1122,
+     "end_line": 1133,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1136,
+     "end_line": 1137,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1177,
+     "end_line": 1177,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1202,
+     "end_line": 1220,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1223,
+     "end_line": 1224,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3677,
+     "end_line": 3677,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3699,
+     "end_line": 3699,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3702,
+     "end_line": 3702,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3750,
+     "end_line": 3750,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3755,
+     "end_line": 3755,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4190,
+     "end_line": 4190,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+     "line": 57,
+     "end_line": 57,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+     "line": 59,
+     "end_line": 59,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 95,
+     "end_line": 96,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 930,
+     "end_line": 930,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 932,
+     "end_line": 932,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 981,
+     "end_line": 981,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1106,
+     "end_line": 1106,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2287,
+     "end_line": 2287,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2288,
+     "end_line": 2288,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2289,
+     "end_line": 2289,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2290,
+     "end_line": 2290,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2291,
+     "end_line": 2291,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2309,
+     "end_line": 2309,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2309,
+     "end_line": 2309,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2323,
+     "end_line": 2323,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2323,
+     "end_line": 2323,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2323,
+     "end_line": 2323,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2323,
+     "end_line": 2323,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2324,
+     "end_line": 2324,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2324,
+     "end_line": 2324,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2324,
+     "end_line": 2324,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2324,
+     "end_line": 2324,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2416,
+     "end_line": 2416,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2416,
+     "end_line": 2416,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2416,
+     "end_line": 2416,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2416,
+     "end_line": 2416,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2421,
+     "end_line": 2421,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2429,
+     "end_line": 2429,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2436,
+     "end_line": 2436,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2436,
+     "end_line": 2436,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2436,
+     "end_line": 2436,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2436,
+     "end_line": 2436,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2441,
+     "end_line": 2441,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2441,
+     "end_line": 2441,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2441,
+     "end_line": 2441,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2441,
+     "end_line": 2441,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2443,
+     "end_line": 2443,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2443,
+     "end_line": 2443,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2443,
+     "end_line": 2443,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2443,
+     "end_line": 2443,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2591,
+     "end_line": 2591,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2613,
+     "end_line": 2613,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2626,
+     "end_line": 2626,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2653,
+     "end_line": 2653,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2654,
+     "end_line": 2654,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2757,
+     "end_line": 2757,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2758,
+     "end_line": 2758,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2770,
+     "end_line": 2770,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2775,
+     "end_line": 2775,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2782,
+     "end_line": 2782,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2795,
+     "end_line": 2795,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2797,
+     "end_line": 2797,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2824,
+     "end_line": 2824,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2825,
+     "end_line": 2825,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2848,
+     "end_line": 2848,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2856,
+     "end_line": 2856,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2857,
+     "end_line": 2857,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2866,
+     "end_line": 2866,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2870,
+     "end_line": 2870,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2871,
+     "end_line": 2871,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2892,
+     "end_line": 2892,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2942,
+     "end_line": 2942,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2976,
+     "end_line": 2976,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3027,
+     "end_line": 3027,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3037,
+     "end_line": 3037,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3072,
+     "end_line": 3072,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3083,
+     "end_line": 3084,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3089,
+     "end_line": 3090,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3114,
+     "end_line": 3114,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3174,
+     "end_line": 3174,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3223,
+     "end_line": 3223,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3310,
+     "end_line": 3310,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3849,
+     "end_line": 3849,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3862,
+     "end_line": 3862,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3866,
+     "end_line": 3866,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3869,
+     "end_line": 3869,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3876,
+     "end_line": 3876,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3888,
+     "end_line": 3888,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3936,
+     "end_line": 3936,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3940,
+     "end_line": 3940,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3948,
+     "end_line": 3948,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3960,
+     "end_line": 3960,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3990,
+     "end_line": 3990,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4013,
+     "end_line": 4013,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4084,
+     "end_line": 4084,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4115,
+     "end_line": 4115,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4156,
+     "end_line": 4156,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4183,
+     "end_line": 4183,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4191,
+     "end_line": 4191,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4220,
+     "end_line": 4220,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4226,
+     "end_line": 4226,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4722,
+     "end_line": 4722,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4732,
+     "end_line": 4732,
+     "kind": "free"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2173,
+     "end_line": 2173,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2187,
+     "end_line": 2187,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2215,
+     "end_line": 2215,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2216,
+     "end_line": 2216,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2990,
+     "end_line": 2990,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3076,
+     "end_line": 3077,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4084,
+     "end_line": 4084,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4183,
+     "end_line": 4183,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4707,
+     "end_line": 4707,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4711,
+     "end_line": 4711,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 932,
+     "end_line": 932,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 933,
+     "end_line": 933,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2099,
+     "end_line": 2099,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2118,
+     "end_line": 2118,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2133,
+     "end_line": 2133,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2153,
+     "end_line": 2153,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2170,
+     "end_line": 2170,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2175,
+     "end_line": 2175,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2180,
+     "end_line": 2180,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2208,
+     "end_line": 2208,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2342,
+     "end_line": 2342,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2342,
+     "end_line": 2342,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2349,
+     "end_line": 2349,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2374,
+     "end_line": 2374,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2378,
+     "end_line": 2378,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2466,
+     "end_line": 2466,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2503,
+     "end_line": 2503,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2507,
+     "end_line": 2507,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2571,
+     "end_line": 2571,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2572,
+     "end_line": 2572,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2592,
+     "end_line": 2592,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2613,
+     "end_line": 2613,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2617,
+     "end_line": 2617,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2621,
+     "end_line": 2621,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2622,
+     "end_line": 2622,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2626,
+     "end_line": 2626,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2627,
+     "end_line": 2627,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2770,
+     "end_line": 2770,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2775,
+     "end_line": 2775,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2782,
+     "end_line": 2782,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2789,
+     "end_line": 2789,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2795,
+     "end_line": 2795,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2797,
+     "end_line": 2797,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2829,
+     "end_line": 2829,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2835,
+     "end_line": 2835,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2856,
+     "end_line": 2856,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2860,
+     "end_line": 2860,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2861,
+     "end_line": 2861,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2866,
+     "end_line": 2866,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2879,
+     "end_line": 2879,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2892,
+     "end_line": 2892,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2905,
+     "end_line": 2905,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2906,
+     "end_line": 2906,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2914,
+     "end_line": 2914,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2917,
+     "end_line": 2917,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2926,
+     "end_line": 2926,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2928,
+     "end_line": 2928,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2935,
+     "end_line": 2935,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2937,
+     "end_line": 2937,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2984,
+     "end_line": 2984,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3027,
+     "end_line": 3027,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3033,
+     "end_line": 3033,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3056,
+     "end_line": 3056,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3160,
+     "end_line": 3162,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3220,
+     "end_line": 3220,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3221,
+     "end_line": 3221,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3258,
+     "end_line": 3258,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3261,
+     "end_line": 3261,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3265,
+     "end_line": 3265,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3267,
+     "end_line": 3267,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3268,
+     "end_line": 3268,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3279,
+     "end_line": 3279,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3283,
+     "end_line": 3283,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3305,
+     "end_line": 3305,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3324,
+     "end_line": 3324,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3482,
+     "end_line": 3482,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3482,
+     "end_line": 3482,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3482,
+     "end_line": 3482,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3482,
+     "end_line": 3482,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3491,
+     "end_line": 3491,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3491,
+     "end_line": 3491,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3491,
+     "end_line": 3491,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3491,
+     "end_line": 3491,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3492,
+     "end_line": 3492,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3492,
+     "end_line": 3492,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3492,
+     "end_line": 3492,
+     "kind": "spawn"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3492,
+     "end_line": 3492,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3505,
+     "end_line": 3505,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3577,
+     "end_line": 3577,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3578,
+     "end_line": 3578,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3579,
+     "end_line": 3579,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3580,
+     "end_line": 3580,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3601,
+     "end_line": 3601,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3636,
+     "end_line": 3637,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3675,
+     "end_line": 3675,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3677,
+     "end_line": 3677,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3688,
+     "end_line": 3688,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3697,
+     "end_line": 3697,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3699,
+     "end_line": 3699,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3700,
+     "end_line": 3700,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3702,
+     "end_line": 3702,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3721,
+     "end_line": 3721,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3724,
+     "end_line": 3724,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3739,
+     "end_line": 3739,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3748,
+     "end_line": 3748,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3750,
+     "end_line": 3750,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3753,
+     "end_line": 3753,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3755,
+     "end_line": 3755,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3766,
+     "end_line": 3766,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3782,
+     "end_line": 3782,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4006,
+     "end_line": 4006,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4071,
+     "end_line": 4071,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4156,
+     "end_line": 4156,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4173,
+     "end_line": 4173,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4187,
+     "end_line": 4187,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4191,
+     "end_line": 4191,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4208,
+     "end_line": 4208,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4226,
+     "end_line": 4226,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4705,
+     "end_line": 4705,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4710,
+     "end_line": 4710,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4717,
+     "end_line": 4717,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/hash.c",
+     "line": 121,
+     "end_line": 122,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 281,
+     "end_line": 281,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 282,
+     "end_line": 282,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 304,
+     "end_line": 305,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 479,
+     "end_line": 480,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 484,
+     "end_line": 484,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1140,
+     "end_line": 1149,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1161,
+     "end_line": 1163,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1166,
+     "end_line": 1175,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1179,
+     "end_line": 1179,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1189,
+     "end_line": 1194,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1228,
+     "end_line": 1233,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1236,
+     "end_line": 1241,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1245,
+     "end_line": 1245,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1253,
+     "end_line": 1268,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1272,
+     "end_line": 1281,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1284,
+     "end_line": 1286,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1288,
+     "end_line": 1291,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1493,
+     "end_line": 1493,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1494,
+     "end_line": 1494,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1495,
+     "end_line": 1495,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1496,
+     "end_line": 1496,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1497,
+     "end_line": 1497,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1511,
+     "end_line": 1511,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1511,
+     "end_line": 1511,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1520,
+     "end_line": 1520,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1521,
+     "end_line": 1521,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1523,
+     "end_line": 1523,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1533,
+     "end_line": 1533,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1534,
+     "end_line": 1534,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1536,
+     "end_line": 1536,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1538,
+     "end_line": 1538,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1540,
+     "end_line": 1540,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2043,
+     "end_line": 2043,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2044,
+     "end_line": 2044,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2045,
+     "end_line": 2045,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2049,
+     "end_line": 2049,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2052,
+     "end_line": 2052,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2053,
+     "end_line": 2053,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2057,
+     "end_line": 2057,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2058,
+     "end_line": 2058,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2059,
+     "end_line": 2059,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2063,
+     "end_line": 2063,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2064,
+     "end_line": 2064,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2065,
+     "end_line": 2065,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2066,
+     "end_line": 2066,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2099,
+     "end_line": 2099,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2102,
+     "end_line": 2102,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2108,
+     "end_line": 2108,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2118,
+     "end_line": 2118,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2123,
+     "end_line": 2123,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2124,
+     "end_line": 2124,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2132,
+     "end_line": 2132,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2145,
+     "end_line": 2145,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2152,
+     "end_line": 2152,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2154,
+     "end_line": 2154,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2155,
+     "end_line": 2155,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2156,
+     "end_line": 2156,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2174,
+     "end_line": 2174,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2174,
+     "end_line": 2174,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2176,
+     "end_line": 2176,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2176,
+     "end_line": 2176,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2188,
+     "end_line": 2188,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2189,
+     "end_line": 2189,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2189,
+     "end_line": 2189,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2199,
+     "end_line": 2199,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2202,
+     "end_line": 2202,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2203,
+     "end_line": 2203,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2206,
+     "end_line": 2206,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2214,
+     "end_line": 2214,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2217,
+     "end_line": 2217,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2222,
+     "end_line": 2222,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2235,
+     "end_line": 2235,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2236,
+     "end_line": 2236,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2289,
+     "end_line": 2289,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2290,
+     "end_line": 2290,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2291,
+     "end_line": 2291,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2302,
+     "end_line": 2302,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2303,
+     "end_line": 2303,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2304,
+     "end_line": 2304,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2306,
+     "end_line": 2306,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2307,
+     "end_line": 2307,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2308,
+     "end_line": 2308,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2331,
+     "end_line": 2331,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2343,
+     "end_line": 2343,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2343,
+     "end_line": 2343,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2355,
+     "end_line": 2355,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2362,
+     "end_line": 2362,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2380,
+     "end_line": 2380,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2380,
+     "end_line": 2380,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2381,
+     "end_line": 2381,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2383,
+     "end_line": 2383,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2390,
+     "end_line": 2390,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2396,
+     "end_line": 2396,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2420,
+     "end_line": 2420,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2427,
+     "end_line": 2427,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2473,
+     "end_line": 2475,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2479,
+     "end_line": 2479,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2481,
+     "end_line": 2481,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2482,
+     "end_line": 2482,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2486,
+     "end_line": 2486,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2490,
+     "end_line": 2490,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2494,
+     "end_line": 2494,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2497,
+     "end_line": 2497,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2500,
+     "end_line": 2500,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2504,
+     "end_line": 2504,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2504,
+     "end_line": 2504,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2508,
+     "end_line": 2508,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2508,
+     "end_line": 2508,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2648,
+     "end_line": 2648,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2650,
+     "end_line": 2650,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2659,
+     "end_line": 2659,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2660,
+     "end_line": 2660,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2662,
+     "end_line": 2662,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2759,
+     "end_line": 2759,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2830,
+     "end_line": 2830,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2836,
+     "end_line": 2836,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2849,
+     "end_line": 2849,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2875,
+     "end_line": 2875,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2878,
+     "end_line": 2878,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2880,
+     "end_line": 2880,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2881,
+     "end_line": 2881,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2885,
+     "end_line": 2885,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2886,
+     "end_line": 2886,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2886,
+     "end_line": 2886,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2887,
+     "end_line": 2887,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2887,
+     "end_line": 2887,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2889,
+     "end_line": 2889,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2895,
+     "end_line": 2895,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2898,
+     "end_line": 2898,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2898,
+     "end_line": 2898,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2899,
+     "end_line": 2899,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2899,
+     "end_line": 2899,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2947,
+     "end_line": 2947,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2963,
+     "end_line": 2963,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2972,
+     "end_line": 2972,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2979,
+     "end_line": 2979,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2984,
+     "end_line": 2984,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2985,
+     "end_line": 2985,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2992,
+     "end_line": 2992,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2992,
+     "end_line": 2992,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2993,
+     "end_line": 2993,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2993,
+     "end_line": 2993,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3004,
+     "end_line": 3004,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3005,
+     "end_line": 3005,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3006,
+     "end_line": 3006,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3008,
+     "end_line": 3008,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3012,
+     "end_line": 3012,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3018,
+     "end_line": 3018,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3018,
+     "end_line": 3018,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3019,
+     "end_line": 3019,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3019,
+     "end_line": 3019,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3032,
+     "end_line": 3032,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3034,
+     "end_line": 3034,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3035,
+     "end_line": 3035,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3041,
+     "end_line": 3041,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3042,
+     "end_line": 3042,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3042,
+     "end_line": 3042,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3043,
+     "end_line": 3043,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3043,
+     "end_line": 3043,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3045,
+     "end_line": 3045,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3046,
+     "end_line": 3046,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3047,
+     "end_line": 3047,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3057,
+     "end_line": 3057,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3058,
+     "end_line": 3058,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3058,
+     "end_line": 3058,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3116,
+     "end_line": 3116,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3159,
+     "end_line": 3159,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3164,
+     "end_line": 3164,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3166,
+     "end_line": 3166,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3209,
+     "end_line": 3209,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3221,
+     "end_line": 3221,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3223,
+     "end_line": 3223,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3228,
+     "end_line": 3228,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3233,
+     "end_line": 3233,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3233,
+     "end_line": 3233,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3245,
+     "end_line": 3245,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3246,
+     "end_line": 3246,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3246,
+     "end_line": 3246,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3253,
+     "end_line": 3253,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3257,
+     "end_line": 3257,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3257,
+     "end_line": 3257,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3261,
+     "end_line": 3261,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3270,
+     "end_line": 3270,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3271,
+     "end_line": 3271,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3272,
+     "end_line": 3272,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3276,
+     "end_line": 3276,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3277,
+     "end_line": 3277,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3278,
+     "end_line": 3278,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3284,
+     "end_line": 3284,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3284,
+     "end_line": 3284,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3286,
+     "end_line": 3286,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3305,
+     "end_line": 3305,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3309,
+     "end_line": 3309,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3310,
+     "end_line": 3310,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3311,
+     "end_line": 3311,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3321,
+     "end_line": 3321,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3323,
+     "end_line": 3323,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3325,
+     "end_line": 3325,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3325,
+     "end_line": 3325,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3326,
+     "end_line": 3326,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3326,
+     "end_line": 3326,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3421,
+     "end_line": 3421,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3421,
+     "end_line": 3421,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3447,
+     "end_line": 3447,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3449,
+     "end_line": 3449,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3449,
+     "end_line": 3449,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3476,
+     "end_line": 3476,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3476,
+     "end_line": 3476,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3477,
+     "end_line": 3477,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3493,
+     "end_line": 3493,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3493,
+     "end_line": 3493,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3494,
+     "end_line": 3494,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3516,
+     "end_line": 3548,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3563,
+     "end_line": 3563,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3570,
+     "end_line": 3571,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3581,
+     "end_line": 3581,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3589,
+     "end_line": 3589,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3593,
+     "end_line": 3593,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3600,
+     "end_line": 3600,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3602,
+     "end_line": 3602,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3603,
+     "end_line": 3603,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3674,
+     "end_line": 3674,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3726,
+     "end_line": 3726,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3727,
+     "end_line": 3727,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3731,
+     "end_line": 3731,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3731,
+     "end_line": 3731,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3732,
+     "end_line": 3732,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3732,
+     "end_line": 3732,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3769,
+     "end_line": 3769,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3770,
+     "end_line": 3770,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3774,
+     "end_line": 3774,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3774,
+     "end_line": 3774,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3775,
+     "end_line": 3775,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3775,
+     "end_line": 3775,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3827,
+     "end_line": 3827,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3827,
+     "end_line": 3827,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3829,
+     "end_line": 3829,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3838,
+     "end_line": 3838,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3838,
+     "end_line": 3838,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3840,
+     "end_line": 3840,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3899,
+     "end_line": 3899,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3906,
+     "end_line": 3906,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3956,
+     "end_line": 3956,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4004,
+     "end_line": 4005,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4010,
+     "end_line": 4010,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4018,
+     "end_line": 4019,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4077,
+     "end_line": 4077,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4077,
+     "end_line": 4077,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4078,
+     "end_line": 4078,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4082,
+     "end_line": 4082,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4082,
+     "end_line": 4082,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4097,
+     "end_line": 4097,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4098,
+     "end_line": 4098,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4099,
+     "end_line": 4099,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4100,
+     "end_line": 4100,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4118,
+     "end_line": 4118,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4127,
+     "end_line": 4127,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4128,
+     "end_line": 4128,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4129,
+     "end_line": 4129,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4130,
+     "end_line": 4130,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4131,
+     "end_line": 4132,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4131,
+     "end_line": 4132,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4135,
+     "end_line": 4135,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4140,
+     "end_line": 4140,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4155,
+     "end_line": 4155,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4156,
+     "end_line": 4156,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4160,
+     "end_line": 4160,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4160,
+     "end_line": 4160,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4164,
+     "end_line": 4164,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4171,
+     "end_line": 4171,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4181,
+     "end_line": 4181,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4181,
+     "end_line": 4181,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4188,
+     "end_line": 4188,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4189,
+     "end_line": 4189,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4191,
+     "end_line": 4191,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4211,
+     "end_line": 4211,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4213,
+     "end_line": 4213,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4215,
+     "end_line": 4215,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4224,
+     "end_line": 4224,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4226,
+     "end_line": 4226,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4629,
+     "end_line": 4629,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4730,
+     "end_line": 4730,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4730,
+     "end_line": 4730,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4736,
+     "end_line": 4736,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4736,
+     "end_line": 4736,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/hash.c",
+     "line": 107,
+     "end_line": 108,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/hash.c",
+     "line": 141,
+     "end_line": 141,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/hash.c",
+     "line": 142,
+     "end_line": 142,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 585,
+     "end_line": 585,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 623,
+     "end_line": 623,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/squeeze.c",
+     "line": 278,
+     "end_line": 278,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/squeeze.c",
+     "line": 377,
+     "end_line": 377,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "strerror",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 1007,
+     "end_line": 1007,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 1026,
+     "end_line": 1026,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3909,
+     "end_line": 3909,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4038,
+     "end_line": 4038,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4165,
+     "end_line": 4165,
+     "kind": "call"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4212,
+     "end_line": 4212,
+     "kind": "call"
+    }
+   ]
+  },
+  {
+   "location": "outb_check_more",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3407,
+     "end_line": 3407,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3413,
+     "end_line": 3413,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3414,
+     "end_line": 3414,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3425,
+     "end_line": 3425,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3432,
+     "end_line": 3432,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(unsigned char *)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3323,
+     "end_line": 3323,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "yarn_abort",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "yarn.c",
+     "line": 89,
+     "end_line": 89,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4630,
+     "end_line": 4630,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:9804@tid:main)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/blocksplitter.c",
+     "line": 272,
+     "end_line": 272,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:9804@tid:main)[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/blocksplitter.c",
+     "line": 205,
+     "end_line": 205,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/blocksplitter.c",
+     "line": 229,
+     "end_line": 229,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/blocksplitter.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "outb_write_more",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3405,
+     "end_line": 3405,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3406,
+     "end_line": 3406,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3415,
+     "end_line": 3415,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3416,
+     "end_line": 3416,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3424,
+     "end_line": 3424,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3429,
+     "end_line": 3429,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3433,
+     "end_line": 3433,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3434,
+     "end_line": 3434,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:10786@tid:main)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:10786@tid:main)[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 101,
+     "end_line": 101,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 121,
+     "end_line": 121,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+     "line": 38,
+     "end_line": 40,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 45,
+     "end_line": 45,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 70,
+     "end_line": 70,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 71,
+     "end_line": 71,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 72,
+     "end_line": 72,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 80,
+     "end_line": 80,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 100,
+     "end_line": 100,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 122,
+     "end_line": 122,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:10313@tid:main).sublen",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3323,
+     "end_line": 3323,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 33,
+     "end_line": 33,
+     "kind": "write"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 34,
+     "end_line": 34,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 45,
+     "end_line": 45,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 51,
+     "end_line": 51,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 66,
+     "end_line": 66,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 98,
+     "end_line": 98,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/cache.c",
+     "line": 119,
+     "end_line": 119,
+     "kind": "read"
+    },
+    {
+     "file": "zopfli/src/zopfli/lz77.c",
+     "line": 239,
+     "end_line": 239,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "g.decode",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3446,
+     "end_line": 3446,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4358,
+     "end_line": 4358,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4514,
+     "end_line": 4514,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4526,
+     "end_line": 4526,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4689,
+     "end_line": 4689,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4694,
+     "end_line": 4694,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "g.form",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2840,
+     "end_line": 2840,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2844,
+     "end_line": 2844,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2894,
+     "end_line": 2894,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2946,
+     "end_line": 2946,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3448,
+     "end_line": 3448,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4364,
+     "end_line": 4364,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4481,
+     "end_line": 4481,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4529,
+     "end_line": 4529,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "g.in_short",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2570,
+     "end_line": 2570,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2618,
+     "end_line": 2618,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2649,
+     "end_line": 2649,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2661,
+     "end_line": 2661,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3252,
+     "end_line": 3252,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "g.in_which",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2555,
+     "end_line": 2555,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2581,
+     "end_line": 2581,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2582,
+     "end_line": 2582,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2591,
+     "end_line": 2591,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2606,
+     "end_line": 2606,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2635,
+     "end_line": 2635,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2645,
+     "end_line": 2645,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2664,
+     "end_line": 2664,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "g.ind",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2613,
+     "end_line": 2613,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3926,
+     "end_line": 3926,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4036,
+     "end_line": 4036,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "g.load_state",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2557,
+     "end_line": 2557,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2558,
+     "end_line": 2558,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2559,
+     "end_line": 2559,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2583,
+     "end_line": 2583,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2605,
+     "end_line": 2605,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2638,
+     "end_line": 2638,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2639,
+     "end_line": 2639,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2640,
+     "end_line": 2640,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 2644,
+     "end_line": 2644,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "g.out_check",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3448,
+     "end_line": 3448,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3448,
+     "end_line": 3448,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3478,
+     "end_line": 3478,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3016,
+     "end_line": 3016,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3516,
+     "end_line": 3548,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3568,
+     "end_line": 3568,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3583,
+     "end_line": 3583,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3591,
+     "end_line": 3591,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "g.procs",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 2579,
+     "end_line": 2579,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 3403,
+     "end_line": 3403,
+     "kind": "read"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4347,
+     "end_line": 4347,
+     "kind": "write"
+    },
+    {
+     "file": "pigz.c",
+     "line": 4558,
+     "end_line": 4558,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "out_copy[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "read"
+    },
+    {
+     "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+     "line": 29,
+     "end_line": 30,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "out_len",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 3419,
+     "end_line": 3419,
+     "kind": "write"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "large-program",
+  "a_run": "runs/task2/real/a/pigz",
+  "goblint_args": [
+   "config=large-program",
+   "ana.activated+=threadid",
+   "ana.activated+=threadflag",
+   "ana.activated+=threadJoins",
+   "ana.activated+=mhp",
+   "ana.activated+=threadreturn"
+  ],
+  "locations": {
+   "unsafe": 134,
+   "safe": 281
+  },
+  "groups": 22,
+  "agent_vs_goblint": {
+   "no race / warned": 7,
+   "race / warned": 2,
+   "unknown / warned": 1,
+   "unknown / safe": 1,
+   "no race / safe": 1,
+   "unknown / unseen": 1,
+   "race / unseen": 3,
+   "no race / unseen": 5
+  }
+ },
+ "meta": {
+  "secs": 2565.7,
+  "cost_usd": 2.309,
+  "ended": "finished"
+ }
+}

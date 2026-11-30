@@ -1,0 +1,65 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:101@tid:[main])[?].a",
+  "agent_verdict": "race",
+  "reason": "After W sets T's st to work at 324, T can take mtx_st first, see ts_work at 470, unlock and read qs->a at 353. W then locks mtx_st and writes qs2->a at 436. T's read comes after its unlock, so nothing orders it with W's write.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:101@tid:[main])[?].common",
+  "agent_verdict": "unknown",
+  "reason": "Main writes common at 251 before pthread_create, so it looks ordered. No Goblint run was made to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:101@tid:[main])[?].id",
+  "agent_verdict": "unknown",
+  "reason": "pthread_create stores qs->id inside libc, and the new thread reads it at 464. Whether ThreadSanitizer reports this is unclear.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:101@tid:[main])[?].n",
+  "agent_verdict": "race",
+  "reason": "Same interleaving as for the a field: T reads qs->n at 354 after seeing the racy ts_work state, while W writes qs2->n at 437 after locking mtx_st.",
+  "verdict": "race"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:101@tid:[main])[?].st",
+  "agent_verdict": "race",
+  "reason": "In allocate_thread, thread W writes pool[i].st = ts_work while holding only mtx_al. Thread T reads its own st at 470 while holding only its mtx_st. No lock is shared, so the two accesses are unordered. This happens when T has just gone idle and re-enters the wait loop, or when a worker starts up.",
+  "verdict": "race"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:811@tid:[main])",
+  "agent_verdict": "unknown",
+  "reason": "Not sure how this location differs from C007.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:811@tid:[main])[?]",
+  "agent_verdict": "race",
+  "reason": "Through the race above, T can run qsort_algo on a stale (a, n) range from its earlier task. Part of that range was farmed out to another thread X that may still be sorting it. T's swap(a, pm) at 385 then writes elements that X is swapping at its own 385.",
+  "verdict": "race"
+ },
+ {
+  "id": "C008",
+  "location": "(struct common).idlethreads",
+  "agent_verdict": "unknown",
+  "reason": "The listed accesses (323, 483, 485) all hold c->mtx_al, so this looks like no race. There was no time for a Goblint run to confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "strerror is only called inside the verify() error path, when a pthread call fails, so it most likely never runs concurrently. Its static buffer lives inside uninstrumented libc, so ThreadSanitizer would very likely not report it. I could not find Goblint settings that drop the warning, so I cannot claim no race.",
+  "verdict": "unknown"
+ }
+]

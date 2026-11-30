@@ -1,0 +1,69 @@
+{
+ "answer": [
+  {
+   "location": "e.stoppingEvent",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 41
+    },
+    {
+     "file": "prog.c",
+     "line": 64
+    }
+   ],
+   "reason": "Main increments pendingIo to 2. The stop thread then decrements it to 1 and reaches line 64. Main's decrement drops it to 0, and main writes stoppingEvent at line 41 after unlocking, with no lock held. The thread's read at line 64 is not ordered with that write."
+  },
+  {
+   "location": "e.stoppingFlag",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 62
+    },
+    {
+     "file": "prog.c",
+     "line": 21
+    }
+   ],
+   "reason": "The stop thread writes stoppingFlag at line 62 with no lock. Main reads it at line 21 in BCSP_IoIncrement before taking any lock, so the two can run at the same time."
+  },
+  {
+   "location": "stopped",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 67
+    },
+    {
+     "file": "prog.c",
+     "line": 52
+    }
+   ],
+   "reason": "Main reads stopped at line 52 after its increment. The thread can do its locked decrement before main's decrement and then write stopped at line 67, so the mutex creates no ordering between them. This is the same interleaving that makes the assertion fail."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s03",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 3,
+   "safe": 1
+  },
+  "groups": 3,
+  "agent_vs_goblint": {
+   "race / warned": 3
+  }
+ },
+ "meta": {
+  "secs": 79.6,
+  "cost_usd": 0.259,
+  "ended": "finished"
+ }
+}

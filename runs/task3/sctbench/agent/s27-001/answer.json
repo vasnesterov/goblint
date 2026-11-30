@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Multiple funcA threads: one reads data1Value at line 24 (holding only data2Lock)\n# while another writes it at line 20 (holding only data1Lock).\nfor i in 1 2 3; do \"$BIN\" 8 1; done\nexit 0\n",
+ "meta": {
+  "secs": 22.0,
+  "cost_usd": 0.07264680000000001,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race can happen, and `./check` hit it in all 5 of 5 runs. The access at prog.c:24 reads `data1Value` while holding only `data2Lock`. The access at prog.c:20 writes it while holding only `data1Lock`. With two or more funcA threads, one thread's read at line 24 has no happens-before link to another thread's later write at line 20, because the writer takes `data2Lock` only after it writes. `./test.sh` runs `\"$BIN\" 8 1` (8 funcA threads, 1 funcB thread) three times."
+  }
+ }
+}

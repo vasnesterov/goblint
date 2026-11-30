@@ -1,0 +1,736 @@
+{
+ "level": 5,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 1
+ },
+ "warnings": [
+  {
+   "location": "myglobal",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1328,
+     "end_line": 1328,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1325,
+     "end_line": 1325,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main, thread_function_datarace@/in/task.i:1336:10-1336:89]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 1348,
+     "end_line": 1348,
+     "exp": "& myglobal",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  }
+ ]
+}

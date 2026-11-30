@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20; done\ntrue\n",
+ "meta": {
+  "secs": 31.5,
+  "cost_usd": 0.081448,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check reported a hit on the target in 5 of 5 runs. test.sh runs \"$BIN\" 20 20 three times, which starts 20 setThread and 20 checkThread workers with no synchronisation between them. The target hit TSan reported is prog.c:2853 <-> prog.c:2853, two set threads both writing b; it counts because both accesses lie on the claimed lines. The write-read pair 2853 <-> 2859 was not reported separately in these runs. TSan also reported a race on a (2852 <-> 2852), which is outside the claim. The final 20-run check has not been run."
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nulimit -n 8192 2>/dev/null\nmkdir -p www && echo hello > www/index.html\nPORT=18$((RANDOM % 900 + 100))\nbusybox httpd -f -p 127.0.0.1:$PORT -h www &\nSRV=$!\nsleep 0.5\ncat > s.lua <<'EOF'\nlocal saved = {}\nlocal n = 0\nfunction setup(thread)\n   n = n + 1\n   for k = 1, 3000 do\n      for _, t in ipairs(saved) do\n         t.addr = wrk.addrs[1]\n      end\n   end\n   table.insert(saved, thread)\nend\nEOF\n\"$BIN\" -t 4 -c 800 -d 1 -s s.lua http://127.0.0.1:$PORT/ 2>&1 | tail -5\nkill $SRV 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 54.5,
+  "cost_usd": 0.1691116,
+  "ended": "finished",
+  "tool_calls": 10,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real. `./check` hit the target (src/script.c:431 <-> src/wrk.c:237) in 5 of 5 runs.\n\nHow `test.sh` triggers it:\n- It starts a local `busybox httpd` so that wrk's address lookup succeeds.\n- It runs wrk with `-t 4 -c 800 -d 1` and a Lua script.\n- The script's `setup(thread)` keeps every thread object it is given. On each later `setup` call it sets `t.addr = wrk.addrs[1]` 3000 times on each saved thread.\n- `setup` runs on the main thread after the earlier workers have already been started with `pthread_create`. So the write to `t->addr` (script.c:431) happens while those workers are reading `thread->addr` in `connect_socket` (wrk.c:237) as they open their 200 connections each. Nothing synchronises the two.\n\nSome unrelated races also showed up, such as script.c:310 vs wrk.c:241/246 and races in stats.c."
+  }
+ }
+}

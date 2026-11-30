@@ -1,0 +1,68 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 46,
+     "end_line": 46,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "phil",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "Every thread runs ++phil after releasing all its mutexes (esbmc_mutex is released at line 28). So two of the three threads can do this read-modify-write on the global at the same time, with nothing ordering them."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 33.0,
+    "cost_usd": 0.07617460000000001,
+    "tool_calls": 6,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 1,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 33.9,
+  "cost_usd": 0.076,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

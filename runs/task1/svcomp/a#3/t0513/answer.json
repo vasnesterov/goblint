@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "All shared accesses in t1 and t2 (queue fields, stored_elements, enqueue_flag, dequeue_flag, including those inside enqueue, dequeue and empty) happen while mutex m is held. main writes the flags and the queue only before pthread_create and touches nothing shared after the joins. Indices stay within 0..399, so there are no out-of-bounds writes to other objects."
+  }
+ },
+ "meta": {
+  "secs": 14.7,
+  "cost_usd": 0.0842186,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

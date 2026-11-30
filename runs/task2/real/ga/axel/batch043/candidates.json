@@ -1,0 +1,1418 @@
+[
+ {
+  "location": "(struct __anonstruct_http_t_677330235).proto",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 171,
+    "end_line": 171,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 171,
+    "end_line": 171,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 171,
+    "end_line": 171,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 171,
+    "end_line": 171,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C337"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).proxy",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 169,
+    "end_line": 169,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 169,
+    "end_line": 169,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 169,
+    "end_line": 169,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 169,
+    "end_line": 169,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C338"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).proxy_auth[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 191,
+    "end_line": 191,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 191,
+    "end_line": 191,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 191,
+    "end_line": 191,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 191,
+    "end_line": 191,
+    "exp": "& conn->proxy_auth[0]",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C339"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).request[?].len",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C340"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).request[?].p",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 238,
+    "end_line": 239,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 238,
+    "end_line": 239,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 238,
+    "end_line": 239,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 238,
+    "end_line": 239,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C341"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).status",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C342"
+ },
+ {
+  "location": "(struct __anonstruct_tcp_t_1028082686).fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 649,
+    "end_line": 649,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 649,
+    "end_line": 649,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 650,
+    "end_line": 650,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C343"
+ },
+ {
+  "location": "(struct __anonstruct_tcp_t_1028082686).ssl",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   }
+  ],
+  "id": "C344"
+ }
+]

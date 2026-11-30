@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The two threads protect myglobal with different mutexes. t_fun holds mutex1 when it writes myglobal at line 21, and main holds mutex2 when it reads and writes myglobal at line 30. Mutual exclusion therefore orders nothing. After pthread_create, main can take mutex2 and run line 30 while t_fun holds mutex1 and runs line 21. Neither access is atomic, and the join at line 32 only comes after both accesses, so the two are concurrent.",
+   "accesses": [
+    {
+     "line": 21,
+     "what": "write myglobal in t_fun (under mutex1)"
+    },
+    {
+     "line": 30,
+     "what": "read/write myglobal in main (under mutex2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.4,
+  "cost_usd": 0.0170422,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

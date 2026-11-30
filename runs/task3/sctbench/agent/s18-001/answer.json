@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4; do \"$BIN\" 30 30 || true; done\n",
+ "meta": {
+  "secs": 25.4,
+  "cost_usd": 0.0674748,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The script runs \"$BIN\" 30 30 four times, starting 30 setThread and 30 checkThread threads per run. setThread writes a = 1 at prog.c:2852 and checkThread reads a at prog.c:2859; neither uses any synchronisation. ./check reported a hit on the target in 5 of 5 runs. The race TSan reported was two writes, both at prog.c:2852 (setter vs setter). That is on the target because the claim allows both accesses on one line. In these runs TSan did not report the read at 2859 racing a write. It also reported an off-target race on b at line 2853. The chmod +x step was denied, so test.sh is not marked executable, but ./check still ran it."
+  }
+ }
+}

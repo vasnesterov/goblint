@@ -1,0 +1,119 @@
+[
+ {
+  "location": "arg[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& arg[i]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 22,
+    "end_line": 22,
+    "exp": "& *((int *)arg)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 22,
+    "end_line": 22,
+    "exp": "& *((int *)arg)",
+    "locks": [],
+    "thread": "[main, thread_routine@/src/s13/prog.c:70:5-70:59]"
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "busy[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& busy[b]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& busy[b]",
+    "locks": [],
+    "thread": "[main, thread_routine@/src/s13/prog.c:70:5-70:59]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 38,
+    "end_line": 38,
+    "exp": "& busy[b]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 38,
+    "end_line": 38,
+    "exp": "& busy[b]",
+    "locks": [],
+    "thread": "[main, thread_routine@/src/s13/prog.c:70:5-70:59]"
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "inode[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& inode[i]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& inode[i]",
+    "locks": [],
+    "thread": "[main, thread_routine@/src/s13/prog.c:70:5-70:59]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& inode[i]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& inode[i]",
+    "locks": [],
+    "thread": "[main, thread_routine@/src/s13/prog.c:70:5-70:59]"
+   }
+  ],
+  "id": "C003"
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1056,
+     "what": "write datas[j] (j=0) in first thread"
+    },
+    {
+     "line": 1056,
+     "what": "write datas[j] (j=0) in second thread"
+    }
+   ],
+   "explanation": "Take threads_total >= 2. At the start threads_mask = -1, so ffs gives 1 and j = (1-1)/2 = 0. The mask becomes ~1 and thread A starts with j=0. In the next loop iteration, suppose A has not yet set its bit. Then ffs(~1) = 2, so j = (2-1)/2 = 0 again. (If A had already set its bit, the mask is -1 again and j is still 0.) So thread B also starts with j=0. Thread A was created before B, so creation does not order their bodies. Both threads then write datas[0] at line 1056 without holding any lock, and these two writes race."
+  }
+ },
+ "meta": {
+  "secs": 12.8,
+  "cost_usd": 0.1163928,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

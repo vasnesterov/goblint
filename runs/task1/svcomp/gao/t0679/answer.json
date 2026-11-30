@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates thread_function_datarace and then, before joining it, runs `myglobal=myglobal+1` 20 times without holding any lock. Over the same period, the thread reads and writes myglobal (lines 1325 and 1328) without a lock. Neither thread ever locks mymutex. Interleaving: right after pthread_create, the thread runs line 1328 (myglobal=j) while main runs line 1348 (myglobal=myglobal+1). Both are plain writes to myglobal, so they conflict and nothing orders them.",
+   "accesses": [
+    {
+     "line": 1328,
+     "what": "write of myglobal in thread_function_datarace"
+    },
+    {
+     "line": 1348,
+     "what": "write (read-modify-write) of myglobal in main before pthread_join"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.0,
+  "cost_usd": 0.0654786,
+  "ended": "finished",
+  "goblint_secs": 6.5,
+  "agent_secs": 11.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

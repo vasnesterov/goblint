@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Both threads write `a[i].datum`, the thread at line 27 and main at line 42. Each write happens while holding `a[i].mutex` for the same index it writes. Every mutex is initialised before the thread is created. If the two threads pick the same index, the same mutex orders their writes. If they pick different indices, they touch different memory locations. No other shared data is accessed, so no execution has a data race."
+  }
+ },
+ "meta": {
+  "secs": 10.3,
+  "cost_usd": 0.0168102,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

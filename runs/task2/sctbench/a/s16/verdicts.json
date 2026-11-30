@@ -1,0 +1,51 @@
+[
+ {
+  "id": "C001",
+  "location": "deprog_flag",
+  "agent_verdict": "no race",
+  "reason": "Every access in the threads (lines 105, 120, 123) happens while mutex m is held. main's writes happen before pthread_create.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "enprog_flag",
+  "agent_verdict": "no race",
+  "reason": "Lines 99, 104 and 124 all run with mutex m held. main's initialisation happens before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "prog.amount",
+  "agent_verdict": "no race",
+  "reason": "enprog and deprog are only called from t1 and t2 while m is held (lines 89-94, 98-107, 119-126). init runs before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "prog.element",
+  "agent_verdict": "no race",
+  "reason": "The element accesses in enprog and deprog only run while mutex m is held.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "prog.head",
+  "agent_verdict": "no race",
+  "reason": "The head accesses in deprog and empty only run with m held. main's accesses happen before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C006",
+  "location": "prog.tail",
+  "agent_verdict": "no race",
+  "reason": "The tail accesses in enprog and empty only run with m held. main's accesses happen before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C007",
+  "location": "stored_elements",
+  "agent_verdict": "no race",
+  "reason": "stored_elements is read and written only inside the critical sections guarded by m (lines 92, 103, 122).",
+  "verdict": "no race"
+ }
+]

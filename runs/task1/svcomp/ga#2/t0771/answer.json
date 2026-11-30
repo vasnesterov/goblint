@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 718,
+     "what": "non-atomic read of top (oldTop = top) in push, thread A"
+    },
+    {
+     "line": 696,
+     "what": "atomic write of top (*v = u) inside __VERIFIER_atomic_CAS, thread B"
+    }
+   ],
+   "explanation": "main keeps creating threads that run thr1, and nothing guards them with a lock. Suppose thread B is inside __VERIFIER_atomic_CAS with top equal to oldTop, so it writes top = newTop at line 696. That write is atomic. At the same moment thread A runs `oldTop = top;` at line 718, which is a plain read outside any atomic block. These are two concurrent accesses to top, one of them a write, and they are not both atomic, so this is a data race. The read of top at line 725 races with the CAS write the same way. The memory[] cells do not race, because each thread writes only the slots the atomic allocator gave it."
+  }
+ },
+ "meta": {
+  "secs": 23.5,
+  "cost_usd": 0.0563128,
+  "ended": "finished",
+  "goblint_secs": 8.2,
+  "agent_secs": 15.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

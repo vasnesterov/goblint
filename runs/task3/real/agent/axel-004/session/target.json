@@ -1,0 +1,20 @@
+{
+ "item": "axel",
+ "bench": "real",
+ "location": "search_t.speed (results[i].speed)",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/search.c",
+   "line": 297
+  },
+  {
+   "file": "src/search.c",
+   "line": 230
+  }
+ ],
+ "id": "axel-004"
+}

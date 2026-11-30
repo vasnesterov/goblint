@@ -1,0 +1,29 @@
+{
+ "races": {
+  "src/search.c:208 <-> src/search.c:208": {
+   "runs": 80,
+   "of": 100,
+   "by": [
+    "01-search",
+    "02-count-stats",
+    "03-list-files",
+    "05-literal-context"
+   ]
+  },
+  "src/search.c:240 <-> src/search.c:240": {
+   "runs": 20,
+   "of": 40,
+   "by": [
+    "04-compressed"
+   ]
+  }
+ },
+ "locations": {
+  "global:opts+264": [
+   "src/search.c:240 <-> src/search.c:240"
+  ],
+  "global:opts+272": [
+   "src/search.c:208 <-> src/search.c:208"
+  ]
+ }
+}

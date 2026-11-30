@@ -1,0 +1,57 @@
+{
+ "answer": [
+  {
+   "location": "phil (global int)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "`++phil` runs after `__ESBMC_atomic_end()` has released `esbmc_mutex`, so no lock protects it. Thread A can release the mutex and do `++phil` while thread B, which takes the mutex after A, also reaches `++phil`; nothing orders the two writes."
+  },
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 46,
+     "end_line": 46,
+     "kind": "write"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s08",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 2,
+   "safe": 0
+  },
+  "groups": 2,
+  "agent_vs_goblint": {
+   "race / warned": 1
+  }
+ },
+ "meta": {
+  "secs": 63.2,
+  "cost_usd": 0.131,
+  "ended": "finished"
+ }
+}

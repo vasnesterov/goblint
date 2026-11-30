@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main (BCSP_PnpAdd) reads stoppingFlag==0 and reads lp=pendingIo=1. The Stop thread then sets stoppingFlag=1 and calls dec(), which brings pendingIo to 0 and sets stoppingEvent=1. It reads lse=1, so it passes the assume and is about to run the plain write stopped=1 (line 751). Main then does its atomic write pendingIo=2. Since status==0, it reaches the plain read of stopped in __VERIFIER_assert(!stopped) (line 737). Both threads now have a non-atomic access to stopped ready to run. No mutex, join or other synchronisation orders them, and one of them is a write, so this is a data race. I found it by reading the code; Goblint level 5 also reports stopped as its only unsafe location.",
+   "accesses": [
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop (thread t)"
+    },
+    {
+     "line": 737,
+     "what": "read of stopped in __VERIFIER_assert(!stopped) in BCSP_PnpAdd (main thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 31.0,
+  "cost_usd": 0.0492468,
+  "ended": "finished",
+  "goblint_secs": 7.3,
+  "agent_secs": 23.7,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

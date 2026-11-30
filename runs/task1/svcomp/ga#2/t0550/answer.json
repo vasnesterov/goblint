@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Take rounds=2. Main writes the settings for round 1, opens the round and waits on cv. W1 enters the round (entered=1) and unlocks. W2 enters the round (entered=2) and unlocks, but has not yet reached line 30. W1 reads the settings at line 30, then locks, decrements inside and broadcasts at line 33. Main wakes up, sees entered==2, sets round_open=0 and unlocks. It then starts round 2 and writes setting_a at line 48 while holding no lock. Main only waits for entered==2 and never for inside==0. So W2's read of setting_a at line 30, also without a lock, happens at the same time as main's write. No mutex, creation or join orders these two accesses. I found this race by reading the code and did not run Goblint again, since that is only needed for a `no race` answer.",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "write of setting_a by main (round 2), no lock held"
+    },
+    {
+     "line": 30,
+     "what": "read of setting_a by worker W2 (round 1), no lock held"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 192.7,
+  "cost_usd": 0.042587799999999995,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 12.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

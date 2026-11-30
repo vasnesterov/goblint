@@ -1,0 +1,38 @@
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:25:74-25:132)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:25:94-25:152)
+[Error][Assert] Assertion "0" will fail. (/in/task.c:16:22-16:41)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___1 (/in/task.c:28:67-28:125)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:28:151-28:212)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:36:74-36:132)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:36:94-36:152)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___1 (/in/task.c:39:67-39:125)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:39:127-39:144)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:39:7-39:68)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 18
+  dead: 0
+  total lines: 18
+[Warning][Race] Memory location cs (race with conf. 110): (/in/task.c:21:5-21:7)
+  write with thread:[main, machine1@/in/task.c:34:3-34:37], region:{cs} (conf. 110)  (exp: & cs) (/in/task.c:26:5-26:11)
+  write with thread:[main], mhp:{created={[main, machine1@/in/task.c:34:3-34:37]}}, region:{cs} (conf. 110)  (exp: & cs) (/in/task.c:37:5-37:11)
+  read with thread:[main, machine1@/in/task.c:34:3-34:37], region:{cs} (conf. 110)  (exp: & cs) (/in/task.c:27:5-27:31)
+  read with thread:[main], mhp:{created={[main, machine1@/in/task.c:34:3-34:37]}}, region:{cs} (conf. 110)  (exp: & cs) (/in/task.c:38:5-38:31)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] function main uses mod, enable congruence domain recursively for:
+[Info]   "down":
+[Info]     __atomic_store
+[Info]     __atomic_load
+[Info]     __VERIFIER_assert
+[Info]     reach_error
+[Info]   "up":
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] cs, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, __atomic_load_tmp, __atomic_load_tmp___0, i, __atomic_load_tmp, __atomic_load_tmp___0, __atomic_load_tmp___1, c
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

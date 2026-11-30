@@ -1,0 +1,65 @@
+[
+ {
+  "id": "C001",
+  "location": "c.es / c.cmp / c.swaptype (common sort parameters)",
+  "agent_verdict": "race",
+  "reason": "This follows from the same early wake-up as C008. Worker 1 can pick up work through the unsynchronized st write at 324 without ever locking a mutex that main or thread 0 released afterwards. Worker 1 was created before main wrote c.es (265), so its read at 350 has no happens-before link to that write.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "c.forkelem",
+  "agent_verdict": "race",
+  "reason": "Same path as C001: a worker that started work through the racy st read reads c->forkelem (433) before it locks mtx_al. Nothing orders that read after main's write at 267.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "c.idlethreads",
+  "agent_verdict": "no race",
+  "reason": "Main writes idlethreads (268, 276) before unlocking pool[0].mtx_st, and thread 0 locks that mutex before doing anything. Every other access holds mtx_al, and thread 0 is always the first to take mtx_al, so all accesses are ordered.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "c.nthreads",
+  "agent_verdict": "no race",
+  "reason": "Written only at 268 before main hands work over through pool[0].mtx_st. All reads hold mtx_al, which thread 0 always takes first, after it has synchronized with main.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "c.pool / qs->common (pointers set before thread creation)",
+  "agent_verdict": "no race",
+  "reason": "c.pool and qs->common are written before pthread_create of the threads that read them, and are never written again.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C006",
+  "location": "qs->a / qs->n (struct qsort work description)",
+  "agent_verdict": "race",
+  "reason": "allocate_thread sets st=ts_work (324) before it takes the slot's mtx_st (325). A slow worker can lock mtx_st in that gap, see ts_work, skip the wait and read qs->a (353) while the allocating thread writes qs2->a (436) with no ordering between them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C007",
+  "location": "qs->id (struct qsort.id, written by pthread_create)",
+  "agent_verdict": "no race",
+  "reason": "pthread_create stores the id before the new thread is released to run (TSan synchronizes the child after the real create returns). Main reads it at 292 only to join.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C008",
+  "location": "qs->st (struct qsort.st in c.pool[])",
+  "agent_verdict": "race",
+  "reason": "st is written at 324 while holding only mtx_al, but the worker reads it at 470 while holding only its own mtx_st. Different locks, so nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C009",
+  "location": "sorted array elements (int_elem / str_elem heap buffer)",
+  "agent_verdict": "race",
+  "reason": "allocate_thread sets pool[i].st=ts_work under mtx_al only, before taking mtx_st. A worker W that just went idle (line 482, unlocked mtx_al at 500) can lock mtx_st first, see st!=ts_idle, and run qsort_algo with its stale qs->a/qs->n. That stale region still contains the left half it farmed out to another thread X, which is still sorting it. W's swap(a,pm) at 385 writes the elements while X reads them via CMP at 390 with no ordering between them (needs >=3 threads, e.g. -h 3).",
+  "verdict": "race"
+ }
+]

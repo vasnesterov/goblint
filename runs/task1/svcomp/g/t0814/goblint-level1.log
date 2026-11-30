@@ -1,0 +1,35 @@
+[Info][Imprecise] Invalidating expressions: & attr (/in/task.i:699:3-699:32)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.i:701:3-701:36)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:689:3-689:11)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:694:3-694:11)
+[Warning][Unknown] unlocking mutex (mutex) which may not be held (/in/task.i:707:3-707:31)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 20
+  dead: 0
+  total lines: 20
+[Warning][Race] Memory location global (race with conf. 110): (/in/task.i:684:5-684:15)
+  write with thread:[main, t1@/in/task.i:702:3-702:53], lock:{mutex}, region:{global}, descendantLockset:(lock history:{
+                                                                                                                       mutex -> {[main, t1@/in/task.i:702:3-702:53]}
+                                                                                                                     }) (conf. 110)  (exp: & global) (/in/task.i:689:3-689:11)
+  write with thread:[main, t2@/in/task.i:704:3-704:53], region:{global}, descendantLockset:(lock history:{
+                                                                                                         mutex -> {[main]}
+                                                                                                       }) (conf. 110)  (exp: & global) (/in/task.i:694:3-694:11)
+  read with thread:[main, t1@/in/task.i:702:3-702:53], lock:{mutex}, region:{global}, descendantLockset:(lock history:{
+                                                                                                                      mutex -> {[main, t1@/in/task.i:702:3-702:53]}
+                                                                                                                    }) (conf. 110)  (exp: & global) (/in/task.i:689:3-689:11)
+  read with thread:[main, t2@/in/task.i:704:3-704:53], region:{global}, descendantLockset:(lock history:{
+                                                                                                        mutex -> {[main]}
+                                                                                                      }) (conf. 110)  (exp: & global) (/in/task.i:694:3-694:11)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 3
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] global, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

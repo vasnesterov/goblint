@@ -1,0 +1,704 @@
+[
+ {
+  "location": "(struct addrinfo).ai_next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& gai_result->ai_next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/tcp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "gai_results",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct addrinfo).ai_next"
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "(struct asn1_string_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 46,
+    "end_line": 48,
+    "exp": "(ASN1_STRING const   *)certname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 46,
+    "end_line": 48,
+    "exp": "(ASN1_STRING const   *)certname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 46,
+    "end_line": 48,
+    "exp": "(ASN1_STRING const   *)certname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 46,
+    "end_line": 48,
+    "exp": "(ASN1_STRING const   *)certname",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct asn1_string_st)"
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "(struct ssl_ctx_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "ssl_ctx",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct ssl_ctx_st)"
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "(struct ssl_method_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "tmp",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct ssl_method_st)"
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "(struct ssl_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(SSL const   *)ssl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct ssl_st)"
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "(struct stack_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 100,
+    "end_line": 100,
+    "exp": "tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 100,
+    "end_line": 100,
+    "exp": "tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 100,
+    "end_line": 100,
+    "exp": "tmp___3",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 100,
+    "end_line": 100,
+    "exp": "tmp___3",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct stack_st)"
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "(struct stack_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "tmp___6",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "tmp___6",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct stack_st)"
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "(struct x509_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "server_cert",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct x509_st)"
+  ],
+  "id": "C016"
+ }
+]

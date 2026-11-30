@@ -1,0 +1,1136 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:10313@tid:main).sublen",
+  "agent_verdict": "unknown",
+  "reason": "Likely per-thread zopfli state, but could not get a Goblint run to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:10786@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Conflated heap allocation; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:10786@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Conflated heap allocation; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:499@tid:ignition)",
+  "agent_verdict": "unknown",
+  "reason": "Conflated alloc() wrapper allocations; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:499@tid:inb)",
+  "agent_verdict": "unknown",
+  "reason": "Conflated alloc() wrapper allocations; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:499@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Conflated alloc() wrapper allocations; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:499@tid:outb)",
+  "agent_verdict": "unknown",
+  "reason": "Conflated alloc() wrapper allocations; not decided.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:7866@tid:inb)",
+  "agent_verdict": "unknown",
+  "reason": "Thread/capsule frees in yarn appear synchronized but could not confirm with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:7866@tid:inb).done",
+  "agent_verdict": "unknown",
+  "reason": "Every access to done holds threads_lock. It looks race-free, but Goblint still warns: all allocations through my_malloc share one abstract node.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "(alloc@sid:7866@tid:inb).file",
+  "agent_verdict": "unknown",
+  "reason": "capsule->file is written before pthread_create and read in the new thread, which also frees the capsule. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "(alloc@sid:7866@tid:inb).id",
+  "agent_verdict": "unknown",
+  "reason": "id is set by pthread_create while threads_lock is held. Reads in reenter and join_all hold the lock, and join_ runs in the launching thread. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "(alloc@sid:7866@tid:inb).line",
+  "agent_verdict": "unknown",
+  "reason": "Same as file: written before thread creation, read afterwards. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C013",
+  "location": "(alloc@sid:7866@tid:inb).next",
+  "agent_verdict": "unknown",
+  "reason": "Every list access holds threads_lock. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "(alloc@sid:7866@tid:inb).payload",
+  "agent_verdict": "unknown",
+  "reason": "Written before pthread_create. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C015",
+  "location": "(alloc@sid:7866@tid:inb).probe",
+  "agent_verdict": "unknown",
+  "reason": "Written before pthread_create. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C016",
+  "location": "(alloc@sid:7866@tid:inb).value",
+  "agent_verdict": "unknown",
+  "reason": "In pigz, every twist and wait_for call holds the lock's own mutex, and locks are freed only after the last user has released them. It looks race-free, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "(alloc@sid:7866@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Reading the code, all accesses look ordered (lock, thread creation or join), but no Goblint run confirmed it in time.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "(alloc@sid:7866@tid:main).done",
+  "agent_verdict": "unknown",
+  "reason": "Every access to done holds threads_lock. The frees come after removal from the list under the lock, or belong to different objects that share the merged allocation site. No Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C019",
+  "location": "(alloc@sid:7866@tid:main).file",
+  "agent_verdict": "unknown",
+  "reason": "The capsule is written before pthread_create and freed by the child, so it looks ordered. No Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "(alloc@sid:7866@tid:main).id",
+  "agent_verdict": "unknown",
+  "reason": "id is written under the lock in launch. join_ reads it without the lock, but in the same main thread that launched it. Looks ordered; no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "(alloc@sid:7866@tid:main).line",
+  "agent_verdict": "unknown",
+  "reason": "Same as C019.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "(alloc@sid:7866@tid:main).next",
+  "agent_verdict": "unknown",
+  "reason": "All accesses to next hold threads_lock. No Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C023",
+  "location": "(alloc@sid:7866@tid:main).payload",
+  "agent_verdict": "unknown",
+  "reason": "Same as C019.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C024",
+  "location": "(alloc@sid:7866@tid:main).probe",
+  "agent_verdict": "unknown",
+  "reason": "Same as C019.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C025",
+  "location": "(alloc@sid:7866@tid:main).value",
+  "agent_verdict": "unknown",
+  "reason": "All lock value accesses occur with the lock's mutex held per pigz usage; frees after join or after lock handover. Likely no race, but could not run Goblint to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C026",
+  "location": "(alloc@sid:7866@tid:outb)",
+  "agent_verdict": "unknown",
+  "reason": "Thread structs removed from list under threads_lock before free; capsules freed by own thread. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C027",
+  "location": "(alloc@sid:7866@tid:outb).done",
+  "agent_verdict": "unknown",
+  "reason": "done accessed only under threads_lock; frees after join/unlink under lock. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C028",
+  "location": "(alloc@sid:7866@tid:outb).file",
+  "agent_verdict": "unknown",
+  "reason": "capsule->file written before pthread_create, read/freed by the created thread. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C029",
+  "location": "(alloc@sid:7866@tid:outb).id",
+  "agent_verdict": "unknown",
+  "reason": "id written in launch_ under lock by launcher; unlocked read in join_ by same thread that launched. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C030",
+  "location": "(alloc@sid:7866@tid:outb).line",
+  "agent_verdict": "unknown",
+  "reason": "capsule->line written before pthread_create. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C031",
+  "location": "(alloc@sid:7866@tid:outb).next",
+  "agent_verdict": "unknown",
+  "reason": "next accessed only under threads_lock. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C032",
+  "location": "(alloc@sid:7866@tid:outb).payload",
+  "agent_verdict": "unknown",
+  "reason": "capsule->payload written before pthread_create. Likely no race; Goblint run not possible.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C033",
+  "location": "(alloc@sid:7866@tid:outb).probe",
+  "agent_verdict": "no race",
+  "reason": "The capsule's probe is written in launch_ before pthread_create and read by the new thread afterwards; the thread itself frees the capsule in reenter. Thread structs are freed only after pthread_join. Goblint's warning comes from treating everything my_malloc returns as one block.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C034",
+  "location": "(alloc@sid:7866@tid:outb).value",
+  "agent_verdict": "no race",
+  "reason": "The outb locks get their value in new_lock before the worker threads start. After that, value is only touched inside possess/twist/wait_for, with that lock's own mutex held. free_lock runs only after join(ch) and join(wr).",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C035",
+  "location": "(alloc@sid:8186@tid:main)",
+  "agent_verdict": "no race",
+  "reason": "The zopfli output buffer `def` in single_compress belongs to the main thread: zopfli allocates it, main writes it out, and main frees it. No other thread gets a pointer to it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C036",
+  "location": "(alloc@sid:8186@tid:main)[?]",
+  "agent_verdict": "no race",
+  "reason": "The buffer `def` is local to main's single_compress, and only main reads, writes and frees it.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C037",
+  "location": "(alloc@sid:8189@tid:main)",
+  "agent_verdict": "no race",
+  "reason": "This is a zopfli buffer allocated by main in single_compress and used and freed only by main.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C038",
+  "location": "(alloc@sid:8189@tid:main)[?]",
+  "agent_verdict": "no race",
+  "reason": "This is a zopfli buffer allocated by main in single_compress and used and freed only by main.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C039",
+  "location": "(alloc@sid:8211@tid:main)",
+  "agent_verdict": "no race",
+  "reason": "This is a zopfli buffer allocated by main in single_compress and used and freed only by main.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C040",
+  "location": "(alloc@sid:8211@tid:main)[?]",
+  "agent_verdict": "no race",
+  "reason": "This is a zopfli buffer allocated by main in single_compress and used and freed only by main.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.activated+=symb_locks",
+    "ana.activated+=var_eq",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C041",
+  "location": "(alloc@sid:8214@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "From the source this looks race-free: zopfli's output buffer is allocated inside each ZopfliDeflatePart call, held only in the caller's local variable (def or out), and freed by that same thread. But no Goblint run that could confirm it finished: one ran out of memory and two hit the 600 s limit.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C042",
+  "location": "(alloc@sid:8214@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C043",
+  "location": "(alloc@sid:8238@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C044",
+  "location": "(alloc@sid:8238@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C045",
+  "location": "(alloc@sid:8241@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C046",
+  "location": "(alloc@sid:8241@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C047",
+  "location": "(alloc@sid:9110@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C048",
+  "location": "(alloc@sid:9110@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Looks race-free from the source: the per-call heap buffer is used and freed only by the thread that calls ZopfliDeflatePart. No Goblint run confirmed it (all precise runs failed to finish).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C049",
+  "location": "(alloc@sid:9113@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "def buffer is local to one single_compress call in main thread; likely no race but Goblint run did not confirm in time",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C050",
+  "location": "(alloc@sid:9113@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "same: thread-local zopfli output buffer, unconfirmed by Goblint",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C051",
+  "location": "(alloc@sid:9121@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "same as C049",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C052",
+  "location": "(alloc@sid:9121@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "same as C050",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C053",
+  "location": "(alloc@sid:9124@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "same as C049",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C054",
+  "location": "(alloc@sid:9124@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "same as C050",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C055",
+  "location": "(alloc@sid:9132@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "same as C049",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C056",
+  "location": "(alloc@sid:9132@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "same as C050",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C057",
+  "location": "(alloc@sid:9135@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The zopfli output buffer 'def' is local to the main thread: single_compress allocates, writes out (writen) and frees it (pigz.c:2473-2501). It looks thread-local, but every extra Goblint run ran out of memory or timed out, so this was not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C058",
+  "location": "(alloc@sid:9135@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same main-thread-local zopfli buffer (pigz.c:2489/2491 patch the last byte before free at 2501). Probably no race, but no Goblint run finished to confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C059",
+  "location": "(alloc@sid:9143@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057 (a different zopfli realloc site). It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C060",
+  "location": "(alloc@sid:9143@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C058. It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C061",
+  "location": "(alloc@sid:9146@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057. It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C062",
+  "location": "(alloc@sid:9146@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C058. It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C063",
+  "location": "(alloc@sid:9160@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Same as C057. It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C064",
+  "location": "(alloc@sid:9160@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as C058. It looks thread-local, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C065",
+  "location": "(alloc@sid:9163@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "Zopfli output buffer is local to each call and freed by the thread that allocated it; probably no race, but Goblint could not be rerun to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C066",
+  "location": "(alloc@sid:9163@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same per-call zopfli buffer as C065; probably no race, but Goblint could not be rerun.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C067",
+  "location": "(alloc@sid:966@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The single_compress buffers are used by the main thread only, and many merged allocations go through the alloc() wrapper; probably no race, but this could not be confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C068",
+  "location": "(alloc@sid:966@tid:main).avail_in",
+  "agent_verdict": "unknown",
+  "reason": "strm->avail_in is only touched in single_compress (main thread only); Goblint could not be rerun to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C069",
+  "location": "(alloc@sid:966@tid:main).avail_out",
+  "agent_verdict": "unknown",
+  "reason": "strm->avail_out is only touched in single_compress (main thread only); Goblint could not be rerun to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C070",
+  "location": "(alloc@sid:966@tid:main).buf",
+  "agent_verdict": "unknown",
+  "reason": "Merged allocation site; the space buffers are handed between threads under yarn locks; could not be confirmed with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C071",
+  "location": "(alloc@sid:966@tid:main).calc",
+  "agent_verdict": "unknown",
+  "reason": "job->calc is written by the main thread before the job is published under a lock; Goblint could not be rerun to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C072",
+  "location": "(alloc@sid:966@tid:main).in",
+  "agent_verdict": "unknown",
+  "reason": "job->in is written by the main thread before the job is published under a lock; Goblint could not be rerun to confirm.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C073",
+  "location": "(alloc@sid:966@tid:main).len",
+  "agent_verdict": "unknown",
+  "reason": "Abstract heap object merges all allocations; space->len accesses appear ordered by pool/use locks and job hand-off via compress_have, but not proven with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C074",
+  "location": "(alloc@sid:966@tid:main).lens",
+  "agent_verdict": "unknown",
+  "reason": "job->lens written by the reader before the job is published under compress_have; likely no race but not proven with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C075",
+  "location": "(alloc@sid:966@tid:main).more",
+  "agent_verdict": "unknown",
+  "reason": "job->more set before publication under compress_have; likely no race but not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C076",
+  "location": "(alloc@sid:966@tid:main).next",
+  "agent_verdict": "unknown",
+  "reason": "space->next written under pool->have lock (through a wrapper Goblint does not resolve); not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C077",
+  "location": "(alloc@sid:966@tid:main).next",
+  "agent_verdict": "unknown",
+  "reason": "job->next / *compress_tail written while compress_have is held; Goblint loses the heap lock; not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C078",
+  "location": "(alloc@sid:966@tid:main).next_in",
+  "agent_verdict": "unknown",
+  "reason": "strm is per-thread allocated in compress_thread; merged heap summary; not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C079",
+  "location": "(alloc@sid:966@tid:main).next_out",
+  "agent_verdict": "unknown",
+  "reason": "strm is per-thread allocated; merged heap summary; not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C080",
+  "location": "(alloc@sid:966@tid:main).opaque",
+  "agent_verdict": "unknown",
+  "reason": "strm->opaque is written on a strm the thread allocated itself; merged heap summary; not proven.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C081",
+  "location": "(alloc@sid:966@tid:main).out",
+  "agent_verdict": "unknown",
+  "reason": "All of pigz's heap allocations merge into one site (alloc wrapper). job->out is written by the read thread before the job is published under the compress_have lock, so this looks safe, but the Goblint run with malloc wrappers timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C082",
+  "location": "(alloc@sid:966@tid:main).pool",
+  "agent_verdict": "unknown",
+  "reason": "space->pool is written once in get_space before the space is published and is only read afterwards. This looks race-free, but Goblint did not confirm it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C083",
+  "location": "(alloc@sid:966@tid:main).seq",
+  "agent_verdict": "unknown",
+  "reason": "job->seq is written before the job is published under compress_have. This looks race-free, but it is not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C084",
+  "location": "(alloc@sid:966@tid:main).size",
+  "agent_verdict": "unknown",
+  "reason": "space->size is written at creation or by the owner thread. Allocations are merged by the wrapper, and the confirming run timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C085",
+  "location": "(alloc@sid:966@tid:main).use",
+  "agent_verdict": "unknown",
+  "reason": "space->use is written at creation before publication; later uses go through yarn lock calls. This is not confirmed.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C086",
+  "location": "(alloc@sid:966@tid:main).zalloc",
+  "agent_verdict": "unknown",
+  "reason": "strm in single_compress is a static used only by the main thread. The warning is merged with other heap objects, and the confirming run timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C087",
+  "location": "(alloc@sid:966@tid:main).zfree",
+  "agent_verdict": "unknown",
+  "reason": "Same as C086.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C088",
+  "location": "(alloc@sid:966@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "The buffer contents of all heap allocations are merged together. I could not decide in the time available.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C089",
+  "location": "(alloc@sid:9804@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The done array is allocated per call inside zopfli and looks thread-local, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C090",
+  "location": "(alloc@sid:9804@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "The done array is allocated per call inside zopfli and looks thread-local, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C091",
+  "location": "(struct lock_s).value",
+  "agent_verdict": "unknown",
+  "reason": "Every access to lock->value seems to happen with bolt->mutex held, which is taken by possess before twist, wait_for and peek_lock. Goblint cannot follow this mutex through the pointer, and the more precise run timed out.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C092",
+  "location": "(struct space).buf",
+  "agent_verdict": "unknown",
+  "reason": "Space buffers are handed between threads through pool locks. Not checked.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C093",
+  "location": "(struct try_s_).ball.code",
+  "agent_verdict": "unknown",
+  "reason": "The try state is per thread (thread-specific data). Goblint did not confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C094",
+  "location": "(struct try_s_).ball.free",
+  "agent_verdict": "unknown",
+  "reason": "The try state is per thread (thread-specific data). Goblint did not confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C095",
+  "location": "(struct try_s_).ball.ret",
+  "agent_verdict": "unknown",
+  "reason": "The try state is per thread (thread-specific data). Goblint did not confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C096",
+  "location": "(struct try_s_).ball.why",
+  "agent_verdict": "unknown",
+  "reason": "The try state is per thread (thread-specific data). Goblint did not confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C097",
+  "location": "(struct z_stream_s).next_in",
+  "agent_verdict": "no race",
+  "reason": "strm is a local in infchk(); inflateBackInit/inflateBack/inflateBackEnd and the inb callback (3323) all run only in the main thread. The outb_write/outb_check threads never touch strm.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C098",
+  "location": "(struct z_stream_s).next_out",
+  "agent_verdict": "no race",
+  "reason": "The infchk strm (main-thread local) and the single_compress strm (DEFLATE_WRITE at 2422-2457, called only from the main thread) are each used only by the main thread.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C099",
+  "location": "(unsigned char *)",
+  "agent_verdict": "no race",
+  "reason": "The only access is the write *buf in inb(). inb runs only from inflateBack in the main thread.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C100",
+  "location": "(void )",
+  "agent_verdict": "unknown",
+  "reason": "This is a generic void heap location with many memcpy/read/free accesses on buffers shared between threads. I could not check it in the time available.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C101",
+  "location": "(void const   )",
+  "agent_verdict": "no race",
+  "reason": "The writes are pthread_setspecific(try_key_, try_this_.next) on the thread-local try stack. pthread_setspecific does not write to the pointee, and each try_t is on its own thread's stack.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C102",
+  "location": "ch",
+  "agent_verdict": "no race",
+  "reason": "The static ch in outb is written (3409) and read (3430) only by the main thread. yarn's *prior always points to threads or to some match->next, never to ch, and those accesses hold threads_lock.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C103",
+  "location": "g.decode",
+  "agent_verdict": "no race",
+  "reason": "All listed accesses are in the main thread: option and environment processing in main/defaults, and the read in outb's single-thread path (3446). The outb threads are joined before the next options are processed.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C104",
+  "location": "g.form",
+  "agent_verdict": "no race",
+  "reason": "The writes in get_header/defaults/option and the read at 3448 in outb's non-threaded path all run in the main thread. get_header is called from infchk after outb(NULL,NULL,0) has joined the check and write threads.",
+  "recheck": {
+   "args": [
+    "config=large-program",
+    "ana.activated+=threadflag",
+    "ana.activated+=threadid",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.activated+=threadreturn",
+    "ana.thread.domain=plain"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ },
+ {
+  "id": "C105",
+  "location": "g.in_buf2[?]",
+  "agent_verdict": "unknown",
+  "reason": "The read thread fills only the buffer that main is not using. The two hand the buffer over through the g.load_state lock (load_wait/twist), so the accesses look ordered. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C106",
+  "location": "g.in_buf[?]",
+  "agent_verdict": "unknown",
+  "reason": "Same as g.in_buf2: the buffers alternate and are handed over through g.load_state. This looks race-free, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C107",
+  "location": "g.in_eof",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread (load/load_end/in_init and the parsers) seems to access it. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C108",
+  "location": "g.in_left",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread seems to access it. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C109",
+  "location": "g.in_next",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread seems to access it. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C110",
+  "location": "g.in_short",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread seems to access it. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C111",
+  "location": "g.in_tot",
+  "agent_verdict": "unknown",
+  "reason": "Only the main thread seems to access it. No Goblint run confirmed this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C112",
+  "location": "g.in_which",
+  "agent_verdict": "unknown",
+  "reason": "The read thread's read at line 2540 happens after it waits for state!=0. Main writes the field before it signals the thread, or after it joins it. This looks ordered, but no Goblint run confirmed it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C113",
+  "location": "g.ind",
+  "agent_verdict": "unknown",
+  "reason": "All listed accesses are made by the main thread. The load_read thread's read of g.ind is ordered by the load_state handshake and by the join in load_end. Goblint still warns, so a no-race verdict cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C114",
+  "location": "g.load_state",
+  "agent_verdict": "unknown",
+  "reason": "g.load_state is written by main before load_read is launched, and again only after that thread has been joined. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C115",
+  "location": "g.load_thread",
+  "agent_verdict": "unknown",
+  "reason": "g.load_thread is only touched by main (launch return value and join). The yarn.c accesses are to the thread list, under threads_lock. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C116",
+  "location": "g.out_check",
+  "agent_verdict": "unknown",
+  "reason": "The check thread writes g.out_check under the outb_check_more handshake. Main reads it only after outb(NULL,NULL,0) has joined that thread. Probably no race, but Goblint cannot prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C117",
+  "location": "g.out_tot",
+  "agent_verdict": "unknown",
+  "reason": "g.out_tot appears to be accessed only by the main thread. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C118",
+  "location": "g.outd",
+  "agent_verdict": "race",
+  "reason": "In parallel compression the write thread reads g.outd in put_header (line 1166). At the same time cut_short can write g.outd = -1 on another thread, either as main's SIGINT handler or through THREADABORT in a compress thread, with no synchronization between the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C119",
+  "location": "g.outf",
+  "agent_verdict": "unknown",
+  "reason": "Two threads could race on g.outf only if two of them ran cut_short at the same moment; I could not confirm that this happens.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C120",
+  "location": "g.procs",
+  "agent_verdict": "unknown",
+  "reason": "g.procs is written only while options are parsed, before any thread starts, and is read by main. Probably no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C121",
+  "location": "in",
+  "agent_verdict": "unknown",
+  "reason": "single_compress runs only in the main thread, so this is probably not a race. I have no Goblint run that confirms it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C122",
+  "location": "next",
+  "agent_verdict": "unknown",
+  "reason": "single_compress runs only in the main thread, so this is probably not a race. I have no Goblint run that confirms it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C123",
+  "location": "out",
+  "agent_verdict": "unknown",
+  "reason": "single_compress runs only in the main thread, so this is probably not a race. I have no Goblint run that confirms it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C124",
+  "location": "out_copy[?]",
+  "agent_verdict": "unknown",
+  "reason": "The memcpy into out_copy holds both locks, and each reader holds its own lock. Probably no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C125",
+  "location": "out_len",
+  "agent_verdict": "unknown",
+  "reason": "The writer holds both locks, and each reader holds its own lock. Probably no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C126",
+  "location": "outb_check_more",
+  "agent_verdict": "unknown",
+  "reason": "It is written before the threads are launched, and the threads only read it. Probably no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C127",
+  "location": "outb_write_more",
+  "agent_verdict": "unknown",
+  "reason": "It is written before the threads are launched and again after they are joined. Probably no race, but not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C128",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "strerror could be called at the same time on error paths in the load and write threads. It is unclear whether TSan would report this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C129",
+  "location": "threads_lock.value",
+  "agent_verdict": "unknown",
+  "reason": "Every real update of threads_lock.value happens while threads_lock.mutex is held. I could not get a finished Goblint run to confirm this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C130",
+  "location": "try_key_",
+  "agent_verdict": "unknown",
+  "reason": "try_key_ is written once inside pthread_once, which orders it before every later read. I had no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C131",
+  "location": "wr",
+  "agent_verdict": "unknown",
+  "reason": "wr is a static that only the main thread uses in outb(), so it is probably thread-local in practice. I had no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C132",
+  "location": "writeth",
+  "agent_verdict": "unknown",
+  "reason": "writeth is accessed only by the main thread (launch, then join). I had no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C133",
+  "location": "yarn_abort",
+  "agent_verdict": "unknown",
+  "reason": "yarn_abort is written in main before any thread is launched. I had no Goblint confirmation.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C134",
+  "location": "yarn_prefix",
+  "agent_verdict": "unknown",
+  "reason": "yarn_prefix and argv are written in main before any thread is launched. I had no Goblint confirmation.",
+  "verdict": "unknown"
+ }
+]

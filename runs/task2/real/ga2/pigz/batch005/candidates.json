@@ -1,0 +1,1728 @@
+[
+ {
+  "location": "(alloc@sid:7866@tid:outb).probe",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 300,
+    "end_line": 300,
+    "exp": "& capsule->probe",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C033"
+ },
+ {
+  "location": "(alloc@sid:7866@tid:outb).value",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "match",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& bolt->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "bolt",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "capsule",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "yarn.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "ally",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C034"
+ },
+ {
+  "location": "(alloc@sid:8186@tid:main)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2501,
+    "end_line": 2501,
+    "exp": "def",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C035"
+ },
+ {
+  "location": "(alloc@sid:8186@tid:main)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2491,
+    "end_line": 2491,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C036"
+ },
+ {
+  "location": "(alloc@sid:8189@tid:main)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2501,
+    "end_line": 2501,
+    "exp": "def",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C037"
+ },
+ {
+  "location": "(alloc@sid:8189@tid:main)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2491,
+    "end_line": 2491,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C038"
+ },
+ {
+  "location": "(alloc@sid:8211@tid:main)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "(void *)*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "pigz.c",
+    "line": 2501,
+    "end_line": 2501,
+    "exp": "def",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "*out___0",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C039"
+ },
+ {
+  "location": "(alloc@sid:8211@tid:main)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2491,
+    "end_line": 2491,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 40,
+    "end_line": 40,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 68,
+    "end_line": 68,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 652,
+    "end_line": 652,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 653,
+    "end_line": 653,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 654,
+    "end_line": 654,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 655,
+    "end_line": 655,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 658,
+    "end_line": 658,
+    "exp": "& *(*out___0 + *outsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1024,
+    "end_line": 1024,
+    "exp": "(void const   *)next___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2489,
+    "end_line": 2489,
+    "exp": "& *(def + (size - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/deflate.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(*out___0 + (*outsize - 1UL))",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C040"
+ }
+]

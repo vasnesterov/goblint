@@ -1,0 +1,50 @@
+[
+ {
+  "id": "C001",
+  "location": "_fp / FILE object (fclose in trc_end vs fprintf in trc_trace)",
+  "agent": "no race",
+  "goblint": "safe"
+ },
+ {
+  "id": "C002",
+  "location": "_hashmutex (destroyed in trc_end while main locks it)",
+  "agent": "race",
+  "goblint": "safe"
+ },
+ {
+  "id": "C003",
+  "location": "_hashsem (destroyed in trc_end while main uses it)",
+  "agent": "unknown",
+  "goblint": "safe"
+ },
+ {
+  "id": "C004",
+  "location": "_initialised (global)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C005",
+  "location": "_startclient semaphore (destroyed by both threads)",
+  "agent": "unknown",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C006",
+  "location": "_thread[] hash table slots",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C007",
+  "location": "_trc (global trace enable flag)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C008",
+  "location": "heap tthread_t objects (main thread's entry: next, id, on, level, name, fmt, wspace, trace), freed in trc_end",
+  "agent": "race",
+  "goblint": "warned"
+ }
+]

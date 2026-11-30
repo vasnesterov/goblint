@@ -1,0 +1,54 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "The set threads and the check thread all run at the same time and use no locks, so the write a=1 in setThread is not ordered with the read of a in checkThread."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "There is no synchronization between the threads, so the write b=-1 in setThread can run at the same time as the read of b in checkThread."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s19",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 2,
+   "safe": 3
+  },
+  "groups": 2,
+  "agent_vs_goblint": {
+   "race / warned": 2
+  }
+ },
+ "meta": {
+  "secs": 56.5,
+  "cost_usd": 0.389,
+  "ended": "finished"
+ }
+}

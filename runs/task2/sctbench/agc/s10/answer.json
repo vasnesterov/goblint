@@ -1,0 +1,43 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 48,
+     "end_line": 48,
+     "kind": "write"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s10",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 1,
+   "safe": 1
+  },
+  "groups": 1,
+  "agent_vs_goblint": {
+   "no race / warned": 1,
+   "no race / safe": 1
+  }
+ },
+ "meta": {
+  "secs": 66.8,
+  "cost_usd": 0.135,
+  "ended": "finished"
+ }
+}

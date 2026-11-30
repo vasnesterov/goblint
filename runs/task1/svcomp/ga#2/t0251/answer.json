@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1124,
+     "what": "write v[0] = 'X' in thread2 (t2)"
+    },
+    {
+     "line": 1129,
+     "what": "write v[0] = 'Y' in thread3 (t3)"
+    }
+   ],
+   "explanation": "thread0 creates thread1, which allocates v, and joins it. After that it starts t2 (thread2), t3 (thread3), t4 and t5 (both thread2) one after another, and only joins them later. None of these threads takes a lock. So t2 can write v[0]='X' at line 1124 while t3 writes v[0]='Y' at line 1129, with nothing ordering the two writes to the same heap byte. Two thread2 instances (t2 and t4) also race on line 1124."
+  }
+ },
+ "meta": {
+  "secs": 16.4,
+  "cost_usd": 0.038392,
+  "ended": "finished",
+  "goblint_secs": 4.1,
+  "agent_secs": 12.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

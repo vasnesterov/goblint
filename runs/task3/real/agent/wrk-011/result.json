@@ -1,0 +1,38 @@
+{
+ "hits": 20,
+ "runs": 20,
+ "races": {
+  "src/wrk.c:241 <-> src/zmalloc.c:162": 20,
+  "src/script.c:431 <-> src/wrk.c:237": 20,
+  "src/script.c:310 <-> src/wrk.c:241": 20,
+  "src/script.c:310 <-> src/wrk.c:246": 20,
+  "src/wrk.c:147 <-> src/wrk.c:286": 20,
+  "src/wrk.c:246 <-> src/zmalloc.c:162": 5,
+  "src/script.c:311 <-> src/wrk.c:246": 3
+ },
+ "hit_races": [
+  "src/script.c:310 <-> src/wrk.c:241"
+ ],
+ "exit_codes": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+}

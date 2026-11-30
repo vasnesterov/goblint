@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\ncat > srv.py <<'PY'\nimport socket\ns=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR,1)\ns.bind((\"127.0.0.1\",18080)); s.listen(1024)\nwhile True:\n    c,_=s.accept(); c.close()\nPY\npython3 srv.py & SP=$!\nsleep 0.5\ncat > s.lua <<'LUA'\nlocal threads = {}\nfunction setup(thread)\n  for k = 1, 20 do\n    for i, t in ipairs(threads) do t.addr = wrk.addrs[1] end\n  end\n  table.insert(threads, thread)\nend\nLUA\n\"$BIN\" -t 16 -c 64 -d 2s -s s.lua http://127.0.0.1:18080/ >/dev/null\nkill $SP\n",
+ "meta": {
+  "secs": 84.1,
+  "cost_usd": 0.1629598,
+  "ended": "finished",
+  "tool_calls": 10,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real: `./check` hit it in 5 of 5 runs (src/script.c:310 <-> src/wrk.c:241).\n\n**How it happens:** `main()` starts each worker thread right after calling `script_init`, which runs the Lua `wrk.setup(thread)`. A user `setup()` function can keep earlier thread objects in a table. When it later sets `t.addr = wrk.addrs[1]` on one of them, `script_thread_newindex` reallocates `t->addr` (same size, so it usually stays in place) and calls `script_addr_copy`. Line 310 (`*dst = *src`) then writes `ai_family` in the main thread. At the same moment that worker thread is reading `addr->ai_family` in `connect_socket` at wrk.c:241. Nothing synchronises the two threads.\n\n**What `./test.sh` does:**\n- Starts a Python server on 127.0.0.1:18080 that accepts each connection and closes it at once. This makes the workers keep reconnecting, so they call `connect_socket` over and over.\n- Runs `$BIN -t 16 -c 64 -d 2s` with a Lua script whose `setup()` stores each thread and re-assigns `addr` on all the earlier ones 20 times per call.\n\n**Other races in the same runs:** `t->addr` pointer (script.c:431 vs wrk.c:237), `ai_addr` (script.c:310 vs wrk.c:246), and the freed `ai_addr` memory (zmalloc.c:162). The same `setup()` write path also frees `ai_addr` while a worker may still pass it to `connect()`."
+  }
+ }
+}

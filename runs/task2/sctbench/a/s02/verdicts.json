@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C001",
+  "location": "flag",
+  "agent_verdict": "no race",
+  "reason": "flag is written only by thread2 (line 56) and read by main (line 78) after pthread_join(t2), so the join orders the two accesses.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "num",
+  "agent_verdict": "no race",
+  "reason": "main initialises num (line 64) before creating the threads. Every other access (lines 21, 24, 42, 47) runs while holding mutex m.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "total",
+  "agent_verdict": "no race",
+  "reason": "main initialises total (line 65) before creating the threads. After that only thread2 touches total (lines 45 and 54; line 54 is outside the lock, but thread1 never accesses total), and main reads it at line 79 only after joining both threads.",
+  "verdict": "no race"
+ }
+]

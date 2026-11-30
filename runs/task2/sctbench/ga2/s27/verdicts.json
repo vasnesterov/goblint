@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "data1Value",
+  "agent_verdict": "race",
+  "reason": "Run with `./prog 2 1` to start two funcA threads. One thread reads data1Value at line 24 holding only data2Lock. At the same time the other thread writes data1Value at line 20 holding only data1Lock. No shared lock orders the two accesses.",
+  "verdict": "race"
+ }
+]

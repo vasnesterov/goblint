@@ -1,0 +1,43 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:39:12-39:30)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:40:3-40:20)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:58:5-58:39)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:39:12-39:30)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:40:3-40:20)
+[Warning][Unknown] unlocking mutex (mutex[def_exc:Unknown int([0,7]); intervals:[0,9]; enums:not {} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:52:3-52:34)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:76:3-76:20)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:76:3-76:20)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:77:3-77:27)
+[Warning][Unknown] unlocking mutex (mutex[def_exc:Unknown int([0,7]); intervals:[0,9]; enums:not {} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:78:3-78:34)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 0
+  total lines: 43
+[Warning][Race] Memory location (struct s).next (race with conf. 100):
+  write with thread:[main, t_fun@/in/task.c:73:3-73:40], region:{slot.next} (conf. 100)  (exp: & list->next) (/in/task.c:40:3-40:20)
+  read with thread:[main], mhp:{created={[main, t_fun@/in/task.c:73:3-73:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (/in/task.c:76:3-76:20)
+[Warning][Race] Memory location (alloc@sid:17@tid:[main]).next (race with conf. 100): (/in/task.c:17:8-17:25)
+  write with thread:[main, t_fun@/in/task.c:73:3-73:40], region:{slot.next} (conf. 100)  (exp: & list->next) (/in/task.c:40:3-40:20)
+  read with thread:[main], mhp:{created={[main, t_fun@/in/task.c:73:3-73:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (/in/task.c:76:3-76:20)
+[Warning][Race] Memory location (alloc@sid:17@tid:[main, t_fun@/in/task.c:73:3-73:40]).next (race with conf. 110): (/in/task.c:17:8-17:25)
+  read with thread:[main], mhp:{created={[main, t_fun@/in/task.c:73:3-73:40]}}, region:{slot.next} (conf. 100)  (exp: & (slot[j])->next) (/in/task.c:76:3-76:20)
+  write with thread:[main, t_fun@/in/task.c:73:3-73:40], region:{slot.next} (conf. 110)  (exp: & node->next) (/in/task.c:41:3-41:20)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 3
+  vulnerable: 0
+  unsafe: 3
+  total memory locations: 6
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] unrolling loop at /in/task.c:57:3-61:3 with factor 10
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

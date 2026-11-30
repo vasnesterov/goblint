@@ -1,0 +1,226 @@
+{
+ "answer": [
+  {
+   "location": "(alloc@sid:188@tid:[main])",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 580
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "With argv[1][0]=='b', thread1 and thread2 both call trc_end() without any lock and free the same list node (main's entry) at the same time."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).fmt[?]",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1141
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main's TRC_PRINT writes t->fmt in trc_varargs while thread1, started before it, runs trc_end and frees the node without any synchronisation. trc_end does not take the hash lock."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).id",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 628
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main reads t->id in trc_thread during TRC_PRINT while thread1's trc_end frees the node without any lock."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).level",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1183
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main reads t->level in trc_trace while thread1 frees the node in trc_end with no ordering between them."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).name[?]",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1194
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main reads t->name in trc_trace while thread1 frees the node in trc_end with no ordering between them."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).next",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 627
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main walks the list (t->next) in trc_thread during TRC_PRINT while thread1's trc_end frees the nodes without any lock."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).on",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1183
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main reads t->on in trc_trace while thread1 frees the node in trc_end with no ordering between them."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).trace[?]",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1194
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "Main writes t->trace with sprintf in trc_trace while thread1 frees the node in trc_end with no ordering between them."
+  },
+  {
+   "location": "(alloc@sid:188@tid:[main]).wspace[?]",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 1195
+    },
+    {
+     "file": "prog.c",
+     "line": 580
+    }
+   ],
+   "reason": "main calls trc_trace (TRC_PRINT at 1368) and writes into its own tthread's wspace, while thread1 runs trc_end with no locks and frees that same tthread at 580. The free is not ordered with main's write."
+  },
+  {
+   "location": "_initialised",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 591
+    },
+    {
+     "file": "prog.c",
+     "line": 591
+    }
+   ],
+   "reason": "thread1 always calls trc_end, and thread2 also calls it when argv[1][0]=='b'. Both threads then write _initialised at 591 with no locks."
+  },
+  {
+   "location": "_thread[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 722,
+     "end_line": 722,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 578,
+     "end_line": 578,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 578,
+     "end_line": 578,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "_trc",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 569
+    },
+    {
+     "file": "prog.c",
+     "line": 1368
+    }
+   ],
+   "reason": "thread1 writes _trc in trc_end at 569 while main reads _trc in the TRC_PRINT macro at 1368, after creating the threads and before joining them. No lock orders the two."
+  }
+ ],
+ "detail": {
+  "candidates": 12,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 30.6,
+    "cost_usd": 0.1166398,
+    "tool_calls": 4,
+    "error": null
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 28.4,
+    "cost_usd": 0.1310974,
+    "tool_calls": 5,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 11,
+   "unknown": 1,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 60.5,
+  "cost_usd": 0.248,
+  "ended": "finished",
+  "goblint_secs": 1.5
+ }
+}

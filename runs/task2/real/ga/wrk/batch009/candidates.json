@@ -1,0 +1,743 @@
+[
+ {
+  "location": "(struct aeFileEvent).mask",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (eventLoop->events + i)->mask",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 78,
+    "end_line": 79,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 78,
+    "end_line": 79,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 414,
+    "end_line": 414,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 414,
+    "end_line": 414,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C065"
+ },
+ {
+  "location": "(struct aeFileEvent).rfileProc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C066"
+ },
+ {
+  "location": "(struct aeFileEvent).wfileProc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C067"
+ },
+ {
+  "location": "(struct aeFiredEvent).fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 402,
+    "end_line": 402,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 402,
+    "end_line": 402,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 404,
+    "end_line": 404,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 404,
+    "end_line": 404,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C068"
+ },
+ {
+  "location": "(struct aeFiredEvent).mask",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C069"
+ },
+ {
+  "location": "(struct aeTimeEvent).id",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 293,
+    "end_line": 293,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 293,
+    "end_line": 293,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 321,
+    "end_line": 321,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 321,
+    "end_line": 321,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C070"
+ },
+ {
+  "location": "(struct aeTimeEvent).next",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& prev->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& prev->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 280,
+    "end_line": 280,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 280,
+    "end_line": 280,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 331,
+    "end_line": 331,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 331,
+    "end_line": 331,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C071"
+ },
+ {
+  "location": "(struct aeTimeEvent).when_sec",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& nearest->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& nearest->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& nearest->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& nearest->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 376,
+    "end_line": 378,
+    "exp": "& shortest->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 376,
+    "end_line": 378,
+    "exp": "& shortest->when_sec",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C072"
+ }
+]

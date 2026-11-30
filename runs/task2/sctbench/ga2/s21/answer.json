@@ -1,0 +1,70 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "By default 4 set threads and 1 check thread run at the same time without any locks. A set thread writes a while the check thread reads it."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write b and the check thread reads b at the same time, and no synchronization orders the two accesses."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 18.0,
+    "cost_usd": 0.064267,
+    "tool_calls": 5,
+    "error": null,
+    "args": null,
+    "warnings_before": 2,
+    "warnings_after": 2
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 12.6,
+    "cost_usd": 0.049160999999999996,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 31.6,
+  "cost_usd": 0.113,
+  "ended": "finished",
+  "goblint_secs": 1.0
+ }
+}

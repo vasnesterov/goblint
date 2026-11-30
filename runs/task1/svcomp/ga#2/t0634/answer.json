@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &quota to the thread, then at line 35 writes quota = quota*1024 without any synchronisation and before pthread_join. The new thread reads *(int*)arg (that is, quota) at line 22 without holding a lock. If main is scheduled right after pthread_create, it can do its write at the same time as the thread's read, which is a write/read race on quota.",
+   "accesses": [
+    {
+     "line": 35,
+     "what": "write of quota in main (quota = quota * 1024)"
+    },
+    {
+     "line": 22,
+     "what": "read of *(int *)arg (= quota) in apply_quota"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.3,
+  "cost_usd": 0.0184032,
+  "ended": "finished",
+  "goblint_secs": 6.3,
+  "agent_secs": 11.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

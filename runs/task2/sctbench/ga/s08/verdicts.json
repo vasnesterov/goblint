@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each thread reads only its own arg[i], and main writes it before the pthread_create that starts that thread, so it looks race-free. I could not get a Goblint run that stops warning: the loop-unrolling runs did not finish.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "Every thread runs ++phil after releasing all its mutexes (esbmc_mutex is released at line 28). So two of the three threads can do this read-modify-write on the global at the same time, with nothing ordering them.",
+  "verdict": "race"
+ }
+]

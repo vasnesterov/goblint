@@ -1,0 +1,676 @@
+[0;36mafl-fuzz++5.03c[0m
+[0;32mLicensed under AGPL-3.0-or-later. A (good cause donation) commercial license is
+available to companies that do not want to use the AGPL, see LICENSE.COMMERCIAL.
+[0m[1;92m[+] [0mAFL++ is maintained by Marc "van Hauser" Heuse, Dominik Maier, Andrea Fioraldi and Heiko "hexcoder" Eißfeldt[0m
+[1;92m[+] [0mAFL++ is open source, get it at https://github.com/AFLplusplus/AFLplusplus[0m
+[1;92m[+] [0mNOTE: AFL++ >= v3 has changed defaults and behaviours - see README.md[0m
+[1;92m[+] [0mNo -M/-S set, autoconfiguring for "-S default"[0m
+[1;94m[*] [0mGetting to work...[0m
+[1;92m[+] [0mUsing exploration-based constant power schedule (EXPLORE)[0m
+[1;92m[+] [0mEnabled testcache with 50 MB[0m
+[1;92m[+] [0mGenerating fuzz data with a length of min=1 max=1048576[0m
+[1;92m[+] [0mFrameShift status: enabled (10% overhead configured)[0m
+[1;94m[*] [0mChecking core_pattern...[0m
+
+[1;91m[-] [0mYour system is configured to send core dump notifications to an
+    external utility. This will cause issues: there will be an extended delay
+    between stumbling upon a crash and having this information relayed to the
+    fuzzer via the standard waitpid() API.
+    If you're just experimenting, set 'AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES=1'.
+
+    To avoid having crashes misinterpreted as timeouts, please 
+    temporarily modify /proc/sys/kernel/core_pattern, like so:
+
+    echo core | sudo tee /proc/sys/kernel/core_pattern
+[1;92m[+] [0mDisabling the UI because AFL_NO_UI is set.[0m
+[1;92m[+] [0mYou have 16 CPU cores and 12 runnable tasks (utilization: 75%).[0m
+[1;92m[+] [0mTry parallel jobs - see /usr/local/share/doc/afl/fuzzing_in_depth.md#c-using-multiple-cores[0m
+[1;94m[*] [0mSetting up output directories...[0m
+[1;93m[!] [1;97mWARNING: [0mNot binding to a CPU core (AFL_NO_AFFINITY set).[0m
+[1;94m[*] [0mValidating target binary...[0m
+[1;94m[*] [0mScanning '/o/seeds'...[0m
+[1;94m[*] [0mCreating hard links for all input files...[0m
+[1;92m[+] [0mLoaded a total of 150 seeds.[0m
+[1;92m[+] [0mCoverage target: /a/ag[0m
+[1;94m[*] [0mNo auto-generated dictionary tokens to reuse.[0m
+[1;94m[*] [0mLoading extra dictionary from '/o/argv.dict' (level 0)...[0m
+[1;94m[*] [0mLoaded 83 extra tokens, size range 1 B to 23 B.[0m
+[1;92m[+] [0mLoaded a total of 83 extras.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000000,time:0,execs:0,orig:s000'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000000,time:0,execs:0,orig:s000[0m
+[1;90m    len = 8, map size = 385, exec speed = 48023 us, hash = fb3c0ab0b29f842e
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000001,time:0,execs:0,orig:s001'...[0m
+[1;90m    len = 14, map size = 97, exec speed = 8333 us, hash = cc53b19a621ae945
+[0m[1;94m[*] [0mAttempting dry run with 'id:000002,time:0,execs:0,orig:s002'...[0m
+[1;90m    len = 18, map size = 372, exec speed = 31980 us, hash = 632e50384d40eff3
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000003,time:0,execs:0,orig:s003'...[0m
+[1;90m    len = 16, map size = 393, exec speed = 43759 us, hash = bc3abae29249dbfa
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000004,time:0,execs:0,orig:s004'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000004,time:0,execs:0,orig:s004[0m
+[1;90m    len = 19, map size = 349, exec speed = 66525 us, hash = c420b82597f2d0f2
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000005,time:0,execs:0,orig:s005'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000005,time:0,execs:0,orig:s005[0m
+[1;90m    len = 20, map size = 353, exec speed = 66229 us, hash = 1dca4a2f61fce01f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000006,time:0,execs:0,orig:s006'...[0m
+[1;90m    len = 17, map size = 404, exec speed = 27371 us, hash = 2ebc47006f539448
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000007,time:0,execs:0,orig:s007'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000007,time:0,execs:0,orig:s007[0m
+[1;90m    len = 25, map size = 383, exec speed = 33621 us, hash = d0a091529a5f07e1
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000008,time:0,execs:0,orig:s008'...[0m
+[1;90m    len = 28, map size = 97, exec speed = 7861 us, hash = ebd41448d73e336d
+[0m[1;94m[*] [0mAttempting dry run with 'id:000009,time:0,execs:0,orig:s009'...[0m
+[1;90m    len = 22, map size = 97, exec speed = 9912 us, hash = b5f35d6dd3e1aae6
+[0m[1;94m[*] [0mAttempting dry run with 'id:000010,time:0,execs:0,orig:s010'...[0m
+[1;90m    len = 21, map size = 97, exec speed = 8835 us, hash = 11cd759104faa1bb
+[0m[1;94m[*] [0mAttempting dry run with 'id:000011,time:0,execs:0,orig:s011'...[0m
+[1;90m    len = 17, map size = 386, exec speed = 26578 us, hash = d05207cf1fe42247
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000012,time:0,execs:0,orig:s012'...[0m
+[1;90m    len = 18, map size = 411, exec speed = 33618 us, hash = c9fb374f38083590
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000013,time:0,execs:0,orig:s013'...[0m
+[1;90m    len = 16, map size = 322, exec speed = 29638 us, hash = 51e9c14a933ff9f6
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000014,time:0,execs:0,orig:s014'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000014,time:0,execs:0,orig:s014[0m
+[1;90m    len = 16, map size = 386, exec speed = 35764 us, hash = 3f0f00ac5a29af4c
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000015,time:0,execs:0,orig:s015'...[0m
+[1;90m    len = 16, map size = 97, exec speed = 6491 us, hash = 8efd05a83df2fd07
+[0m[1;94m[*] [0mAttempting dry run with 'id:000016,time:0,execs:0,orig:s016'...[0m
+[1;90m    len = 28, map size = 99, exec speed = 6768 us, hash = b1f87c184b670d99
+[0m[1;94m[*] [0mAttempting dry run with 'id:000017,time:0,execs:0,orig:s017'...[0m
+[1;90m    len = 27, map size = 232, exec speed = 19265 us, hash = ebd0341f0f5c39e4
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000018,time:0,execs:0,orig:s018'...[0m
+[1;90m    len = 29, map size = 319, exec speed = 34888 us, hash = fb47db9b00b377e0
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000019,time:0,execs:0,orig:s019'...[0m
+[1;90m    len = 32, map size = 313, exec speed = 31427 us, hash = 27d95d9ed3b181a0
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000020,time:0,execs:0,orig:s020'...[0m
+[1;90m    len = 24, map size = 386, exec speed = 29987 us, hash = 55d27911d493cf2f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000021,time:0,execs:0,orig:s021'...[0m
+[1;90m    len = 17, map size = 386, exec speed = 31508 us, hash = 6d43d7c706c703b5
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000022,time:0,execs:0,orig:s022'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000022,time:0,execs:0,orig:s022[0m
+[1;90m    len = 17, map size = 392, exec speed = 37685 us, hash = 65a1ef0f258d2810
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000023,time:0,execs:0,orig:s023'...[0m
+[1;90m    len = 15, map size = 254, exec speed = 11009 us, hash = f0b5c569567fc0de
+[0m[1;94m[*] [0mAttempting dry run with 'id:000024,time:0,execs:0,orig:s024'...[0m
+[1;90m    len = 17, map size = 107, exec speed = 7361 us, hash = 3c0f367a62037a00
+[0m[1;94m[*] [0mAttempting dry run with 'id:000025,time:0,execs:0,orig:s025'...[0m
+[1;90m    len = 22, map size = 383, exec speed = 28090 us, hash = df60b48ba69ed8dc
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000026,time:0,execs:0,orig:s026'...[0m
+[1;90m    len = 21, map size = 107, exec speed = 9748 us, hash = 8fa113a10b72159f
+[0m[1;94m[*] [0mAttempting dry run with 'id:000027,time:0,execs:0,orig:s027'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000027,time:0,execs:0,orig:s027[0m
+[1;90m    len = 23, map size = 403, exec speed = 38218 us, hash = 9a0a46c1921a1a63
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000028,time:0,execs:0,orig:s028'...[0m
+[1;90m    len = 26, map size = 40, exec speed = 7464 us, hash = 153157a8cc028b07
+[0m[1;94m[*] [0mAttempting dry run with 'id:000029,time:0,execs:0,orig:s029'...[0m
+[1;90m    len = 18, map size = 386, exec speed = 50596 us, hash = a5c368a932101f32
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000030,time:0,execs:0,orig:s030'...[0m
+[1;90m    len = 20, map size = 97, exec speed = 10010 us, hash = e29f385ac4ae35f4
+[0m[1;94m[*] [0mAttempting dry run with 'id:000031,time:0,execs:0,orig:s031'...[0m
+[1;90m    len = 15, map size = 386, exec speed = 63099 us, hash = fe6ea55c4860a4dd
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000032,time:0,execs:0,orig:s032'...[0m
+[1;90m    len = 21, map size = 387, exec speed = 83790 us, hash = c575166860c88b7b
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000033,time:0,execs:0,orig:s033'...[0m
+[1;90m    len = 24, map size = 391, exec speed = 84819 us, hash = 358ae436cbc0ff3f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000034,time:0,execs:0,orig:s034'...[0m
+[1;90m    len = 22, map size = 387, exec speed = 80957 us, hash = 00b0dd922a2ef9b4
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000035,time:0,execs:0,orig:s035'...[0m
+[1;90m    len = 25, map size = 97, exec speed = 11433 us, hash = 9f2c45345ad9a02e
+[0m[1;94m[*] [0mAttempting dry run with 'id:000036,time:0,execs:0,orig:s036'...[0m
+[1;90m    len = 26, map size = 382, exec speed = 97183 us, hash = 83610682d190335b
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000037,time:0,execs:0,orig:s037'...[0m
+[1;90m    len = 27, map size = 386, exec speed = 91805 us, hash = f56a690d55b486e8
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000038,time:0,execs:0,orig:s038'...[0m
+[1;90m    len = 17, map size = 386, exec speed = 81393 us, hash = ea2bce43f62016f2
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000039,time:0,execs:0,orig:s039'...[0m
+[1;90m    len = 24, map size = 391, exec speed = 104359 us, hash = 7f68140aeab4df9e
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000040,time:0,execs:0,orig:s040'...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000040,time:0,execs:0,orig:s040[0m
+[1;93m[!] [1;97mWARNING: [0mTest case results in a timeout (skipping)[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000041,time:0,execs:0,orig:s041'...[0m
+[1;90m    len = 17, map size = 386, exec speed = 63420 us, hash = 5e51d9ff871eaa2f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000042,time:0,execs:0,orig:s042'...[0m
+[1;90m    len = 27, map size = 345, exec speed = 152600 us, hash = f8cca2a951ae6397
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000043,time:0,execs:0,orig:s043'...[0m
+[1;90m    len = 21, map size = 386, exec speed = 69454 us, hash = 45c1ed2dcbc2b53f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000044,time:0,execs:0,orig:s044'...[0m
+[1;90m    len = 16, map size = 387, exec speed = 103982 us, hash = 3c60472a791b23ae
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000045,time:0,execs:0,orig:s045'...[0m
+[1;90m    len = 21, map size = 320, exec speed = 59379 us, hash = a155fb89c25adb3d
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000046,time:0,execs:0,orig:s046'...[0m
+[1;90m    len = 23, map size = 366, exec speed = 141425 us, hash = 38626aba19342757
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000047,time:0,execs:0,orig:s047'...[0m
+[1;90m    len = 18, map size = 369, exec speed = 85117 us, hash = c146dc4930200e87
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000048,time:0,execs:0,orig:s048'...[0m
+[1;90m    len = 16, map size = 24, exec speed = 14158 us, hash = d2c78f91789be9b6
+[0m[1;94m[*] [0mAttempting dry run with 'id:000049,time:0,execs:0,orig:s049'...[0m
+[1;90m    len = 22, map size = 399, exec speed = 62527 us, hash = b986aff47bca4c2c
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000050,time:0,execs:0,orig:s050'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 83344 us, hash = 3df8dc966299c180
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000051,time:0,execs:0,orig:s051'...[0m
+[1;90m    len = 11, map size = 393, exec speed = 67304 us, hash = f263a0864442543b
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000052,time:0,execs:0,orig:s052'...[0m
+[1;90m    len = 11, map size = 404, exec speed = 73506 us, hash = a20f30d8129eb2e0
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000053,time:0,execs:0,orig:s053'...[0m
+[1;90m    len = 11, map size = 411, exec speed = 90756 us, hash = 3d9fc8b99105fc98
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000054,time:0,execs:0,orig:s054'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 69297 us, hash = 4decc9fde54953bd
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000055,time:0,execs:0,orig:s055'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 67326 us, hash = 9aa0303efc9b2415
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000056,time:0,execs:0,orig:s056'...[0m
+[1;90m    len = 11, map size = 99, exec speed = 14785 us, hash = b1f87c184b670d99
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000057,time:0,execs:0,orig:s057'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 49774 us, hash = c8de3dd6543a6cda
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000058,time:0,execs:0,orig:s058'...[0m
+[1;90m    len = 11, map size = 313, exec speed = 82319 us, hash = fdad5ffac353fb31
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000059,time:0,execs:0,orig:s059'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 59187 us, hash = c6e70e114c12cf8b
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000060,time:0,execs:0,orig:s060'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 60758 us, hash = 16d2864ed50fedc1
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000061,time:0,execs:0,orig:s061'...[0m
+[1;90m    len = 11, map size = 345, exec speed = 106079 us, hash = eed7aa2ace806bbb
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000062,time:0,execs:0,orig:s062'...[0m
+[1;90m    len = 11, map size = 24, exec speed = 10133 us, hash = d2c78f91789be9b6
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000063,time:0,execs:0,orig:s063'...[0m
+[1;90m    len = 11, map size = 353, exec speed = 99861 us, hash = 9a4d9d04813d76c4
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000064,time:0,execs:0,orig:s064'...[0m
+[1;90m    len = 11, map size = 322, exec speed = 63675 us, hash = 58e4db972b247ace
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000065,time:0,execs:0,orig:s065'...[0m
+[1;90m    len = 11, map size = 386, exec speed = 96459 us, hash = 305158a61a1b8fef
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000066,time:0,execs:0,orig:s066'...[0m
+[1;90m    len = 11, map size = 232, exec speed = 61580 us, hash = ebd0341f0f5c39e4
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000067,time:0,execs:0,orig:s067'...[0m
+[1;90m    len = 11, map size = 383, exec speed = 81635 us, hash = 7f8b950202dc3470
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000068,time:0,execs:0,orig:s068'...[0m
+[1;90m    len = 11, map size = 319, exec speed = 57632 us, hash = 9b69cd8e3e041dcb
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000069,time:0,execs:0,orig:s069'...[0m
+[1;90m    len = 11, map size = 97, exec speed = 9835 us, hash = e29f385ac4ae35f4
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000070,time:0,execs:0,orig:s070'...[0m
+[1;90m    len = 11, map size = 390, exec speed = 92899 us, hash = cfeabcaf4220181f
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000071,time:0,execs:0,orig:s071'...[0m
+[1;90m    len = 11, map size = 97, exec speed = 11479 us, hash = 9f2c45345ad9a02e
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000072,time:0,execs:0,orig:s072'...[0m
+[1;90m    len = 11, map size = 383, exec speed = 56199 us, hash = 64324cbc77480655
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000073,time:0,execs:0,orig:s073'...[0m
+[1;90m    len = 11, map size = 349, exec speed = 151371 us, hash = 85bba206146f92e3
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000074,time:0,execs:0,orig:s074'...[0m
+[1;90m    len = 11, map size = 365, exec speed = 147439 us, hash = 5fe32d1ddccd357f
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000075,time:0,execs:0,orig:s075'...[0m
+[1;90m    len = 11, map size = 403, exec speed = 58123 us, hash = a97b4fb425777efa
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000076,time:0,execs:0,orig:s076'...[0m
+[1;90m    len = 11, map size = 400, exec speed = 111684 us, hash = fcc610c1decc0bc9
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000077,time:0,execs:0,orig:s077'...[0m
+[1;93m[!] [1;97mWARNING: [0mTest case results in a timeout (skipping)[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000078,time:0,execs:0,orig:s078'...[0m
+[1;90m    len = 24, map size = 283, exec speed = 50283 us, hash = 5d7c6d88bb0ad78f
+[0m[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000079,time:0,execs:0,orig:s079'...[0m
+[1;90m    len = 22, map size = 98, exec speed = 16385 us, hash = 8328ac414bdbc0fe
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000080,time:0,execs:0,orig:s080'...[0m
+[1;90m    len = 25, map size = 98, exec speed = 9201 us, hash = 36557ffe0b194dcf
+[0m[1;94m[*] [0mAttempting dry run with 'id:000081,time:0,execs:0,orig:s081'...[0m
+[1;90m    len = 26, map size = 98, exec speed = 15015 us, hash = c0dcb056ecd78aad
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000082,time:0,execs:0,orig:s082'...[0m
+[1;90m    len = 23, map size = 101, exec speed = 9983 us, hash = d5d9071bdcc845ab
+[0m[1;94m[*] [0mAttempting dry run with 'id:000083,time:0,execs:0,orig:s083'...[0m
+[1;90m    len = 31, map size = 94, exec speed = 8542 us, hash = 0b74ef4cef60aecb
+[0m[1;94m[*] [0mAttempting dry run with 'id:000084,time:0,execs:0,orig:s084'...[0m
+[1;90m    len = 34, map size = 33, exec speed = 7472 us, hash = fa1b0e0cecd5cb0a
+[0m[1;94m[*] [0mAttempting dry run with 'id:000085,time:0,execs:0,orig:s085'...[0m
+[1;90m    len = 28, map size = 33, exec speed = 7291 us, hash = 6539532687184cb6
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000086,time:0,execs:0,orig:s086'...[0m
+[1;90m    len = 27, map size = 33, exec speed = 7203 us, hash = 7334c02e5b38d652
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000087,time:0,execs:0,orig:s087'...[0m
+[1;90m    len = 23, map size = 98, exec speed = 8416 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000088,time:0,execs:0,orig:s088'...[0m
+[1;90m    len = 24, map size = 101, exec speed = 7670 us, hash = 4d89c4072b6a5748
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000089,time:0,execs:0,orig:s089'...[0m
+[1;90m    len = 22, map size = 98, exec speed = 9180 us, hash = c7b5d122cdb17b1b
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000090,time:0,execs:0,orig:s090'...[0m
+[1;90m    len = 22, map size = 98, exec speed = 11180 us, hash = b05cc3baa3d688cc
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000091,time:0,execs:0,orig:s091'...[0m
+[1;90m    len = 22, map size = 33, exec speed = 8212 us, hash = 77c1feb9c6082ab4
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000092,time:0,execs:0,orig:s092'...[0m
+[1;90m    len = 34, map size = 41, exec speed = 6956 us, hash = c2f01ae93b44fc7b
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000093,time:0,execs:0,orig:s093'...[0m
+[1;90m    len = 33, map size = 100, exec speed = 9113 us, hash = 800d3041398e9877
+[0m[1;94m[*] [0mAttempting dry run with 'id:000094,time:0,execs:0,orig:s094'...[0m
+[1;90m    len = 35, map size = 98, exec speed = 9632 us, hash = 1102f5828f1ad7a5
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000095,time:0,execs:0,orig:s095'...[0m
+[1;90m    len = 38, map size = 98, exec speed = 9080 us, hash = 43ba7f3d7bef275c
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000096,time:0,execs:0,orig:s096'...[0m
+[1;90m    len = 30, map size = 131, exec speed = 11523 us, hash = 9dfc3b9b0e36b848
+[0m[1;94m[*] [0mAttempting dry run with 'id:000097,time:0,execs:0,orig:s097'...[0m
+[1;90m    len = 23, map size = 98, exec speed = 8045 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000098,time:0,execs:0,orig:s098'...[0m
+[1;90m    len = 23, map size = 98, exec speed = 8254 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000099,time:0,execs:0,orig:s099'...[0m
+[1;90m    len = 21, map size = 113, exec speed = 8621 us, hash = c27b59472afabd52
+[0m[1;94m[*] [0mAttempting dry run with 'id:000100,time:0,execs:0,orig:s100'...[0m
+[1;90m    len = 23, map size = 45, exec speed = 9247 us, hash = d7ab661941d91123
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000101,time:0,execs:0,orig:s101'...[0m
+[1;90m    len = 28, map size = 94, exec speed = 10765 us, hash = fde77fa55087f936
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000102,time:0,execs:0,orig:s102'...[0m
+[1;90m    len = 27, map size = 45, exec speed = 10298 us, hash = 545abc71364d1d1a
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000103,time:0,execs:0,orig:s103'...[0m
+[1;90m    len = 29, map size = 98, exec speed = 12681 us, hash = 84bee7a52b9d5c58
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000104,time:0,execs:0,orig:s104'...[0m
+[1;90m    len = 32, map size = 40, exec speed = 7894 us, hash = 153157a8cc028b07
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000105,time:0,execs:0,orig:s105'...[0m
+[1;90m    len = 24, map size = 131, exec speed = 11122 us, hash = 36107657b7b375dc
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000106,time:0,execs:0,orig:s106'...[0m
+[1;90m    len = 26, map size = 33, exec speed = 8235 us, hash = 9ca475aa26b75409
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000107,time:0,execs:0,orig:s107'...[0m
+[1;90m    len = 21, map size = 98, exec speed = 9382 us, hash = 6fe5e7a5b6f4883d
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000108,time:0,execs:0,orig:s108'...[0m
+[1;90m    len = 27, map size = 98, exec speed = 9615 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000109,time:0,execs:0,orig:s109'...[0m
+[1;90m    len = 30, map size = 98, exec speed = 8800 us, hash = 3332b09499a2e19a
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000110,time:0,execs:0,orig:s110'...[0m
+[1;90m    len = 28, map size = 98, exec speed = 8675 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000111,time:0,execs:0,orig:s111'...[0m
+[1;90m    len = 31, map size = 57, exec speed = 7646 us, hash = c0dd539e975d9784
+[0m[1;94m[*] [0mAttempting dry run with 'id:000112,time:0,execs:0,orig:s112'...[0m
+[1;90m    len = 32, map size = 98, exec speed = 9692 us, hash = fdda60b245cb6911
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000113,time:0,execs:0,orig:s113'...[0m
+[1;90m    len = 33, map size = 98, exec speed = 8386 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000114,time:0,execs:0,orig:s114'...[0m
+[1;90m    len = 23, map size = 98, exec speed = 9185 us, hash = 6fe5e7a5b6f4883d
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000115,time:0,execs:0,orig:s115'...[0m
+[1;90m    len = 30, map size = 98, exec speed = 8450 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000116,time:0,execs:0,orig:s116'...[0m
+[1;90m    len = 27, map size = 98, exec speed = 9098 us, hash = 482cc46867c05f00
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000117,time:0,execs:0,orig:s117'...[0m
+[1;90m    len = 23, map size = 98, exec speed = 9832 us, hash = c326a733573d04df
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000118,time:0,execs:0,orig:s118'...[0m
+[1;90m    len = 33, map size = 95, exec speed = 9484 us, hash = cf78153db908d0c7
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000119,time:0,execs:0,orig:s119'...[0m
+[1;90m    len = 27, map size = 98, exec speed = 14833 us, hash = aea867ad6043e162
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000120,time:0,execs:0,orig:s120'...[0m
+[1;90m    len = 22, map size = 98, exec speed = 12531 us, hash = cf463b31bbcff7e9
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000121,time:0,execs:0,orig:s121'...[0m
+[1;90m    len = 27, map size = 98, exec speed = 10514 us, hash = 02435fad6c5326bd
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000122,time:0,execs:0,orig:s122'...[0m
+[1;90m    len = 29, map size = 98, exec speed = 11873 us, hash = 8dff608908b39ed8
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000123,time:0,execs:0,orig:s123'...[0m
+[1;90m    len = 24, map size = 283, exec speed = 47352 us, hash = da50dab9d9ff0ff4
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mInstrumentation output varies across runs.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000124,time:0,execs:0,orig:s124'...[0m
+[1;90m    len = 22, map size = 24, exec speed = 8941 us, hash = d2c78f91789be9b6
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000125,time:0,execs:0,orig:s125'...[0m
+[1;90m    len = 28, map size = 98, exec speed = 11143 us, hash = 469b5806b400ae6f
+[0m[1;94m[*] [0mAttempting dry run with 'id:000126,time:0,execs:0,orig:s126'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9060 us, hash = 6fe5e7a5b6f4883d
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000127,time:0,execs:0,orig:s127'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 16090 us, hash = 20d146b81c00d0a1
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000128,time:0,execs:0,orig:s128'...[0m
+[1;90m    len = 17, map size = 101, exec speed = 10896 us, hash = 86b79644157b5dc3
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000129,time:0,execs:0,orig:s129'...[0m
+[1;90m    len = 17, map size = 101, exec speed = 9809 us, hash = 91b1b826bfe3f320
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000130,time:0,execs:0,orig:s130'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9073 us, hash = b05cc3baa3d688cc
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000131,time:0,execs:0,orig:s131'...[0m
+[1;90m    len = 17, map size = 131, exec speed = 9518 us, hash = 9dfc3b9b0e36b848
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000132,time:0,execs:0,orig:s132'...[0m
+[1;90m    len = 17, map size = 41, exec speed = 7621 us, hash = c2f01ae93b44fc7b
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000133,time:0,execs:0,orig:s133'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 8945 us, hash = 870fa87c475cbdfb
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000134,time:0,execs:0,orig:s134'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9096 us, hash = 43ba7f3d7bef275c
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000135,time:0,execs:0,orig:s135'...[0m
+[1;90m    len = 17, map size = 131, exec speed = 17912 us, hash = 36107657b7b375dc
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000136,time:0,execs:0,orig:s136'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9169 us, hash = aea867ad6043e162
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000137,time:0,execs:0,orig:s137'...[0m
+[1;90m    len = 17, map size = 95, exec speed = 12432 us, hash = cf78153db908d0c7
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000138,time:0,execs:0,orig:s138'...[0m
+[1;90m    len = 17, map size = 24, exec speed = 10938 us, hash = d2c78f91789be9b6
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000139,time:0,execs:0,orig:s139'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 8736 us, hash = c0dcb056ecd78aad
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000140,time:0,execs:0,orig:s140'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9689 us, hash = c7b5d122cdb17b1b
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000141,time:0,execs:0,orig:s141'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 9563 us, hash = 9b4d5adad5f069d7
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000142,time:0,execs:0,orig:s142'...[0m
+[1;90m    len = 17, map size = 100, exec speed = 9701 us, hash = 800d3041398e9877
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000143,time:0,execs:0,orig:s143'...[0m
+[1;90m    len = 17, map size = 94, exec speed = 13282 us, hash = fde77fa55087f936
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000144,time:0,execs:0,orig:s144'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 10115 us, hash = 1102f5828f1ad7a5
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000145,time:0,execs:0,orig:s145'...[0m
+[1;90m    len = 17, map size = 33, exec speed = 9517 us, hash = 9ca475aa26b75409
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000146,time:0,execs:0,orig:s146'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 10479 us, hash = 3332b09499a2e19a
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000147,time:0,execs:0,orig:s147'...[0m
+[1;90m    len = 17, map size = 57, exec speed = 8487 us, hash = c0dd539e975d9784
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000148,time:0,execs:0,orig:s148'...[0m
+[1;90m    len = 17, map size = 94, exec speed = 10455 us, hash = 0b74ef4cef60aecb
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;94m[*] [0mAttempting dry run with 'id:000149,time:0,execs:0,orig:s149'...[0m
+[1;90m    len = 17, map size = 98, exec speed = 16609 us, hash = 36557ffe0b194dcf
+[0m[1;93m[!] [1;97mWARNING: [0mNo new instrumentation output, test case may be useless.[0m
+[1;93m[!] [1;97mWARNING: [0mSkipped 2 test cases (1.33%) due to timeouts or crashes.[0m
+[1;92m[+] [0mAll test cases processed.[0m
+[1;93m[!] [1;97mWARNING: [0m[1;91mThe target binary is pretty slow! See /usr/local/share/doc/afl/fuzzing_in_depth.md#i-improve-the-speed[0m
+[1;93m[!] [1;97mWARNING: [0m[1;91mSome test cases look useless. Consider using a smaller set.[0m
+[1;93m[!] [1;97mWARNING: [0m[1;91mYou probably have far too many input files! Consider trimming down.[0m
+[1;92m[+] [0mHere are some useful stats:
+
+[1;90m    Test case count : [0m59 favored, 63 variable, 36 ignored, 150 total
+[1;90m       Bitmap range : [0m24 to 411 bits (average: 203.79 bits)
+[1;90m        Exec timing : [0m6491 to 152k us (average: 42.4k us)
+[0m
+[1;94m[*] [0m-t option specified. We'll use an exec timeout of 2000 ms.[0m
+[1;92m[+] [0mAll set and ready to roll![0m
+[1;94m[*] [0mEntering queue cycle 1
+[0m
+[1;94m[*] [0mFuzzing test case #2 (150 total, 0 crashes saved[0m, state: started :-), mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=31980, hits=0, map=372, ascii=0, run_time=0:00:00:00, cvg=0.01%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000156,src:000002,time:2675,execs:914,op:flip1,pos:3,+cov[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000169,src:000002,time:14293,execs:1064,op:flip2,pos:13[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000172,src:000002,time:17089,execs:1094,op:flip2,pos:13[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000232,src:000002,time:84427,execs:3059,op:havoc,rep:6[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000250,src:000002,time:101113,execs:3421,op:havoc,rep:6[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000308,src:000002,time:165659,execs:6050,op:havoc,rep:6,+cov[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000328,src:000002,time:240860,execs:8005,op:havoc,rep:5[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000334,src:000002,time:258233,execs:8850,op:havoc,rep:3[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000335,src:000002,time:283043,execs:9013,op:havoc,rep:8[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000339,src:000002,time:326448,execs:9963,op:havoc,rep:7[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000340,src:000002,time:349617,execs:10062,op:havoc,rep:7[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000360,src:000002,time:437362,execs:12422,op:havoc,rep:4[0m
+[1;94m[*] [0mFuzzing test case #6 (372 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=1, favorite=1, was_fuzzed=0, exec_us=27371, hits=0, map=404, ascii=0, run_time=0:00:08:07, cvg=0.01%) FS (t=0:00:00:00 (0.00%), st=0, avg=0 ms, found=0/0)...[0m
+[1;94m[*] [0mFuzzing test case #8 (373 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=7861, hits=0, map=97, ascii=0, run_time=0:00:08:09, cvg=0.01%) FS (t=0:00:00:00 (0.02%), st=4, avg=109 ms, found=0/1)...[0m
+[1;94m[*] [0mFuzzing test case #323 (373 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=25441, hits=0, map=328, ascii=0, run_time=0:00:08:09, cvg=0.01%) FS (t=0:00:00:00 (0.03%), st=6, avg=63 ms, found=0/2)...[0m
+[1;94m[*] [0mFuzzing test case #10 (427 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=8835, hits=0, map=97, ascii=0, run_time=0:00:10:59, cvg=0.01%) FS (t=0:00:00:00 (0.03%), st=10, avg=64 ms, found=0/3)...[0m
+[1;94m[*] [0mFuzzing test case #11 (427 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=26578, hits=0, map=386, ascii=0, run_time=0:00:10:59, cvg=0.01%) FS (t=0:00:00:00 (0.03%), st=12, avg=57 ms, found=0/4)...[0m
+[1;94m[*] [0mFuzzing test case #13 (429 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=200, weight=0, favorite=1, was_fuzzed=0, exec_us=29638, hits=0, map=322, ascii=0, run_time=0:00:11:05, cvg=0.01%) FS (t=0:00:00:00 (0.04%), st=16, avg=57 ms, found=0/5)...[0m
+[1;94m[*] [0mFuzzing test case #15 (429 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=6491, hits=0, map=97, ascii=0, run_time=0:00:11:06, cvg=0.01%) FS (t=0:00:00:00 (0.05%), st=20, avg=57 ms, found=0/6)...[0m
+[1;94m[*] [0mFuzzing test case #21 (429 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=31508, hits=0, map=386, ascii=0, run_time=0:00:11:06, cvg=0.01%) FS (t=0:00:00:00 (0.05%), st=22, avg=51 ms, found=0/7)...[0m
+[1;94m[*] [0mFuzzing test case #23 (430 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=11009, hits=0, map=254, ascii=0, run_time=0:00:11:09, cvg=0.01%) FS (t=0:00:00:00 (0.06%), st=26, avg=53 ms, found=0/8)...[0m
+[1;94m[*] [0mFuzzing test case #24 (430 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=7361, hits=0, map=107, ascii=0, run_time=0:00:11:10, cvg=0.01%) FS (t=0:00:00:00 (0.07%), st=28, avg=48 ms, found=0/9)...[0m
+[1;94m[*] [0mFuzzing test case #26 (430 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9748, hits=0, map=107, ascii=0, run_time=0:00:11:10, cvg=0.01%) FS (t=0:00:00:00 (0.07%), st=30, avg=45 ms, found=0/10)...[0m
+[1;94m[*] [0mFuzzing test case #28 (430 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=7464, hits=0, map=40, ascii=0, run_time=0:00:11:10, cvg=0.01%) FS (t=0:00:00:00 (0.07%), st=32, avg=42 ms, found=0/11)...[0m
+[1;94m[*] [0mFuzzing test case #32 (430 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=83790, hits=0, map=387, ascii=0, run_time=0:00:11:10, cvg=0.01%) FS (t=0:00:00:00 (0.07%), st=34, avg=40 ms, found=0/12)...[0m
+[1;94m[*] [0mFuzzing test case #36 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=97183, hits=0, map=382, ascii=0, run_time=0:00:11:12, cvg=0.01%) FS (t=0:00:00:00 (0.08%), st=38, avg=40 ms, found=0/13)...[0m
+[1;94m[*] [0mFuzzing test case #47 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=85117, hits=0, map=369, ascii=0, run_time=0:00:11:13, cvg=0.01%) FS (t=0:00:00:00 (0.09%), st=42, avg=41 ms, found=0/14)...[0m
+[1;94m[*] [0mFuzzing test case #395 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5743, hits=0, map=25, ascii=0, run_time=0:00:11:13, cvg=0.01%) FS (t=0:00:00:00 (0.10%), st=46, avg=42 ms, found=0/15)...[0m
+[1;94m[*] [0mFuzzing test case #58 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=82319, hits=0, map=313, ascii=0, run_time=0:00:11:13, cvg=0.01%) FS (t=0:00:00:00 (0.10%), st=48, avg=41 ms, found=0/16)...[0m
+[1;94m[*] [0mFuzzing test case #62 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=10133, hits=0, map=24, ascii=0, run_time=0:00:11:13, cvg=0.01%) FS (t=0:00:00:00 (0.11%), st=52, avg=42 ms, found=0/17)...[0m
+[1;94m[*] [0mFuzzing test case #69 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9835, hits=0, map=97, ascii=0, run_time=0:00:11:14, cvg=0.01%) FS (t=0:00:00:00 (0.11%), st=54, avg=41 ms, found=0/18)...[0m
+[1;94m[*] [0mFuzzing test case #70 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=92899, hits=0, map=390, ascii=0, run_time=0:00:11:14, cvg=0.01%) FS (t=0:00:00:00 (0.11%), st=56, avg=39 ms, found=0/19)...[0m
+[1;94m[*] [0mFuzzing test case #74 (432 total, 0 crashes saved[0m, state: in progress, mode=explore, perf_score=112, weight=0, favorite=1, was_fuzzed=0, exec_us=147439, hits=0, map=365, ascii=0, run_time=0:00:11:14, cvg=0.01%) FS (t=0:00:00:00 (0.12%), st=60, avg=40 ms, found=0/20)...[0m
+[1;94m[*] [0mFuzzing test case #75 (438 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=58123, hits=0, map=403, ascii=0, run_time=0:00:11:32, cvg=0.01%) FS (t=0:00:00:00 (0.13%), st=64, avg=44 ms, found=0/21)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000442,src:000075,time:695791,execs:24365,op:havoc,rep:4[0m
+[1;94m[*] [0mFuzzing test case #79 (463 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=16385, hits=0, map=98, ascii=0, run_time=0:00:12:50, cvg=0.01%) FS (t=0:00:00:00 (0.13%), st=68, avg=45 ms, found=0/22)...[0m
+[1;94m[*] [0mFuzzing test case #82 (463 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9983, hits=0, map=101, ascii=0, run_time=0:00:12:51, cvg=0.01%) FS (t=0:00:00:01 (0.13%), st=70, avg=44 ms, found=0/23)...[0m
+[1;94m[*] [0mFuzzing test case #85 (463 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=7291, hits=0, map=33, ascii=0, run_time=0:00:12:51, cvg=0.01%) FS (t=0:00:00:01 (0.13%), st=72, avg=43 ms, found=0/24)...[0m
+[1;94m[*] [0mFuzzing test case #88 (465 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=7670, hits=0, map=101, ascii=0, run_time=0:00:12:58, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=74, avg=42 ms, found=0/25)...[0m
+[1;94m[*] [0mFuzzing test case #112 (465 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9692, hits=0, map=98, ascii=0, run_time=0:00:12:59, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=76, avg=41 ms, found=0/26)...[0m
+[1;94m[*] [0mFuzzing test case #121 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=10514, hits=0, map=98, ascii=0, run_time=0:00:12:59, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=78, avg=40 ms, found=0/27)...[0m
+[1;94m[*] [0mFuzzing test case #123 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=47352, hits=0, map=283, ascii=0, run_time=0:00:13:00, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=80, avg=39 ms, found=0/28)...[0m
+[1;94m[*] [0mFuzzing test case #125 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=11143, hits=0, map=98, ascii=0, run_time=0:00:13:00, cvg=0.01%) FS (t=0:00:00:01 (0.15%), st=84, avg=40 ms, found=0/29)...[0m
+[1;94m[*] [0mFuzzing test case #126 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9060, hits=0, map=98, ascii=0, run_time=0:00:13:01, cvg=0.01%) FS (t=0:00:00:01 (0.15%), st=86, avg=40 ms, found=0/30)...[0m
+[1;94m[*] [0mFuzzing test case #128 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=10896, hits=0, map=101, ascii=0, run_time=0:00:13:01, cvg=0.01%) FS (t=0:00:00:01 (0.16%), st=88, avg=39 ms, found=0/31)...[0m
+[1;94m[*] [0mFuzzing test case #129 (466 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9809, hits=0, map=101, ascii=0, run_time=0:00:13:05, cvg=0.01%) FS (t=0:00:00:01 (0.16%), st=90, avg=38 ms, found=0/32)...[0m
+[1;94m[*] [0mFuzzing test case #130 (490 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9073, hits=0, map=98, ascii=0, run_time=0:00:19:43, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=92, avg=38 ms, found=0/33)...[0m
+[1;94m[*] [0mFuzzing test case #131 (492 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=225, weight=0, favorite=1, was_fuzzed=0, exec_us=9518, hits=0, map=131, ascii=0, run_time=0:00:19:46, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=94, avg=37 ms, found=0/34)...[0m
+[1;94m[*] [0mFuzzing test case #133 (492 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=8945, hits=0, map=98, ascii=0, run_time=0:00:19:47, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=96, avg=37 ms, found=0/35)...[0m
+[1;94m[*] [0mFuzzing test case #136 (492 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9169, hits=0, map=98, ascii=0, run_time=0:00:19:47, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=98, avg=36 ms, found=0/36)...[0m
+[1;94m[*] [0mFuzzing test case #137 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=12432, hits=0, map=95, ascii=0, run_time=0:00:19:49, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=100, avg=36 ms, found=0/37)...[0m
+[1;94m[*] [0mFuzzing test case #141 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9563, hits=0, map=98, ascii=0, run_time=0:00:19:49, cvg=0.01%) FS (t=0:00:00:01 (0.11%), st=102, avg=35 ms, found=0/38)...[0m
+[1;94m[*] [0mFuzzing test case #142 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=9701, hits=0, map=100, ascii=0, run_time=0:00:19:50, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=104, avg=35 ms, found=0/39)...[0m
+[1;94m[*] [0mFuzzing test case #147 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=8487, hits=0, map=57, ascii=0, run_time=0:00:19:50, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=106, avg=34 ms, found=0/40)...[0m
+[1;94m[*] [0mFuzzing test case #148 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=10455, hits=0, map=94, ascii=0, run_time=0:00:19:50, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=108, avg=34 ms, found=0/41)...[0m
+[1;94m[*] [0mFuzzing test case #152 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=13645, hits=0, map=77, ascii=0, run_time=0:00:19:51, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=110, avg=34 ms, found=0/42)...[0m
+[1;94m[*] [0mFuzzing test case #193 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=6556, hits=0, map=32, ascii=0, run_time=0:00:19:51, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=112, avg=33 ms, found=0/43)...[0m
+[1;94m[*] [0mFuzzing test case #198 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=7942, hits=0, map=54, ascii=0, run_time=0:00:19:51, cvg=0.01%) FS (t=0:00:00:01 (0.12%), st=114, avg=33 ms, found=0/44)...[0m
+[1;94m[*] [0mFuzzing test case #204 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=37283, hits=0, map=341, ascii=0, run_time=0:00:19:51, cvg=0.01%) FS (t=0:00:00:01 (0.13%), st=125, avg=34 ms, found=0/45)...[0m
+[1;94m[*] [0mFuzzing test case #205 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=8116, hits=0, map=118, ascii=0, run_time=0:00:19:52, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=129, avg=35 ms, found=0/46)...[0m
+[1;94m[*] [0mFuzzing test case #209 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5386, hits=0, map=25, ascii=0, run_time=0:00:19:55, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=131, avg=35 ms, found=0/47)...[0m
+[1;94m[*] [0mFuzzing test case #211 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=225, weight=0, favorite=1, was_fuzzed=0, exec_us=36961, hits=0, map=386, ascii=0, run_time=0:00:19:55, cvg=0.01%) FS (t=0:00:00:01 (0.14%), st=133, avg=34 ms, found=0/48)...[0m
+[1;94m[*] [0mFuzzing test case #214 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5582, hits=0, map=38, ascii=0, run_time=0:00:19:58, cvg=0.01%) FS (t=0:00:00:01 (0.15%), st=137, avg=35 ms, found=0/49)...[0m
+[1;94m[*] [0mFuzzing test case #217 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=112645, hits=0, map=338, ascii=0, run_time=0:00:19:58, cvg=0.01%) FS (t=0:00:00:01 (0.15%), st=139, avg=35 ms, found=0/50)...[0m
+[1;94m[*] [0mFuzzing test case #219 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=59511, hits=0, map=365, ascii=0, run_time=0:00:19:59, cvg=0.01%) FS (t=0:00:00:01 (0.16%), st=143, avg=37 ms, found=0/51)...[0m
+[1;94m[*] [0mFuzzing test case #243 (493 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=88338, hits=0, map=195, ascii=0, run_time=0:00:19:59, cvg=0.01%) FS (t=0:00:00:01 (0.16%), st=147, avg=37 ms, found=0/52)...[0m
+[1;94m[*] [0mFuzzing test case #253 (494 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=225, weight=0, favorite=1, was_fuzzed=0, exec_us=50206, hits=0, map=412, ascii=0, run_time=0:00:20:03, cvg=0.01%) FS (t=0:00:00:02 (0.19%), st=187, avg=43 ms, found=0/53)...[0m
+[1;94m[*] [0mFuzzing test case #291 (494 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=112, weight=0, favorite=1, was_fuzzed=0, exec_us=45076, hits=0, map=162, ascii=0, run_time=0:00:20:05, cvg=0.01%) FS (t=0:00:00:02 (0.20%), st=191, avg=45 ms, found=0/54)...[0m
+[1;94m[*] [0mFuzzing test case #302 (494 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=7009, hits=0, map=27, ascii=0, run_time=0:00:20:05, cvg=0.01%) FS (t=0:00:00:02 (0.21%), st=195, avg=45 ms, found=0/55)...[0m
+[1;94m[*] [0mFuzzing test case #306 (494 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=33027, hits=0, map=414, ascii=0, run_time=0:00:20:05, cvg=0.01%) FS (t=0:00:00:02 (0.21%), st=197, avg=44 ms, found=0/56)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000507,src:000306,time:1240865,execs:31802,op:havoc,rep:2[0m
+[1;94m[*] [0mFuzzing test case #311 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=112, weight=0, favorite=1, was_fuzzed=0, exec_us=39588, hits=0, map=159, ascii=0, run_time=0:00:20:47, cvg=0.01%) FS (t=0:00:00:02 (0.21%), st=201, avg=46 ms, found=0/57)...[0m
+[1;94m[*] [0mFuzzing test case #312 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=35886, hits=0, map=183, ascii=0, run_time=0:00:20:48, cvg=0.01%) FS (t=0:00:00:03 (0.25%), st=223, avg=53 ms, found=0/58)...[0m
+[1;94m[*] [0mFuzzing test case #317 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=50, weight=0, favorite=1, was_fuzzed=0, exec_us=113351, hits=0, map=127, ascii=0, run_time=0:00:20:49, cvg=0.01%) FS (t=0:00:00:03 (0.25%), st=227, avg=53 ms, found=0/59)...[0m
+[1;94m[*] [0mFuzzing test case #330 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=16692, hits=0, map=101, ascii=0, run_time=0:00:20:50, cvg=0.01%) FS (t=0:00:00:03 (0.29%), st=267, avg=60 ms, found=0/60)...[0m
+[1;94m[*] [0mFuzzing test case #348 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=82864, hits=0, map=407, ascii=0, run_time=0:00:20:50, cvg=0.01%) FS (t=0:00:00:03 (0.29%), st=269, avg=59 ms, found=0/61)...[0m
+[1;94m[*] [0mFuzzing test case #352 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=48435, hits=0, map=203, ascii=0, run_time=0:00:20:51, cvg=0.01%) FS (t=0:00:00:03 (0.30%), st=275, avg=60 ms, found=0/62)...[0m
+[1;94m[*] [0mFuzzing test case #354 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=44413, hits=0, map=125, ascii=0, run_time=0:00:20:52, cvg=0.01%) FS (t=0:00:00:03 (0.31%), st=279, avg=60 ms, found=0/63)...[0m
+[1;94m[*] [0mFuzzing test case #355 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=14192, hits=0, map=26, ascii=0, run_time=0:00:20:52, cvg=0.01%) FS (t=0:00:00:03 (0.31%), st=285, avg=60 ms, found=0/64)...[0m
+[1;94m[*] [0mFuzzing test case #368 (508 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=20777, hits=0, map=124, ascii=0, run_time=0:00:20:53, cvg=0.01%) FS (t=0:00:00:03 (0.31%), st=287, avg=60 ms, found=0/65)...[0m
+[1;94m[*] [0mFuzzing test case #383 (509 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=16676, hits=0, map=331, ascii=0, run_time=0:00:20:54, cvg=0.01%) FS (t=0:00:00:03 (0.31%), st=289, avg=59 ms, found=0/66)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000511,src:000383,time:1258345,execs:32413,op:havoc,rep:16[0m
+[1;94m[*] [0mFuzzing test case #387 (527 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=12576, hits=0, map=266, ascii=0, run_time=0:00:21:53, cvg=0.01%) FS (t=0:00:00:04 (0.30%), st=293, avg=59 ms, found=0/67)...[0m
+[1;94m[*] [0mFuzzing test case #389 (528 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=450, weight=0, favorite=1, was_fuzzed=0, exec_us=9459, hits=0, map=366, ascii=0, run_time=0:00:21:56, cvg=0.01%) FS (t=0:00:00:04 (0.31%), st=297, avg=60 ms, found=0/68)...[0m
+[1;94m[*] [0mFuzzing test case #390 (529 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=34842, hits=0, map=338, ascii=0, run_time=0:00:22:01, cvg=0.01%) FS (t=0:00:00:04 (0.31%), st=299, avg=60 ms, found=0/69)...[0m
+[1;94m[*] [0mFuzzing test case #396 (529 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5365, hits=0, map=24, ascii=0, run_time=0:00:22:04, cvg=0.01%) FS (t=0:00:00:04 (0.32%), st=303, avg=61 ms, found=0/70)...[0m
+[1;94m[*] [0mFuzzing test case #397 (529 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=450, weight=0, favorite=1, was_fuzzed=0, exec_us=12013, hits=0, map=405, ascii=0, run_time=0:00:22:04, cvg=0.01%) FS (t=0:00:00:04 (0.32%), st=305, avg=60 ms, found=0/71)...[0m
+[1;94m[*] [0mFuzzing test case #398 (532 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=10073, hits=0, map=284, ascii=0, run_time=0:00:22:06, cvg=0.01%) FS (t=0:00:00:04 (0.32%), st=307, avg=59 ms, found=0/72)...[0m
+[1;94m[*] [0mFuzzing test case #400 (532 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=6240, hits=0, map=188, ascii=0, run_time=0:00:22:14, cvg=0.01%) FS (t=0:00:00:04 (0.33%), st=309, avg=59 ms, found=0/73)...[0m
+[1;94m[*] [0mFuzzing test case #401 (532 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=37, weight=0, favorite=1, was_fuzzed=0, exec_us=468825, hits=0, map=358, ascii=0, run_time=0:00:22:15, cvg=0.01%) FS (t=0:00:00:04 (0.33%), st=311, avg=59 ms, found=0/74)...[0m
+[1;94m[*] [0mFuzzing test case #404 (534 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=225, weight=0, favorite=1, was_fuzzed=0, exec_us=39105, hits=0, map=400, ascii=0, run_time=0:00:22:55, cvg=0.01%) FS (t=0:00:00:05 (0.41%), st=315, avg=75 ms, found=0/75)...[0m
+[1;94m[*] [0mFuzzing test case #405 (534 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=6915, hits=0, map=343, ascii=0, run_time=0:00:22:57, cvg=0.01%) FS (t=0:00:00:06 (0.45%), st=339, avg=81 ms, found=0/76)...[0m
+[1;94m[*] [0mFuzzing test case #410 (534 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=32281, hits=0, map=355, ascii=0, run_time=0:00:22:58, cvg=0.01%) FS (t=0:00:00:06 (0.46%), st=349, avg=82 ms, found=0/77)...[0m
+[1;94m[*] [0mFuzzing test case #413 (537 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=15397, hits=0, map=245, ascii=0, run_time=0:00:23:22, cvg=0.01%) FS (t=0:00:00:06 (0.46%), st=353, avg=82 ms, found=0/78)...[0m
+[1;94m[*] [0mFuzzing test case #415 (537 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=14288, hits=0, map=276, ascii=0, run_time=0:00:23:23, cvg=0.01%) FS (t=0:00:00:06 (0.46%), st=355, avg=81 ms, found=0/79)...[0m
+[1;94m[*] [0mFuzzing test case #417 (551 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=450, weight=0, favorite=1, was_fuzzed=0, exec_us=8703, hits=0, map=378, ascii=0, run_time=0:00:24:10, cvg=0.01%) FS (t=0:00:00:06 (0.45%), st=357, avg=81 ms, found=0/80)...[0m
+[1;94m[*] [0mFuzzing test case #422 (551 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=200, weight=0, favorite=1, was_fuzzed=0, exec_us=29627, hits=0, map=344, ascii=0, run_time=0:00:24:16, cvg=0.01%) FS (t=0:00:00:06 (0.45%), st=359, avg=81 ms, found=0/81)...[0m
+[1;94m[*] [0mFuzzing test case #429 (553 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=53275, hits=0, map=334, ascii=0, run_time=0:00:24:18, cvg=0.01%) FS (t=0:00:00:06 (0.45%), st=363, avg=80 ms, found=0/82)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000553,src:000429,time:1458419,execs:37901,op:trim,rep:6[0m
+[1;94m[*] [0mFuzzing test case #430 (554 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=27284, hits=0, map=162, ascii=0, run_time=0:00:24:20, cvg=0.01%) FS (t=0:00:00:07 (0.52%), st=367, avg=91 ms, found=0/83)...[0m
+[1;94m[*] [0mFuzzing test case #435 (554 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=69636, hits=0, map=338, ascii=0, run_time=0:00:24:21, cvg=0.01%) FS (t=0:00:00:07 (0.53%), st=381, avg=91 ms, found=0/84)...[0m
+[1;94m[*] [0mFuzzing test case #438 (556 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=225, weight=0, favorite=1, was_fuzzed=0, exec_us=42265, hits=0, map=404, ascii=0, run_time=0:00:24:28, cvg=0.01%) FS (t=0:00:00:08 (0.55%), st=385, avg=95 ms, found=0/85)...[0m
+[1;94m[*] [0mFuzzing test case #444 (557 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=450, weight=0, favorite=1, was_fuzzed=0, exec_us=13872, hits=0, map=389, ascii=0, run_time=0:00:24:33, cvg=0.01%) FS (t=0:00:00:08 (0.56%), st=389, avg=95 ms, found=0/86)...[0m
+[1;94m[*] [0mFuzzing test case #447 (558 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5672, hits=0, map=30, ascii=0, run_time=0:00:24:34, cvg=0.01%) FS (t=0:00:00:08 (0.56%), st=393, avg=95 ms, found=0/87)...[0m
+[1;94m[*] [0mFuzzing test case #452 (558 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=15, weight=0, favorite=1, was_fuzzed=0, exec_us=1797599, hits=0, map=367, ascii=0, run_time=0:00:24:35, cvg=0.01%) FS (t=0:00:00:08 (0.56%), st=395, avg=94 ms, found=0/88)...[0m
+[1;94m[*] [0mFuzzing test case #456 (558 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=100, weight=0, favorite=1, was_fuzzed=0, exec_us=96535, hits=0, map=326, ascii=0, run_time=0:00:24:39, cvg=0.01%) FS (t=0:00:00:10 (0.70%), st=396, avg=116 ms, found=0/89)...[0m
+[1;94m[*] [0mFuzzing test case #471 (558 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=5033, hits=0, map=24, ascii=0, run_time=0:00:24:42, cvg=0.01%) FS (t=0:00:00:10 (0.71%), st=400, avg=117 ms, found=0/90)...[0m
+[1;94m[*] [0mFuzzing test case #480 (558 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=19214, hits=0, map=101, ascii=0, run_time=0:00:24:42, cvg=0.01%) FS (t=0:00:00:10 (0.71%), st=402, avg=116 ms, found=0/91)...[0m
+[1;94m[*] [0mFuzzing test case #488 (559 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=8169, hits=0, map=40, ascii=0, run_time=0:00:24:45, cvg=0.01%) FS (t=0:00:00:10 (0.71%), st=404, avg=115 ms, found=0/92)...[0m
+[1;94m[*] [0mFuzzing test case #499 (560 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=8977, hits=0, map=81, ascii=0, run_time=0:00:24:48, cvg=0.01%) FS (t=0:00:00:10 (0.72%), st=406, avg=114 ms, found=0/93)...[0m
+[1;94m[*] [0mFuzzing test case #503 (560 total, [0;31m1 crashes saved[0m, state: in progress, mode=explore, perf_score=200, weight=0, favorite=1, was_fuzzed=0, exec_us=31106, hits=0, map=227, ascii=0, run_time=0:00:24:48, cvg=0.01%) FS (t=0:00:00:10 (0.72%), st=413, avg=114 ms, found=0/94)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000572,src:000503,time:1591079,execs:40952,op:havoc,rep:5[0m
+[1;94m[*] [0mFuzzing test case #504 (575 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=75, weight=0, favorite=1, was_fuzzed=0, exec_us=7059, hits=0, map=24, ascii=0, run_time=0:00:26:45, cvg=0.01%) FS (t=0:00:00:10 (0.68%), st=417, avg=114 ms, found=0/95)...[0m
+[1;94m[*] [0mFuzzing test case #507 (575 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=55504, hits=0, map=412, ascii=0, run_time=0:00:26:46, cvg=0.01%) FS (t=0:00:00:10 (0.68%), st=419, avg=113 ms, found=0/96)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000575,src:000507,time:1608298,execs:41242,op:trim,rep:4[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000576,src:000507,time:1609441,execs:41268,op:havoc,rep:1[0m
+[1;94m[*] [0mFuzzing test case #508 (577 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=13797, hits=0, map=124, ascii=0, run_time=0:00:26:53, cvg=0.01%) FS (t=0:00:00:10 (0.68%), st=423, avg=113 ms, found=0/97)...[0m
+[1;94m[*] [0mFuzzing test case #513 (578 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=200, weight=0, favorite=1, was_fuzzed=0, exec_us=95627, hits=0, map=261, ascii=0, run_time=0:00:26:56, cvg=0.01%) FS (t=0:00:00:10 (0.68%), st=425, avg=112 ms, found=0/98)...[0m
+[1;94m[*] [0mFuzzing test case #514 (578 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=19416, hits=0, map=276, ascii=0, run_time=0:00:26:57, cvg=0.01%) FS (t=0:00:00:11 (0.69%), st=431, avg=112 ms, found=0/99)...[0m
+[1;94m[*] [0mFuzzing test case #522 (592 total, [0;31m2 crashes saved[0m, state: in progress, mode=explore, perf_score=400, weight=0, favorite=1, was_fuzzed=0, exec_us=29021, hits=0, map=331, ascii=0, run_time=0:00:27:48, cvg=0.01%) FS (t=0:00:00:13 (0.80%), st=450, avg=134 ms, found=1/100)...[0m
+[1;94m[*] [0mFuzzing test case #540 (593 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=9341, hits=0, map=276, ascii=0, run_time=0:00:27:50, cvg=0.01%) FS (t=0:00:00:13 (0.81%), st=454, avg=133 ms, found=1/101)...[0m
+[1;94m[*] [0mFuzzing test case #541 (607 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=7343, hits=0, map=229, ascii=0, run_time=0:00:28:38, cvg=0.01%) FS (t=0:00:00:13 (0.79%), st=456, avg=132 ms, found=1/102)...[0m
+[1;94m[*] [0mFuzzing test case #547 (609 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=46622, hits=0, map=237, ascii=0, run_time=0:00:28:58, cvg=0.01%) FS (t=0:00:00:14 (0.81%), st=479, avg=136 ms, found=1/103)...[0m
+[1;94m[*] [0mFuzzing test case #549 (609 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=49168, hits=0, map=224, ascii=0, run_time=0:00:29:01, cvg=0.01%) FS (t=0:00:00:16 (0.93%), st=490, avg=156 ms, found=1/104)...[0m
+[1;94m[*] [0mFuzzing test case #551 (610 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=7552, hits=0, map=42, ascii=0, run_time=0:00:29:04, cvg=0.01%) FS (t=0:00:00:18 (1.06%), st=497, avg=175 ms, found=1/105)...[0m
+[1;94m[*] [0mFuzzing test case #569 (611 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=150, weight=0, favorite=1, was_fuzzed=0, exec_us=7669, hits=0, map=24, ascii=0, run_time=0:00:29:05, cvg=0.01%) FS (t=0:00:00:18 (1.06%), st=499, avg=173 ms, found=1/106)...[0m
+[1;94m[*] [0mFuzzing test case #571 (611 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=400, weight=0, favorite=1, was_fuzzed=0, exec_us=33683, hits=0, map=225, ascii=0, run_time=0:00:29:05, cvg=0.01%) FS (t=0:00:00:18 (1.06%), st=501, avg=172 ms, found=1/107)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000616,src:000571,time:1771034,execs:47052,op:havoc,rep:1[0m
+[1;94m[*] [0mFuzzing test case #575 (625 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=56766, hits=0, map=426, ascii=0, run_time=0:00:30:48, cvg=0.01%) FS (t=0:00:00:18 (1.01%), st=527, avg=173 ms, found=1/108)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000627,src:000575,time:1856146,execs:49197,op:havoc,rep:3[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000628,src:000575,time:1865934,execs:49292,op:havoc,rep:3[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000630,src:000575,time:1883344,execs:49564,op:havoc,rep:1[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000632,src:000575,time:1921376,execs:50063,op:havoc,rep:2[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000635,src:000575,time:1950899,execs:50591,op:havoc,rep:8[0m
+[1;94m[*] [0mFuzzing test case #577 (638 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=300, weight=0, favorite=1, was_fuzzed=0, exec_us=8069, hits=0, map=124, ascii=0, run_time=0:00:33:14, cvg=0.01%) FS (t=0:00:00:18 (0.94%), st=531, avg=172 ms, found=1/109)...[0m
+[1;94m[*] [0mFuzzing test case #578 (640 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=12098, hits=0, map=276, ascii=0, run_time=0:00:33:24, cvg=0.01%) FS (t=0:00:00:18 (0.94%), st=533, avg=170 ms, found=1/110)...[0m
+[1;94m[*] [0mFuzzing test case #594 (640 total, [0;31m3 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=15088, hits=0, map=230, ascii=0, run_time=0:00:33:28, cvg=0.01%) FS (t=0:00:00:19 (0.96%), st=581, avg=173 ms, found=2/111)...[0m
+[1;94m[*] [0mFuzzing test case #603 (656 total, [0;31m4 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=15585, hits=0, map=303, ascii=0, run_time=0:00:34:31, cvg=0.01%) FS (t=0:00:00:19 (0.93%), st=583, avg=172 ms, found=2/112)...[0m
+[1;94m[*] [0mFuzzing test case #604 (657 total, [0;31m4 crashes saved[0m, state: in progress, mode=explore, perf_score=400, weight=0, favorite=1, was_fuzzed=0, exec_us=31247, hits=0, map=288, ascii=0, run_time=0:00:34:33, cvg=0.01%) FS (t=0:00:00:19 (0.93%), st=585, avg=170 ms, found=2/113)...[0m
+[1;94m[*] [0mFuzzing test case #609 (657 total, [0;31m4 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=11549, hits=0, map=224, ascii=0, run_time=0:00:34:35, cvg=0.01%) FS (t=0:00:00:19 (0.96%), st=610, avg=174 ms, found=2/114)...[0m
+[1;94m[*] [0mFuzzing test case #612 (660 total, [0;31m4 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=9830, hits=0, map=231, ascii=0, run_time=0:00:34:59, cvg=0.01%) FS (t=0:00:00:21 (1.04%), st=614, avg=190 ms, found=2/115)...[0m
+[1;94m[*] [0mFuzzing test case #619 (661 total, [0;31m4 crashes saved[0m, state: in progress, mode=explore, perf_score=600, weight=0, favorite=1, was_fuzzed=0, exec_us=9316, hits=0, map=210, ascii=0, run_time=0:00:35:06, cvg=0.01%) FS (t=0:00:00:22 (1.05%), st=629, avg=190 ms, found=2/116)...[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000661,src:000619,time:2108731,execs:55109,op:havoc,rep:15[0m
+[1;93m[!] [1;97mWARNING: [0minstability detected during calibration: /o/afl/default/queue/id:000667,src:000619,time:2156753,execs:56436,op:havoc,rep:7,+cov[0m
+[?25h[1;91m
+
++++ Testing aborted programmatically +++
+[0m[1;93m[!] [0mTime limit was reached
+
+[1;93m[!] [0mStopped during the first cycle, results may be incomplete.
+    (For info on resuming, see /usr/local/share/doc/afl/README.md)
+[1;94m[*] [0mStatistics: 518 new corpus items found, 0.01% coverage achieved, 4 crashes saved, 44 timeouts saved, total runtime 0 days, 0 hrs, 35 min, 59 sec[0m
+[1;94m[*] [0mWriting /o/afl/default/fastresume.bin ...[0m
+[1;92m[+] [0mfastresume.bin successfully written with 134295892 bytes.[0m
+[1;92m[+] [0mWe're done here. Have a nice day!
+[0m
+[1;92m[+] [0mEnabled environment variable AFL_PRELOAD with value /usr/local/lib/afl/argvfuzz64.so[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_UI with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_SKIP_CPUFREQ with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_I_DONT_CARE_ABOUT_MISSING_CRASHES with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_AFFINITY with value 1[0m
+[1;92m[+] [0mEnabled environment variable AFL_NO_FORKSRV with value 1[0m
+[1;94m[*] [0mSpinning up the fork server...[0m
+[1;94m[*] [0mUsing AFL++ faux forkserver...[0m
+[1;92m[+] [0mAll right - old fork server is up.[0m

@@ -1,0 +1,86 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:188@tid:[main])",
+  "agent_verdict": "race",
+  "reason": "With argv[1][0]=='b', thread1 and thread2 both call trc_end() without any lock and free the same list node (main's entry) at the same time.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:188@tid:[main]).fmt[?]",
+  "agent_verdict": "race",
+  "reason": "Main's TRC_PRINT writes t->fmt in trc_varargs while thread1, started before it, runs trc_end and frees the node without any synchronisation. trc_end does not take the hash lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:188@tid:[main]).id",
+  "agent_verdict": "race",
+  "reason": "Main reads t->id in trc_thread during TRC_PRINT while thread1's trc_end frees the node without any lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:188@tid:[main]).level",
+  "agent_verdict": "race",
+  "reason": "Main reads t->level in trc_trace while thread1 frees the node in trc_end with no ordering between them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:188@tid:[main]).name[?]",
+  "agent_verdict": "race",
+  "reason": "Main reads t->name in trc_trace while thread1 frees the node in trc_end with no ordering between them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C006",
+  "location": "(alloc@sid:188@tid:[main]).next",
+  "agent_verdict": "race",
+  "reason": "Main walks the list (t->next) in trc_thread during TRC_PRINT while thread1's trc_end frees the nodes without any lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C007",
+  "location": "(alloc@sid:188@tid:[main]).on",
+  "agent_verdict": "race",
+  "reason": "Main reads t->on in trc_trace while thread1 frees the node in trc_end with no ordering between them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C008",
+  "location": "(alloc@sid:188@tid:[main]).trace[?]",
+  "agent_verdict": "race",
+  "reason": "Main writes t->trace with sprintf in trc_trace while thread1 frees the node in trc_end with no ordering between them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C009",
+  "location": "(alloc@sid:188@tid:[main]).wspace[?]",
+  "agent_verdict": "race",
+  "reason": "main calls trc_trace (TRC_PRINT at 1368) and writes into its own tthread's wspace, while thread1 runs trc_end with no locks and frees that same tthread at 580. The free is not ordered with main's write.",
+  "verdict": "race"
+ },
+ {
+  "id": "C010",
+  "location": "_initialised",
+  "agent_verdict": "race",
+  "reason": "thread1 always calls trc_end, and thread2 also calls it when argv[1][0]=='b'. Both threads then write _initialised at 591 with no locks.",
+  "verdict": "race"
+ },
+ {
+  "id": "C011",
+  "location": "_thread[?]",
+  "agent_verdict": "unknown",
+  "reason": "Line 722 only runs if the freed (dangling) _thread entry matches tid1. That depends on use-after-free behaviour, so I can't tell whether it ever runs.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "_trc",
+  "agent_verdict": "race",
+  "reason": "thread1 writes _trc in trc_end at 569 while main reads _trc in the TRC_PRINT macro at 1368, after creating the threads and before joining them. No lock orders the two.",
+  "verdict": "race"
+ }
+]

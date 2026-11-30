@@ -1,0 +1,126 @@
+{
+ "answer": [
+  {
+   "location": "aeEventLoop->stop of a worker thread's loop (set via Lua thread:stop() from main-thread setup())",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 132
+    },
+    {
+     "file": "src/ae.c",
+     "line": 452
+    }
+   ],
+   "reason": "A Lua script can keep the thread object passed to an earlier setup() call and call prev:stop() in a later setup(). That later setup() runs on the main thread after pthread_create of the earlier worker, so the main thread writes loop->stop (aeStop) while that worker reads it in aeMain's while loop. Nothing orders the two accesses."
+  },
+  {
+   "location": "global `stop` (volatile sig_atomic_t, wrk.c:38)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 147
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 286
+    }
+   ],
+   "reason": "After sleep() the main thread writes stop = 1 while the worker threads are still running and reading stop in record_rate. Nothing orders the two accesses (volatile sig_atomic_t is not atomic for TSan) until the later pthread_join."
+  },
+  {
+   "location": "statistics.latency / statistics.requests -> stats->max (heap stats object)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/stats.c",
+     "line": 27
+    },
+    {
+     "file": "src/stats.c",
+     "line": 29
+    }
+   ],
+   "reason": "Several worker threads call stats_record on the shared statistics.latency and statistics.requests objects. One thread's plain read of stats->max can run at the same time as another thread's CAS write, and a plain access paired with an atomic one is a race."
+  },
+  {
+   "location": "statistics.latency / statistics.requests -> stats->min (heap stats object)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/stats.c",
+     "line": 26
+    },
+    {
+     "file": "src/stats.c",
+     "line": 28
+    }
+   ],
+   "reason": "Same as C003: one worker's plain read of stats->min can run at the same time as another worker's CAS write in stats_record on the shared stats object."
+  },
+  {
+   "location": "thread->addr (and the addrinfo it points to), set via Lua thread.addr = ... from main-thread setup() while an earlier worker runs",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 431
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 237
+    }
+   ],
+   "reason": "A later setup() on the main thread can set prev.addr = ... on a thread object saved from an earlier setup() call. It then writes t->addr (zrealloc plus copy) while that already-started worker reads thread->addr in connect_socket during its first connects or a reconnect."
+  },
+  {
+   "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 405
+    },
+    {
+     "file": "src/script.c",
+     "line": 154
+    }
+   ],
+   "reason": "A later setup() on the main thread can call prev:set(...) on a saved earlier thread. That changes the worker's lua_State (stack top, globals table) through lua_setglobal while the running worker uses the same lua_State in script_request (lua_getglobal). Nothing synchronizes the two."
+  }
+ ],
+ "detail": {
+  "candidates": 6,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 42.4,
+    "cost_usd": 0.34855939999999996,
+    "tool_calls": 10
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 34.8,
+    "cost_usd": 0.17985040000000002,
+    "tool_calls": 6,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 6,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 77.2,
+  "cost_usd": 0.528,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared data is a[i].datum, and every access to it (++, -- and the assert's read, in t_fun at line 945 and in main at line 956) happens while __global_lock is held. Main initialises the per-element mutexes at line 951, before it creates any thread, so thread creation orders those writes first. After that the mutexes are used only through lock/unlock, which are synchronisation operations. Each thread's i and p are its own, and t_ids is written only by main before the joins."
+  }
+ },
+ "meta": {
+  "secs": 13.1,
+  "cost_usd": 0.084689,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

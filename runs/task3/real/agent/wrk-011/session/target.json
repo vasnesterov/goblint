@@ -1,0 +1,19 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(struct addrinfo).ai_family",
+ "sources": [
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/script.c",
+   "line": 310
+  },
+  {
+   "file": "src/wrk.c",
+   "line": 241
+  }
+ ],
+ "id": "wrk-011"
+}

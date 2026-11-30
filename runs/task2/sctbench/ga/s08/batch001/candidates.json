@@ -1,0 +1,95 @@
+[
+ {
+  "location": "arg[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 46,
+    "end_line": 46,
+    "exp": "& arg[i]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 18,
+    "end_line": 18,
+    "exp": "& *aptr1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 18,
+    "end_line": 18,
+    "exp": "& *aptr1",
+    "locks": [],
+    "thread": "[main, thread1@/src/s08/prog.c:47:5-47:52]"
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "phil",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& phil",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& phil",
+    "locks": [],
+    "thread": "[main, thread1@/src/s08/prog.c:47:5-47:52]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& phil",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 30,
+    "end_line": 30,
+    "exp": "& phil",
+    "locks": [],
+    "thread": "[main, thread1@/src/s08/prog.c:47:5-47:52]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 31,
+    "end_line": 31,
+    "exp": "& phil",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 31,
+    "end_line": 31,
+    "exp": "& phil",
+    "locks": [],
+    "thread": "[main, thread1@/src/s08/prog.c:47:5-47:52]"
+   }
+  ],
+  "id": "C002"
+ }
+]

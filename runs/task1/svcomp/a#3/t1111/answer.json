@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to `global` (line 707 in t_fun, line 714 in main) is protected by `__global_lock`, and also by `mutex`. Only main touches `t_ids`, and the threads touch no other shared data, so no two accesses can be concurrent."
+  }
+ },
+ "meta": {
+  "secs": 8.6,
+  "cost_usd": 0.0413302,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 8.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

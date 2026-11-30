@@ -1,0 +1,24 @@
+[Info][Imprecise] Invalidating expressions: & tmp (/in/task.i:1336:10-1336:89)
+[Info][Imprecise] Invalidating expressions: & tmp___0 (/in/task.i:1350:10-1350:49)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:66:1-70:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:71:1-75:1)
+[Warning][Deadcode] Function 'main' does not return
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 26
+  dead: 2 (2 in uncalled functions)
+  total lines: 28
+[Warning][Race] Memory location myglobal (race with conf. 110): (/in/task.i:1318:5-1318:13)
+  write with thread:[main, thread_function_datarace@/in/task.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (/in/task.i:1328:9-1328:19)
+  write with thread:[main], mhp:{created={[main, thread_function_datarace@/in/task.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (/in/task.i:1348:9-1348:28)
+  read with thread:[main, thread_function_datarace@/in/task.i:1336:10-1336:89], region:{myglobal} (conf. 110)  (exp: & myglobal) (/in/task.i:1325:9-1325:19)
+  read with thread:[main], mhp:{created={[main, thread_function_datarace@/in/task.i:1336:10-1336:89]}}, region:{myglobal} (conf. 110)  (exp: & myglobal) (/in/task.i:1348:9-1348:28)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:12:73-12:74)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

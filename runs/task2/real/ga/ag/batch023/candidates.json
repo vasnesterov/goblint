@@ -1,0 +1,574 @@
+[
+ {
+  "location": "opts.context",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 414,
+    "end_line": 414,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 418,
+    "end_line": 418,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 421,
+    "end_line": 421,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "& opts.context",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 735,
+    "end_line": 735,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 736,
+    "end_line": 736,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 737,
+    "end_line": 737,
+    "exp": "& opts.context",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C177"
+ },
+ {
+  "location": "opts.file_search_regex",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& *re",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 201,
+    "end_line": 201,
+    "exp": "& opts.file_search_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 628,
+    "end_line": 628,
+    "exp": "& opts.file_search_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 629,
+    "end_line": 630,
+    "exp": "& opts.file_search_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 321,
+    "end_line": 321,
+    "exp": "& *re",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& *re",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C178"
+ },
+ {
+  "location": "opts.file_search_regex_extra",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& *re_extra",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 204,
+    "end_line": 204,
+    "exp": "& opts.file_search_regex_extra",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& *re_extra",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C179"
+ },
+ {
+  "location": "opts.follow_symlinks",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 432,
+    "end_line": 432,
+    "exp": "& opts.follow_symlinks",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "& opts.follow_symlinks",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 622,
+    "end_line": 622,
+    "exp": "& opts.follow_symlinks",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C180"
+ },
+ {
+  "location": "opts.invert_match",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "& opts.invert_match",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 39,
+    "end_line": 39,
+    "exp": "& opts.invert_match",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& opts.invert_match",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C181"
+ },
+ {
+  "location": "opts.literal",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 479,
+    "end_line": 479,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 800,
+    "end_line": 800,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 325,
+    "end_line": 325,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 85,
+    "end_line": 85,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& opts.literal",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C182"
+ },
+ {
+  "location": "opts.literal_ends_wordchar",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "& opts.literal_ends_wordchar",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 87,
+    "end_line": 90,
+    "exp": "& opts.literal_ends_wordchar",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C183"
+ },
+ {
+  "location": "opts.literal_starts_wordchar",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& opts.literal_starts_wordchar",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& opts",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 87,
+    "end_line": 90,
+    "exp": "& opts.literal_starts_wordchar",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C184"
+ }
+]

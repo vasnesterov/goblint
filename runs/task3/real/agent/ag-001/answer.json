@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p d\nfor i in $(seq 1 400); do echo \"foo line $i\" > d/f$i.txt; done\nfor r in 1 2 3; do\n\"$BIN\" --workers 8 -l foo d > /dev/null 2>&1 || true\n\"$BIN\" --workers 8 foo d > /dev/null 2>&1 || true\ndone\nexit 0\n",
+ "meta": {
+  "secs": 22.8,
+  "cost_usd": 0.0559416,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real: `./check` hit the target in all 5 of 5 runs, with TSan reporting src/search.c:208 against src/search.c:208.\n\nCause: in `search_buf`, each worker thread runs `opts.match_found = 1;` right after `pthread_mutex_unlock(&print_mtx)`, so the write happens outside the lock. When several workers find matches at once, they write the shared `opts.match_found` with no synchronisation.\n\nWhat `./test.sh` does: it creates 400 small files that each contain \"foo\". It then runs `\"$BIN\" --workers 8 -l foo d` and `\"$BIN\" --workers 8 foo d` three times each. Many threads end up on line 208 at about the same time. No scheduling tool was needed.\n\nOne limitation: I couldn't run `chmod +x test.sh` because the sandbox blocked the permission prompt. `./check` worked anyway, so it doesn't seem to need the executable bit."
+  }
+ }
+}

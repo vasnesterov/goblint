@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 118,
+     "what": "read of b in dec_a's loop condition, done without the mutex"
+    },
+    {
+     "line": 110,
+     "what": "write b=b-a in atomic_dec_b, called by dec_b with atomic_mutex held"
+    }
+   ],
+   "explanation": "Take a_in=1 and b_in=2. Main starts both threads. Thread t1 (dec_a) checks its loop condition `a!=b` at line 118 without holding the mutex, so it reads b unprotected. At the same time, thread t2 (dec_b) is inside atomic_dec_b: because b>a, it writes b=b-a at line 110 while holding atomic_mutex. Only one side holds the lock, so it does not order the two accesses, and nothing else synchronises them. The result is a concurrent unprotected read and write of b. The same pattern also gives a race between line 130 (reading a) and line 102 (writing a)."
+  }
+ },
+ "meta": {
+  "secs": 11.5,
+  "cost_usd": 0.0293062,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

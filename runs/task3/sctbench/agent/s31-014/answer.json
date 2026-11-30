@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: an idle worker can observe st==ts_work (set by allocate_thread) before the\n# allocator writes qs->a/qs->n, so two threads may sort overlapping regions.\n# Many threads + tiny fork threshold => many handoffs => many chances.\nend=$((SECONDS + 10))\nwhile [ $SECONDS -lt $end ]; do\n  \"$BIN\" -n 20000 -f 1 -h 64 -v >/dev/null 2>&1\ndone\ntrue\n",
+ "meta": {
+  "secs": 236.2,
+  "cost_usd": 0.3166844,
+  "ended": "finished",
+  "tool_calls": 15,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check: 5 of 5 runs hit the target (race prog.c:134 <-> prog.c:134, swapfunc writes on the int array). The final 20-run check has not been run. test.sh loops `$BIN -n 20000 -f 1 -h 64 -v` for about 10 s. Cause: allocate_thread sets st=ts_work under mtx_al before it takes the worker's mtx_st and writes qs->a/qs->n. An idle worker can see ts_work in that gap and sort a stale or overlapping region, so two threads swap the same elements."
+  }
+ }
+}

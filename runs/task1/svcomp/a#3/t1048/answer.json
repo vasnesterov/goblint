@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global in P0\u2013P3 and in main after the threads are created sits inside a __VERIFIER_atomic_begin/__VERIFIER_atomic_end block. Since all these accesses are atomic, no two conflicting accesses can be non-atomic. The only globals accessed outside an atomic block are main$tmp_guard0 and main$tmp_guard1, in the calls at lines 933 and 962, and only the main thread ever touches those. The assert calls at lines 796 and 855 run inside atomic blocks and read only their argument."
+  }
+ },
+ "meta": {
+  "secs": 14.3,
+  "cost_usd": 0.11148099999999998,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

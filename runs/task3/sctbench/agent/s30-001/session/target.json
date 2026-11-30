@@ -1,0 +1,19 @@
+{
+ "item": "s30",
+ "bench": "sctbench",
+ "location": "_hashmutex (destroyed in trc_end while main locks it)",
+ "sources": [
+  "a"
+ ],
+ "accesses": [
+  {
+   "file": "prog.c",
+   "line": 584
+  },
+  {
+   "file": "prog.c",
+   "line": 1137
+  }
+ ],
+ "id": "s30-001"
+}

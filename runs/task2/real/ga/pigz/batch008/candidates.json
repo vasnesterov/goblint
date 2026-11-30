@@ -1,0 +1,536 @@
+[
+ {
+  "location": "(alloc@sid:10929)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "h->prev2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C057"
+ },
+ {
+  "location": "(alloc@sid:10929)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "& *(h->prev2 + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& *(h->prev2 + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "& *(h->prev2 + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& *(hprev + pp)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "& *(hprev + p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "h->prev2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C058"
+ },
+ {
+  "location": "(alloc@sid:10931)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "h->hashval2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C059"
+ },
+ {
+  "location": "(alloc@sid:10931)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 70,
+    "end_line": 70,
+    "exp": "& *(h->hashval2 + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "& *(h->hashval2 + hpos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 470,
+    "end_line": 470,
+    "exp": "& *(hhashval + p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 512,
+    "end_line": 513,
+    "exp": "& *(h->hashval2 + p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "& *(h->hashval2 + *(h->head2 + h->val2))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/hash.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "h->hashval2",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C060"
+ },
+ {
+  "location": "(alloc@sid:11358)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "(void *)*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 437,
+    "end_line": 437,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 557,
+    "end_line": 557,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C061"
+ },
+ {
+  "location": "(alloc@sid:11358)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path + *pathsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& *(*path + index___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 334,
+    "end_line": 334,
+    "exp": "& *(*path + ((*pathsize - index___0) - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "& *(*path + index___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& *(*path + ((*pathsize - index___0) - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 358,
+    "end_line": 358,
+    "exp": "& *(path + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "(void *)*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 437,
+    "end_line": 437,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 557,
+    "end_line": 557,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C062"
+ },
+ {
+  "location": "(alloc@sid:11361)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "(void *)*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 437,
+    "end_line": 437,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 557,
+    "end_line": 557,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C063"
+ },
+ {
+  "location": "(alloc@sid:11361)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path + *pathsize)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& *(*path + index___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 334,
+    "end_line": 334,
+    "exp": "& *(*path + ((*pathsize - index___0) - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "& *(*path + index___0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& *(*path + ((*pathsize - index___0) - 1UL))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 358,
+    "end_line": 358,
+    "exp": "& *(path + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "(void *)*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *(*path)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 437,
+    "end_line": 437,
+    "exp": "*path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 522,
+    "end_line": 522,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/squeeze.c",
+    "line": 557,
+    "end_line": 557,
+    "exp": "path",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C064"
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main only waits for entered==2, not inside==0. Interleaving: both workers enter round r (entered=2) and unlock; worker 1 reads settings and broadcasts at line 33; main wakes, sees entered==2, ends the round, unlocks, and in round r+1 writes setting_a at line 48 without the lock. Concurrently worker 2, which has not yet executed line 30, reads setting_a. No mutex or other synchronisation orders worker 2's read after its unlock at line 29 relative to main's write after its unlock at line 57.",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "main writes setting_a (round r+1)"
+    },
+    {
+     "line": 30,
+     "what": "worker 2 reads setting_a (round r) outside the mutex"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.8,
+  "cost_usd": 0.0414342,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 18.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

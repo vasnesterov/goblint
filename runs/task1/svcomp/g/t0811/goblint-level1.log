@@ -1,0 +1,32 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:27:3-27:15)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (/in/task.c:28:3-28:34)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:42:3-42:15)
+[Warning][Unknown] unlocking mutex (a[def_exc:Unknown int([-31,31]); intervals:[-2147483647,2147483646]; enums:not {} ([-31,31]); congruences:ℤ].mutex) which may not be held (/in/task.c:43:3-43:36)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 1
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] unrolling loop at /in/task.c:33:3-34:41 with factor 10
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, i, i___0, tmp, tmp___0, i, tmp, tmp___0, cond
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

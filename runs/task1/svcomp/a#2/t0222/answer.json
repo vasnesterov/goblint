@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Every thread is given the same heap object `t` (line 1068 passes the one pointer `t` to each pthread_create). Each thread writes t->data at line 1058 without holding any lock. If threads_total = 2, main creates both threads before joining either one, so the two writes to t->data can happen at the same time. Nothing orders them: no mutex is used, and the joins only happen after both threads have been created.",
+   "accesses": [
+    {
+     "line": 1058,
+     "what": "write t->data in thread 1"
+    },
+    {
+     "line": 1058,
+     "what": "write t->data in thread 2 (same shared struct)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.1,
+  "cost_usd": 0.0999066,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

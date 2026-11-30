@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do\n  rm -f in in.gz\n  mkfifo in\n  \"$BIN\" -n -p 2 in &\n  pid=$!\n  exec 3>in\n  sleep 0.5\n  kill -INT $pid\n  wait $pid\n  exec 3>&-\ndone\nexit 0\n",
+ "meta": {
+  "secs": 84.9,
+  "cost_usd": 0.21359260000000002,
+  "ended": "finished",
+  "tool_calls": 12,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The write thread reads g.outd in put_header (pigz.c:1166) and then waits. The main thread is blocked reading from a FIFO input that gets no data, and a SIGINT runs cut_short there, which writes g.outd = -1 (pigz.c:933) with no synchronisation in between. test.sh does this three times: mkfifo in; \"$BIN\" -n -p 2 in & (-n avoids the later g.outd read at line 1177); open the FIFO for writing; sleep 0.5; kill -INT. ./check hit the target in 5 of 5 runs."
+  }
+ }
+}

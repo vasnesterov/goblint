@@ -1,0 +1,51 @@
+{
+ "answer": [
+  {
+   "location": "phil",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "Every thread runs ++phil after it has released esbmc_mutex and holds no lock. So two philosopher threads can increment phil at the same time, with no ordering between them."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 11.1,
+    "cost_usd": 0.028697399999999998,
+    "tool_calls": 4
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 14.1,
+    "cost_usd": 0.0338142,
+    "tool_calls": 4,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 25.2,
+  "cost_usd": 0.063,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

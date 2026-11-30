@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C001",
+  "location": "e.stoppingEvent",
+  "agent_verdict": "race",
+  "reason": "Main increments pendingIo to 2. The stop thread then decrements it to 1 and reaches line 64. Main's decrement drops it to 0, and main writes stoppingEvent at line 41 after unlocking, with no lock held. The thread's read at line 64 is not ordered with that write.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "e.stoppingFlag",
+  "agent_verdict": "race",
+  "reason": "The stop thread writes stoppingFlag at line 62 with no lock. Main reads it at line 21 in BCSP_IoIncrement before taking any lock, so the two can run at the same time.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "stopped",
+  "agent_verdict": "race",
+  "reason": "Main reads stopped at line 52 after its increment. The thread can do its locked decrement before main's decrement and then write stopped at line 67, so the mutex creates no ordering between them. This is the same interleaving that makes the assertion fail.",
+  "verdict": "race"
+ }
+]

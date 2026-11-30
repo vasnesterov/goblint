@@ -1,0 +1,19 @@
+{
+ "item": "axel",
+ "bench": "real",
+ "location": "axel->conn[idx].lastbyte",
+ "sources": [
+  "ga2"
+ ],
+ "accesses": [
+  {
+   "file": "src/axel.c",
+   "line": 347
+  },
+  {
+   "file": "src/conn.c",
+   "line": 315
+  }
+ ],
+ "id": "axel-032"
+}

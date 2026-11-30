@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C001",
+  "location": "data1Value",
+  "agent_verdict": "race",
+  "reason": "funcA thread 1 writes data1Value at 2801 holding only data1Lock while another funcA thread reads data1Value at 2805 holding only data2Lock; there are 99 funcA threads by default and no common lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "data2Value",
+  "agent_verdict": "no race",
+  "reason": "Every access to data2Value (write at 2805, read at 2824) holds data2Lock, a single malloc'd mutex set before threads are created.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.malloc.unique_address_count=1"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ }
+]

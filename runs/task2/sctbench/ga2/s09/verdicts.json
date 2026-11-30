@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each arg[i] is written before the thread that reads it is created, and every thread reads only its own element, so this looks race-free. But Goblint does not tell the array indices apart and still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "++phil runs after esbmc_mutex is unlocked (the __ESBMC_atomic_end macro), with no lock held. Two of the four concurrently running threads can do this read-modify-write at the same time.",
+  "verdict": "race"
+ }
+]

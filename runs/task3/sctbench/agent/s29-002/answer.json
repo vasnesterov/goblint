@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# funcA (dataLock) and funcB (thisLock) touch dataValue under different locks.\nfor i in 1 2 3; do\n  \"$BIN\" 20 40\ndone\ntrue\n",
+ "meta": {
+  "secs": 21.7,
+  "cost_usd": 0.066784,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "funcA (prog.c:19-21) changes dataValue while holding dataLock and funcB (prog.c:32) changes it while holding thisLock, so the writes are unordered. test.sh runs \"$BIN\" 20 40 three times; ./check reported prog.c:20 <-> prog.c:32 on the target in 5 of 5 runs. The 20-run final check was not run. chmod +x test.sh was denied for lack of approval, but ./check ran the script anyway."
+  }
+ }
+}

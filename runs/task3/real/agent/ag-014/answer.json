@@ -1,0 +1,13 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 23.4,
+  "cost_usd": 0.1036494,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Every access to `symhash` comes from the main thread, so two threads can never touch it at once. The claimed lines are: the reset in main.c:186; HASH_FIND and HASH_ADD at search.c:493 and 500, inside check_symloop_enter; and HASH_FIND and HASH_DELETE at search.c:515 and 521, inside check_symloop_leave. Both of those functions are called only from search_dir (search.c:546 and 693). search_dir is called only from main's path loop (main.c:197) and from its own recursion (search.c:666). The worker threads start in search_file_worker (search.c:444\u2013470). That function only takes items off the work queue under work_queue_mtx and calls search_file, which never reaches search_dir or symhash. The program creates no other threads and does not touch symhash from signal handlers. So no input, option or thread schedule can make TSan report a race on `symhash`. I did not write `./test.sh` or run `./check`; this conclusion comes from reading the source."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main creates t_fun. Main takes m, reads *x (line 42), and releases m (line 43). Then t_fun takes m and writes *y = 8 (line 28). At the same moment main reads *y at line 44 without holding m. Main does not join the thread before that read. Nothing orders the write at line 28 against the read at line 44, so the two accesses are concurrent and one is a write.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y in t_fun (holding m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (not holding m)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.6,
+  "cost_usd": 0.0587576,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

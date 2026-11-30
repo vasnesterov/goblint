@@ -1,0 +1,16 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(alloc@sid:5788@tid:[main, {script_thread_index@/src/wrk/src/script.c:58:5-58:37}])",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/zmalloc.c",
+   "line": 105,
+   "end_line": 105
+  }
+ ],
+ "id": "wrk-028"
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "location": "data1Value",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "twostage_bad.c",
+    "line": 20,
+    "end_line": 20,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:39@tid:[main](#0))",
+     "twostage_bad.c:68:5-68:68)"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "twostage_bad.c",
+    "line": 20,
+    "end_line": 20,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:39@tid:[main](#0))",
+     "twostage_bad.c:68:5-68:68)"
+    ],
+    "thread": "[main, funcA@twostage_bad.c:83:13-83:85]"
+   },
+   {
+    "kind": "read",
+    "file": "twostage_bad.c",
+    "line": 24,
+    "end_line": 24,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:41@tid:[main](#0))",
+     "twostage_bad.c:69:5-69:68)"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "twostage_bad.c",
+    "line": 24,
+    "end_line": 24,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:41@tid:[main](#0))",
+     "twostage_bad.c:69:5-69:68)"
+    ],
+    "thread": "[main, funcA@twostage_bad.c:83:13-83:85]"
+   }
+  ],
+  "id": "C001"
+ }
+]

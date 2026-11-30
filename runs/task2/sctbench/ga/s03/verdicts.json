@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C001",
+  "location": "e.stoppingEvent",
+  "agent_verdict": "race",
+  "reason": "Main increments pendingIo to 2, the thread decrements it to 1, then main decrements it to 0 and writes stoppingEvent at line 41 after unlocking. The thread reads stoppingEvent at line 64 after its own unlock, so no lock orders the write and the read.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "e.stoppingFlag",
+  "agent_verdict": "race",
+  "reason": "The thread writes stoppingFlag at line 62 and main reads it at line 21 in BCSP_IoIncrement. Neither access holds a lock, and both run after pthread_create and before pthread_join.",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "stopped",
+  "agent_verdict": "race",
+  "reason": "Main reads stoppingFlag as false. The thread then decrements pendingIo to 0, sets stoppingEvent and writes stopped at line 67 after unlocking. Main then increments pendingIo and reads stopped at line 52. The mutex only covers the pendingIo updates, so it does not order the write after the unlock against the read.",
+  "verdict": "race"
+ }
+]

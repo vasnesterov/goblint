@@ -1,0 +1,19 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+ "sources": [
+  "a"
+ ],
+ "accesses": [
+  {
+   "file": "yarn.c",
+   "line": 103
+  },
+  {
+   "file": "yarn.c",
+   "line": 111
+  }
+ ],
+ "id": "pigz-005"
+}

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\npython3 -c \"\nimport random\nrandom.seed(1)\nw=[''.join(random.choice('abcdefghij') for _ in range(random.randint(2,9))) for _ in range(3000)]\nprint(' '.join(random.choice(w) for _ in range(120000)))\n\" > in.txt\n\"$BIN\" -11 -p 8 -b 32 -k -c in.txt > out.gz 2> err.txt\ncat err.txt >&2\n",
+ "meta": {
+  "secs": 145.3,
+  "cost_usd": 0.23518440000000002,
+  "ended": "finished",
+  "tool_calls": 8,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Every `Node` object in katajainen.c is private to the single call of `ZopfliLengthLimitedCodeLengths` that creates it. The `leaves` array (line 185) and the `nodes` pool (line 242) are allocated with malloc inside that call, used through local pointers (the `pool` struct on the stack and the `lists` array, which is also malloc'd locally), and freed before the function returns. No pointer to them is stored anywhere global or passed to another thread. In pigz, each compression thread calls `ZopfliDeflatePart` separately on its own job; the only shared input is the read-only `g.zopts`. So two threads can never touch the same `Node.weight` while it is live. Memory that one thread frees and another later gets back from malloc does not count either: TSan's malloc interceptor resets the shadow memory for the new block, so earlier accesses from the other thread cannot be paired with new ones. Line 185 is just the malloc call; the only TSan-visible access there is that shadow reset, which is never checked for races. In practice, pigz -11 (zopfli) with -p 8 -b 32 on about 800 KB of varied text ran the code heavily, and TSan reported no race in the program's own code, both in a manual run and in all 5 runs of ./check (0 hits)."
+  }
+ }
+}

@@ -1,0 +1,32 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s13/prog.c:62:5-62:38)
+[Info][Assumption] Mutexes are non-recursive by default (/src/s13/prog.c:63:5-63:38)
+[Warning][Assert] Assertion "tmp" is unknown. (/src/s13/prog.c:23:3-23:37)
+[Warning][Assert] Assertion "tmp___0" is unknown. (/src/s13/prog.c:28:3-28:36)
+[Warning][Unknown] unlocking mutex (lockb[def_exc:Unknown int([-31,31])]) which may not be held (/src/s13/prog.c:46:7-46:40)
+[Warning][Unknown] unlocking mutex (lockb[def_exc:Unknown int([-31,31])]) which may not be held (/src/s13/prog.c:43:6-43:39)
+[Warning][Assert] Assertion "tmp___1" is unknown. (/src/s13/prog.c:50:3-50:36)
+[Warning][Unknown] unlocking mutex (locki[def_exc:Unknown int([-31,31])]) which may not be held (/src/s13/prog.c:51:3-51:36)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 34
+  dead: 0
+  total lines: 34
+[Warning][Race] Memory location busy[?] (race with conf. 110): (/src/s13/prog.c:12:5-12:13)
+  write (conf. 110)  (exp: & busy[b]) (/src/s13/prog.c:40:9-40:20)
+  write with thread:[main, thread_routine@/src/s13/prog.c:70:5-70:59] (conf. 110)  (exp: & busy[b]) (/src/s13/prog.c:40:9-40:20)
+  read (conf. 110)  (exp: & busy[b]) (/src/s13/prog.c:38:10-38:18)
+  read with thread:[main, thread_routine@/src/s13/prog.c:70:5-70:59] (conf. 110)  (exp: & busy[b]) (/src/s13/prog.c:38:10-38:18)
+[Warning][Race] Memory location arg[?] (race with conf. 110): (/src/s13/prog.c:59:7-59:14)
+  write with thread:[main], mhp:{created={[main, thread_routine@/src/s13/prog.c:70:5-70:59], [main, {thread_routine@/src/s13/prog.c:70:5-70:59}]}} (conf. 110)  (exp: & arg[i]) (/src/s13/prog.c:69:5-69:13)
+  read (conf. 110)  (exp: & *((int *)arg)) (/src/s13/prog.c:22:3-22:22)
+  read with thread:[main, thread_routine@/src/s13/prog.c:70:5-70:59] (conf. 110)  (exp: & *((int *)arg)) (/src/s13/prog.c:22:3-22:22)
+[Warning][Race] Memory location inode[?] (race with conf. 110): (/src/s13/prog.c:13:5-13:14)
+  write (conf. 110)  (exp: & inode[i]) (/src/s13/prog.c:41:6-41:20)
+  write with thread:[main, thread_routine@/src/s13/prog.c:70:5-70:59] (conf. 110)  (exp: & inode[i]) (/src/s13/prog.c:41:6-41:20)
+  read (conf. 110)  (exp: & inode[i]) (/src/s13/prog.c:30:7-30:19)
+  read with thread:[main, thread_routine@/src/s13/prog.c:70:5-70:59] (conf. 110)  (exp: & inode[i]) (/src/s13/prog.c:30:7-30:19)
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 3
+  total memory locations: 4
+[Info][Assumption] Mutexes are non-recursive by default

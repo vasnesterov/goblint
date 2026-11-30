@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main starts reader_two and writer_fn as threads, then calls writer_fn(&r) itself. That gives two writers running ring_enqueue at the same time on the same Ring with no mutex or atomic section. In one interleaving, the writer thread is in ring_enqueue at line 811 and reads r->writer to index q. At the same moment, main writes r->writer = (r->writer+1)%4 at line 812. Both threads also write r->writer at line 812. These are concurrent conflicting accesses to the same location, and declaring the field volatile does not make them atomic. The reader thread's read of r->writer in ring_empty (line 820) also races with these writes.",
+   "accesses": [
+    {
+     "line": 812,
+     "what": "write r->writer in ring_enqueue (main thread calling writer_fn)"
+    },
+    {
+     "line": 811,
+     "what": "read r->writer in ring_enqueue (writer thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.9,
+  "cost_usd": 0.0991226,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

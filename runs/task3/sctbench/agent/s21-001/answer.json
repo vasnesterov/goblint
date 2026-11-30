@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5; do\n  \"$BIN\" 20 20\ndone\nexit 0\n",
+ "meta": {
+  "secs": 30.6,
+  "cost_usd": 0.0822262,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./test.sh runs \"$BIN\" 20 20 five times in a row (20 setter and 20 checker threads each time). The setter threads write the global a at prog.c:2852 with no synchronisation, and the checker threads read it at prog.c:2859. ./check reported the target in 5 of 5 runs. The race TSan reported was writer against writer, prog.c:2852 <-> prog.c:2852, which counts because both accesses are on the claimed lines; the write-against-read pair did not show up. It also reported a race on b at prog.c:2853, which is off target. All runs exited with code 0. The 20-run final check was not tried."
+  }
+ }
+}

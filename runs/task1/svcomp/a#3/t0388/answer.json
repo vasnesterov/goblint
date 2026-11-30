@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The program has no data race. The only shared variable is g2. Its accesses are the writes at lines 24 and 27 and the reads at lines 39, 40 and 45. Each one happens while __global_lock is held, so no two of them can run at the same time. The mutexes are always taken in the same order, so the program also cannot deadlock."
+  }
+ },
+ "meta": {
+  "secs": 9.3,
+  "cost_usd": 0.0174702,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

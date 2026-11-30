@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "Set threads write a and the check thread reads it. All of them run at the same time after being created, with no lock, so nothing orders the write and the read. Several set threads also write a against each other.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "Set threads write b and the check thread reads it at the same time, with no synchronisation between them.",
+  "verdict": "race"
+ }
+]

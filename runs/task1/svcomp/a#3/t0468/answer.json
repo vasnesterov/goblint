@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The two lookup calls use nondeterministic slot indices, so take h1=1 and h2=2. Line 108 sets the `next` of the first node in slot 1 to the second node of slot 2. Now the list in slot 1 runs into slot 2's list. A thread that holds only mutex 1 and walks slot 1 (thread 1 with j=1) increments `datum` on slot 2's nodes at line 86. Slot 2's list never leads back to the slot-1 head, so that walk keeps cycling through slot 2. Meanwhile thread 2 (j=2) holds mutex 2 and increments the same nodes' `datum` at line 86. The two threads hold different mutexes and nothing else orders them, so the same `datum` field gets two concurrent unsynchronised writes.",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread 1 (holding slots_mutex[1]) on a node of slot 2 reached through the corrupted link"
+    },
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread 2 (holding slots_mutex[2]) on the same node of slot 2"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.1,
+  "cost_usd": 0.0400502,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

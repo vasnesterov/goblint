@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\npython3 -c '\nimport http.server,socketserver\nclass H(http.server.BaseHTTPRequestHandler):\n    protocol_version=\"HTTP/1.1\"\n    def do_GET(s):\n        s.send_response(200); s.send_header(\"Content-Length\",\"2\"); s.end_headers(); s.wfile.write(b\"ok\")\n    def log_message(s,*a): pass\nclass S(socketserver.ThreadingMixIn,http.server.HTTPServer):\n    daemon_threads=True; request_queue_size=1024\nS((\"127.0.0.1\",18080),H).serve_forever()\n' &\nSRV=$!\nsleep 1\ncat > s.lua <<'L'\nlocal ts = {}\nfunction setup(thread)\n  table.insert(ts, thread)\n  local a = wrk.lookup(\"127.0.0.1\", \"18080\")[1]\n  for k = 1, 20 do\n    for _, t in ipairs(ts) do t.addr = a end\n  end\nend\nL\nulimit -n 65536 2>/dev/null\n\"$BIN\" -t 40 -c 2000 -d 2s -s s.lua http://127.0.0.1:18080/ >/dev/null\nkill $SRV 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 75.7,
+  "cost_usd": 0.21004260000000005,
+  "ended": "finished",
+  "tool_calls": 10,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target in 5 of 5 runs: TSan reported src/script.c:310 <-> src/wrk.c:246. The 20-run final check was not run. Cause: the main thread calls Lua setup(thread) for each worker, and starts that worker right after setup returns. The test script keeps every thread object it is given and sets t.addr on all of them again in each later setup call. That makes script_thread_newindex call script_addr_copy, so `*dst = *src` (script.c:310) rewrites the addrinfo of a worker that is already running. That worker is reading addr->ai_addrlen in connect_socket (wrk.c:246) at the same time, with no synchronisation. Setup: a local Python HTTP server, then $BIN run with -t 40 -c 2000 -d 2s and that Lua script. `chmod +x test.sh` was blocked by the permission system, but ./check ran the script anyway."
+  }
+ }
+}

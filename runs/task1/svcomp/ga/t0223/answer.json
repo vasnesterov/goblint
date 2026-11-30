@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "There is a race on the variable `s`. The program is a ticket lock, and nothing makes `s++` atomic: it is a plain read-modify-write, and `volatile` does not make it atomic. Suppose main creates a thread T1 and then both run thr1. T1 takes ticket 0 and main takes ticket 1, each through the atomic fetch-and-inc on `t`. T1 sees s==0, enters the critical section and runs `s++` at line 704, which writes `s`. At the same time main is spinning at line 702 and reading `s`, waiting for s==1. No mutex, join or atomic section orders these two accesses, so a write and a read of `s` happen concurrently. The accesses to `c` are protected by the ticket lock, so they are ordered. I found this by reading the code; I did not run Goblint again.",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread holding the ticket lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s (s == l) by another thread spinning for its turn"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 195.5,
+  "cost_usd": 0.0650782,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 15.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

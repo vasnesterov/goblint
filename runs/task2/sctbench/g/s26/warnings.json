@@ -1,0 +1,129 @@
+{
+ "config": "default",
+ "summary": {
+  "safe": 5,
+  "vulnerable": 0,
+  "unsafe": 2,
+  "total": 7
+ },
+ "warnings": [
+  {
+   "location": "data2Value",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2805,
+     "end_line": 2805,
+     "exp": "& data2Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2805,
+     "end_line": 2805,
+     "exp": "& data2Value",
+     "locks": [],
+     "thread": "[main, funcA@/src/s26/prog.c:2864:13-2864:85]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2824,
+     "end_line": 2824,
+     "exp": "& data2Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2824,
+     "end_line": 2824,
+     "exp": "& data2Value",
+     "locks": [],
+     "thread": "[main, funcB@/src/s26/prog.c:2871:13-2871:85]"
+    }
+   ]
+  },
+  {
+   "location": "data1Value",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2801,
+     "end_line": 2801,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 2801,
+     "end_line": 2801,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": "[main, funcA@/src/s26/prog.c:2864:13-2864:85]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2805,
+     "end_line": 2805,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2805,
+     "end_line": 2805,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": "[main, funcA@/src/s26/prog.c:2864:13-2864:85]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2816,
+     "end_line": 2816,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2816,
+     "end_line": 2816,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": "[main, funcB@/src/s26/prog.c:2871:13-2871:85]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2820,
+     "end_line": 2820,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 2820,
+     "end_line": 2820,
+     "exp": "& data1Value",
+     "locks": [],
+     "thread": "[main, funcB@/src/s26/prog.c:2871:13-2871:85]"
+    }
+   ]
+  }
+ ]
+}

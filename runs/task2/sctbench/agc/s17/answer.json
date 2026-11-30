@@ -1,0 +1,54 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write a and the check thread reads a. All of these threads run at the same time (they are only joined after every thread has been created), and no lock or other synchronization orders the accesses."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write b and the check thread reads b at the same time. Nothing synchronizes the accesses."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s17",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 2,
+   "safe": 3
+  },
+  "groups": 2,
+  "agent_vs_goblint": {
+   "race / warned": 2
+  }
+ },
+ "meta": {
+  "secs": 51.5,
+  "cost_usd": 0.364,
+  "ended": "finished"
+ }
+}

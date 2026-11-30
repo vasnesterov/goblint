@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Take threads_total = 2. threads_mask starts at -1, so in the first loop iteration ffs(-1)=1 and j=(1-1)/2=0; main then clears bit 0, leaving ...11110, and creates thread A with j=0. If A has not yet run its locked section that sets bit 0 back, the second iteration gets ffs(...11110)=2, so j=(2-1)/2=0 again, and main creates thread B with j=0 as well. A and B then both write datas[0] at line 1056 before either takes the mutex. Nothing orders these two writes to the same heap location, so they race.",
+   "accesses": [
+    {
+     "line": 1056,
+     "what": "write datas[0] in thread A (j=0)"
+    },
+    {
+     "line": 1056,
+     "what": "write datas[0] in thread B (j=0)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 193.9,
+  "cost_usd": 0.061460600000000004,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

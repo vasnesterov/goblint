@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is `global`. Every access to it happens while `__global_lock` is held: the increment and decrement in t_fun (line 707) and the read in main (line 714). `t_ids` is accessed only by the main thread. The `mutex` lock/unlock calls only add more ordering on top of that. No conflicting pair of accesses can run concurrently."
+  }
+ },
+ "meta": {
+  "secs": 9.3,
+  "cost_usd": 0.0679858,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

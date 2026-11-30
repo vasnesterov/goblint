@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "All shared-variable accesses in P0\u2013P3 and main are enclosed in __VERIFIER_atomic_begin/end blocks. The only non-atomic accesses are main's reads of main$tmp_guard0 (line 933) and main$tmp_guard1 (line 962), which are written only by main itself, so no conflicting concurrent access exists."
+  }
+ },
+ "meta": {
+  "secs": 17.4,
+  "cost_usd": 0.1299514,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 17.4,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

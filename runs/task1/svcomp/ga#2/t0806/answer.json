@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The insmod thread calls cafe_init(), which registers the PCI driver and so creates the ldv_pci_scenario_3 thread (line 6057). The insmod thread then writes the global alloc_bufs_at_read at line 6160 with no lock held. At the same time the PCI thread calls cafe_pci_probe, which sets buffer_mode to 0 (line 5706) and calls mccic_register (line 5744). Because the module parameter buffer_mode is -1, cam->buffer_mode stays 0, so line 9694 reads alloc_bufs_at_read. Nothing orders the read and the write. Reaching line 9694 depends on the intermediate setup calls succeeding; these appear to be nondeterministic stubs, but not every one was checked.",
+   "accesses": [
+    {
+     "line": 6160,
+     "what": "write alloc_bufs_at_read in ldv_insmod_5 thread"
+    },
+    {
+     "line": 9694,
+     "what": "read alloc_bufs_at_read in mccic_register (pci probe thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 232.1,
+  "cost_usd": 0.1808528,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 52.1,
+  "turns": 11,
+  "tool_calls": 10
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The main thread creates thread_function_datarace and then, before it joins, increments myglobal at line 1348 without holding any lock. During that time the thread reads myglobal at line 1325 and writes it at line 1328, also without a lock. One possible interleaving: right after pthread_create, main writes myglobal at line 1348 while the thread writes it at line 1328. Nothing orders these two writes, so they race.",
+   "accesses": [
+    {
+     "line": 1348,
+     "what": "write of myglobal in main"
+    },
+    {
+     "line": 1328,
+     "what": "write of myglobal in thread_function_datarace"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 15.7,
+  "cost_usd": 0.064099,
+  "ended": "finished",
+  "goblint_secs": 6.5,
+  "agent_secs": 9.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

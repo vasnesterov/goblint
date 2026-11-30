@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nend=$((SECONDS+11))\nwhile [ $SECONDS -lt $end ]; do\n  out=$(\"$BIN\" -n 20000 -f 4 -h 8 -v 2>&1)\n  echo \"$out\" >&2\n  if echo \"$out\" | grep -q 'prog.c:353'; then break; fi\ndone\n",
+ "meta": {
+  "secs": 107.1,
+  "cost_usd": 0.1727628,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target in 5 of 5 runs, reporting races prog.c:353 <-> prog.c:436 and prog.c:436 <-> prog.c:442. The script runs \"$BIN\" -n 20000 -f 4 -h 8 -v repeatedly for up to about 11 s and stops once line 353 appears in the TSan output. Cause: allocate_thread sets the worker's state to ts_work under the pool lock (mtx_al) but before taking the worker's own lock (mtx_st), and then writes qs2->a at line 436. A worker that has just gone idle can take mtx_st, see ts_work, unlock, and read qs->a at line 353 before that write, with nothing ordering the two. The same write also races with the worker's in-house write at line 442. The sandbox denied chmod +x test.sh, so the file is not marked executable, but ./check ran it fine. The 20-run final check was not run."
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 28.0,
+  "cost_usd": 0.1199712,
+  "ended": "finished",
+  "tool_calls": 4,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Every line in the claim only reads `conn->proto`; none of them writes it. src/conn.c:222, 251, 295 and 335 test it with `PROTO_IS_FTP(conn->proto)`. src/conn.c:255 and 270 pass it by value to ftp_connect and http_connect. src/axel.c:744 reads `axel->conn->proto` in axel_close. TSan only reports a data race when at least one of the two accesses is a write, and two reads never count. The only writes to conn_t.proto are in conn_set (src/conn.c:66-81). The other nearby writes are to different objects or show up on different lines: ftp.c:55 and http.c:117 write ftp_t/http_t.proto, and the `free(axel->conn)` at axel.c:747 is attributed to line 747. None of those is on the claimed lines, so no TSan report can have both accesses on them."
+  }
+ }
+}

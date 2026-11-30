@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "A is written in main before threads are created. List next fields are read/written only under list_mutex (take/insert). A new node's init writes in t1 happen before insert's lock of list_mutex; t2 can only obtain that node via take under list_mutex afterwards, so they are ordered. All accesses to p->datum in t2 are under __global_lock. Hence no unsynchronized conflicting accesses."
+  }
+ },
+ "meta": {
+  "secs": 15.5,
+  "cost_usd": 0.11080219999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

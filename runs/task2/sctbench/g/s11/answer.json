@@ -1,0 +1,50 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 48,
+     "end_line": 48,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "config": "default",
+  "attempts": [
+   {
+    "config": "default",
+    "finished": true,
+    "rc": 0,
+    "secs": 1.1,
+    "summary": {
+     "safe": 1,
+     "vulnerable": 0,
+     "unsafe": 1,
+     "total": 2
+    }
+   }
+  ]
+ },
+ "meta": {
+  "secs": 1.1,
+  "cost_usd": 0.0,
+  "ended": "finished"
+ }
+}

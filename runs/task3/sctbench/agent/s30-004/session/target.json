@@ -1,0 +1,20 @@
+{
+ "item": "s30",
+ "bench": "sctbench",
+ "location": "heap tthread_t objects (main thread's entry: next, id, on, level, name, fmt, wspace, trace), freed in trc_end",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "prog.c",
+   "line": 580
+  },
+  {
+   "file": "prog.c",
+   "line": 1141
+  }
+ ],
+ "id": "s30-004"
+}

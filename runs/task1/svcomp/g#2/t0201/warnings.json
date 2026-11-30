@@ -1,0 +1,57 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 2,
+  "total": 2
+ },
+ "warnings": [
+  {
+   "location": "buf1",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 35,
+     "end_line": 35,
+     "exp": "& buf1",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 24,
+     "end_line": 24,
+     "exp": "& buf1",
+     "locks": [],
+     "thread": "[main, display@/in/task.c:32:3-32:36]"
+    }
+   ]
+  },
+  {
+   "location": "buf0",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 35,
+     "end_line": 35,
+     "exp": "& buf0",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 24,
+     "end_line": 24,
+     "exp": "& buf0",
+     "locks": [],
+     "thread": "[main, display@/in/task.c:32:3-32:36]"
+    }
+   ]
+  }
+ ]
+}

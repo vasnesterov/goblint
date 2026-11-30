@@ -1,0 +1,13 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s24/prog.c:31:3-31:28)
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& empty) (/src/s24/prog.c:32:3-32:31)
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& full) (/src/s24/prog.c:33:3-33:30)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 32
+  dead: 0
+  total lines: 32
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 1
+[Info][Assumption] Mutexes are non-recursive by default

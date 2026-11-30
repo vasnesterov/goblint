@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Only main writes the shared globals A, B, N, M, size and the array contents, and it does all of that before any thread is created. After that the threads only read them. res1 is written only by thread1. res2 is written by both thread2 and thread3, but every read-modify-write of res1 and res2 sits between __VERIFIER_atomic_begin and __VERIFIER_atomic_end, so these accesses are atomic. main reads res1 and res2 only after joining all three threads. No conflicting pair of accesses is both concurrent and not atomic. This verdict comes from reading the code by hand; no tool was run."
+  }
+ },
+ "meta": {
+  "secs": 11.2,
+  "cost_usd": 0.0312622,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

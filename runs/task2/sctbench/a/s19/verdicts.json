@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "The set threads and the check thread all run at the same time and use no locks, so the write a=1 in setThread is not ordered with the read of a in checkThread.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "There is no synchronization between the threads, so the write b=-1 in setThread can run at the same time as the read of b in checkThread.",
+  "verdict": "race"
+ }
+]

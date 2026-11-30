@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Thread A initializes and enters push_loop after releasing m2; thread B is created, acquires/releases m2 (state==1) and enters push_loop. Now thread A executes the non-atomic read `oldTop = top` (line 748) while thread B executes the atomic CAS writing top (line 750). No lock protects top outside the atomic CAS, so the plain read and the atomic write are concurrent and not both atomic.",
+   "accesses": [
+    {
+     "line": 748,
+     "what": "non-atomic read of top (oldTop = top) in push"
+    },
+    {
+     "line": 750,
+     "what": "write of top inside __VERIFIER_atomic_CAS(&top, ...) by another thread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.5,
+  "cost_usd": 0.066405,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,254 @@
+[
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].L",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "& thread___0->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].L"
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].connections",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->connections",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "& thread___0->connections",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& t->connections",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].connections"
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].cs",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].cs"
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "& t___0->errors.connect",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].errors.connect"
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].loop",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "& thread___0->loop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& thread___0->loop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& t->loop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].loop"
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& thread___0->start",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].start"
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "(struct __anonstruct_stats_804253929 *)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *ptr",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_stats_804253929 *)"
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "(struct aeEventLoop).lastTime",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 276,
+    "end_line": 276,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).lastTime"
+  ],
+  "id": "C008"
+ }
+]

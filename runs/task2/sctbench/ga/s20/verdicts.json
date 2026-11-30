@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "The set threads write the global a with no lock, and the check thread reads it with no lock. Both kinds of thread run at the same time after being created, and nothing orders the write against the read.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "The set threads write the global b with no lock, and the check thread reads it with no lock while they run at the same time. No synchronization orders these accesses.",
+  "verdict": "race"
+ }
+]

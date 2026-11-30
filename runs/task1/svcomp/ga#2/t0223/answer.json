@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Ticket lock built on a volatile, non-atomic variable s. Main creates thread T1. T1 takes ticket 0 and main takes ticket 1. T1 leaves its spin loop, runs the critical section, and executes s++ (line 704). Main is still spinning and reading s (line 702) at the same time. Nothing synchronises the read and the write, and neither is atomic, so this is a data race on s.",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread holding the lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s in the spin loop by a waiting thread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 197.0,
+  "cost_usd": 0.0428216,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 17.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

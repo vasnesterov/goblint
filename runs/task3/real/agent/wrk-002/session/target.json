@@ -1,0 +1,20 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "global `stop` (volatile sig_atomic_t, wrk.c:38)",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/wrk.c",
+   "line": 147
+  },
+  {
+   "file": "src/wrk.c",
+   "line": 286
+  }
+ ],
+ "id": "wrk-002"
+}

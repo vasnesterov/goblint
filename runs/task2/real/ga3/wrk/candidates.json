@@ -1,0 +1,5729 @@
+[
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].L",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "& thread___0->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& t->L",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].L"
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].connections",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->connections",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "& thread___0->connections",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& t->connections",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].connections"
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].cs",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& thread___0->cs",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].cs"
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& thread___0->errors.connect",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "& t___0->errors.connect",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].errors.connect"
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].loop",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "& thread___0->loop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& thread___0->loop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& t->loop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].loop"
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "(alloc@sid:4439@tid:[main])[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& thread___0->start",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:4439@tid:[main])[?].start"
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "(struct __anonstruct_stats_804253929 *)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *ptr",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_stats_804253929 *)"
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "(struct aeEventLoop).lastTime",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 276,
+    "end_line": 276,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).lastTime"
+  ],
+  "id": "C008"
+ },
+ {
+  "location": "(struct aeEventLoop).maxfd",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 360,
+    "end_line": 361,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).maxfd"
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "(struct aeEventLoop).stop",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 451,
+    "end_line": 451,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 452,
+    "end_line": 452,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).stop"
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "(struct aeEventLoop).timeEventHead",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 218,
+    "end_line": 218,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).timeEventHead"
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "(struct aeEventLoop).timeEventNextId",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 287,
+    "end_line": 287,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeEventLoop).timeEventNextId"
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "(struct aeFileEvent).clientData",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 149,
+    "end_line": 149,
+    "exp": "& fe->clientData",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFileEvent).clientData"
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "(struct aeFileEvent).mask",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 146,
+    "end_line": 146,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 414,
+    "end_line": 414,
+    "exp": "& fe->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 78,
+    "end_line": 79,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (eventLoop->events + fd)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (eventLoop->events + i)->mask",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct aeFileEvent).mask"
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "(struct aeFileEvent).rfileProc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->rfileProc",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFileEvent).rfileProc"
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "(struct aeFileEvent).wfileProc",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& fe->wfileProc",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFileEvent).wfileProc"
+  ],
+  "id": "C016"
+ },
+ {
+  "location": "(struct aeFiredEvent).fd",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 402,
+    "end_line": 402,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 404,
+    "end_line": 404,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& (eventLoop->fired + j)->fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFiredEvent).fd"
+  ],
+  "id": "C017"
+ },
+ {
+  "location": "(struct aeFiredEvent).mask",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& (eventLoop->fired + j)->mask",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeFiredEvent).mask"
+  ],
+  "id": "C018"
+ },
+ {
+  "location": "(struct aeTimeEvent).id",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 293,
+    "end_line": 293,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 321,
+    "end_line": 321,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& te->id",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).id"
+  ],
+  "id": "C019"
+ },
+ {
+  "location": "(struct aeTimeEvent).next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 280,
+    "end_line": 280,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 294,
+    "end_line": 294,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& prev->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 331,
+    "end_line": 331,
+    "exp": "& te->next",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).next"
+  ],
+  "id": "C020"
+ },
+ {
+  "location": "(struct aeTimeEvent).when_sec",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 252,
+    "end_line": 254,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 316,
+    "end_line": 317,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& *te",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& te->when_sec",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 376,
+    "end_line": 378,
+    "exp": "& shortest->when_sec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct aeTimeEvent).when_sec"
+  ],
+  "id": "C021"
+ },
+ {
+  "location": "(struct connection).delayed",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& c->delayed",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).delayed"
+  ],
+  "id": "C022"
+ },
+ {
+  "location": "(struct connection).fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& c->fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).fd"
+  ],
+  "id": "C023"
+ },
+ {
+  "location": "(struct connection).length",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "& c->length",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).length"
+  ],
+  "id": "C024"
+ },
+ {
+  "location": "(struct connection).parser.data",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& c->parser.data",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).parser.data"
+  ],
+  "id": "C025"
+ },
+ {
+  "location": "(struct connection).request",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 218,
+    "end_line": 218,
+    "exp": "& c->request",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct connection).request"
+  ],
+  "id": "C026"
+ },
+ {
+  "location": "(struct epoll_event)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 112,
+    "end_line": 113,
+    "exp": "state->events",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct epoll_event)"
+  ],
+  "id": "C027"
+ },
+ {
+  "location": "(struct epoll_event).data.fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 112,
+    "end_line": 113,
+    "exp": "state->events",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "& e->data.fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct epoll_event).data.fd"
+  ],
+  "id": "C028"
+ },
+ {
+  "location": "(struct epoll_event).events",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae_epoll.c",
+    "line": 112,
+    "end_line": 113,
+    "exp": "state->events",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 122,
+    "end_line": 122,
+    "exp": "& e->events",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "& e->events",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 124,
+    "end_line": 124,
+    "exp": "& e->events",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae_epoll.c",
+    "line": 125,
+    "end_line": 125,
+    "exp": "& e->events",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct epoll_event).events"
+  ],
+  "id": "C029"
+ },
+ {
+  "location": "2 locations: (struct connection).ssl; (struct ssl_ctx_st)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& c->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/wrk.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "cfg.ctx",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).ssl",
+   "(struct ssl_ctx_st)"
+  ],
+  "id": "C030"
+ },
+ {
+  "location": "2 locations: (struct connection).thread; (struct __anonstruct_thread_238483422 *)",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 389,
+    "end_line": 389,
+    "exp": "& *t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& *ptr",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 216,
+    "end_line": 216,
+    "exp": "& c->thread",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct connection).thread",
+   "(struct __anonstruct_thread_238483422 *)"
+  ],
+  "id": "C031"
+ },
+ {
+  "location": "3 locations: (void ); (alloc@sid:4875@tid:[main])[?]; (struct lua_State)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 503,
+    "end_line": 503,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 388,
+    "end_line": 388,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 388,
+    "end_line": 388,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 388,
+    "end_line": 388,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 388,
+    "end_line": 388,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 480,
+    "end_line": 480,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 480,
+    "end_line": 480,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 480,
+    "end_line": 480,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 480,
+    "end_line": 480,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 486,
+    "end_line": 486,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 486,
+    "end_line": 486,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 486,
+    "end_line": 486,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 486,
+    "end_line": 486,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 489,
+    "end_line": 489,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 489,
+    "end_line": 489,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 489,
+    "end_line": 489,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 489,
+    "end_line": 489,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 305,
+    "end_line": 305,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 346,
+    "end_line": 346,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 346,
+    "end_line": 346,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 346,
+    "end_line": 346,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 346,
+    "end_line": 346,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 347,
+    "end_line": 347,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 347,
+    "end_line": 347,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 347,
+    "end_line": 347,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 347,
+    "end_line": 347,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 317,
+    "end_line": 317,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 317,
+    "end_line": 317,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 317,
+    "end_line": 317,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 317,
+    "end_line": 317,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 318,
+    "end_line": 318,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 434,
+    "end_line": 434,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 434,
+    "end_line": 434,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 434,
+    "end_line": 434,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 434,
+    "end_line": 434,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 478,
+    "end_line": 478,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 478,
+    "end_line": 478,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 478,
+    "end_line": 478,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 478,
+    "end_line": 478,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 483,
+    "end_line": 483,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 483,
+    "end_line": 483,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 483,
+    "end_line": 483,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 483,
+    "end_line": 483,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 492,
+    "end_line": 492,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 492,
+    "end_line": 492,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 492,
+    "end_line": 492,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 492,
+    "end_line": 492,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 494,
+    "end_line": 494,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 494,
+    "end_line": 494,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 494,
+    "end_line": 494,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 494,
+    "end_line": 494,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 497,
+    "end_line": 497,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 497,
+    "end_line": 497,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 497,
+    "end_line": 497,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 497,
+    "end_line": 497,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 498,
+    "end_line": 498,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 498,
+    "end_line": 498,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 498,
+    "end_line": 498,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 498,
+    "end_line": 498,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 447,
+    "end_line": 447,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 447,
+    "end_line": 447,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 447,
+    "end_line": 447,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 447,
+    "end_line": 447,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 448,
+    "end_line": 448,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 448,
+    "end_line": 448,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 448,
+    "end_line": 448,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 448,
+    "end_line": 448,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 456,
+    "end_line": 456,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 456,
+    "end_line": 456,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 456,
+    "end_line": 456,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 456,
+    "end_line": 456,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 459,
+    "end_line": 459,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 459,
+    "end_line": 459,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 459,
+    "end_line": 459,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 459,
+    "end_line": 459,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 473,
+    "end_line": 473,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 473,
+    "end_line": 473,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 473,
+    "end_line": 473,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 473,
+    "end_line": 473,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zmalloc.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "realptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 154,
+    "end_line": 154,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 154,
+    "end_line": 154,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 154,
+    "end_line": 154,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 154,
+    "end_line": 154,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 155,
+    "end_line": 155,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 155,
+    "end_line": 155,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 155,
+    "end_line": 155,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 155,
+    "end_line": 155,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 157,
+    "end_line": 157,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 157,
+    "end_line": 157,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 157,
+    "end_line": 157,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 157,
+    "end_line": 157,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 164,
+    "end_line": 164,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 164,
+    "end_line": 164,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 164,
+    "end_line": 164,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 164,
+    "end_line": 164,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 394,
+    "end_line": 394,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 394,
+    "end_line": 394,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 394,
+    "end_line": 394,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 394,
+    "end_line": 394,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 395,
+    "end_line": 395,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 395,
+    "end_line": 395,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 395,
+    "end_line": 395,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 395,
+    "end_line": 395,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 397,
+    "end_line": 397,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 397,
+    "end_line": 397,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 397,
+    "end_line": 397,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 397,
+    "end_line": 397,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 403,
+    "end_line": 403,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 405,
+    "end_line": 405,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 405,
+    "end_line": 405,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 405,
+    "end_line": 405,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 405,
+    "end_line": 405,
+    "exp": "t->L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 541,
+    "end_line": 541,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 541,
+    "end_line": 541,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 541,
+    "end_line": 541,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 541,
+    "end_line": 541,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 544,
+    "end_line": 544,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 544,
+    "end_line": 544,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 544,
+    "end_line": 544,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 544,
+    "end_line": 544,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 547,
+    "end_line": 547,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 547,
+    "end_line": 547,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 547,
+    "end_line": 547,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 547,
+    "end_line": 547,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 550,
+    "end_line": 550,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 550,
+    "end_line": 550,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 550,
+    "end_line": 550,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 550,
+    "end_line": 550,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 553,
+    "end_line": 553,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 553,
+    "end_line": 553,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 553,
+    "end_line": 553,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 553,
+    "end_line": 553,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 57,
+    "end_line": 57,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 57,
+    "end_line": 57,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 57,
+    "end_line": 57,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 57,
+    "end_line": 57,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 58,
+    "end_line": 58,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 58,
+    "end_line": 58,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 58,
+    "end_line": 58,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 58,
+    "end_line": 58,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 86,
+    "end_line": 86,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 86,
+    "end_line": 86,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 86,
+    "end_line": 86,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 86,
+    "end_line": 86,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 91,
+    "end_line": 91,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "(char const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "(char const   *)service",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 187,
+    "end_line": 187,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 187,
+    "end_line": 187,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 187,
+    "end_line": 187,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 187,
+    "end_line": 187,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 332,
+    "end_line": 332,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 360,
+    "end_line": 360,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 360,
+    "end_line": 360,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 360,
+    "end_line": 360,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 360,
+    "end_line": 360,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 362,
+    "end_line": 362,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 362,
+    "end_line": 362,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 362,
+    "end_line": 362,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 362,
+    "end_line": 362,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 369,
+    "end_line": 369,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 369,
+    "end_line": 369,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 369,
+    "end_line": 369,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 369,
+    "end_line": 369,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 370,
+    "end_line": 370,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 370,
+    "end_line": 370,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 370,
+    "end_line": 370,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 370,
+    "end_line": 370,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 371,
+    "end_line": 371,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 371,
+    "end_line": 371,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 371,
+    "end_line": 371,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 371,
+    "end_line": 371,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 372,
+    "end_line": 372,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 372,
+    "end_line": 372,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 372,
+    "end_line": 372,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 372,
+    "end_line": 372,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 373,
+    "end_line": 373,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 373,
+    "end_line": 373,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 373,
+    "end_line": 373,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 373,
+    "end_line": 373,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 375,
+    "end_line": 375,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 375,
+    "end_line": 375,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 375,
+    "end_line": 375,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 375,
+    "end_line": 375,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 382,
+    "end_line": 382,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 382,
+    "end_line": 382,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 382,
+    "end_line": 382,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 382,
+    "end_line": 382,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 417,
+    "end_line": 417,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 418,
+    "end_line": 418,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 418,
+    "end_line": 418,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 418,
+    "end_line": 418,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 418,
+    "end_line": 418,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 427,
+    "end_line": 427,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 427,
+    "end_line": 427,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 427,
+    "end_line": 427,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 427,
+    "end_line": 427,
+    "exp": "L",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 523,
+    "end_line": 523,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 526,
+    "end_line": 526,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 526,
+    "end_line": 526,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 526,
+    "end_line": 526,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 526,
+    "end_line": 526,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 533,
+    "end_line": 533,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 533,
+    "end_line": 533,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 533,
+    "end_line": 533,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 533,
+    "end_line": 533,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 50,
+    "end_line": 50,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 50,
+    "end_line": 50,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 50,
+    "end_line": 50,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 50,
+    "end_line": 50,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 116,
+    "end_line": 116,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 119,
+    "end_line": 119,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 119,
+    "end_line": 119,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 119,
+    "end_line": 119,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 119,
+    "end_line": 119,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 131,
+    "end_line": 131,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 135,
+    "end_line": 135,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 138,
+    "end_line": 138,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 138,
+    "end_line": 138,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 138,
+    "end_line": 138,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 138,
+    "end_line": 138,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 140,
+    "end_line": 140,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 140,
+    "end_line": 140,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 140,
+    "end_line": 140,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 140,
+    "end_line": 140,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "t->L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 219,
+    "end_line": 219,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 239,
+    "end_line": 239,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 245,
+    "end_line": 245,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/script.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/script.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "L",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(void )",
+   "(alloc@sid:4875@tid:[main])[?]",
+   "(struct lua_State)"
+  ],
+  "id": "C032"
+ },
+ {
+  "location": "9 locations: (struct addrinfo); (struct addrinfo).ai_addr; (struct addrinfo).ai_addrlen; (struct addrinfo).ai_canonname; (struct addrinfo).ai_family; (struct addrinfo).ai_next ...",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 312,
+    "end_line": 312,
+    "exp": "& src->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& *udata",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& src->ai_addrlen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 311,
+    "end_line": 311,
+    "exp": "& dst->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 470,
+    "end_line": 470,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 430,
+    "end_line": 430,
+    "exp": "& (t->addr)->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 329,
+    "end_line": 329,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 457,
+    "end_line": 457,
+    "exp": "& addr->ai_next",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& addr->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 421,
+    "end_line": 421,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 432,
+    "end_line": 432,
+    "exp": "& t->addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 137,
+    "end_line": 137,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct addrinfo)",
+   "(struct addrinfo).ai_addr",
+   "(struct addrinfo).ai_addrlen",
+   "(struct addrinfo).ai_canonname",
+   "(struct addrinfo).ai_family",
+   "(struct addrinfo).ai_next",
+   "(struct addrinfo).ai_protocol",
+   "(struct addrinfo).ai_socktype",
+   "(struct __anonstruct_thread_238483422).addr"
+  ],
+  "id": "C033"
+ },
+ {
+  "location": "cfg.delay",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& cfg.delay",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "cfg.delay"
+  ],
+  "id": "C034"
+ },
+ {
+  "location": "cfg.dynamic",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 208,
+    "end_line": 208,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 114,
+    "end_line": 114,
+    "exp": "& cfg.dynamic",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "cfg.dynamic"
+  ],
+  "id": "C035"
+ },
+ {
+  "location": "stop",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 41,
+    "end_line": 41,
+    "exp": "& stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/wrk.c",
+    "line": 147,
+    "end_line": 147,
+    "exp": "& stop",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "stop"
+  ],
+  "id": "C036"
+ }
+]

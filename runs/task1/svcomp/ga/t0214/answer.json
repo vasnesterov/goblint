@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates 20 setThreads and then checkThread, and joins none of them until all are created, so they run concurrently. A setThread writes a = 1 at line 687 inside an atomic section. checkThread reads a at line 695 with no lock or atomic section, since evaluating (a == 0 && ...) always reads a first. Run a setThread up to the write at 687 and run checkThread's read at 695 at the same time. The two accesses are concurrent, one of them is a write, and the read is not atomic, so this is a data race. The same holds for b, written at line 690 and read at line 695 (for example after a == 1).",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "write a = 1 in setThread (inside atomic section)"
+    },
+    {
+     "line": 695,
+     "what": "non-atomic read of a in checkThread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 194.3,
+  "cost_usd": 0.033038000000000005,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 14.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

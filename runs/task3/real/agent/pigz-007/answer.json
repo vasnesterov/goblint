@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: SIGINT handler cut_short() (pigz.c:930-933) runs in a compress worker\n# thread (delivered with tgkill) while the main thread has, without any\n# synchronisation with that worker, built g.outf for the second file\n# (memcpy/strcpy at pigz.c:4128-4130 -> string_fortified.h).  The handler's\n# unlink(g.outf)/RELEASE(g.outf) at pigz.c:931/932 races with those writes.\nhead -c 300000 /dev/urandom > a\nmkfifo b\n\n\"$BIN\" -k -p 2 -b 32 a b 2>err.txt &\npid=$!\n\n# writer for the fifo: open it, hold it open without writing for a while\n( exec 3>b; sleep 4; echo data >&3 ) &\nwpid=$!\n\n# wait until the main thread has created b.gz (g.outf set for file 2)\nfor i in $(seq 1 400); do\n    [ -e b.gz ] && break\n    sleep 0.02\ndone\nsleep 0.2\n\npython3 -I - \"$pid\" <<'EOF'\nimport ctypes, os, sys, signal, time\npid = int(sys.argv[1])\nlibc = ctypes.CDLL(None, use_errno=True)\nSYS_tgkill = 234\ntry:\n    tids = sorted(int(t) for t in os.listdir('/proc/%d/task' % pid))\nexcept Exception:\n    sys.exit(0)\nfor t in tids:\n    if t == pid:\n        continue\n    libc.syscall(SYS_tgkill, pid, t, signal.SIGINT)\n    time.sleep(0.3)\n    if not os.path.exists('/proc/%d' % pid):\n        break\nEOF\n\nwait \"$pid\" 2>/dev/null\nkill \"$wpid\" 2>/dev/null\nwait 2>/dev/null\ncat err.txt >&2\nexit 0\n",
+ "meta": {
+  "secs": 190.2,
+  "cost_usd": 0.7422108,
+  "ended": "finished",
+  "tool_calls": 25,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check reported a hit in 5 of 5 runs: TSan saw a race between pigz.c:931 (cut_short reads g.outf for unlink) and pigz.c:4226 (main thread RELEASE(g.outf)), and both lines are on the target list. test.sh compresses a regular file and then a named pipe (pigz -k -p 2 -b 32 a b). A writer holds the pipe open without sending data, so the compress thread sits idle between files. The script then sends SIGINT to each worker thread with the tgkill syscall, so the cut_short handler runs on a compress thread with nothing ordering it against the main thread's g.outf accesses. chmod +x test.sh was blocked by the permission system, so if the final check runs ./test.sh directly it may need the execute bit."
+  }
+ }
+}

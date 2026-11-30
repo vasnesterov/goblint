@@ -1,0 +1,78 @@
+{
+ "answer": [
+  {
+   "location": "busy[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 38,
+     "end_line": 38,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 40,
+     "end_line": 40,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 22,
+     "end_line": 22,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 69,
+     "end_line": 69,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "inode[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30,
+     "end_line": 30,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s13",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 3,
+   "safe": 1
+  },
+  "groups": 3,
+  "agent_vs_goblint": {
+   "no race / warned": 2
+  }
+ },
+ "meta": {
+  "secs": 67.3,
+  "cost_usd": 0.148,
+  "ended": "finished"
+ }
+}

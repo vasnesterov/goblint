@@ -1,0 +1,13 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 35.1,
+  "cost_usd": 0.119734,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "All listed accesses (2555, 2581, 2582, 2591, 2606, 2635, 2645, 2664, 4613) are in load_wait/load/load_end/in_init/main, which only the main thread runs (load() is called via GET/GETC/NOMORE in the decompression/listing code on the main thread). The only access to g.in_which from another thread is at pigz.c:2540 in the load_read thread, which isn't on the list, and it is ordered by the g.load_state lock anyway. No signal, atexit or abort path touches g.in_which. TSan can't report a race between two accesses on the same thread, so no pair of listed lines can race."
+  }
+ }
+}

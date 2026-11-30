@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 118,
+     "what": "read of b in the loop condition of dec_a (thread t1), with no lock held"
+    },
+    {
+     "line": 110,
+     "what": "write b=b-a in atomic_dec_b (thread t2), with atomic_mutex held"
+    }
+   ],
+   "explanation": "Take a_in=1 and b_in=2. main creates t1 (dec_a) and t2 (dec_b). t1 checks the loop condition `a!=b` at line 118 and reads a and b without taking any lock. At the same moment t2, inside atomic_dec_b, sees b>a and writes b=b-a at line 110 while holding atomic_mutex. Only one of the two accesses is inside the mutex, so nothing orders them, and one of them is a write to b. That is a data race. The assume checks in check_gcd run only after start() returns, so they cannot rule this execution out."
+  }
+ },
+ "meta": {
+  "secs": 14.6,
+  "cost_usd": 0.0352846,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

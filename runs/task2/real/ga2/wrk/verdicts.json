@@ -1,0 +1,317 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:4439@tid:[main])[?].cs",
+  "agent_verdict": "unknown",
+  "reason": "Each worker touches only its own threads[i].cs, and main never touches cs, so I believe there is no race. Goblint cannot tell the array elements apart, though, so I could not get a run without the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+  "agent_verdict": "unknown",
+  "reason": "Each worker updates only its own errors.connect, and main reads it only after pthread_join, so I believe there is no race. Goblint still warns because it merges the array elements.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:4439@tid:[main])[?].start",
+  "agent_verdict": "unknown",
+  "reason": "start is written only by the worker that owns the element (thread_main and record_rate run in the same event loop). I believe there is no race but could not prove it with Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:4875@tid:[main])[?]",
+  "agent_verdict": "unknown",
+  "reason": "host and service are used only by main, before any thread is created. Goblint's warnings come from Lua C callbacks it wrongly treats as new threads, and I found no allowed setting that removes them.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C005",
+  "location": "(struct __anonstruct_stats_804253929 *)",
+  "agent_verdict": "unknown",
+  "reason": "The stats userdata is created and read only in main's Lua state, after all threads are joined. Goblint treats the Lua callbacks as threads, so I could not prove this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(struct __anonstruct_thread_238483422 *)",
+  "agent_verdict": "unknown",
+  "reason": "The thread userdata is written by main before pthread_create for that thread. A later read could overlap only if an unusual Lua script keeps thread objects from earlier setup() calls, so I am not sure either way.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "(struct __anonstruct_thread_238483422).addr",
+  "agent_verdict": "unknown",
+  "reason": "A script that saves thread objects in setup() and sets t.addr on a thread that is already running could race with that worker reading t->addr. Normal scripts don't do this, so I am not sure.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "(struct addrinfo)",
+  "agent_verdict": "unknown",
+  "reason": "The addrinfo data is local to each Lua state and each call. The warnings come from callbacks Goblint wrongly treats as threads, and I could not prove the absence of a race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "(struct addrinfo).ai_addr",
+  "agent_verdict": "race",
+  "reason": "The script given with -s can keep the thread objects passed to setup() and, in a later setup() call, assign addr on an earlier thread (thread.addr = ...). script_thread_newindex then runs script_addr_copy on t->addr in main. zrealloc to the same size returns the same block, so main writes the fields in place while that earlier thread, already created, reads addr->ai_addr in connect_socket. Nothing orders the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C010",
+  "location": "(struct addrinfo).ai_addrlen",
+  "agent_verdict": "race",
+  "reason": "Same path as C009: main writes *t->addr (including ai_addrlen) through script_thread_newindex/script_addr_copy for a worker that is already running, and that worker reads addr->ai_addrlen in connect_socket with no lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C011",
+  "location": "(struct addrinfo).ai_canonname",
+  "agent_verdict": "unknown",
+  "reason": "The only accesses that could conflict are writes of the whole struct at line 310, from main and from a worker that sets wrk.thread.addr in its own script. That needs a more contrived script, and I did not settle it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "(struct addrinfo).ai_family",
+  "agent_verdict": "race",
+  "reason": "Main's setup() for a later thread can reassign addr on an earlier thread that is already running. *dst = *src at line 310 then writes t->addr in place while the worker reads addr->ai_family in connect_socket, unsynchronised.",
+  "verdict": "race"
+ },
+ {
+  "id": "C013",
+  "location": "(struct addrinfo).ai_next",
+  "agent_verdict": "unknown",
+  "reason": "The ai_next reads at line 457 are on a getaddrinfo result that only the calling thread sees. The only possible conflict is a write-write at line 310 on t->addr from main and from a worker's own script, which I did not settle.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "(struct addrinfo).ai_protocol",
+  "agent_verdict": "race",
+  "reason": "Main's setup() for a later thread can reassign addr on an earlier thread that is already running. *dst = *src at line 310 then writes t->addr in place while the worker reads ai_protocol in connect_socket, unsynchronised.",
+  "verdict": "race"
+ },
+ {
+  "id": "C015",
+  "location": "(struct addrinfo).ai_socktype",
+  "agent_verdict": "race",
+  "reason": "Main's setup() for a later thread can reassign addr on an earlier thread that is already running. *dst = *src at line 310 then writes t->addr in place while the worker reads ai_socktype in connect_socket, unsynchronised.",
+  "verdict": "race"
+ },
+ {
+  "id": "C016",
+  "location": "(struct aeEventLoop).lastTime",
+  "agent_verdict": "unknown",
+  "reason": "Each thread has its own event loop, created by main before pthread_create, so I believe there is no race. But Goblint still warns: it does not tell the loops apart, even with unique_address_count=2.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "(struct aeEventLoop).maxfd",
+  "agent_verdict": "unknown",
+  "reason": "Each thread's event loop seems to be used only by that thread after pthread_create. Goblint lumps all the loops together, so it keeps warning and I cannot give a verified 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "(struct aeEventLoop).stop",
+  "agent_verdict": "race",
+  "reason": "A Lua script's setup() runs in main (script_init, wrk.c:110) and can keep the thread objects it receives. While main sets up thread i+1, it can call thread[i]:stop() (script_thread_stop -> aeStop), which writes loop->stop at ae.c:132. Thread i, started by the earlier pthread_create, is already reading loop->stop in aeMain at ae.c:452, and no lock orders the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C019",
+  "location": "(struct aeEventLoop).timeEventHead",
+  "agent_verdict": "unknown",
+  "reason": "The time-event list appears to be used only by the loop's own thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "(struct aeEventLoop).timeEventNextId",
+  "agent_verdict": "unknown",
+  "reason": "This counter appears to be used only by the loop's own thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "(struct aeFileEvent).clientData",
+  "agent_verdict": "unknown",
+  "reason": "File events appear to be created and handled only in the owning thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "(struct aeFileEvent).mask",
+  "agent_verdict": "unknown",
+  "reason": "File events appear to be used only by the owning thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C023",
+  "location": "(struct aeFileEvent).rfileProc",
+  "agent_verdict": "unknown",
+  "reason": "File events appear to be used only by the owning thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C024",
+  "location": "(struct aeFileEvent).wfileProc",
+  "agent_verdict": "unknown",
+  "reason": "File events appear to be used only by the owning thread. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C025",
+  "location": "(struct aeFiredEvent).fd",
+  "agent_verdict": "unknown",
+  "reason": "Each thread has its own event loop (t->loop, created in main before pthread_create), so the fired array is private to one thread. I found no real race, but Goblint still warns, so I can't give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C026",
+  "location": "(struct aeFiredEvent).mask",
+  "agent_verdict": "unknown",
+  "reason": "The fired events belong to one thread's own event loop. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C027",
+  "location": "(struct aeTimeEvent).id",
+  "agent_verdict": "unknown",
+  "reason": "Time events live in a list inside one thread's own event loop, and only the thread that owns the loop touches them. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C028",
+  "location": "(struct aeTimeEvent).next",
+  "agent_verdict": "unknown",
+  "reason": "The time-event list belongs to one thread's own loop. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C029",
+  "location": "(struct aeTimeEvent).when_sec",
+  "agent_verdict": "unknown",
+  "reason": "The time-event list belongs to one thread's own loop. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C030",
+  "location": "(struct connection).delayed",
+  "agent_verdict": "unknown",
+  "reason": "Each thread_main call allocates its own connection array, and only that thread uses it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C031",
+  "location": "(struct connection).fd",
+  "agent_verdict": "unknown",
+  "reason": "Each thread_main call allocates its own connection array, and only that thread uses it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C032",
+  "location": "(struct connection).length",
+  "agent_verdict": "unknown",
+  "reason": "Each thread_main call allocates its own connection array, and only that thread uses it. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C033",
+  "location": "(struct connection).parser.data",
+  "agent_verdict": "unknown",
+  "reason": "Each worker thread allocates its own connection array (thread->cs) in thread_main, so the data looks thread-local. But Goblint still warns, so 'no race' cannot be given.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C034",
+  "location": "(struct connection).request",
+  "agent_verdict": "unknown",
+  "reason": "Each worker thread writes only its own connections. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C035",
+  "location": "(struct connection).ssl",
+  "agent_verdict": "unknown",
+  "reason": "Each worker thread writes only its own connections. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C036",
+  "location": "(struct connection).thread",
+  "agent_verdict": "unknown",
+  "reason": "Each worker thread writes only its own connections; script.c:117 writes to a Lua userdata, which is a different object. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C037",
+  "location": "(struct epoll_event)",
+  "agent_verdict": "unknown",
+  "reason": "Each thread has its own event loop (aeCreateEventLoop runs in main before pthread_create), so the epoll event buffer looks thread-local. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C038",
+  "location": "(struct epoll_event).data.fd",
+  "agent_verdict": "unknown",
+  "reason": "The epoll buffer belongs to one thread's event loop. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C039",
+  "location": "(struct epoll_event).events",
+  "agent_verdict": "unknown",
+  "reason": "The epoll buffer belongs to one thread's event loop. Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C040",
+  "location": "(struct lua_State)",
+  "agent_verdict": "race",
+  "reason": "Main runs wrk.setup(thread) for each new thread in its own Lua state (script_init). A user script can keep earlier thread objects and call threads[i]:set(...), so main runs lua_setglobal(t->L) at script.c:405 on a thread's lua_State. That thread may already be running thread_main and calling script_request (script.c:154) on the same lua_State, with no synchronisation between the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C041",
+  "location": "(struct ssl_ctx_st)",
+  "agent_verdict": "unknown",
+  "reason": "Concurrent SSL_new(cfg.ctx) only touches the context inside OpenSSL (atomic refcount, uninstrumented library); probably no race, but Goblint can't prove it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C042",
+  "location": "(void )",
+  "agent_verdict": "unknown",
+  "reason": "Heap frees in zfree/zrealloc; a race needs unusual Lua scripts (main's setup changing an earlier, already running thread's addr). Unsure.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C043",
+  "location": "cfg.delay",
+  "agent_verdict": "unknown",
+  "reason": "Written only when i==0, before the first pthread_create, so likely no race, but Goblint could not be made to drop the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C044",
+  "location": "cfg.dynamic",
+  "agent_verdict": "unknown",
+  "reason": "Written only when i==0, before the first pthread_create, so likely no race, but Goblint could not be made to drop the warning.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C045",
+  "location": "stop",
+  "agent_verdict": "race",
+  "reason": "Worker threads are created before the SIGINT handler is installed and don't block SIGINT, so a Ctrl-C can run handler on a worker thread (write at line 41) while main writes stop=1 at line 147 after sleep; nothing orders them (volatile is not synchronization). Workers also read stop at line 286 unsynchronized.",
+  "verdict": "race"
+ }
+]

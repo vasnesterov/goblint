@@ -1,0 +1,7 @@
+{
+ "script": "# rr chaos mode: run the TSan build under randomised schedules, up to 10 times in 12 s\nn=0; while [ $SECONDS -lt 8 ] && [ $n -lt 10 ]; do n=$((n+1))\n  _RR_TRACE_DIR=/tmp/w/rr timeout -k 1 4 rr record --chaos \"$BIN\" -n 32 -f 4 -h 3 -v >/dev/null 2>&1 </dev/null\n  rm -rf /tmp/w/rr\ndone\n",
+ "meta": {
+  "secs": 0,
+  "detail": "no search: rr draws a new schedule on every run"
+ }
+}

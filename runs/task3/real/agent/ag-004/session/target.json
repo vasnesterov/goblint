@@ -1,0 +1,391 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "(alloc@sid:4760)[?].end",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+   "line": 120,
+   "end_line": 120
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 218,
+   "end_line": 218
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+   "line": 120,
+   "end_line": 120
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 218,
+   "end_line": 218
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 218,
+   "end_line": 218
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 218,
+   "end_line": 218
+  },
+  {
+   "file": "src/print.c",
+   "line": 75,
+   "end_line": 75
+  },
+  {
+   "file": "src/print.c",
+   "line": 75,
+   "end_line": 75
+  },
+  {
+   "file": "src/search.c",
+   "line": 103,
+   "end_line": 103
+  },
+  {
+   "file": "src/search.c",
+   "line": 129,
+   "end_line": 129
+  },
+  {
+   "file": "src/search.c",
+   "line": 161,
+   "end_line": 161
+  },
+  {
+   "file": "src/util.c",
+   "line": 262,
+   "end_line": 262
+  },
+  {
+   "file": "src/util.c",
+   "line": 278,
+   "end_line": 278
+  },
+  {
+   "file": "src/util.c",
+   "line": 286,
+   "end_line": 286
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 175,
+   "end_line": 175
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 217,
+   "end_line": 217
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 233,
+   "end_line": 233
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 240,
+   "end_line": 240
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 246,
+   "end_line": 246
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 248,
+   "end_line": 248
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 250,
+   "end_line": 250
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 255,
+   "end_line": 255
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 259,
+   "end_line": 259
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 260,
+   "end_line": 260
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 264,
+   "end_line": 264
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 269,
+   "end_line": 269
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 270,
+   "end_line": 270
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 274,
+   "end_line": 274
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 278,
+   "end_line": 278
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 279,
+   "end_line": 279
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 283,
+   "end_line": 283
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 353,
+   "end_line": 353
+  },
+  {
+   "file": "src/print.c",
+   "line": 60,
+   "end_line": 60
+  },
+  {
+   "file": "src/print.c",
+   "line": 61,
+   "end_line": 61
+  },
+  {
+   "file": "src/print.c",
+   "line": 72,
+   "end_line": 72
+  },
+  {
+   "file": "src/print.c",
+   "line": 72,
+   "end_line": 72
+  },
+  {
+   "file": "src/print.c",
+   "line": 73,
+   "end_line": 73
+  },
+  {
+   "file": "src/print.c",
+   "line": 73,
+   "end_line": 73
+  },
+  {
+   "file": "src/print.c",
+   "line": 195,
+   "end_line": 195
+  },
+  {
+   "file": "src/print.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/print.c",
+   "line": 207,
+   "end_line": 207
+  },
+  {
+   "file": "src/print.c",
+   "line": 229,
+   "end_line": 231
+  },
+  {
+   "file": "src/print.c",
+   "line": 254,
+   "end_line": 254
+  },
+  {
+   "file": "src/options.c",
+   "line": 777,
+   "end_line": 777
+  },
+  {
+   "file": "src/options.c",
+   "line": 782,
+   "end_line": 782
+  },
+  {
+   "file": "src/options.c",
+   "line": 813,
+   "end_line": 813
+  },
+  {
+   "file": "src/search.c",
+   "line": 104,
+   "end_line": 104
+  },
+  {
+   "file": "src/util.c",
+   "line": 64,
+   "end_line": 64
+  },
+  {
+   "file": "src/util.c",
+   "line": 273,
+   "end_line": 273
+  },
+  {
+   "file": "src/util.c",
+   "line": 301,
+   "end_line": 301
+  },
+  {
+   "file": "src/util.c",
+   "line": 431,
+   "end_line": 431
+  },
+  {
+   "file": "src/print.c",
+   "line": 64,
+   "end_line": 64
+  },
+  {
+   "file": "src/options.c",
+   "line": 724,
+   "end_line": 724
+  },
+  {
+   "file": "src/util.c",
+   "line": 66,
+   "end_line": 66
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 296,
+   "end_line": 296
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 165,
+   "end_line": 165
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 167,
+   "end_line": 167
+  },
+  {
+   "file": "src/options.c",
+   "line": 710,
+   "end_line": 710
+  },
+  {
+   "file": "src/options.c",
+   "line": 831,
+   "end_line": 831
+  },
+  {
+   "file": "src/options.c",
+   "line": 832,
+   "end_line": 832
+  },
+  {
+   "file": "src/lang.c",
+   "line": 170,
+   "end_line": 170
+  },
+  {
+   "file": "src/lang.c",
+   "line": 178,
+   "end_line": 178
+  },
+  {
+   "file": "src/lang.c",
+   "line": 179,
+   "end_line": 179
+  },
+  {
+   "file": "src/lang.c",
+   "line": 180,
+   "end_line": 180
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 291,
+   "end_line": 291
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 162,
+   "end_line": 162
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 165,
+   "end_line": 165
+  },
+  {
+   "file": "src/util.c",
+   "line": 32,
+   "end_line": 32
+  },
+  {
+   "file": "src/util.c",
+   "line": 254,
+   "end_line": 254
+  },
+  {
+   "file": "src/util.c",
+   "line": 320,
+   "end_line": 320
+  },
+  {
+   "file": "src/options.c",
+   "line": 636,
+   "end_line": 636
+  },
+  {
+   "file": "src/options.c",
+   "line": 712,
+   "end_line": 712
+  },
+  {
+   "file": "src/search.c",
+   "line": 220,
+   "end_line": 220
+  },
+  {
+   "file": "src/util.c",
+   "line": 32,
+   "end_line": 32
+  }
+ ],
+ "id": "ag-004"
+}

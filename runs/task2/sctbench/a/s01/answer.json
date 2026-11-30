@@ -1,0 +1,35 @@
+{
+ "answer": [],
+ "detail": {
+  "candidates": 6,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 14.0,
+    "cost_usd": 0.0340392,
+    "tool_calls": 3
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 11.2,
+    "cost_usd": 0.027999200000000002,
+    "tool_calls": 2,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 0,
+   "unknown": 0,
+   "no race": 6
+  }
+ },
+ "meta": {
+  "secs": 35.2,
+  "cost_usd": 0.062,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Claimed race: free(nodes)@katajainen.c:260 vs malloc(leaves)@185 in another thread.\n# Under correct TSan v3 semantics this needs stale shadow after a TSan reset\n# (DoReset), so force frequent resets and randomise schedules with rr chaos.\npython3 -c \"\nimport random\nrandom.seed(1)\nout=bytearray()\nfor seg in range(20):\n    k=random.randint(4,20)\n    w=[bytes(random.choice(b'abcdefghijklmnopqrstuvwxyz'[:k]) for _ in range(random.randint(2,7))) for _ in range(random.randint(5,200))]\n    for _ in range(1500): out+=random.choice(w)\nopen('in.bin','wb').write(out)\n\"\nexport TSAN_OPTIONS=\"flush_memory_ms=1 $TSAN_OPTIONS\"\nexport _RR_TRACE_DIR=$PWD/rr\nmkdir -p rr\ntimeout 25 rr record --chaos \"$BIN\" -11 -I 1 -p 8 -b 32 -k -c in.bin > /dev/null\nrm -rf rr\ntimeout 25 \"$BIN\" -11 -I 1 -p 32 -b 32 -k -c in.bin > /dev/null\n",
+ "meta": {
+  "secs": 1074.8,
+  "cost_usd": 0.9974773999999998,
+  "ended": "finished",
+  "tool_calls": 25,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "The race did not reproduce: 0 hits in every `./check` I ran, and TSan reported no race at all in pigz's own code in any of them.\n\nThe two lines are `malloc(leaves)` at katajainen.c:185 and `free(nodes)` at katajainen.c:260. Both buffers are private to one call of ZopfliLengthLimitedCodeLengths, so the program has no real race here. I believe this is a TSan artefact, not a bug in pigz. The program uses GCC 13's libtsan, which is TSan v3. In that version malloc only marks its block as written and never checks for races; free does check, but only the first 1024 bytes. A thread always marks its own nodes block at malloc (line 242) before freeing it at 260. So the only way TSan could link that free to another thread's malloc at 185 is stale shadow memory after one of TSan's internal resets, where a thread briefly keeps an old slot. The report would then show a wrong previous stack, recovered from a heap block that was used as `leaves` earlier.\n\nWhat I tried:\n- `pigz -11` (zopfli) with 8\u201332 threads and 32K blocks, on text and on mixed small-alphabet data.\n- `TSAN_OPTIONS=flush_memory_ms=1`, which made TSan reset about 89 times in one short run.\n- `rr record --chaos` combined with those resets. These runs exited quickly, and rr printed its warning that it does not work reliably on Zen CPUs, so this attempt may not have run properly.\n\nNone of these gave any report. `./test.sh` holds the last attempt: frequent resets plus rr chaos plus a 32-thread run. It never hit. Two of my commands, an inline edit with `cat`/`chmod` and one with `sed`, were blocked by the permission check; I made the same changes with the file tools instead."
+  }
+ }
+}

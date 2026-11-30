@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Best effort: the claimed race on qsort.common appears to be impossible\n# (all accesses are ordered by pthread_create / pthread_join).\nfor h in 3 8 64; do\n  \"$BIN\" -n 2000 -f 4 -h $h -v\ndone\nexit 0\n",
+ "meta": {
+  "secs": 86.1,
+  "cost_usd": 0.340445,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "The field `qsort.common` in `c.pool` (calloc at prog.c:240) is touched in four places. Main writes `qs->common = &c` (prog.c:251) before it calls `pthread_create` for that slot. Each worker reads only its own slot's `common`: at prog.c:465 (`qs = p`) and at prog.c:349 (the `qs` passed down from `qsort_thread`, or the same `qs` on recursion). No thread ever reads another slot's `common`, and no code writes `common` after setup. The free at prog.c:296 comes after `pthread_join` of every created thread, and `verify` exits if a join fails. So 251\u2192465/349 is ordered by `pthread_create`, and 465/349\u2192296 is ordered by `pthread_join`. No pair of the claimed accesses can be concurrent.\n\nI ran the program with -h 1, 3, 8, 64 and 300. TSan reported races only on `.st` (prog.c:324 vs 470) and on `.a`/`.n` (prog.c:353/354/442/443 vs 436/437). These come from the real bug where `allocate_thread` sets `st` without holding `mtx_st`. TSan never reported a race on `.common`. `./check` gave 0 of 5 hits.\n\nI left a best-effort `./test.sh` that runs the program with several thread counts. It can't hit the target."
+  }
+ }
+}

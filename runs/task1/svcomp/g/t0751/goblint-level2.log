@@ -1,0 +1,41 @@
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in binary - (/in/task.c:102:5-102:10)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in binary - (/in/task.c:110:5-110:10)
+[Error][Assert] Assertion "0" will fail. (/in/task.c:3:22-3:41)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 53
+  dead: 0
+  total lines: 53
+[Warning][Race] Memory location a (race with conf. 110): (/in/task.c:94:10-94:11)
+  write with thread:[main, dec_a@/in/task.c:145:3-145:35], lock:{atomic_mutex}, region:{a}, descendantLockset:(lock history:{
+                                                                                                                            atomic_mutex -> {[main, dec_a@/in/task.c:145:3-145:35]}
+                                                                                                                          }) (conf. 110)  (exp: & a) (/in/task.c:102:5-102:10)
+  read with thread:[main, dec_b@/in/task.c:146:3-146:35], region:{a} (conf. 110)  (exp: & a) (/in/task.c:130:9-130:13)
+  read with thread:[main, dec_b@/in/task.c:146:3-146:35], region:{a}, descendantLockset:(lock history:{
+                                                                                                      atomic_mutex -> {[main, dec_b@/in/task.c:146:3-146:35]}
+                                                                                                    }) (conf. 110)  (exp: & a) (/in/task.c:130:9-130:13)
+[Warning][Race] Memory location b (race with conf. 110): (/in/task.c:94:13-94:14)
+  write with thread:[main, dec_b@/in/task.c:146:3-146:35], lock:{atomic_mutex}, region:{b}, descendantLockset:(lock history:{
+                                                                                                                            atomic_mutex -> {[main, dec_b@/in/task.c:146:3-146:35]}
+                                                                                                                          }) (conf. 110)  (exp: & b) (/in/task.c:110:5-110:10)
+  read with thread:[main, dec_a@/in/task.c:145:3-145:35], region:{b} (conf. 110)  (exp: & b) (/in/task.c:118:9-118:13)
+  read with thread:[main, dec_a@/in/task.c:145:3-145:35], region:{b}, descendantLockset:(lock history:{
+                                                                                                      atomic_mutex -> {[main, dec_a@/in/task.c:145:3-145:35]}
+                                                                                                    }) (conf. 110)  (exp: & b) (/in/task.c:118:9-118:13)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] function check_gcd uses mod, enable congruence domain recursively for:
+[Info]   "down":
+[Info]     assume_abort_if_not
+[Info]     __VERIFIER_nondet_uint
+[Info]     __VERIFIER_assert
+[Info]     reach_error
+[Info]   "up":
+[Info]     main
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

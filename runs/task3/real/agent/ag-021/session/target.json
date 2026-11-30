@@ -1,0 +1,21 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "(struct dirent).d_name",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/search.c",
+   "line": 664,
+   "end_line": 664
+  },
+  {
+   "file": "src/search.c",
+   "line": 684,
+   "end_line": 684
+  }
+ ],
+ "id": "ag-021"
+}

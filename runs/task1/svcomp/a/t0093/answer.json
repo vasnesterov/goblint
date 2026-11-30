@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "thread1 writes B[i], with i = M"
+    },
+    {
+     "line": 72,
+     "what": "thread3 writes B[i], with i = M"
+    }
+   ],
+   "explanation": "Take M=0 and N=1. main checks that M >= 0 and M < N, then starts the three threads, and nothing synchronises them before the joins. thread1 writes B[0..N) at line 56. thread3 writes B[M..N) at line 72. Because M < N, both threads write B[M]. Neither write is atomic and no mutex is held, so the two writes to B[0] are concurrent and form a data race. When M > 0, thread1 and thread2 (line 64) also race on B[0]."
+  }
+ },
+ "meta": {
+  "secs": 10.5,
+  "cost_usd": 0.06763759999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "C001",
+  "location": "aeEventLoop->stop of a worker thread's loop (set via Lua thread:stop() from main-thread setup())",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C002",
+  "location": "global `stop` (volatile sig_atomic_t, wrk.c:38)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C003",
+  "location": "statistics.latency / statistics.requests -> stats->max (heap stats object)",
+  "agent": "race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C004",
+  "location": "statistics.latency / statistics.requests -> stats->min (heap stats object)",
+  "agent": "race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C005",
+  "location": "thread->addr (and the addrinfo it points to), set via Lua thread.addr = ... from main-thread setup() while an earlier worker runs",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C006",
+  "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+  "agent": "race",
+  "goblint": "warned"
+ }
+]

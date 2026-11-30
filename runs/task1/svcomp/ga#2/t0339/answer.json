@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_alive starts at -1, not 0. Take threads_total = 1. Main increments threads_alive to 0 and creates the (detached) thread. Before that thread runs, main takes threads_alive_mutex, sees threads_alive == 0, skips the wait loop, unlocks, and reads `data` in `return data;` at line 715 without holding data_mutex. The thread then writes `data` at line 692 while holding data_mutex. Main never holds data_mutex, and nothing orders these two accesses (no join, no wait), so they race.",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread (holding data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main (return data), no lock held"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 190.4,
+  "cost_usd": 0.0422268,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

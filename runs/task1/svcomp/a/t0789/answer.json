@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global happens inside a __VERIFIER_atomic_begin()/__VERIFIER_atomic_end() block. This covers the accesses in P0, P1 and P2 and the accesses in main after it creates the threads. Since all of them are atomic, no two conflicting accesses can both be non-atomic, so no execution has a data race. The only code outside an atomic block works on locals or the pthread_t variables, which the threads never touch. One of these, the __VERIFIER_assert at line 870, reads only its local argument."
+  }
+ },
+ "meta": {
+  "secs": 13.5,
+  "cost_usd": 0.100081,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

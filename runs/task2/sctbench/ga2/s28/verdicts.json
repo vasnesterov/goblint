@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "dataValue",
+  "agent_verdict": "race",
+  "reason": "funcA does dataValue++ while holding dataLock and funcB does dataValue++ while holding thisLock. These are two different mutexes, so nothing orders the two writes. With the default arguments, one funcA thread and three funcB threads run at the same time.",
+  "verdict": "race"
+ }
+]

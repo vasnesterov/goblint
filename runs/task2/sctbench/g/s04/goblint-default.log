@@ -1,0 +1,14 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s04/prog.c:31:3-31:29)
+[Info][Assumption] Mutexes are non-recursive by default (/src/s04/prog.c:32:3-32:29)
+[Warning][Unknown] unlocking mutex (l) which may not be held (/src/s04/prog.c:12:15-12:39)
+[Warning][Unknown] unlocking mutex (l) which may not be held (/src/s04/prog.c:23:15-23:39)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 36
+  dead: 0
+  total lines: 36
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 2
+[Info][Assumption] Mutexes are non-recursive by default

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 20,
+     "what": "write global++ in t1 (holding mutex)"
+    },
+    {
+     "line": 31,
+     "what": "write global++ in main (mutex released at line 29)"
+    }
+   ],
+   "explanation": "main locks mutex and creates t1, which blocks on the lock. If the nondet value is nonzero, main unlocks mutex at line 29. t1 then takes the mutex and runs global++ at line 20 while main runs global++ at line 31 without holding any lock. These are two unsynchronised writes to global, so there is a data race."
+  }
+ },
+ "meta": {
+  "secs": 20.2,
+  "cost_usd": 0.040158,
+  "ended": "finished",
+  "goblint_secs": 5.5,
+  "agent_secs": 14.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

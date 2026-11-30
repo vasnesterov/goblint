@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "In tegra_slink_probe, the IRQ is registered at line 4669 (ldv_request_threaded_irq_52 -> pthread_create of ldv_interrupt_scenario_2, line 5075) before tspi->rst is written at line 4694 without any lock. The interrupt thread runs tegra_slink_isr (sets status_reg from readl of the nondeterministic ioremapped memory, returns 2), then tegra_slink_isr_thread. Because tspi is zalloc'd, is_curr_dma_xfer==0, so it calls handle_cpu_based_xfer. That function takes smutex_lock_of_tegra_slink_data, and if (int)status_reg < 0 it reads tspi->rst at line 4339 (and again at 4340). The probe thread does not hold that mutex, so the read can run at the same time as the write at 4694.",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe (platform instance thread, no lock)"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer (interrupt scenario thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 255.3,
+  "cost_usd": 0.26498000000000005,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 75.3,
+  "turns": 10,
+  "tool_calls": 9
+ }
+}

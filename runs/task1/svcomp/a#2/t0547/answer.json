@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global happens inside a __VERIFIER_atomic_begin()/__VERIFIER_atomic_end() block. This covers x, y, the y$ buffer variables, weak$$choice*, the __unbuffered_* variables and main$tmp_guard*, in P0, P1 and main. Because these accesses are all atomic, no two of them can form a racing pair. Outside the atomic blocks, the threads touch only locals and pthread handles. __VERIFIER_assert reads only its argument. I found this by reading the code; I did not run Goblint or any other tool."
+  }
+ },
+ "meta": {
+  "secs": 14.4,
+  "cost_usd": 0.1089984,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.4,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

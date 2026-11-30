@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do\n  \"$BIN\" 10 10\ndone\nexit 0\n",
+ "meta": {
+  "secs": 22.5,
+  "cost_usd": 0.0600242,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race happens, and `./check` reported it in 5 of 5 runs, as a race between prog.c:2586 and prog.c:2598. `funcA` increments `dataValue` while holding `dataLock`, and `funcB` increments it while holding `thisLock`. Since the two functions take different mutexes, nothing orders their accesses. `./test.sh` runs `\"$BIN\" 10 10` three times, which starts 10 threads of each kind per run. I couldn't make the script executable because `chmod` was refused for lack of approval, but `./check` ran it without that."
+  }
+ }
+}

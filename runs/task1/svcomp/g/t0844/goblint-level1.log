@@ -1,0 +1,61 @@
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:816:5-816:36)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:1062:9-1062:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:810:14-810:46)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:812:5-812:36)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (/in/task.i:63:1-67:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:68:1-72:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:73:15-77:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:78:1-82:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:83:1-87:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:88:1-92:1)
+[Warning][Deadcode] Function 'reader_fn' is uncalled: 12 LLoC (/in/task.i:825:1-839:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 18 (18 in uncalled functions)
+  total lines: 61
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:803:73-803:74)
+[Warning][Race] Memory location r.q[?] (race with conf. 110): (/in/task.i:1073:10-1073:11)
+  write with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->q[r->writer]) (/in/task.i:811:5-811:26)
+  write with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->q[r->writer]) (/in/task.i:811:5-811:26)
+  read with thread:[main, reader_two@/in/task.i:1075:5-1075:60] (conf. 110)  (exp: & r->q[r->reader]) (/in/task.i:815:10-815:31)
+[Warning][Race] Memory location r.reader (race with conf. 110): (/in/task.i:1073:10-1073:11)
+  write with thread:[main, reader_two@/in/task.i:1075:5-1075:60] (conf. 110)  (exp: & r->reader) (/in/task.i:816:5-816:36)
+  read with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->reader) (/in/task.i:810:14-810:46)
+  read with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->reader) (/in/task.i:810:14-810:46)
+[Warning][Race] Memory location r.writer (race with conf. 110): (/in/task.i:1073:10-1073:11)
+  write with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->writer) (/in/task.i:812:5-812:36)
+  write with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->writer) (/in/task.i:812:5-812:36)
+  read with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->writer) (/in/task.i:810:14-810:46)
+  read with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->writer) (/in/task.i:810:14-810:46)
+  read with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->writer) (/in/task.i:811:5-811:26)
+  read with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->writer) (/in/task.i:811:5-811:26)
+  read with thread:[main, writer_fn@/in/task.i:1076:5-1076:59] (conf. 110)  (exp: & r->writer) (/in/task.i:812:5-812:36)
+  read with thread:[main], mhp:{created={[main, writer_fn@/in/task.i:1076:5-1076:59], [main, reader_two@/in/task.i:1075:5-1075:60]}} (conf. 110)  (exp: & r->writer) (/in/task.i:812:5-812:36)
+  read with thread:[main, reader_two@/in/task.i:1075:5-1075:60] (conf. 110)  (exp: & r->writer) (/in/task.i:820:12-820:34)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 3
+  total memory locations: 3
+[Info] unrolling loop at /in/task.i:828:5-835:5 with factor 8
+[Info] unrolling loop at /in/task.i:843:5-847:5 with factor 8
+[Info] unrolling loop at /in/task.i:1056:5-1068:5 with factor 16
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

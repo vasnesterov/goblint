@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Best-effort exercise of the timer code paths (multiple threads, delay() timers).\n# Note: analysis shows aeTimeEvent objects are confined to the owning thread's loop.\nmkdir -p www; echo hi > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www & S=$!\nsleep 0.5\ncat > d.lua <<'L'\nfunction delay() return math.random(0,3) end\nL\n\"$BIN\" -t8 -c32 -d3 -s d.lua http://127.0.0.1:18080/index.html\nkill $S\n",
+ "meta": {
+  "secs": 44.2,
+  "cost_usd": 0.14631580000000002,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Every aeTimeEvent belongs to one thread. In src/wrk.c:106 the main thread gives each worker thread its own aeEventLoop. Time events are created only inside that worker, in thread_main (wrk.c:225) and socket_writeable (wrk.c:391), always on that worker's own loop. The listed accesses all run on the same loop's thread inside aeMain: the write in aeCreateTimeEvent (ae.c:210), aeSearchNearestTimer (ae.c:252), the clock-skew reset (ae.c:279), the firing check (ae.c:316) and the poll timeout (ae.c:376). After pthread_create, the main thread only sleeps, sets `stop` and joins the workers; it never touches a worker's loop or timers. The Lua API (script.c) only calls aeStop, which sets a flag and does not touch time events. Memory comes from libc malloc/free through zmalloc, which TSan intercepts, so reused memory can't produce a false cross-thread report. No two threads ever reach when_sec on the same time event, so TSan cannot report this race. I wrote a best-effort test.sh (8 threads, a busybox httpd server, a Lua delay() script so timers are used), but I couldn't run ./check: the sandbox command was denied for lack of an approval prompt, so it has not been run."
+  }
+ }
+}

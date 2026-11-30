@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main creates the thread and then runs myglobal=myglobal+1 (line 1348) in a loop without holding any lock. At the same time, the thread does j=myglobal; ... myglobal=j (lines 1325 and 1328), also without a lock. The mutex mymutex is declared but never used. The only synchronisation is the join, which comes after main's loop. So right after the create, the thread can write myglobal at line 1328 while main reads and writes it at line 1348, and nothing orders the two.",
+   "accesses": [
+    {
+     "line": 1328,
+     "what": "write myglobal in thread_function_datarace"
+    },
+    {
+     "line": 1348,
+     "what": "write (and read) myglobal in main"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 12.6,
+  "cost_usd": 0.14786480000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

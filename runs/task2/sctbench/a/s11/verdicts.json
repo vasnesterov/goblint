@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "phil",
+  "agent_verdict": "no race",
+  "reason": "__ESBMC_atomic_begin/end are defined in common.inc as lock/unlock of the global esbmc_mutex, so every access to phil (lines 31 and 32) is made while holding that same mutex.",
+  "verdict": "no race"
+ }
+]

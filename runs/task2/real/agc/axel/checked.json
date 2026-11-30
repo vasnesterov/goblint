@@ -1,0 +1,26 @@
+[
+ {
+  "id": "C001",
+  "location": "conf_t.untrusted_host (shared conf among search speed-test threads)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C002",
+  "location": "conn_t.last_transfer",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C003",
+  "location": "conn_t.lastbyte (axel->conn[idx].lastbyte written by reactivate_connection without idx's lock)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C004",
+  "location": "search_t.speed (results[i].speed)",
+  "agent": "race",
+  "goblint": "warned"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Interrupt pigz (SIGINT -> cut_short writes g.outd) while the write thread\n# is busy calling writen(g.outd, ...).\nhead -c 4000000 /dev/urandom > rnd\nfor i in $(seq 25); do cat rnd; done > in.bin\nfor d in 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.2; do\n    rm -f in.bin.gz\n    \"$BIN\" -k -f -p 4 -1 in.bin 2>/dev/null &\n    pid=$!\n    sleep $d\n    kill -INT $pid 2>/dev/null\n    wait $pid\ndone\nrm -f in.bin in.bin.gz rnd\nexit 0\n",
+ "meta": {
+  "secs": 120.8,
+  "cost_usd": 0.1164412,
+  "ended": "finished",
+  "tool_calls": 11,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real: `./check` reported it in 5 of 5 runs. `./test.sh` creates a 100 MB file of random data. It then runs `$BIN -k -f -p 4 -1 in.bin`, so output goes to a real file (g.outd is not 1), and sends SIGINT at delays from 0.2 s to 1.2 s. The SIGINT handler `cut_short` writes `g.outd = -1` (pigz.c:933) with no synchronisation, while the write thread is reading `g.outd` in `writen(g.outd, ...)` (pigz.c:2002). TSan reports the race between those two lines. TSan also reported a second race in every run, pigz.c:1026 against pigz.c:932, which is not the target. My `chmod +x test.sh` was blocked because it needed approval, but `./check` ran the script anyway."
+  }
+ }
+}

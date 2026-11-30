@@ -1,0 +1,161 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 3,
+  "total": 3
+ },
+ "warnings": [
+  {
+   "location": "r.q[?]",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 811,
+     "end_line": 811,
+     "exp": "& r->q[r->writer]",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 811,
+     "end_line": 811,
+     "exp": "& r->q[r->writer]",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 815,
+     "end_line": 815,
+     "exp": "& r->q[r->reader]",
+     "locks": [],
+     "thread": "[main, reader_two@/in/task.i:1075:5-1075:60]"
+    }
+   ]
+  },
+  {
+   "location": "r.reader",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 816,
+     "end_line": 816,
+     "exp": "& r->reader",
+     "locks": [],
+     "thread": "[main, reader_two@/in/task.i:1075:5-1075:60]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 810,
+     "end_line": 810,
+     "exp": "& r->reader",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 810,
+     "end_line": 810,
+     "exp": "& r->reader",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  },
+  {
+   "location": "r.writer",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 812,
+     "end_line": 812,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 812,
+     "end_line": 812,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 810,
+     "end_line": 810,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 810,
+     "end_line": 810,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 811,
+     "end_line": 811,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 811,
+     "end_line": 811,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 812,
+     "end_line": 812,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main, writer_fn@/in/task.i:1076:5-1076:59]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 812,
+     "end_line": 812,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 820,
+     "end_line": 820,
+     "exp": "& r->writer",
+     "locks": [],
+     "thread": "[main, reader_two@/in/task.i:1075:5-1075:60]"
+    }
+   ]
+  }
+ ]
+}

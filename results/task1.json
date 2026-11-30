@@ -1,0 +1,234 @@
+{
+ "all": [
+  {
+   "system": "g",
+   "items": 100,
+   "correct": 64,
+   "correct_race": 0,
+   "correct_no_race": 64,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 36,
+   "missing": 0,
+   "points": 128,
+   "cost_usd": 0,
+   "minutes": 152.6
+  },
+  {
+   "system": "a",
+   "items": 100,
+   "correct": 98,
+   "correct_race": 23,
+   "correct_no_race": 75,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 141,
+   "cost_usd": 8.62,
+   "minutes": 29.2
+  },
+  {
+   "system": "ga",
+   "items": 100,
+   "correct": 87,
+   "correct_race": 23,
+   "correct_no_race": 64,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 11,
+   "missing": 0,
+   "points": 119,
+   "cost_usd": 2.71,
+   "minutes": 65.8
+  },
+  {
+   "system": "gao",
+   "items": 100,
+   "correct": 98,
+   "correct_race": 23,
+   "correct_no_race": 75,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 141,
+   "cost_usd": 2.68,
+   "minutes": 62.8
+  }
+ ],
+ "left_unknown_by_g": [
+  {
+   "system": "g",
+   "items": 36,
+   "correct": 0,
+   "correct_race": 0,
+   "correct_no_race": 0,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 36,
+   "missing": 0,
+   "points": 0,
+   "cost_usd": 0,
+   "minutes": 151.4
+  },
+  {
+   "system": "a",
+   "items": 36,
+   "correct": 34,
+   "correct_race": 23,
+   "correct_no_race": 11,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 13,
+   "cost_usd": 3.73,
+   "minutes": 13.8
+  },
+  {
+   "system": "ga",
+   "items": 36,
+   "correct": 23,
+   "correct_race": 23,
+   "correct_no_race": 0,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 11,
+   "missing": 0,
+   "points": -9,
+   "cost_usd": 2.71,
+   "minutes": 64.6
+  },
+  {
+   "system": "gao",
+   "items": 36,
+   "correct": 34,
+   "correct_race": 23,
+   "correct_no_race": 11,
+   "wrong": 2,
+   "false_claim": 2,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 13,
+   "cost_usd": 2.68,
+   "minutes": 61.6
+  }
+ ],
+ "proved_by_g": [
+  {
+   "system": "g",
+   "items": 64,
+   "correct": 64,
+   "correct_race": 0,
+   "correct_no_race": 64,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 128,
+   "cost_usd": 0,
+   "minutes": 1.2
+  },
+  {
+   "system": "a",
+   "items": 64,
+   "correct": 64,
+   "correct_race": 0,
+   "correct_no_race": 64,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 128,
+   "cost_usd": 4.89,
+   "minutes": 15.4
+  },
+  {
+   "system": "ga",
+   "items": 64,
+   "correct": 64,
+   "correct_race": 0,
+   "correct_no_race": 64,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 128,
+   "cost_usd": 0,
+   "minutes": 1.2
+  },
+  {
+   "system": "gao",
+   "items": 64,
+   "correct": 64,
+   "correct_race": 0,
+   "correct_no_race": 64,
+   "wrong": 0,
+   "false_claim": 0,
+   "missed_race": 0,
+   "unknown": 0,
+   "missing": 0,
+   "points": 128,
+   "cost_usd": 0,
+   "minutes": 1.2
+  }
+ ],
+ "reference_all_unknown_race_points": -57,
+ "stability": {
+  "g": {
+   "runs": [
+    "g",
+    "g#2"
+   ],
+   "points": [
+    0,
+    0
+   ],
+   "same": 14,
+   "items": 14,
+   "ever_wrong": 0
+  },
+  "a": {
+   "runs": [
+    "a",
+    "a#2",
+    "a#3"
+   ],
+   "points": [
+    141,
+    139,
+    141
+   ],
+   "same": 99,
+   "items": 100,
+   "ever_wrong": 2
+  },
+  "ga": {
+   "runs": [
+    "ga",
+    "ga#2",
+    "ga#3"
+   ],
+   "points": [
+    119,
+    119,
+    119
+   ],
+   "same": 100,
+   "items": 100,
+   "ever_wrong": 2
+  }
+ }
+}

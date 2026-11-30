@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "main locks the recursive mutex twice, creates t1, increments global (line 701) while holding the lock, then unlocks twice. t1 must acquire and release the mutex (lines 688-689) before its global++ (line 690); it can only acquire it after main's final unlock at line 703, so main's write at 701 happens-before t1's write at 690. If the mutex were not recursive, main would deadlock before creating t1. No other shared accesses."
+  }
+ },
+ "meta": {
+  "secs": 13.6,
+  "cost_usd": 0.0599338,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

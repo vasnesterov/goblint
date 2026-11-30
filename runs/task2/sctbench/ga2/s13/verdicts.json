@@ -1,0 +1,43 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each arg[i] is written by main before the thread that reads it is created, and no other thread touches it, so this is in fact race-free. But no Goblint run I tried stopped warning about it, so I can't give 'no race'.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "busy[?]",
+  "agent_verdict": "no race",
+  "reason": "Every access to busy[b] happens while lockb[b] is held, the lock for that same index.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.base.arrays.domain=partitioned",
+    "ana.activated+=var_eq",
+    "ana.int.interval=true",
+    "ana.activated+=symb_locks"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "inode[?]",
+  "agent_verdict": "no race",
+  "reason": "Every access to inode[i] happens while locki[i] is held, and each thread uses its own index i = tid.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.base.arrays.domain=partitioned",
+    "ana.activated+=var_eq",
+    "ana.int.interval=true",
+    "ana.activated+=symb_locks"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ }
+]

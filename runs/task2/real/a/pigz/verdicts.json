@@ -1,0 +1,149 @@
+[
+ {
+  "id": "C001",
+  "location": "g.in_buf / g.in_buf2 contents (double input buffers)",
+  "agent_verdict": "no race",
+  "reason": "load_read fills the buffer chosen by g.in_which only after load() sets the state to 1. Main flips in_which before that hand-off, so the reader always fills the buffer main is not using. Main reads the next buffer only after load_wait() sees state 0 (lock/condvar hand-off). in_buf and in_buf2 are separate EXT-sized arrays, so the memmove/memcpy in more_zip_entries stays inside the buffer main owns.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "g.in_len (decompression read-ahead length)",
+  "agent_verdict": "no race",
+  "reason": "g.in_len is written by load_read before twist(load_state, TO, 0). Main reads it only after load_wait() has waited for state 0 under load_state, or after join.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "g.in_which (which input buffer the read thread fills)",
+  "agent_verdict": "no race",
+  "reason": "Line 2582 runs before the read thread is launched. Line 2597 runs while the reader is parked waiting for state != 0, and is published by twist(TO,1). Lines 2606 and 2645 run after join. The reader's read at 2540 happens after it wakes on state 1 under the lock.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "g.out_check (check value of output)",
+  "agent_verdict": "no race",
+  "reason": "The outb_check thread writes g.out_check between wait_for(TO_BE,1) and twist(TO,0) on outb_check_more. Main always calls outb(NULL,NULL,0) before reading it, which waits for the state and joins the check thread. Main's write at 3478 happens before the threads for that stream are launched (earlier ones were joined).",
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "g.outd (output descriptor, written in cut_short from worker thread/signal)",
+  "agent_verdict": "race",
+  "reason": "cut_short is installed as the SIGINT handler (line 4627). If the user interrupts a parallel compression of a named file (outd is a real fd), the handler runs on the main thread and writes g.outd = -1 (933). Meanwhile write_thread reads g.outd in writen(g.outd, ...) (2002), and nothing orders the two.",
+  "verdict": "race"
+ },
+ {
+  "id": "C006",
+  "location": "g.outf (output file name, freed in cut_short from worker thread)",
+  "agent_verdict": "unknown",
+  "reason": "The free/write in cut_short could race with a read of g.outf in writen's error path in another thread. That needs two failures at once (a signal or abort plus a write error), so I can't establish it with confidence.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "g.ret (return code, written by complain() in any thread)",
+  "agent_verdict": "unknown",
+  "reason": "Worker complains (THREADABORT, put_header in write_thread) generally can't overlap main's complain() calls, because the worker threads are joined first. Overlap would need, for example, a read error in load_read while main complains about trailing junk, which is contrived.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "lens space contents (block lengths list written by main, read by compress thread)",
+  "agent_verdict": "no race",
+  "reason": "Main fills job->lens with append_len before queueing the job under compress_have (2234-2238). The compress thread takes the job off the queue under the same lock before reading lens. Recycling through the space pools is lock-protected.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C009",
+  "location": "log_head (PIGZ_DEBUG)",
+  "agent_verdict": "unknown",
+  "reason": "Every access to log_head runs with log_lock held. A race could only come from log_add reaching a lock that log_free has already freed and destroyed during an abort. That case is undefined behaviour, so I can't decide it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "log_lock pointer (PIGZ_DEBUG)",
+  "agent_verdict": "race",
+  "reason": "In a PIGZ_DEBUG build, if the write thread hits a write error (e.g. output to /dev/full), THREADABORT calls cut_short, then log_dump and log_free. log_free sets log_lock = NULL without holding a lock. Meanwhile the main thread and the compress threads are still running and read log_lock in log_add (with -vvv) before they lock it, so nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C011",
+  "location": "log_tail (PIGZ_DEBUG trace log)",
+  "agent_verdict": "race",
+  "reason": "When the write thread aborts (e.g. write error on /dev/full), it runs log_dump, which reads log_tail without holding log_lock. At the same time other threads (main reader, compress threads, with -vvv) write log_tail in log_add under log_lock. The unlocked read is not ordered with those writes.",
+  "verdict": "race"
+ },
+ {
+  "id": "C012",
+  "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+  "agent_verdict": "race",
+  "reason": "log_dump reads mem_track.num at line 902 without the lock, after its last use of mem_track.lock in log_free. This happens in the aborting write thread while the other threads keep allocating through insert_track, which writes mem_track.num under mem_track.lock. Nothing orders the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C013",
+  "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+  "agent_verdict": "race",
+  "reason": "log_free, run in the aborting write thread through cut_short, calls yarn_mem(malloc, free), which writes my_malloc_f without a lock. At the same time the main thread in parallel_compress keeps calling new_lock for each job, and my_malloc reads my_malloc_f, also without a lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C014",
+  "location": "out_copy (static buffer, decompression output copy)",
+  "agent_verdict": "no race",
+  "reason": "outb() writes out_copy while it holds both outb_check_more and outb_write_more, and only after both values have gone back to 0. The worker threads read out_copy only after they lock their own lock and see the value set to 1 by twist. The condition-variable hand-over orders every access.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C015",
+  "location": "out_len (static, decompression output length)",
+  "agent_verdict": "no race",
+  "reason": "out_len follows the same hand-over as out_copy. It is written in outb under both locks after waiting for both values to be 0, and read by outb_write and outb_check under their own lock after waiting for the value to be 1.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C016",
+  "location": "struct job .check",
+  "agent_verdict": "no race",
+  "reason": "The compress thread writes job->check before it locks job->calc and sets it to 1 with twist. The write thread reads job->check only after locking job->calc, waiting for it to be 1, and releasing it, so the mutex and condition variable order the two accesses.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C017",
+  "location": "struct job .next",
+  "agent_verdict": "no race",
+  "reason": "job->next is written by main at 2235 while it holds compress_have, before the job is published. Compress threads read it at 1734 under the same compress_have. The write at 1919 and the reads at 1917/1990 are all made while holding write_first. The job reaches the write list only after it was taken from the compress list under compress_have, so every pair of accesses is ordered.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C018",
+  "location": "struct job .out / .lens / .in / .more (job payload passed main -> compress -> write)",
+  "agent_verdict": "no race",
+  "reason": "Main sets in, out, lens and more (2199, 2203, 2206, 2044) before it appends the job to the compress list under compress_have. Only the single compress thread that dequeued the job then changes out and lens (1775, 1904). It hands the job to the write thread through write_first (1912-1921), and after that hand-over it only reads job->in. The write thread reads more, in and out (1994-2002) only after getting the job under write_first.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C019",
+  "location": "struct job .seq",
+  "agent_verdict": "no race",
+  "reason": "seq is written once by main at 2222, before the job is published under compress_have. Every later access is a read made after a lock hand-over: compress_have at 1732, write_first at 1915/1921/1991.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C020",
+  "location": "struct space .buf / .size (grown by grow_space, buffer contents)",
+  "agent_verdict": "no race",
+  "reason": "grow_space and other writes to buf, size and buffer contents happen only in the thread that currently owns the space: main writes curr, dict and lens before publishing them, and a compress thread writes its own job->out and temp. Spaces pass between threads only through mutex hand-overs: the job lists, the space->use lock in use_space/drop_space, and pool->have in get_space/drop_space. Once a shared space (input or dictionary) is published, it is only read.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C021",
+  "location": "struct space .len (recycled pool buffers)",
+  "agent_verdict": "no race",
+  "reason": "len is written by get_space while it holds the lock, by main on curr and next before publishing (2174, 2189), and by a compress thread on its own job->out (1679, 1790). After publication the input and dictionary spaces are only read (1758, 1789, 1926, 1995, 2215). Recycling through the pool is ordered by the space->use and pool->have locks.",
+  "verdict": "no race"
+ }
+]

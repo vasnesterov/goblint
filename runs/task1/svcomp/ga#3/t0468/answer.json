@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "write pos->datum (element of slot h2's list) by thread 1 holding only slots_mutex[h1]"
+    },
+    {
+     "line": 86,
+     "what": "write pos->datum (same element) by thread 2 holding slots_mutex[h2]"
+    }
+   ],
+   "explanation": "In main, the two lookup calls pick nondeterministic slots, say h1=1 and h2=2. Line 108 then sets the first node of slot 1 to point to the second node of slot 2, so the two lists are now joined. Thread 1 starts with j=1 and locks slots_mutex[1]. It walks slot 1's list, follows the joined link into slot 2's nodes, and increments their datum at line 86 while holding only mutex 1. It never gets back to &c.slot[1], so it keeps cycling through list 2. Thread 2 starts with j=2, locks slots_mutex[2] and increments the same nodes' datum at line 86. The two threads hold different mutexes, so nothing orders these two writes to the same node's datum. That is a data race."
+  }
+ },
+ "meta": {
+  "secs": 197.1,
+  "cost_usd": 0.0416724,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 17.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

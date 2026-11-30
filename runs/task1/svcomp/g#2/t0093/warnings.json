@@ -1,0 +1,43 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 4,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 5
+ },
+ "warnings": [
+  {
+   "location": "(alloc@sid:3@tid:[main])[?]",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 56,
+     "end_line": 56,
+     "exp": "& *(B + i)",
+     "locks": [],
+     "thread": "[main, thread1@/in/task.c:90:3-90:37]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 64,
+     "end_line": 64,
+     "exp": "& *(B + i)",
+     "locks": [],
+     "thread": "[main, thread2@/in/task.c:91:3-91:37]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 72,
+     "end_line": 72,
+     "exp": "& *(B + i)",
+     "locks": [],
+     "thread": "[main, thread3@/in/task.c:92:3-92:37]"
+    }
+   ]
+  }
+ ]
+}

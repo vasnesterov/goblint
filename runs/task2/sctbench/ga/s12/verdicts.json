@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "By hand this looks race-free: main writes arg[i] (line 48) before it creates thread i (line 49), and each thread reads only its own element arg[i] (line 18). Later writes in main go to other elements. But no Goblint setting I tried (unroll/partitioned arrays, intervals, unique thread ids) removed the warning, and the loop-unrolling autotune runs did not finish, so I cannot give 'no race'.",
+  "verdict": "unknown"
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "t2 increments global with no lock at all. One interleaving: main creates t1, locks the recursive mutex twice, creates t2, unlocks twice, then waits in join on t2 (it never joins t1). t1 takes the mutex and runs global++ (line 689) while t2 runs global++ (line 694) at the same time. Holding the mutex in t1 does not order it against t2, which never takes it, and both accesses are writes.",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "global++ in t1 (under mutex)"
+    },
+    {
+     "line": 694,
+     "what": "global++ in t2 (no lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 20.9,
+  "cost_usd": 0.0329492,
+  "ended": "finished",
+  "goblint_secs": 7.9,
+  "agent_secs": 13.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

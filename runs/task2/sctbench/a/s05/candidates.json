@@ -1,0 +1,84 @@
+[
+ {
+  "location": "buffer",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 45
+   },
+   {
+    "file": "prog.c",
+    "line": 33
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "first",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 32
+   },
+   {
+    "file": "prog.c",
+    "line": 30
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "next",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 46
+   },
+   {
+    "file": "prog.c",
+    "line": 30
+   },
+   {
+    "file": "prog.c",
+    "line": 43
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "receive",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 68
+   },
+   {
+    "file": "prog.c",
+    "line": 84
+   },
+   {
+    "file": "prog.c",
+    "line": 81
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "send",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 67
+   },
+   {
+    "file": "prog.c",
+    "line": 85
+   },
+   {
+    "file": "prog.c",
+    "line": 64
+   }
+  ],
+  "id": "C005"
+ }
+]

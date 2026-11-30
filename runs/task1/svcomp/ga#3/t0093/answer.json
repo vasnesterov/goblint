@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "After main creates all threads, thread1 writes B[i] for i in [0,N) and thread3 writes B[i] for i in [M,N). Since 0 <= M < N, index M is written by both (e.g., M=0, N=1: both write B[0]). No locks are used, so thread1's write at line 56 and thread3's write at line 72 to B[M] are concurrent.",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[i] (i=M) in thread1"
+    },
+    {
+     "line": 72,
+     "what": "write B[i] (i=M) in thread3"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 190.8,
+  "cost_usd": 0.027341999999999998,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 10.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

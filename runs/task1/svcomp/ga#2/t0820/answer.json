@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Probe (thread ldv_platform_instance_3) calls ldv_request_threaded_irq_52 -> ldv_emg_request_threaded_irq, which (nondet branch) pthread_creates ldv_interrupt_scenario_2 and returns 0. The interrupt thread runs tegra_slink_isr: status_reg = readl(...) (asm read of ldv_malloc'd memory, arbitrary value, may be negative), returns 2; then tegra_slink_isr_thread -> is_curr_dma_xfer is 0 (zalloc'd) -> handle_cpu_based_xfer, which takes the spinlock mutex and, since (int)status_reg < 0, reads tspi->rst (lines 4339-4340). Concurrently, the probe thread continues after request_irq (devm_clk_get succeeds) and writes tspi->rst = devm_reset_control_get(...) at line 4694 without any lock. The thread was created before the write, and only the reader holds the mutex, so the accesses are unordered.",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe (no lock)"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer called from the IRQ thread handler"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 263.1,
+  "cost_usd": 0.290492,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 83.1,
+  "turns": 13,
+  "tool_calls": 12
+ }
+}

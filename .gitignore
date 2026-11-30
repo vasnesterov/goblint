@@ -1,0 +1,36 @@
+# Downloads, builds and caches: recreated by the scripts in bench/
+third_party/
+.claude-run/
+__pycache__/
+*.pyc
+
+# data/: only the prepared inputs and the ground truth are kept in the repository
+data/*
+!data/svcomp/
+!data/sctbench/
+!data/real/
+data/real/*
+!data/real/items/
+!data/real/truth/
+data/sctbench/*
+!data/sctbench/items/
+!data/sctbench/truth/
+!data/sctbench/names.json
+data/sctbench/items/*/tsan/
+data/sctbench/items/*/plain/
+
+# Never commit tokens
+*.tok
+
+# Course hand-outs (not ours to redistribute)
+course-project-*.pdf
+
+# LaTeX build files
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fls
+report/*.fdb_latexmk
+report/*.log
+report/*.out
+report/pages/

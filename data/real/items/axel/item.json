@@ -1,0 +1,12 @@
+{
+ "id": "axel",
+ "kind": "project",
+ "src": "third_party/real/axel",
+ "mount": "/src/axel",
+ "goblint_input": "compile_commands.json",
+ "goblint_libs": [],
+ "binary": "axel",
+ "tsan_dir": "data/real/axel/tsan",
+ "plain_dir": "data/real/axel/plain",
+ "run_args": ""
+}

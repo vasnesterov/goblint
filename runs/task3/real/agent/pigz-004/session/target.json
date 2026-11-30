@@ -1,0 +1,19 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+ "sources": [
+  "a"
+ ],
+ "accesses": [
+  {
+   "file": "pigz.c",
+   "line": 902
+  },
+  {
+   "file": "pigz.c",
+   "line": 678
+  }
+ ],
+ "id": "pigz-004"
+}

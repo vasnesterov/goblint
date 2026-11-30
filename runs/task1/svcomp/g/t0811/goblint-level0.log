@@ -1,0 +1,22 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:34:5-34:41)
+[Warning][Unknown] unlocking mutex (a[⊤].mutex) which may not be held (/in/task.c:28:3-28:34)
+[Warning][Unknown] unlocking mutex (a[⊤].mutex) which may not be held (/in/task.c:43:3-43:36)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 22
+  dead: 0
+  total lines: 22
+[Warning][Race] Memory location a[?].datum (race with conf. 110): (/in/task.c:20:3-20:8)
+  write with thread:[main, t_fun@/in/task.c:39:3-39:40], region:{a[?].datum} (conf. 110)  (exp: & a[i].datum) (/in/task.c:27:3-27:15)
+  write with thread:[main], mhp:{created={[main, t_fun@/in/task.c:39:3-39:40]}}, symblock:{p-lock:*.mutex, i-lock:a[*].mutex}, region:{a[?].datum} (conf. 110)  (exp: & a[i___0].datum) (/in/task.c:42:3-42:15)
+  read with thread:[main, t_fun@/in/task.c:39:3-39:40], region:{a[?].datum} (conf. 110)  (exp: & a[i].datum) (/in/task.c:27:3-27:15)
+  read with thread:[main], mhp:{created={[main, t_fun@/in/task.c:39:3-39:40]}}, symblock:{p-lock:*.mutex, i-lock:a[*].mutex}, region:{a[?].datum} (conf. 110)  (exp: & a[i___0].datum) (/in/task.c:42:3-42:15)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\ncat > s.lua <<'LUA'\n-- worker thread runs wrk.request() once at start (static mode); it builds\n-- a fresh string in its own lua_State. The main thread, while creating\n-- later threads, reads that string via thread:get() -> unsynchronised.\nfunction wrk.init(args)\n  wrk.request = function()\n    c = (c or 0) + 1\n    x = \"val\" .. c .. string.rep(\"z\", 200) .. tostring(os.clock())\n    return \"GET /index.html HTTP/1.1\\r\\nHost: 127.0.0.1\\r\\n\\r\\n\"\n  end\nend\n\nlocal threads = {}\nfunction setup(thread)\n  for idx, t in ipairs(threads) do\n    local want = (idx == 1) and 2 or 1\n    for k = 1, 20000 do\n      if t:get(\"c\") == want then break end\n      local s = 0\n      for j = 1, 200 do s = s + j end\n    end\n    local v = t:get(\"x\")\n  end\n  table.insert(threads, thread)\nend\nLUA\nsleep 0.3\n\"$BIN\" -t 6 -c 6 -d 1 -s s.lua http://127.0.0.1:18080/index.html\nkill $HP\nwait\n",
+ "meta": {
+  "secs": 298.9,
+  "cost_usd": 1.1636448,
+  "ended": "finished",
+  "tool_calls": 25,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "TSan cannot report this race with the given build. LuaJIT is not instrumented: lj_tab_set has no TSan calls, and lua_pushstring calls strlen@plt and lj_str_new with no hooks. So TSan sees LuaJIT's memory accesses only through intercepted libc calls. Those reports name the LuaJIT function (no source line) and then the call site of the nearest instrumented function, never the script.c line that made the Lua API call. Every claimed line is a lua_*/luaL_* call site. I scanned the binary's code for each src/script.c line and listed its TSan-recorded accesses and libc calls. On claimed lines there are only reads: __tsan_read8 of t->L (123-141, 395, 397, 405), of s->min/s->max (370-371), and strcmp reads (370-373, 418-420). The other calls made from claimed lines go to stats_* functions, whose accesses are reported at stats.c lines. Every write TSan sees in script.c (60, 117, 162, 224, 246, 264, 269, 274, 278, 310, 311, 431, 441, 560-569) is on a line that is not claimed. Two reads cannot race, so no TSan report can have both accesses on the claimed lines. The underlying unsynchronised sharing of a lua_State between threads is real: setup() runs in the main thread and can call thread:get() on a worker that is already running. ./test.sh forces this, and in a manual sandbox run TSan reports it as script.c:396 (main, through script_copy_value) against wrk.c:209 (worker, through lj_str_new's memcpy). Neither line is on the claimed list. ./check was not run on that version; the earlier version scored 0 of 5."
+  }
+ }
+}

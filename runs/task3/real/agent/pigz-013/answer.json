@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nhead -c 40000 /dev/urandom > a\nseq 1 12000 > c\ncat a c a > d\ntimeout 12 \"$BIN\" -11 -I 1 -p 8 -b 32 -c d a c > o1.gz 2>>err.txt\ntimeout 12 \"$BIN\" -11 -I 1 -i -p 8 -b 32 -c d a c > o2.gz 2>>err.txt\ntimeout 12 \"$BIN\" -11 -I 1 -R -p 8 -b 32 -c d c > o3.gz 2>>err.txt\ntimeout 12 \"$BIN\" -11 -I 1 -p 3 -b 32 -k d a c 2>>err.txt\ncat err.txt >&2\nexit 0\n",
+ "meta": {
+  "secs": 933.1,
+  "cost_usd": 0.6582224000000001,
+  "ended": "finished",
+  "tool_calls": 28,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "I could not get ThreadSanitizer to report the claimed race. In every `./check` run (5 runs for each of 3 script versions), TSan reported no race at all in pigz's own code.\n\nWhat I tried:\n- **Inputs and options:** zopfli compression (`-11 -I 1`) of random and text data, with `-p 1`, 3, 4 and 8, `-b 32`, `-i` and `-R`, compressing several files to stdout and in place.\n- **`rr --chaos`:** rr aborts in the sandbox (backtrace from rr itself, core dumped), so I couldn't use randomised schedules.\n\nWhy I think it doesn't happen in practice:\n- **The `single_compress` line has no second thread.** `pigz.c:2501` is the `writen` call in `single_compress`, which only runs when `-p 1` is given. It uses only static buffers owned by the main thread. In compress mode no other thread exists, because the `load_read` thread is started only for decompression.\n- **Options can't change between files.** All options are parsed before any file is processed. So a parallel file followed by a single-threaded file with different block-size or level settings is impossible.\n- **The threaded path is properly locked.** In parallel compression, the zopfli input buffer (taken from `out_pool` once per compress thread), the input pool buffers, the dictionary buffers and the output buffers all pass between threads under yarn locks. These are the `get_space`/`use_space`/`drop_space` calls, the `write_first` lock and the `calc` lock.\n- **Most zopfli lines can't touch the claimed memory.** The memory is allocated by pigz's `alloc`. Zopfli's own output buffer is allocated by zopfli itself, so of the zopfli lines only the input read at `deflate.c:658` can touch it. I found no second owner of that buffer that could write to it at the same time.\n\nThe claim looks like a static over-approximation. `./test.sh` holds the widest variant I ran."
+  }
+ }
+}

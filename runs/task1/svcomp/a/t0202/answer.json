@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 748,
+     "what": "non-atomic read of top (oldTop = top) in push"
+    },
+    {
+     "line": 750,
+     "what": "atomic write of top inside __VERIFIER_atomic_CAS (*v = u at line 707)"
+    }
+   ],
+   "explanation": "main keeps creating threads that run thr1. The first thread sets state = 1 while holding m2 and then calls push_loop. A second thread then takes m2, sees state == 1, releases m2 and also calls push_loop. Once both are in push, thread A can do its CAS on top (an atomic write at 707/750) while thread B reads top at line 748 with no lock held. The read is not atomic, so the two accesses are concurrent and not both atomic. That is a data race."
+  }
+ },
+ "meta": {
+  "secs": 13.0,
+  "cost_usd": 0.05867259999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

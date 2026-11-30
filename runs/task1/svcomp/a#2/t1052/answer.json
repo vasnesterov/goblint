@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global in P0\u2013P3 and in main happens between __VERIFIER_atomic_begin() and __VERIFIER_atomic_end(). That covers a, x, y, z, the a$ buffer variables, weak$$choice*, __unbuffered_cnt and __unbuffered_p3_EAX. The only accesses outside an atomic block are main's reads of main$tmp_guard0 (line 868) and main$tmp_guard1 (line 879). Only main ever touches those two variables, so no other thread can access them at the same time. Because every pair of conflicting accesses is atomic, no data race is possible. I reached this by reading the code; I did not run Goblint or any other tool."
+  }
+ },
+ "meta": {
+  "secs": 14.9,
+  "cost_usd": 0.07784859999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.9,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

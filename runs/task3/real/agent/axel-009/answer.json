@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Resume from a state file where conn 1 is already finished and conn 0 is not:\n# axel_start() starts conn 0's setup thread (reads conn[0].lastbyte in\n# conn_setup) and then, unlocked w.r.t. conn 0, reactivate_connection(1)\n# steals work from conn 0 (accessing conn[0].lastbyte).\nW=$(pwd)\nmkdir -p www\nSIZE=2097152\nHALF=$((SIZE/2))\nhead -c $SIZE /dev/urandom > www/f.bin\nPORT=$((20000 + RANDOM % 20000))\nbusybox httpd -f -p 127.0.0.1:$PORT -h \"$W/www\" &\nHP=$!\nsleep 0.5\n\nfor k in 1 2 3 4 5; do\n  rm -f out.bin out.bin.st\n  head -c $SIZE /dev/zero > out.bin\n  python3 - \"$SIZE\" \"$HALF\" <<'EOF'\nimport struct, sys\nsize=int(sys.argv[1]); half=int(sys.argv[2])\nwith open(\"out.bin.st\",\"wb\") as f:\n    f.write(struct.pack(\"<H\", 2))\n    f.write(struct.pack(\"<q\", half))\n    f.write(struct.pack(\"<qq\", 0, half))\n    f.write(struct.pack(\"<qq\", size, size))\nEOF\n  timeout 20 \"$BIN\" -n 2 -q -o out.bin \"http://127.0.0.1:$PORT/f.bin\" >/dev/null 2>log.$k\n  grep -q \"data race\" log.$k && cat log.$k >&2\ndone\nkill $HP 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 168.3,
+  "cost_usd": 0.5377187999999999,
+  "ended": "finished",
+  "tool_calls": 21,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "src/conn.c:304 in the source the binary was built from is `if (ftp_wait(conn->ftp) / 100 != 3 && ...` in conn_setup's FTP branch. The disassembly shows that line holds only a call to ftp_wait (program code that takes an ftp_t*) and an integer compare, with no instrumented access. So no TSan access to conn_t.lastbyte can have conn.c:304 as its first program frame. The only lastbyte access in conn.c is line 315 (`conn->http->lastbyte = conn->lastbyte;`). The real race on that field is axel.c:346 (reactivate_connection called from axel_start while resuming from a state file, holding only conn 1's lock) against conn.c:315 (conn 0's setup thread). ./test.sh triggers it with a busybox httpd server and a crafted out.bin.st (conn 0 unfinished, conn 1 complete, -n 2). ./check saw it in 5/5 runs as `src/axel.c:346 <-> src/conn.c:315`, which is not the claimed line pair. The claim's line 304 looks wrong."
+  }
+ }
+}

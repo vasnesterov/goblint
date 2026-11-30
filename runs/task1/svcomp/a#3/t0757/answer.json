@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared location written by both threads is `h`: thread t1 writes it at line 24 and main writes it at line 47. `barrier` is set up with a count of 3-2=1, so every wait on it returns at once and it gives no ordering. `barrier2` has a count of 2, and exactly two threads wait on it: t1 at line 25 and main at line 46. Main can only get past line 46 after t1 has reached line 25, and t1 reaches line 25 only after its write at line 24. POSIX barriers synchronise memory, so t1's write `h = 2` happens before main's write `h = 3`. Those two writes are therefore ordered, and no execution has a race on `h`. `g` is never accessed."
+  }
+ },
+ "meta": {
+  "secs": 13.8,
+  "cost_usd": 0.0220338,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

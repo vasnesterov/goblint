@@ -1,0 +1,20 @@
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1126:3-1126:39)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:179:1-183:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:184:1-188:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:189:1-193:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:194:1-198:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:199:1-203:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 15
+  dead: 5 (5 in uncalled functions)
+  total lines: 20
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:20:73-20:74)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

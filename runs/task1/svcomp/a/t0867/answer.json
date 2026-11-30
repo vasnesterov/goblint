@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "All list setup happens in main before pthread_create. Afterwards t_fun accesses c.slots[i] and its list under c.mutex[i], and main accesses c.slots[j] and its list under c.mutex[j]. If i==j the same mutex orders them; if i!=j they touch separate lists, and both only read the slot pointers. The new node t_fun creates is private until it is linked in under the lock."
+  }
+ },
+ "meta": {
+  "secs": 14.2,
+  "cost_usd": 0.0343166,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

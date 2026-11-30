@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "worker reads i through *(int *)arg"
+    },
+    {
+     "line": 31,
+     "what": "main writes i (i++ in the creation loop)"
+    }
+   ],
+   "explanation": "Every worker gets &i, the address of main's loop counter. Main creates thread 0 and then goes on to i++ on line 31 without waiting. Thread 0 may not have run line 22 yet, and when it does it reads i. Nothing orders the worker's read after main's write: thread creation only orders accesses made before pthread_create. No mutex protects i, so this is a data race."
+  }
+ },
+ "meta": {
+  "secs": 9.7,
+  "cost_usd": 0.0169382,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

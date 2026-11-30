@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "thread0 creates thread1, which sets v to a malloc'd byte, and joins it. thread0 then starts thread2, thread3, thread2, thread2 together, before joining any of them. Each one writes v[0] (the same heap byte) without a lock or atomic section. For example, t2 runs thread2 and writes v[0]='X' (line 1124) while t3 runs thread3 and writes v[0]='Y' (line 1129). No synchronisation orders these two writes. The two thread2 instances (t4, t5) also race with each other at line 1124.",
+   "accesses": [
+    {
+     "line": 1124,
+     "what": "write v[0]='X' in thread2"
+    },
+    {
+     "line": 1129,
+     "what": "write v[0]='Y' in thread3"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.7,
+  "cost_usd": 0.14663320000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.7,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

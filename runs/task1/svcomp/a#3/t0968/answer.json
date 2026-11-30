@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to the shared globals i and j after the threads are created happens inside a __VERIFIER_atomic_begin/end block: the writes and reads in t1 (line 698) and t2 (line 706), and main's reads (lines 716 and 719). The initialisers run before any thread exists. Since all of these concurrent accesses are atomic, none of them can form a data race."
+  }
+ },
+ "meta": {
+  "secs": 8.5,
+  "cost_usd": 0.0672622,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 8.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

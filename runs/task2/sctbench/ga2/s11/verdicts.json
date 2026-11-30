@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "I'm fairly sure there is no race. main writes arg[i] before it creates thread i, and each thread reads only its own element arg[i], so thread creation orders every write before its read. I still answered unknown because no Goblint run I tried stopped the warning: the unroll and partitioned array domains still warn, and autotuning stops the run early.",
+  "verdict": "unknown"
+ }
+]

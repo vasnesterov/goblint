@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main reads stoppingFlag==0, then reads pendingIo (lp=1). Stop thread sets stoppingFlag=1, dec() makes pendingIo 0, sets stoppingEvent=1. Main writes pendingIo=2 (lost update), status==0 so it proceeds to read `stopped` in the assert. Stop reads stoppingEvent==1, passes assume, and writes stopped=1 non-atomically, concurrently with main's non-atomic read of stopped. No synchronisation orders them.",
+   "accesses": [
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop"
+    },
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 28.8,
+  "cost_usd": 0.075457,
+  "ended": "finished",
+  "goblint_secs": 7.3,
+  "agent_secs": 21.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

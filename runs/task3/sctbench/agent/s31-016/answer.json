@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: stale-work bug in qsort_thread lets a thread re-sort a region while a\n# farmed-out child is still sorting its left part; both do swap(a, pm) at\n# prog.c:385. Use -s (8-byte elements) so swap() is the inline long swap.\nend=$(( $(date +%s) + 10 ))\nwhile [ \"$(date +%s)\" -lt \"$end\" ]; do\n  timeout -s INT 3 \"$BIN\" -n 20000 -f 4 -h 64 -s >out.txt 2>&1\n  cat out.txt >&2\n  python3 - out.txt <<'EOF' && break\nimport sys,re\nt=open(sys.argv[1]).read()\nfor r in t.split(\"WARNING: ThreadSanitizer\")[1:]:\n    parts=re.split(r\"\\n  (?:Previous )?(?:[Ww]rite|[Rr]ead|[Aa]tomic)\",r)\n    if len(parts)<3: continue\n    ok=True\n    for p in parts[1:3]:\n        m=re.search(r\"/s31/(prog\\.c:\\d+)\",p)\n        if not m or m.group(1)!=\"prog.c:385\": ok=False\n    if ok: sys.exit(0)\nsys.exit(1)\nEOF\ndone\nexit 0\n",
+ "meta": {
+  "secs": 562.6,
+  "cost_usd": 0.5828165999999999,
+  "ended": "finished",
+  "tool_calls": 31,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The claimed race happens. `./check` reported it in 5 of 5 runs, and every run exited 0.\n\n**The bug.** When a worker finishes, `qsort_thread` marks it idle while holding `mtx_al`, releases that lock, and only then takes `mtx_st` again. In that gap, `allocate_thread` in another thread can set the worker's `st = ts_work` (prog.c:324) before it has filled in `qs->a` and `qs->n`. The worker then sees `ts_work` at line 470 and starts sorting with the old `qs->a`/`qs->n`. That is the region it was sorting before. Part of that region was handed to a child thread, which may still be sorting its left part, and that left part starts at the same `a`. So both threads run `swap(a, pm)` at prog.c:385 on the same element of the array that main allocated. Nothing orders them, so TSan reports a race.\n\n**Why `-s` is needed.** With integer elements (4 bytes), `swap()` goes through `swapfunc`, so TSan reports the access at line 134 rather than 385. String mode (`-s`) uses 8-byte pointers, so the swap is the inline `long` swap and is reported at line 385. `-s` cannot be combined with `-v`, so the script drops `-v`.\n\n**What `./test.sh` does.** It runs `\"$BIN\" -n 20000 -f 4 -h 64 -s` in a loop for up to 10 seconds, with a 3-second timeout on each run. After each run, a small Python check reads the TSan output and stops the loop once a report has both accesses at prog.c:385. With 64 threads, about 1 run in 3 hits on its own, and each run takes about 0.25 s, so a script run almost always hits. The per-run timeout and the shorter deadline were added after one earlier check run went over the 15 s limit (exit 124)."
+  }
+ }
+}

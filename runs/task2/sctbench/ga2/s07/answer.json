@@ -1,0 +1,79 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 46,
+     "end_line": 46,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "phil",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "Both threads run ++phil after releasing esbmc_mutex and hold no lock while doing it, so the two read-modify-writes of phil can run at the same time."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 38.3,
+    "cost_usd": 0.0924194,
+    "tool_calls": 7,
+    "error": null,
+    "args": null,
+    "warnings_before": 2,
+    "warnings_after": 2
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 25.4,
+    "cost_usd": 0.0621308,
+    "tool_calls": 5,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 1,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 64.7,
+  "cost_usd": 0.155,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

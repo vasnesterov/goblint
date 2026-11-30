@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe (platform thread 3), no lock held"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer (interrupt thread 2), under tspi->lock"
+    }
+   ],
+   "explanation": "The insmod thread registers the driver, which starts platform thread 3. Thread 3 runs tegra_slink_probe. At line 4669 probe calls request_threaded_irq, which immediately creates interrupt thread 2 with tspi as its argument. Probe then keeps initialising tspi with no lock held, including tspi->rst = devm_reset_control_get(...) at line 4694. Meanwhile thread 2 runs tegra_slink_isr. That sets status_reg from readl, which is inline asm, so its value is arbitrary. Then the thread runs tegra_slink_isr_thread. tspi was zero-allocated, so is_curr_dma_xfer is false and handle_cpu_based_xfer runs. If status_reg is negative, it takes the error branch and reads tspi->rst at lines 4339-4343, holding only tspi->lock, which probe never takes. Thread 3 has not joined thread 2 at that point, so nothing orders the write at 4694 against the read at 4339. The read only happens when the asm readl returns a negative value, which I assumed is possible. The injected check `tmp = tspi->rst; ldv_assert(tmp == tspi->rst)` suggests this race is the one the task was built around."
+  }
+ },
+ "meta": {
+  "secs": 80.2,
+  "cost_usd": 0.5267329999999999,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 80.2,
+  "turns": 12,
+  "tool_calls": 11
+ }
+}

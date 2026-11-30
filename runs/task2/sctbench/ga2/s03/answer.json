@@ -1,0 +1,85 @@
+{
+ "answer": [
+  {
+   "location": "e.stoppingEvent",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 41
+    },
+    {
+     "file": "prog.c",
+     "line": 64
+    }
+   ],
+   "reason": "Example run: main's IoIncrement bumps pendingIo to 2. The thread decrements it to 1 and then reads stoppingEvent at line 64 with no lock held. Main decrements to 0 and writes stoppingEvent at line 41 after unlocking. Nothing orders that write against the thread's read."
+  },
+  {
+   "location": "e.stoppingFlag",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 62
+    },
+    {
+     "file": "prog.c",
+     "line": 21
+    }
+   ],
+   "reason": "The thread writes stoppingFlag at line 62 without a lock. Main reads it in BCSP_IoIncrement at line 21, also without a lock, while the thread is running. Nothing orders the two accesses."
+  },
+  {
+   "location": "stopped",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 67
+    },
+    {
+     "file": "prog.c",
+     "line": 52
+    }
+   ],
+   "reason": "Main reads stoppingFlag as false. The thread then sets the flag, decrements pendingIo from 1 to 0, sets stoppingEvent and writes stopped at line 67 after its unlock. Main then increments and reads stopped at line 52. The thread's write comes after its unlock, so the mutex does not order it against main's read."
+  }
+ ],
+ "detail": {
+  "candidates": 3,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 18.8,
+    "cost_usd": 0.0946512,
+    "tool_calls": 4,
+    "error": null,
+    "args": null,
+    "warnings_before": 3,
+    "warnings_after": 3
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 26.2,
+    "cost_usd": 0.07439880000000001,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 3,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 46.2,
+  "cost_usd": 0.169,
+  "ended": "finished",
+  "goblint_secs": 1.2
+ }
+}

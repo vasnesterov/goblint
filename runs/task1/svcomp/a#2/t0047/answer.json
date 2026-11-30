@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main locks m, reads *x, unlocks m (line 43), then reads *y at line 44 without holding the mutex. Meanwhile, after main's unlock the thread acquires m and writes *y at line 28. Main's read at line 44 comes after its unlock, so the unlock->lock edge does not order it with the thread's write; there is no join. The write at line 28 and the read at line 44 are concurrent.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y in t_fun (under mutex m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (without mutex)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 13.7,
+  "cost_usd": 0.032293,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

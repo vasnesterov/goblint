@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Ticket lock: main creates one thread T1, then calls thr1 itself. Main gets ticket 0 and T1 gets ticket 1 through the atomic fetch_and_inc. Main enters the critical section and runs s++ (line 704, a non-atomic write) while T1 is spinning and reading s in `if(s == l)` (line 702, a non-atomic read). No lock orders them, and volatile does not make the accesses atomic, so this is a data race on s.",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread holding the ticket lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s (s == l) by the spinning thread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.3,
+  "cost_usd": 0.086973,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 18.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_alive starts at -1. With threads_total=1, main increments it to 0 and creates a detached thread. Main then locks threads_alive_mutex, finds threads_alive==0 so it never waits, unlocks, and reads data at line 715 without data_mutex. At the same time the thread writes data at line 692 under data_mutex. Main took threads_alive_mutex before the thread did, so nothing orders the two accesses (no join, no signal received).",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread (holding data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main (no lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 14.7,
+  "cost_usd": 0.052134200000000006,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "Set threads write the plain int a with no locking, while check threads that run at the same time read it. All of them are started before any join.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "Set threads write the plain int b with no locking, while check threads that run at the same time read it. Nothing orders the write and the read.",
+  "verdict": "race"
+ }
+]

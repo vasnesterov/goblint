@@ -1,0 +1,998 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 4,
+  "vulnerable": 0,
+  "unsafe": 3,
+  "total": 7
+ },
+ "warnings": [
+  {
+   "location": "(struct s).datum",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:17@tid:[main]).datum",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    }
+   ]
+  },
+  {
+   "location": "c.slot[?].datum",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:110:3-110:36]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 86,
+     "end_line": 86,
+     "exp": "& pos->datum",
+     "locks": [],
+     "thread": "[main, f@/in/task.c:111:3-111:36]"
+    }
+   ]
+  }
+ ]
+}

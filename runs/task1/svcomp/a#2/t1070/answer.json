@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a[i].datum, in both t_fun (line 944) and main (line 955), happens while __global_lock is held. main initialises the per-element mutexes (line 950) before it creates any thread, so thread creation orders those writes before every use. The t_ids array and the loop variables are only touched by main. The other shared accesses are mutex lock and unlock operations, which are synchronisation and not data accesses. So no two conflicting accesses can happen at the same time."
+  }
+ },
+ "meta": {
+  "secs": 10.4,
+  "cost_usd": 0.0712902,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

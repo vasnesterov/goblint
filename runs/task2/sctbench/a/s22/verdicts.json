@@ -1,0 +1,23 @@
+[
+ {
+  "id": "C001",
+  "location": "arr",
+  "agent_verdict": "no race",
+  "reason": "arr is written only inside push(), which t1 calls while holding m, and read only inside pop(), which t2 calls while holding m. Both accesses are protected by the same mutex.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "flag",
+  "agent_verdict": "no race",
+  "reason": "flag is written at line 75 in t1 and read at line 87 in t2, and both threads hold mutex m at that point.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "top",
+  "agent_verdict": "no race",
+  "reason": "top is only accessed through push() and pop(), and t1 and t2 call those only while holding mutex m. main never touches top.",
+  "verdict": "no race"
+ }
+]

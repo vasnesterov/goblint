@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each thread reads only its own arg[i], and that element is written before that thread is created, so this is probably not a race. But Goblint treats the array as one location and still warns in every setting I tried, so I can't answer no race.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "Both threads run ++phil after they have released esbmc_mutex, with no lock held. So the two read-modify-writes of the global phil can run at the same time.",
+  "verdict": "race"
+ }
+]

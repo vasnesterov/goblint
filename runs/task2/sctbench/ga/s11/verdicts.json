@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Main writes each arg[i] before it creates thread i, and thread i reads only arg[i], so I believe there is no race. But I could not get a Goblint run that stops warning: the unroll and partitioned array domains still warn, and the loop-unrolling autotune runs did not finish.",
+  "verdict": "unknown"
+ }
+]

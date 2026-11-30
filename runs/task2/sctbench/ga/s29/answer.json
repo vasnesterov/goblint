@@ -1,0 +1,44 @@
+{
+ "answer": [
+  {
+   "location": "dataValue",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 20
+    },
+    {
+     "file": "prog.c",
+     "line": 32
+    }
+   ],
+   "reason": "funcA holds dataLock and funcB holds thisLock, which are different mutexes. With the defaults (1 funcA thread, 7 funcB threads) all threads run at once, so the increment of dataValue in funcA and the one in funcB are not ordered."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 9.9,
+    "cost_usd": 0.0435674,
+    "tool_calls": 2,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 11.4,
+  "cost_usd": 0.044,
+  "ended": "finished",
+  "goblint_secs": 1.5
+ }
+}

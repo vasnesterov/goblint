@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates many thr1 threads. Thread A does push(10) and its atomic CAS writes top (line 696, called from line 720). At the same time thread B in push runs the plain, non-atomic read `oldTop = top` at line 718. No lock or other synchronisation orders them, and only one is atomic, so this is a data race on top. Writes to memory[] use slots handed out by the atomic allocator, so they do not overlap between threads.",
+   "accesses": [
+    {
+     "line": 718,
+     "what": "non-atomic read of top (oldTop = top) in thread B"
+    },
+    {
+     "line": 696,
+     "what": "write of top inside __VERIFIER_atomic_CAS (called at line 720) in thread A"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 13.9,
+  "cost_usd": 0.052426200000000006,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

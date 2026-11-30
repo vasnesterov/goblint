@@ -1,0 +1,110 @@
+[Warning][Deadcode] Function 'init' is uncalled: 2 LLoC (/in/task.i:731:1-733:1)
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 767 (/in/task.i:767-767)
+[Warning][Deadcode] Function 'push_loop' has dead code:
+  on line 745 (/in/task.i:745-745)
+[Warning][Deadcode] Function 'thr1' has dead code:
+  on line 761 (/in/task.i:761-761)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 52
+  dead: 5 (2 in uncalled functions)
+  total lines: 57
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:766:8-766:9)
+[Warning][Race] Memory location top (race with conf. 110): (/in/task.i:691:5-691:8)
+  write with lock:{m2}, region:{top}, descendantLockset:(lock history:{
+                                                                      m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                    }) (conf. 110)  (exp: & top) (/in/task.i:706:2-706:9)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{m2}, region:{top}, descendantLockset:(lock history:{
+                                                                                                                    m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                  }) (conf. 110)  (exp: & top) (/in/task.i:706:2-706:9)
+  write with lock:{[__VERIFIER_atomic], m}, region:{top}, descendantLockset:(lock history:{
+                                                                                          [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                          m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                          m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                        }) (conf. 110)  (exp: & top) (/in/task.i:725:3-725:15)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{[__VERIFIER_atomic], m}, region:{top}, descendantLockset:(lock history:{
+                                                                                                                                        [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                        m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                        m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                      }) (conf. 110)  (exp: & top) (/in/task.i:725:3-725:15)
+  read with lock:{[__VERIFIER_atomic]}, region:{top}, descendantLockset:(lock history:{
+                                                                                      [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                      m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                      m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                                    }) (conf. 110)  (exp: & top) (/in/task.i:709:5-709:13)
+  read with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{[__VERIFIER_atomic]}, region:{top}, descendantLockset:(lock history:{
+                                                                                                                                    [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                    m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                    m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                                  }) (conf. 110)  (exp: & top) (/in/task.i:709:5-709:13)
+  read with lock:{m}, region:{top}, descendantLockset:(lock history:{
+                                                                    [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                    m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                    m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                  }) (conf. 110)  (exp: & top) (/in/task.i:722:3-722:15)
+  read with lock:{m}, region:{top}, descendantLockset:(lock history:{
+                                                                    m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                    m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                  }) (conf. 110)  (exp: & top) (/in/task.i:722:3-722:15)
+  read with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{m}, region:{top}, descendantLockset:(lock history:{
+                                                                                                                  [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                  m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                  m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                }) (conf. 110)  (exp: & top) (/in/task.i:722:3-722:15)
+  read with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{m}, region:{top}, descendantLockset:(lock history:{
+                                                                                                                  m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                  m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                }) (conf. 110)  (exp: & top) (/in/task.i:722:3-722:15)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:13:73-13:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:741:8-741:9)
+[Warning][Deadcode][CWE-571] condition 'state == 1' (possibly inserted by CIL) is always true (/in/task.i:756:2-756:8)
+[Warning][Race] Memory location memory[?] (race with conf. 110): (/in/task.i:688:5-688:22)
+  write with region:{memory[?]}, descendantLockset:(lock history:{
+                                                                 [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                 m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                 m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                               }) (conf. 110)  (exp: & memory[newTop]) (/in/task.i:720:3-720:23)
+  write with region:{memory[?]}, descendantLockset:(lock history:{
+                                                                 m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                 m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                               }) (conf. 110)  (exp: & memory[newTop]) (/in/task.i:720:3-720:23)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], region:{memory[?]}, descendantLockset:(lock history:{
+                                                                                                               [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                               m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                               m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                             }) (conf. 110)  (exp: & memory[newTop]) (/in/task.i:720:3-720:23)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], region:{memory[?]}, descendantLockset:(lock history:{
+                                                                                                               m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                               m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                             }) (conf. 110)  (exp: & memory[newTop]) (/in/task.i:720:3-720:23)
+  write with lock:{m}, region:{memory[?]}, descendantLockset:(lock history:{
+                                                                           [__VERIFIER_atomic] -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                           m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                           m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                         }) (conf. 110)  (exp: & memory[newTop + 1]) (/in/task.i:723:3-723:28)
+  write with lock:{m}, region:{memory[?]}, descendantLockset:(lock history:{
+                                                                           m -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                           m2 -> {[main, {thr1@/in/task.i:766:13-766:43}]}
+                                                                         }) (conf. 110)  (exp: & memory[newTop + 1]) (/in/task.i:723:3-723:28)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{m}, region:{memory[?]}, descendantLockset:(lock history:{
+                                                                                                                         [__VERIFIER_atomic] -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                         m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                         m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                       }) (conf. 110)  (exp: & memory[newTop + 1]) (/in/task.i:723:3-723:28)
+  write with thread:[main, thr1@/in/task.i:766:13-766:43], lock:{m}, region:{memory[?]}, descendantLockset:(lock history:{
+                                                                                                                         m -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                         m2 -> {[main, thr1@/in/task.i:766:13-766:43]}
+                                                                                                                       }) (conf. 110)  (exp: & memory[newTop + 1]) (/in/task.i:723:3-723:28)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 4
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] state, top, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, arg, tmp, r, tmp, newTop, d, oldTop, curr_alloc_idx
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

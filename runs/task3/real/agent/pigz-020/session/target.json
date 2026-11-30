@@ -1,0 +1,41 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "(alloc@sid:9454)[?]",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 44,
+   "end_line": 44
+  },
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 48,
+   "end_line": 48
+  },
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 52,
+   "end_line": 52
+  },
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 48,
+   "end_line": 48
+  },
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 54,
+   "end_line": 54
+  },
+  {
+   "file": "zopfli/src/zopfli/tree.c",
+   "line": 67,
+   "end_line": 67
+  }
+ ],
+ "id": "pigz-020"
+}

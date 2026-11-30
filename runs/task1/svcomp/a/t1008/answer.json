@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to shared globals in P0, P1 and P2 (x, y, z, z$*, __unbuffered_*, weak$$*) is inside a __VERIFIER_atomic_begin/end block. In main, all accesses to shared globals after the threads are created are also inside atomic blocks. The only non-atomic reads are of main$tmp_guard0 (line 845) and main$tmp_guard1 (line 858). Only main ever writes or reads these two variables, so no other thread touches them. That means no pair of conflicting accesses is concurrent and non-atomic."
+  }
+ },
+ "meta": {
+  "secs": 15.0,
+  "cost_usd": 0.0978972,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.0,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

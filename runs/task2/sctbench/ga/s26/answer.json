@@ -1,0 +1,44 @@
+{
+ "answer": [
+  {
+   "location": "data1Value",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2801
+    },
+    {
+     "file": "prog.c",
+     "line": 2805
+    }
+   ],
+   "reason": "funcA thread 1 writes data1Value at 2801 holding only data1Lock while another funcA thread reads data1Value at 2805 holding only data2Lock; there are 99 funcA threads by default and no common lock."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 16.6,
+    "cost_usd": 0.0368378,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 1
+  }
+ },
+ "meta": {
+  "secs": 17.4,
+  "cost_usd": 0.037,
+  "ended": "finished",
+  "goblint_secs": 0.8
+ }
+}

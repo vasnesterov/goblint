@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "thread t1 does pos->datum++ on the second node of slot[2]'s list while holding slots_mutex[1]"
+    },
+    {
+     "line": 86,
+     "what": "thread t2 does pos->datum++ on the same node while holding slots_mutex[2]"
+    }
+   ],
+   "explanation": "Let lookup(1) pick hvalue=1 and lookup(2) pick hvalue=2. Line 108 then sets the next pointer of the first node of slot[1] to the second node of slot[2], so the two lists now share nodes. Thread t1 starts with j=1. It takes slots_mutex[1], moves from the first node of slot[1] into slot[2]'s nodes, and runs pos->datum++ on them at line 86. Thread t2 starts with j=2. It takes slots_mutex[2] and walks slot[2]'s list, running pos->datum++ on the same nodes at line 86. The two threads hold different mutexes, so nothing orders these increments: they are unsynchronised writes (read-modify-write) to the same datum field, which is a data race."
+  }
+ },
+ "meta": {
+  "secs": 211.1,
+  "cost_usd": 0.09894159999999999,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 31.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

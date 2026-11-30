@@ -1,0 +1,19 @@
+{
+ "item": "axel",
+ "bench": "real",
+ "location": "(struct conn_t).lastbyte",
+ "sources": [
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "src/axel.c",
+   "line": 346
+  },
+  {
+   "file": "src/conn.c",
+   "line": 304
+  }
+ ],
+ "id": "axel-009"
+}

@@ -1,0 +1,42 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:43:3-43:28)
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& cv) (/in/task.c:44:3-44:28)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:27:5-27:26)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:28:5-28:24)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (/in/task.c:32:5-32:24)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 37
+  dead: 0
+  total lines: 37
+[Warning][Race] Memory location setting_b (race with conf. 110): (/in/task.c:19:16-19:25)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:45:3-45:36], [main, worker@/in/task.c:46:3-46:36]}}, region:{setting_b} (conf. 110)  (exp: & setting_b) (/in/task.c:49:5-49:47)
+  read with thread:[main, worker@/in/task.c:45:3-45:36], region:{setting_b}, descendantLockset:(lock history:{
+                                                                                                             m -> {[main, worker@/in/task.c:45:3-45:36]}
+                                                                                                           }) (conf. 110)  (exp: & setting_b) (/in/task.c:30:5-30:33)
+  read with thread:[main, worker@/in/task.c:46:3-46:36], region:{setting_b}, descendantLockset:(lock history:{
+                                                                                                             m -> {[main, worker@/in/task.c:46:3-46:36]}
+                                                                                                           }) (conf. 110)  (exp: & setting_b) (/in/task.c:30:5-30:33)
+[Warning][Race] Memory location setting_a (race with conf. 110): (/in/task.c:19:5-19:14)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:45:3-45:36], [main, worker@/in/task.c:46:3-46:36]}}, region:{setting_a} (conf. 110)  (exp: & setting_a) (/in/task.c:48:5-48:47)
+  read with thread:[main, worker@/in/task.c:45:3-45:36], region:{setting_a}, descendantLockset:(lock history:{
+                                                                                                             m -> {[main, worker@/in/task.c:45:3-45:36]}
+                                                                                                           }) (conf. 110)  (exp: & setting_a) (/in/task.c:30:5-30:33)
+  read with thread:[main, worker@/in/task.c:46:3-46:36], region:{setting_a}, descendantLockset:(lock history:{
+                                                                                                             m -> {[main, worker@/in/task.c:46:3-46:36]}
+                                                                                                           }) (conf. 110)  (exp: & setting_a) (/in/task.c:30:5-30:33)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 4
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 6
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] function main uses mod, enable congruence domain recursively for:
+[Info]   "down":
+[Info]     __VERIFIER_nondet_int
+[Info]   "up":
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] rounds, entered, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, r, r
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

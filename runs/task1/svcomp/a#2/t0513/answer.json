@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Main initializes queue and flags before creating threads. Both threads t1 and t2 perform all their accesses to queue, stored_elements, the flags and stdout (printf) while holding mutex m for the whole body. Main does nothing after creation except join. Indices stay within 0..399, so no out-of-bounds aliasing. Therefore all concurrent accesses are protected by m."
+  }
+ },
+ "meta": {
+  "secs": 14.2,
+  "cost_usd": 0.08309060000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

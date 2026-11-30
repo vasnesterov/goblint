@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 6160,
+     "what": "write of global alloc_bufs_at_read in ldv_insmod_5, after cafe_init() returned, no lock held"
+    },
+    {
+     "line": 9694,
+     "what": "read of alloc_bufs_at_read in mccic_register, called from cafe_pci_probe in the ldv_pci_scenario_3 thread (holds cam->s_mutex, which the writer never takes)"
+    }
+   ],
+   "explanation": "Thread ldv_insmod_5 calls cafe_init(). That calls ldv___pci_register_driver_87, then ldv_emg___pci_register_driver, and with a nonzero nondet value ldv_dispatch_register_9_3 runs pthread_create for ldv_pci_scenario_3. cafe_init then returns 0. Right after that, ldv_insmod_5 writes alloc_bufs_at_read = ldv_undef_int() at line 6160 with no lock held. Meanwhile the new PCI thread picks the probe branch: cafe_pci_probe, then mccic_register (line 5744). Given nondet successes (sensor found, video_register_device returns 0), it reaches line 9694 and reads alloc_bufs_at_read. Nothing orders these two accesses: they share no mutex (the reader holds only s_mutex) and there is no join between them. So the write and the read are concurrent, which is a data race."
+  }
+ },
+ "meta": {
+  "secs": 220.5,
+  "cost_usd": 0.1789844,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 40.5,
+  "turns": 9,
+  "tool_calls": 8
+ }
+}

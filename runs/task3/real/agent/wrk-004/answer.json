@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:8080 -h www &\nHP=$!\nsleep 0.5\nfor i in 1 2 3; do\n  \"$BIN\" -t 8 -c 16 -d 2s http://127.0.0.1:8080/index.html\ndone\nkill $HP\n",
+ "meta": {
+  "secs": 65.2,
+  "cost_usd": 0.0766616,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check found the target race (src/stats.c:26 <-> src/stats.c:28) in 5 of 5 runs. The script starts a local busybox httpd and runs wrk three times with -t 8 -c 16 -d 2s, so several threads call stats_record on the shared latency stats at once: one reads stats->min without synchronisation (line 26) while another updates it with a compare-and-swap (line 28). chmod +x test.sh was denied, but ./check ran the script anyway."
+  }
+ }
+}

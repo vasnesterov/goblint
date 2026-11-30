@@ -1,0 +1,51 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "opts.re_extra",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/util.c",
+   "line": 326,
+   "end_line": 326
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 150,
+   "end_line": 150
+  },
+  {
+   "file": "src/options.c",
+   "line": 189,
+   "end_line": 189
+  },
+  {
+   "file": "src/search.c",
+   "line": 117,
+   "end_line": 118
+  },
+  {
+   "file": "src/search.c",
+   "line": 146,
+   "end_line": 146
+  },
+  {
+   "file": "src/util.c",
+   "line": 327,
+   "end_line": 327
+  }
+ ],
+ "id": "ag-009"
+}

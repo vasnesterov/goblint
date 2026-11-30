@@ -1,0 +1,118 @@
+[
+ {
+  "location": "aeEventLoop->stop of a worker thread's loop (set via Lua thread:stop() from main-thread setup())",
+  "accesses": [
+   {
+    "file": "src/ae.c",
+    "line": 132
+   },
+   {
+    "file": "src/script.c",
+    "line": 411
+   },
+   {
+    "file": "src/ae.c",
+    "line": 451
+   },
+   {
+    "file": "src/ae.c",
+    "line": 452
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "global `stop` (volatile sig_atomic_t, wrk.c:38)",
+  "accesses": [
+   {
+    "file": "src/wrk.c",
+    "line": 147
+   },
+   {
+    "file": "src/wrk.c",
+    "line": 41
+   },
+   {
+    "file": "src/wrk.c",
+    "line": 286
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "statistics.latency / statistics.requests -> stats->max (heap stats object)",
+  "accesses": [
+   {
+    "file": "src/stats.c",
+    "line": 29
+   },
+   {
+    "file": "src/stats.c",
+    "line": 27
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "statistics.latency / statistics.requests -> stats->min (heap stats object)",
+  "accesses": [
+   {
+    "file": "src/stats.c",
+    "line": 28
+   },
+   {
+    "file": "src/stats.c",
+    "line": 26
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "thread->addr (and the addrinfo it points to), set via Lua thread.addr = ... from main-thread setup() while an earlier worker runs",
+  "accesses": [
+   {
+    "file": "src/script.c",
+    "line": 431
+   },
+   {
+    "file": "src/script.c",
+    "line": 432
+   },
+   {
+    "file": "src/script.c",
+    "line": 430
+   },
+   {
+    "file": "src/wrk.c",
+    "line": 237
+   },
+   {
+    "file": "src/wrk.c",
+    "line": 241
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+  "accesses": [
+   {
+    "file": "src/script.c",
+    "line": 405
+   },
+   {
+    "file": "src/script.c",
+    "line": 395
+   },
+   {
+    "file": "src/script.c",
+    "line": 154
+   },
+   {
+    "file": "src/script.c",
+    "line": 168
+   }
+  ],
+  "id": "C006"
+ }
+]

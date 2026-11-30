@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Many short runs with lots of threads and a small fork threshold: threads\n# finishing a job and re-entering the wait loop race with allocate_thread()\n# setting st=ts_work before taking mtx_st, so qsort_algo reads qs->n (354)\n# while the allocator writes qs2->n (437).\nfor i in $(seq 25); do\n  timeout 5 \"$BIN\" -n 2000 -f 4 -h 16 2>&1\ndone\nexit 0\n",
+ "meta": {
+  "secs": 83.9,
+  "cost_usd": 0.24368779999999998,
+  "ended": "finished",
+  "tool_calls": 9,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target in 5 of 5 runs. It reported prog.c:354 <-> prog.c:437 in all 5 runs and prog.c:437 <-> prog.c:443 in 4 of them.\n\nThe cause is in allocate_thread() (prog.c:324). It sets pool[i].st = ts_work while holding only mtx_al, and only afterwards takes pool[i].mtx_st. A worker thread can come back to its wait loop in that gap. It locks mtx_st, sees ts_work and unlocks. Then it reads qs->n at prog.c:354, or writes it at prog.c:443, in qsort_algo. Meanwhile the allocating thread writes qs2->n = nl at prog.c:437. Nothing orders the two accesses, so the race is real.\n\n./test.sh runs \"$BIN\" -n 2000 -f 4 -h 16 25 times, each under a 5 s timeout. The many threads and small fork threshold make threads finish jobs and get handed new ones often, which opens the gap repeatedly.\n\nOnly one change was made to ./test.sh, so it is the first and best version. A first attempt to create it through a single shell command (cat plus chmod +x) was refused for lack of approval, so the file was written with the file tool instead. It may not have the executable bit set, but ./check ran it without trouble."
+  }
+ }
+}

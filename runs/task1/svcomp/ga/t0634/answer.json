@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &quota (a local variable) to the new thread and then, without any synchronisation, writes quota = quota * 1024 at line 35 before calling pthread_join. The thread reads *(int*)arg, which is the same location, at line 22, and no lock protects that read. Interleaving: main creates the thread at line 34, then the thread's read at line 22 and main's write at line 35 can run at the same time. Only the join at line 36 orders anything, and it comes after the write.",
+   "accesses": [
+    {
+     "line": 35,
+     "what": "write of quota in main"
+    },
+    {
+     "line": 22,
+     "what": "read of *(int*)arg (== quota) in apply_quota"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 18.2,
+  "cost_usd": 0.03221500000000001,
+  "ended": "finished",
+  "goblint_secs": 6.3,
+  "agent_secs": 11.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

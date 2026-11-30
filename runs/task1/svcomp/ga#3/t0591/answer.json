@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 721,
+     "what": "write of now_serving (now_serving++ in release_lock, not atomic)"
+    },
+    {
+     "line": 713,
+     "what": "read of now_serving in the spin loop of acquire_lock, not atomic"
+    }
+   ],
+   "explanation": "Main creates thread T1, which takes ticket 0 inside the atomic fetch-and-increment. Since now_serving is 0, T1 enters the critical section. Main then creates T2, which takes ticket 1 (next_ticket becomes 2) and starts spinning on the plain read `now_serving == my_ticket` at line 713. T1 runs c++ and c--, then release_lock runs `now_serving++` at line 721, which is a plain read-modify-write outside any atomic block. Nothing orders T1's write against T2's spinning read: no mutex, no join, and `volatile` does not make an access atomic. So the write at line 721 and the read at line 713 are concurrent conflicting non-atomic accesses, which is a data race."
+  }
+ },
+ "meta": {
+  "secs": 51.9,
+  "cost_usd": 0.0672468,
+  "ended": "finished",
+  "goblint_secs": 6.8,
+  "agent_secs": 45.1,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

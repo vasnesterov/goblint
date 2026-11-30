@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "t1 increments global under mutex; t2 increments global without any lock. Interleaving: main creates t1 (not yet scheduled), locks mutex, creates t2 (not yet scheduled), unlocks mutex twice, then blocks in join(t2). Now t1 locks mutex and executes global++ at line 689 while t2 concurrently executes global++ at line 694. t2 has no synchronisation with t1, so these are unordered conflicting writes.",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "global++ in t1 (read/write, under mutex)"
+    },
+    {
+     "line": 694,
+     "what": "global++ in t2 (read/write, unprotected)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.4,
+  "cost_usd": 0.0800858,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 17.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

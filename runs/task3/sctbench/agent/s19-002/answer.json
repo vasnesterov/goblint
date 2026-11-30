@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20; done\nexit 0\n",
+ "meta": {
+  "secs": 20.5,
+  "cost_usd": 0.0592448,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The script ./test.sh runs \"$BIN\" 20 20 three times, which starts 20 set threads and 20 check threads with no locking. TSan reported the race on `b` in 5 of 5 ./check runs. What it caught was two set threads writing `b = -1` at prog.c:2853 at the same time. The claim allows both accesses to be on the same line, so this counts as a hit. ./check did not show the pairing of that write with the read at prog.c:2859. TSan also reported an unclaimed race on `a` (prog.c:2852 with itself) in every run. I could not run chmod +x test.sh because it needed approval and was denied, but ./check still ran the script."
+  }
+ }
+}

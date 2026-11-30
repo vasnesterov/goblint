@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main allocates a single struct thread t (line 1066) and passes the same pointer to every created thread (line 1068). With threads_total = 2, both threads run concurrently (joins come only after all creations) and each executes t->data = nondet() at line 1058 without any lock, giving two unsynchronised writes to the same heap location.",
+   "accesses": [
+    {
+     "line": 1058,
+     "what": "write t->data in thread 1"
+    },
+    {
+     "line": 1058,
+     "what": "write t->data in thread 2"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 193.0,
+  "cost_usd": 0.0428042,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

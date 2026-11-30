@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "phil",
+  "agent_verdict": "no race",
+  "reason": "__ESBMC_atomic_begin() is pthread_mutex_lock(&esbmc_mutex). Every access to phil (lines 31-32) runs while that mutex is held. Line 28 also calls atomic_begin instead of atomic_end, so the first thread there tries to lock a default mutex it already holds and deadlocks. No thread gets past line 23 after that, so lines 31-32 never run at all. Either way the accesses cannot run at the same time.",
+  "verdict": "no race"
+ }
+]

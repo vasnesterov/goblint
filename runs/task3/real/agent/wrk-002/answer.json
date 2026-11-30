@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www\necho hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\nsleep 0.5\n\"$BIN\" -t4 -c8 -d2 http://127.0.0.1:18080/index.html\nkill $HP 2>/dev/null\nwait\n",
+ "meta": {
+  "secs": 57.0,
+  "cost_usd": 0.0886508,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The main thread writes `stop = 1` at wrk.c:147 after sleep(duration). Worker threads read `stop` in the record_rate timer at wrk.c:286, which runs every 100 ms. The two threads are not synchronised. test.sh starts busybox httpd on loopback and runs wrk with -t4 -c8 -d2 against it. ./check hit the target in 5 of 5 runs."
+  }
+ }
+}

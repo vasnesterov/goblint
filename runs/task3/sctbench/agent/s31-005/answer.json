@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: allocate_thread() sets pool[i].st = ts_work (line 324) before taking\n# pool[i].mtx_st, so a worker that just went idle can see ts_work, skip the\n# wait and run qsort_algo() on its *stale* qs->a/qs->n. That stale range can\n# contain a sub-range that another worker is still sorting, so both threads\n# do swap(a, pm) at line 385 on the same element.\n# String mode (-s) gives es == sizeof(long) -> swaptype 0, so the swap is the\n# inline macro and TSan attributes the access to line 385 itself.\nend=$((SECONDS + 12))\nwhile [ $SECONDS -lt $end ]; do\n  timeout -s KILL 1 \"$BIN\" -s -n 2000 -f 2 -h 16\ndone\nexit 0\n",
+ "meta": {
+  "secs": 351.6,
+  "cost_usd": 0.4428425999999999,
+  "ended": "finished",
+  "tool_calls": 17,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./test.sh makes TSan report the claimed race: ./check hit the target in 5 of 5 runs.\n\nCause: in allocate_thread, pool[i].st = ts_work is set at prog.c:324 before pool[i].mtx_st is locked. A worker that has just gone idle can lock mtx_st in that gap and see ts_work. It then skips the wait and runs qsort_algo on its old qs->a/qs->n before the new values are written (lines 436-437). That old range can contain a part that another worker is still sorting. Both threads then swap the same first element at line 385 (swap(a, pm)), so the race is line 385 against line 385 on the sorted array.\n\nTo get line 385 as the reported frame, the script uses string mode (-s). That makes the element size 8 bytes (sizeof(long)), so swaptype is 0 and swap runs as the inline macro on line 385. With integers (es=4) the swap goes through swapfunc and TSan reports line 134. The reads on line 390 never appear as the reported frame, because they happen inside the compare functions (lines 511/517).\n\nSettings: -s -n 2000 -f 2 -h 16, run in a loop for 12 s, each run killed after 1 s with timeout -s KILL, because the lost task can leave the program hung. Without a scheduling tool this config hit the race in about 5 of 80 runs. rr --chaos made things worse: 0 hits in 45 runs."
+  }
+ }
+}

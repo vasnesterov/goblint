@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p d\nfor i in $(seq 1 40); do\n  for j in $(seq 1 300); do echo \"line $j foo bar baz\"; done > d/f$i.txt\n  gzip -f d/f$i.txt\ndone\nfor k in 1 2 3; do\n  \"$BIN\" -z --workers 8 nomatchxyz d >/dev/null || true\ndone\n",
+ "meta": {
+  "secs": 34.5,
+  "cost_usd": 0.0947488,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "search_stream() writes the global opts.stream_line_num (search.c:240) for every line without locking. With -z and several workers, gzip files are stream-searched at the same time, so the writes race. The test makes 40 gzip files of 300 lines each and runs `$BIN -z --workers 8 nomatchxyz d` three times; ./check hit the target in 5 of 5 runs."
+  }
+ }
+}

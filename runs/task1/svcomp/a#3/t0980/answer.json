@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main locks the mutex and creates t1. If `maybe` is nonzero, main unlocks the mutex at line 29 and then runs `global++` at line 31 without holding it. t1 can take the mutex right after that unlock and run `global++` at line 20. Main's increment is not protected by the mutex, and there is no join, so nothing orders the two read-modify-writes of `global`. That is a data race.",
+   "accesses": [
+    {
+     "line": 20,
+     "what": "t1 reads and writes global (global++) while holding mutex"
+    },
+    {
+     "line": 31,
+     "what": "main reads and writes global (global++) after unlocking mutex at line 29"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.9,
+  "cost_usd": 0.0189058,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

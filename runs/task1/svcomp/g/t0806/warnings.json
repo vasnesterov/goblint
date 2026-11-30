@@ -1,0 +1,153 @@
+{
+ "level": 1,
+ "summary": {
+  "safe": 181,
+  "vulnerable": 0,
+  "unsafe": 9,
+  "total": 190
+ },
+ "warnings": [
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).mcam.buffer_mode",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 5706,
+     "end_line": 5706,
+     "exp": "& mcam->buffer_mode",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).mcam.frame_state.frames",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 9298,
+     "end_line": 9298,
+     "exp": "& cam->frame_state.frames",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_partially_ordered_scenario_4@/in/task.i:5970:3-5971:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).mcam.nbufs",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 7606,
+     "end_line": 7606,
+     "exp": "& cam->nbufs",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).mcam.regs",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 5717,
+     "end_line": 5717,
+     "exp": "& mcam->regs",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).mcam.state",
+   "accesses": []
+  },
+  {
+   "location": "(alloc@sid:2696@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).registered",
+   "accesses": []
+  },
+  {
+   "location": "alloc_bufs_at_read",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 6160,
+     "end_line": 6160,
+     "exp": "& alloc_bufs_at_read",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:473@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).arg2",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 6038,
+     "end_line": 6038,
+     "exp": "& cf_arg_2->arg2",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 6230,
+     "end_line": 6230,
+     "exp": "& data->arg2",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 6230,
+     "end_line": 6230,
+     "exp": "& data->arg2",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41, ldv_interrupt_scenario_2@/in/task.i:6040:3-6041:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:473@tid:[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]).arg3",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 6039,
+     "end_line": 6039,
+     "exp": "& cf_arg_2->arg3",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 6231,
+     "end_line": 6231,
+     "exp": "& data->arg3",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 6231,
+     "end_line": 6231,
+     "exp": "& data->arg3",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:6008:3-6009:41, ldv_pci_scenario_3@/in/task.i:6057:3-6058:41, ldv_interrupt_scenario_2@/in/task.i:6040:3-6041:41]"
+    }
+   ]
+  }
+ ]
+}

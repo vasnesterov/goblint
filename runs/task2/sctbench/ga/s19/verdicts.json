@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "The set threads and the check thread all run at the same time and are joined only at the end. setThread writes a and checkThread reads it, and neither holds a lock. Two set threads also write a with no lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "The set threads and the check thread all run at the same time and are joined only at the end. setThread writes b and checkThread reads it, and neither holds a lock.",
+  "verdict": "race"
+ }
+]

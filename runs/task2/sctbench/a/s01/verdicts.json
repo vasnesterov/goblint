@@ -1,0 +1,44 @@
+[
+ {
+  "id": "C001",
+  "location": "balance",
+  "agent_verdict": "no race",
+  "reason": "main writes balance at line 43 before it creates any thread. Every access inside the threads holds mutex m.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "deposit_done",
+  "agent_verdict": "no race",
+  "reason": "Both accesses (the write at line 14 and the read at line 29) happen while mutex m is held.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "withdraw_done",
+  "agent_verdict": "no race",
+  "reason": "Both accesses (the write at line 22 and the read at line 29) happen while mutex m is held.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "x",
+  "agent_verdict": "no race",
+  "reason": "main writes x at line 40 before it creates the threads. The threads only read x.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "y",
+  "agent_verdict": "no race",
+  "reason": "main writes y at line 41 before it creates the threads. The threads only read y.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C006",
+  "location": "z",
+  "agent_verdict": "no race",
+  "reason": "main writes z at line 42 before it creates the threads. The threads only read z.",
+  "verdict": "no race"
+ }
+]

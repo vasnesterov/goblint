@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global happens inside a __VERIFIER_atomic_begin/__VERIFIER_atomic_end block. That covers the bodies of P0, P1 and P2 and main's reads and writes after the threads are created. The only shared global touched outside an atomic block is main$tmp_guard1 (line 856), which only the main thread reads or writes. Since all conflicting accesses are atomic, no two of them can form a data race."
+  }
+ },
+ "meta": {
+  "secs": 9.8,
+  "cost_usd": 0.0553062,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

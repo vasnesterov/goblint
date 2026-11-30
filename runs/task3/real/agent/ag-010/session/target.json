@@ -1,0 +1,36 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "opts.search_hidden_files",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 497,
+   "end_line": 497
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 294,
+   "end_line": 294
+  },
+  {
+   "file": "src/options.c",
+   "line": 150,
+   "end_line": 150
+  }
+ ],
+ "id": "ag-010"
+}

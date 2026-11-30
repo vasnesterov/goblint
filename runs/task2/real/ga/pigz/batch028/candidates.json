@@ -1,0 +1,752 @@
+[
+ {
+  "location": "(alloc@sid:9977)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 47,
+    "end_line": 47,
+    "exp": "store->d_counts",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C217"
+ },
+ {
+  "location": "(alloc@sid:9977)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& *(lz77->d_counts + (dpos + i))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& *(dest->d_counts + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 47,
+    "end_line": 47,
+    "exp": "store->d_counts",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C218"
+ },
+ {
+  "location": "(char *)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4707,
+    "end_line": 4707,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4711,
+    "end_line": 4711,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4622,
+    "end_line": 4622,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4623,
+    "end_line": 4623,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4705,
+    "end_line": 4705,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4710,
+    "end_line": 4710,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4717,
+    "end_line": 4717,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4722,
+    "end_line": 4722,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4722,
+    "end_line": 4722,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C219"
+ },
+ {
+  "location": "(struct Node *)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (*(lists + index___0))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 133,
+    "end_line": 133,
+    "exp": "& (*(lists + i))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "& (*(lists + i))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 78,
+    "end_line": 78,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& (*(lists + (index___0 - 1)))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& (*(lists + (index___0 - 1)))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& (*(lists + (maxbits - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C220"
+ },
+ {
+  "location": "(struct Node).count",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 54,
+    "end_line": 54,
+    "exp": "& node->count",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 114,
+    "end_line": 114,
+    "exp": "& newchain->count",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& ((*(lists + index___0))[1])->count",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& ((*(lists + index___0))[1])->count",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 152,
+    "end_line": 152,
+    "exp": "& node->count",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *leaves",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C221"
+ },
+ {
+  "location": "(struct Node).tail",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "& node->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& (*(lists + index___0))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& newchain->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& ((*(lists + index___0))[1])->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 133,
+    "end_line": 133,
+    "exp": "& (*(lists + i))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "& (*(lists + i))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 78,
+    "end_line": 78,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& (*(lists + (index___0 - 1)))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 92,
+    "end_line": 93,
+    "exp": "& oldchain->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 95,
+    "end_line": 95,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& (*(lists + (index___0 - 1)))[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "& ((*(lists + index___0))[1])->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& (*(lists + index___0))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& (*(lists + (index___0 - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& node->tail",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *leaves",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& (*(lists + (maxbits - 1)))[1]",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C222"
+ },
+ {
+  "location": "(struct Node).weight",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 53,
+    "end_line": 53,
+    "exp": "& node->weight",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& ((*(lists + (index___0 - 1)))[0])->weight",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& ((*(lists + (index___0 - 1)))[1])->weight",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& ((*(lists + (index___0 - 1)))[0])->weight",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& ((*(lists + (index___0 - 1)))[1])->weight",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/katajainen.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *leaves",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C223"
+ },
+ {
+  "location": "(struct internal_state)",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3482,
+    "end_line": 3482,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3491,
+    "end_line": 3491,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3492,
+    "end_line": 3492,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3482,
+    "end_line": 3482,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3491,
+    "end_line": 3491,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3492,
+    "end_line": 3492,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 3482,
+    "end_line": 3482,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 3491,
+    "end_line": 3491,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "pigz.c",
+    "line": 3492,
+    "end_line": 3492,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 3482,
+    "end_line": 3482,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 3491,
+    "end_line": 3491,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "pigz.c",
+    "line": 3492,
+    "end_line": 3492,
+    "exp": "& strm___0",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C224"
+ }
+]

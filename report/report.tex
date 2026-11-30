@@ -1,0 +1,639 @@
+\documentclass[sigconf]{acmart}
+
+% Course report: no ACM copyright block, reference format or page headers.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\acmConference[CS6215]{CS6215 Advanced Topics in Program Analysis}{Fall 2026}{NUS}
+\acmDOI{}
+\acmISBN{}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\newcommand{\G}{\textsf{G}}
+\newcommand{\A}{\textsf{A}}
+\newcommand{\GA}{\textsf{G+A}}
+\newcommand{\gao}{\textsf{G+A\textsubscript{open}}}
+\newcommand{\gar}{\textsf{G+A\textsubscript{refine}}}
+\newcommand{\gag}{\textsf{G+A\textsubscript{group}}}
+\newcommand{\agc}{\textsf{A+G\textsubscript{check}}}
+\newcommand{\race}{\texttt{race}}
+\newcommand{\norace}{\texttt{no\,race}}
+\newcommand{\unk}{\texttt{unknown}}
+
+\begin{document}
+
+\title{Static Data-Race Detection in C using Goblint and AI}
+
+\author{Vasilii Nesterov}
+\affiliation{%
+  \institution{National University of Singapore}
+  \city{Singapore}
+  \country{Singapore}}
+\email{vasilii.nesterov@u.nus.edu}
+\authornote{NUS student identifier: A0358123H}
+
+\begin{abstract}
+Data races are among the most common and most damaging concurrency bugs, and they are hard to find by testing
+because they depend on thread scheduling. Goblint is a state-of-the-art static analyzer for multi-threaded C
+programs that scales to real-world code. It gives a strong guarantee: a memory location that it reports as safe
+has no race. It is sound but incomplete, so it may also warn about races that cannot happen. An LLM agent has
+the opposite weakness: it names concrete races, but it may miss some, and nothing checks its answers. We combine
+the two and explore several setups, from an agent that judges Goblint's warnings to an agent whose answers
+Goblint audits. We evaluate them, together with Goblint alone and the agent alone, on SV-COMP verification
+tasks, four real-world programs and SCTBench.
+\end{abstract}
+
+\keywords{data races, static analysis, abstract interpretation, LLM agents, neuro-symbolic analysis}
+
+\maketitle
+
+\section{Introduction}
+
+A data race is one of the few bugs for which a sound static analyzer exists and is used: Goblint
+\cite{vojdani2016goblint,saan2021goblint} competes in SV-COMP \cite{beyer2024svcomp} and analyzes programs of
+tens of thousands of lines. Soundness has a price. On the four real programs of this study Goblint reports 1,059
+memory locations that it cannot prove race-free, and it never says which of them, if any, is a real race.
+A developer cannot work from such a list.
+
+An LLM agent has the opposite profile. It reads a program, names two statements and explains how two threads
+reach them at the same time. Its answer is easy to use and nothing stands behind it.
+
+This suggests a division of labour: let the analyzer supply candidates and guarantees, and let the agent supply
+judgement. We built that system and compared it with both of its parts:
+\begin{itemize}
+  \item \G: Goblint alone, the symbolic baseline;
+  \item \GA: our neuro-symbolic analyzer, an agent that works from Goblint's output;
+  \item \A: the same agent without Goblint, as an ablation.
+\end{itemize}
+To keep the comparison fair, each task is defined by an input, an answer format and a checker that does not
+know which system produced an answer; every system is a black box behind that interface.
+
+\paragraph{Findings.}
+\begin{enumerate}
+  \item \textbf{On small verification tasks the agent alone is hard to beat.} On 100 SV-COMP tasks \A{} answers
+        98 correctly and 2 wrongly; \G{} proves 64 and is never wrong. Giving the agent Goblint's output changed
+        none of its answers, and requiring a Goblint proof for \norace{} cost 11 correct answers.
+  \item \textbf{On real programs Goblint's warnings add cost, not races.} \A{} names 13 races that ThreadSanitizer
+        confirms, for \$4. The simple \GA{} design names 14 for \$43.
+  \item \textbf{The agent is useful to Goblint as a precision controller.} One session that searches for better
+        Goblint settings removes 45--65\% of the warnings on three of four programs, each removal proved by
+        Goblint. Judging groups of warnings instead of single warnings then brings \GA{} down to \$5.
+  \item \textbf{Each side is unreliable somewhere.} Goblint backs only 2 of the agent's 17 dismissals on real
+        programs, and it calls three locations safe on which ThreadSanitizer observes a race.
+  \item \textbf{Claims can be confirmed dynamically} (extension): an agent that writes test scripts triggers
+        three of four of the agents' race claims, against one in eleven sampled Goblint warnings.
+\end{enumerate}
+No combination outscores the agent alone. We report this negative result together with the two mechanisms that
+did add something.
+
+The artifact with all code, prompts, transcripts and results is at \href{https://github.com/vasnesterov/goblint}{\textcolor{blue}{\nolinkurl{https://github.com/vasnesterov/goblint}}}.
+
+\section{Preliminaries}
+
+\subsection{The analysis problem}
+
+A \emph{data race} is a pair of accesses to the same memory location by different threads, at least one of them
+a write, that no synchronisation orders: no common mutex, no thread creation or join between them, no atomic
+operation. We study the problem for C programs with POSIX threads in two forms. In the \emph{decision} form the
+input is a program and the answer says whether any execution has a race. In the \emph{detection} form the input
+is a program and the answer is a list of memory locations with the accesses that race.
+
+\subsection{Goblint}
+
+Goblint is an abstract interpreter for multi-threaded C. Its main idea is \emph{thread-modular} analysis: each
+thread is analyzed once, and what a thread may write to shared state is recorded as a side effect on a global
+invariant that all other threads read \cite{saan2021goblint,schwarz2021improving}. The resulting constraint
+system is solved by a demand-driven fixpoint solver. For race detection, Goblint collects every access to every
+abstract memory location together with facts about it: the mutexes certainly held, the identity of the accessing
+thread, whether the program is still single-threaded, and which threads have been joined
+\cite{vojdani2016goblint}. Two accesses can race if no fact excludes it. Each location is then reported as
+\emph{safe} or \emph{unsafe}.\footnote{A third class, \emph{vulnerable}, is rare here; we do not count it as
+a proof.}
+
+Three properties matter for this study.
+\begin{itemize}
+  \item \textbf{Soundness under stated assumptions.} A location that Goblint calls safe has no race, provided
+        the assumptions it prints hold: for example that an undefined library function does not start threads.
+        Real programs always trigger some of these notes.
+  \item \textbf{No positive answers.} Goblint never claims that a race is real.
+  \item \textbf{Precision is configurable.} Analyses can be switched on and off. The default configuration is
+        precise; the bundled \texttt{large-program} configuration keeps only the basic value, escape, mutex and
+        access analyses so that large programs finish.
+\end{itemize}
+
+\paragraph{How we use it.} We run Goblint v2.9.0 from its official container image, pinned by digest. A wrapper
+translates its output into each task's answer format. For the decision task it runs Goblint's SV-COMP
+portfolio, six configurations of rising precision tried in order, and answers \norace{} if one of them proves
+the program and \unk{} otherwise. For the detection task it runs the default configuration and, if that does not
+finish in 10 minutes and 6\,GB, the \texttt{large-program} configuration; every warning becomes a report at
+level \unk.
+
+\subsection{ThreadSanitizer}
+
+ThreadSanitizer (TSan) \cite{serebryany2009tsan} is a dynamic detector: it instruments a program and reports a
+race when two accesses in one execution are not ordered by the happens-before relation. A TSan report on the
+program's own code is evidence that a race is real. No system under test may use it in the static tasks; we use
+it to build ground truth and, in Section~\ref{sec:ext}, as the judge of an extension.
+
+\section{Approach}
+\label{sec:approach}
+
+\subsection{Agent infrastructure}
+
+The agent is Claude Opus~5.5 run through Claude Code in non-interactive mode, at a fixed effort level. That is
+infrastructure. The method consists of what we built around it:
+\begin{itemize}
+  \item \textbf{Isolated sessions.} Each session starts from an empty configuration, sees only the task's files,
+        may read and search them, and cannot compile, run or browse. Sessions of \GA{} get one more command,
+        which runs Goblint.
+  \item \textbf{Typed answers.} A session must return JSON that fits a schema: a verdict, the two access lines
+        of a claimed race, a reason. A session that hits its time or cost limit counts as \unk.
+  \item \textbf{A Goblint command with a whitelist.} The agent passes settings as \texttt{key=value} pairs. Only
+        options that change precision are accepted (which analyses are active, value domains, thread
+        identities, allocation wrappers). Options that change Goblint's assumptions are refused.
+  \item \textbf{Workflows, prompts and checks} described below.
+\end{itemize}
+
+\paragraph{Prompts.} Every prompt has the same four parts: the task and the definition of a data race; the
+answer format; the scoring, including the penalty for a wrong answer, so that the agent knows that \unk{} is
+better than a guess; and the limits. Prompts for \A{} and \GA{} are identical except for one section that
+shows Goblint's output and explains the Goblint command. All prompts are in the artifact.
+
+\subsection{Simple design: Goblint proposes, the agent decides, Goblint proves}
+
+The principle of the simple design is that the agent may \emph{find} a real race by reading code, but may \emph{dismiss} a
+possible race only with a proof.
+
+\begin{enumerate}
+  \item \textbf{Goblint proposes.} The baseline wrapper runs first. In the decision task a proof ends the run.
+        In the detection task the warnings become the candidates.
+  \item \textbf{The agent decides.} For each candidate the agent answers \race, naming two accesses and the
+        interleaving; or \norace; or \unk. Candidates are judged eight per session. The agent sees Goblint's
+        facts for each access: locks held and accessing thread.
+  \item \textbf{Goblint proves.} A \norace{} must come with Goblint settings. The wrapper re-runs Goblint with
+        them; if Goblint still warns, the verdict becomes \unk.
+\end{enumerate}
+
+The agent alone (\A) uses the same sessions and prompts without the Goblint parts. In the detection task it
+first lists candidate locations in one session and then judges them eight per session, so that \A{} and \GA{}
+differ only in where candidates come from and in what the judge knows.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, node distance=6.5mm,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum width=30mm},
+  sym/.style={box, fill=black!8}, llm/.style={box}, arr/.style={-{Stealth[length=2mm]}}]
+  \node[sym] (g) {Goblint\\(coarse or default)};
+  \node[llm, below=of g] (r) {Refine session:\\find more precise settings};
+  \node[sym, below=of r] (g2) {Goblint re-run:\\fewer warnings, each\\removal proved};
+  \node[box, below=of g2] (grp) {Group warnings that\\share two access lines};
+  \node[llm, below=of grp] (j) {Judging sessions:\\\race{} / \norace{} / \unk};
+  \node[sym, right=7mm of j] (chk) {Goblint check\\of each \norace};
+  \node[box, below=of j] (out) {Reports: \race{} and \unk};
+  \draw[arr] (g) -- node[right, font=\scriptsize]{warnings} (r);
+  \draw[arr] (r) -- node[right, font=\scriptsize]{settings} (g2);
+  \draw[arr] (g2) -- (grp);
+  \draw[arr] (grp) -- node[right, font=\scriptsize]{objects} (j);
+  \draw[arr] (j) -- (chk);
+  \draw[arr] (chk) |- node[below right, pos=0.5, font=\scriptsize]{not proved: \unk} (out);
+  \draw[arr] (j) -- (out);
+\end{tikzpicture}
+\Description{A flow from Goblint through a refine session, a Goblint re-run, grouping and judging sessions to
+the reports, with a Goblint check on every dismissal.}
+\caption{The \gag{} setup, which includes the refine step. Grey boxes are Goblint; white boxes with sessions are
+the agent. A warning leaves the result only when Goblint proves it away.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Other setups}
+
+Besides the simple design we tried four other ways of combining the agent with Goblint. Table~\ref{tab:iter}
+lists all five, and Figure~\ref{fig:flow} shows \gag.
+
+\begin{table}[t]
+\caption{Setups of the neuro-symbolic analyzer.}
+\label{tab:iter}
+\small
+\begin{tabular}{@{}lp{0.72\columnwidth}@{}}
+\toprule
+Setup & What it does \\
+\midrule
+\GA & Simple design: Goblint's warnings are the candidates, the agent judges them eight per session, and a
+      \norace{} needs a Goblint proof. \\
+\gao & Decision task only. As the simple design, but the agent may answer \norace{} without a proof. It
+       separates the effect of Goblint's information from the effect of the proof rule. \\
+\gar & Before judging, one session searches for Goblint settings that make the whole analysis more precise.
+       Only the remaining warnings are judged, and all judging sessions share the settings. \\
+\gag & As \gar, and warnings that share two access lines are judged together as one object. Goblint reports
+       one object as many warnings, one per field or allocation site. \\
+\agc & The agent answers as \A{} does, and Goblint checks the answer: a candidate the agent did not call a
+       race is dropped only if Goblint calls it safe, and every object Goblint cannot rule out is reported as
+       \unk. No session judges Goblint's warnings. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The refine step.} The session is told Goblint's current result and asked for settings under which
+the analysis still finishes and reports as few unsafe locations as possible. It reads the source to choose: a
+program with its own allocator needs its allocation wrappers declared; a coarse configuration can get the thread
+analyses back one by one. The wrapper re-runs Goblint with the answer and adopts it only if Goblint finishes
+and warns less. The idea resembles abstraction refinement \cite{clarke2000cegar}, with the difference that the
+precision is chosen by reading the program, not derived from a counterexample.
+
+\paragraph{Time split in the decision task.} Every system has 10 minutes per file. In the combined setups
+Goblint gets at most three of them and the agent the rest. Goblint's proofs all arrive within five seconds, so
+the cap costs no proof, and without it Goblint can spend the whole limit on a file it cannot prove and leave
+the agent no time to answer.
+
+\subsection{Relation to prior work}
+
+Using an LLM to triage the warnings of a static analyzer is an established pattern; LLift \cite{li2024llift} does
+it for use-before-initialisation warnings in the Linux kernel. LLMDFA \cite{wang2024llmdfa} and RepoAudit
+\cite{guo2025repoaudit} go further and let the model perform the analysis, with validation steps against
+hallucination. Our design was inspired by both lines and differs in what is trusted: the model's dismissal of a
+warning never counts by itself. It counts only when the sound analyzer reproduces it. We did not reuse any
+existing neuro-symbolic analyzer, workflow or prompt.
+
+\section{Evaluation}
+
+\subsection{Setting}
+
+\paragraph{Tasks as black boxes.} A task is an input, an answer format and a checker. A system receives the
+input and returns an answer; the checker never learns which system answered. All systems get identical input
+files and limits.
+
+\paragraph{Task 1: judge a program.} Input: one C file. Answer: \race, \norace{} or \unk. Benchmark: the
+NoDataRace category of SV-COMP \cite{beyer2024svcomp}, 1,227 tasks at a fixed commit, which is also Goblint's own
+main benchmark. We ran a random sample of 100 tasks with a fixed seed: 23 with a race, 77 without. Each system
+receives a copy with comments, line markers and the original file name removed. The checker compares the answer
+with the benchmark's verdict and also computes SV-COMP points: $+1$ for a correct \race, $+2$ for a correct
+\norace, $-16$ for a false \race, $-32$ for a false \norace. Limits: 10 minutes and \$5 per file.
+
+\paragraph{Task 2: find the races.} Input: a program's source tree and build recipe. Answer: a list of reports;
+each names a memory location, two or more access lines, and a level, \race{} or \unk. A location without a
+report counts as \norace. Subjects: four real programs in their current upstream versions
+(Table~\ref{tab:subjects}) and the 31 single-file C programs of SCTBench \cite{thomson2014sctbench}, each with a
+known concurrency bug. Limits: 4 hours and \$100 per real program, 10 minutes and \$5 per small program.
+
+\begin{table}[t]
+\caption{Real programs: ag (the\_silver\_searcher, a code search tool), pigz 2.8 (parallel gzip), axel (a
+download accelerator) and wrk 4.2.0 (an HTTP benchmarking tool). Lines count the program's own C code. Goblint's
+default configuration did not finish on ag and pigz within the limits, so the coarse \texttt{large-program}
+configuration was used there.}
+\label{tab:subjects}
+\small
+\begin{tabular}{@{}lrlrr@{}}
+\toprule
+Program & Lines & Configuration & Locations & Warnings \\
+\midrule
+ag   & 6.2k & coarse  & 271 & 243 \\
+pigz & 5.9k & coarse  & 389 & 357 \\
+axel & 7.1k & default & 532 & 371 \\
+wrk  & 6.6k & default & 169 & 88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ground truth for Task 2.} No labels exist for the real programs. A memory location counts as truly
+racy if TSan observed a race on it, either in plain test runs (small workloads, 20 runs each) or in a run of
+the extension in Section~\ref{sec:ext}. This gives 32 racy locations in the real programs and 33 in SCTBench. A
+report \emph{matches} such a location if it names two access lines that TSan saw racing there. This truth is
+certain and incomplete: it can confirm a \race{} claim and expose a miss, but it cannot refute a claim. Refuting
+needs hand labels, which are not done yet (Section~\ref{sec:threats}).
+
+\paragraph{Budget.} All agent sessions together, about 1,000, cost about \$220 at API list prices
+(Table~\ref{tab:budget}) and used about 10\% of one weekly subscription allowance. The experiments ran on one
+16-core machine with 30\,GB of memory in about ten hours. The budget shaped the scope in two ways: Task 1 uses
+a sample of 100 tasks, repeated three times for \A{} and \GA, and each Task 2 system was run once. Goblint's
+own cost is machine time only: 2.5 hours for Task 1, of which most went into 14 files that hit the time limit.
+
+\begin{table}[t]
+\caption{Agent sessions and their cost at API list prices. Task 1 includes the repeated runs.}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Part & Sessions & Cost \\
+\midrule
+Task 1, with repeated runs & 444 & \$35 \\
+Task 2 & about 400 & \$97 \\
+Extension (trigger agent) & 187 & \$79 \\
+Discarded after fixes & & about \$10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Task 1: judging small programs}
+\label{sec:t1}
+
+\begin{table}[t]
+\caption{Task 1 on 100 SV-COMP tasks (23 with a race).}
+\label{tab:t1}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Correct & Wrong & Unknown & Points & Cost \\
+\midrule
+\G & 64 & 0 & 36 & 128 & -- \\
+\A & 98 & 2 & 0 & 141 & \$8.62 \\
+\GA & 87 & 2 & 11 & 119 & \$2.71 \\
+\gao & 98 & 2 & 0 & 141 & \$2.68 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:t1} shows the result.
+
+\textbf{The baseline is exact and incomplete.} Goblint proves 64 of the 77 race-free programs, each within five
+seconds, and is never wrong. It answers nothing on the 23 racy programs, by construction, and on 13 race-free
+ones. On 14 files it runs into the time limit; a second run of those on an idle machine proved none of them.
+
+\textbf{The agent alone is nearly always right.} It finds all 23 races and makes two false \race{} claims. Three
+runs score 141, 139 and 141 points and agree on 99 of 100 answers.
+
+\textbf{Goblint's information changes nothing.} \gao{} sees Goblint's warnings and may re-run it, and returns
+exactly the answers of \A. The only measurable effect of Goblint in the combination is cost: 64 files need no
+session.
+
+\textbf{The proof rule costs answers and prevents no error.} In no task did the agent find settings under which
+Goblint proves a program that its own portfolio had not proved. \GA{} therefore answers \unk{} on 11 race-free
+programs that \A{} judges correctly, and ends below the baseline in points because of the two false claims.
+
+\textbf{Both errors are the same two tasks} for every agent system and every repetition: Linux driver models
+from the folder of Linux 3.14 driver races, with 7,000 and 12,000 lines among the largest files in the
+sample. In each the
+agent describes a race between a probe function and an interrupt handler that the model registers earlier.
+Whether the agent misreads the environment model or the benchmark's verdict depends on a modelling assumption
+remains to be examined.
+
+\subsection{Task 2: finding races}
+
+\begin{table*}[t]
+\caption{Task 2. ``Confirmed'' counts \race{} reports that match a location on which TSan observed a race. The
+last three columns say what each system answers on the truly racy locations: 32 in the real programs, 33 in
+SCTBench.}
+\label{tab:t2}
+\small
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{\race{} reports} & \unk & \multicolumn{3}{c}{Truly racy locations} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-8}
+Subjects & System & made & confirmed & reports & claimed \race & left \unk & missed & Cost & Time \\
+\midrule
+Real programs & \G   & 0  & --  & 1,059 & 0  & 16 & 16 & --      & 0.5\,h \\
+              & \A   & 18 & 13 & 3     & 13 & 1  & 18 & \$4.12  & 0.2\,h \\
+              & \GA  & 20 & 16 & 919   & 14 & 4  & 14 & \$42.68 & 5.5\,h \\
+              & \gar & 17 & 12 & 614   & 12 & 4  & 16 & \$29.70 & 4.8\,h \\
+              & \gag & 10 & 9  & 111   & 10 & 5  & 17 & \$5.29  & 2.3\,h \\
+              & \agc & 18 & 13 & 116   & 13 & 2  & 17 & \$5.60  & 2.1\,h \\
+\midrule
+SCTBench      & \G   & 0  & --  & 54 & 0  & 29 & 4 & --     & \\
+              & \A   & 30 & 30 & 2  & 29 & 0  & 4 & \$4.45 & \\
+              & \GA  & 32 & 27 & 15 & 27 & 2  & 4 & \$1.64 & \\
+              & \gar & 32 & 27 & 14 & 27 & 2  & 4 & \$3.60 & \\
+              & \agc & 30 & 30 & 19 & 29 & 2  & 2 & \$6.17 & \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:t2} gives the scores.
+
+\textbf{The baseline covers half of the confirmed races and commits to none.} Goblint's 1,059 warnings on the
+real programs match 16 of the 32 racy locations. On the small programs its 54 warnings match 29 of 33.
+
+\textbf{The agent alone names the races cheaply.} On the real programs \A{} lists between 4 and 21 candidates
+per program after one or two minutes of reading and claims 18 races; 13 are confirmed. On SCTBench all 30 of its
+claims are confirmed.
+
+\textbf{The simple design names the same races at ten times the cost.} \GA{} judges every warning. Its
+claims are as good as those of \A{} and it leaves 919 reports at \unk. The agent wanted to dismiss 174 warnings;
+Goblint reproduced 117 of the dismissals.
+
+\textbf{Steering Goblint's precision works} (Table~\ref{tab:refine}). On ag the refine session added the thread
+identity, thread flag, join and may-happen-in-parallel analyses and declared the program's allocation wrappers;
+Goblint then finished in about a minute with 86 warnings instead of 243, where the default configuration does
+not finish at all. On axel, which already ran with the default configuration, no setting helped.
+
+\begin{table}[t]
+\caption{Goblint warnings on the real programs: as reported, after the refine step, and grouped into objects.
+The last column is the number of candidates the agent alone lists.}
+\label{tab:refine}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Program & Warnings & After refine & Objects & \A's candidates \\
+\midrule
+ag   & 243 & 86  & 21 & 4 \\
+pigz & 357 & 134 & 22 & 21 \\
+wrk  & 88  & 48  & 36 & 6 \\
+axel & 371 & 362 & 41 & 4 \\
+\midrule
+Total & 1,059 & 630 & 120 & 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Judging objects makes the combination affordable.} Grouping warnings that share two access lines turns
+630 warnings into 120 objects; on axel alone 362 become 41. \gag{} costs \$5.29, nine of its ten claims are
+confirmed, and it leaves 111 items to inspect. It claims fewer confirmed races than \GA{} (10 against 14). The
+difference lies in wrk, where most confirmed locations stem from one scenario that this run did not pursue.
+
+\subsection{Letting Goblint check the agent}
+\label{sec:agc}
+
+\agc{} reuses the saved runs of \A, so it differs from \A{} only by Goblint's check. Table~\ref{tab:agree}
+compares the two verdicts on the agent's own candidates.
+
+\begin{table}[t]
+\caption{What Goblint, with refined settings, says about the candidates of the agent alone. ``Not seen'':
+Goblint lists no access on the candidate's lines.}
+\label{tab:agree}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Goblint} \\
+\cmidrule(l){3-5}
+Subjects & The agent said & safe & warns & not seen \\
+\midrule
+Real programs & \race             & 0  & 13 & 5 \\
+              & \norace{} or \unk & 2  & 9  & 6 \\
+SCTBench      & \race             & 3  & 26 & 0 \\
+              & \norace{} or \unk & 33 & 8  & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Dismissals are backed on small programs and not on real ones.} Goblint calls 33 of the agent's 42
+dismissals on SCTBench safe, but only 2 of 17 on the real programs. In \agc{} the other 15 are reported as \unk{}
+and no longer disappear.
+
+\textbf{Goblint is wrong three times.} On SCTBench the agent claims races on three locations that Goblint calls
+safe, and TSan confirms all three. In one program a mutex is destroyed while another thread still locks it. In
+the other, the main thread writes fields of a structure on its own stack that worker threads read; Goblint's log
+for this program carries its own notes that the structure has escaped its model.
+
+\textbf{``Not seen'' is informative in both directions.} Two of these claims are the counters of
+wrk, where Goblint has a gap; three are the debug-only code of pigz, where the agent is at fault
+(Section~\ref{sec:cases}).
+
+\textbf{On confirmed races the check adds little.} Goblint's remaining list covers almost no confirmed race that
+\A{} had not already claimed, so the number of misses barely moves.
+
+\subsection{Representative cases}
+\label{sec:cases}
+
+\paragraph{All three agree: a flag in ag.} Every worker thread of ag sets \texttt{opts.match\_found = 1} after
+it has released the print mutex. Goblint warns about the location, as one of 243 warnings; both agent systems
+claim the race with the right line; TSan reports it in most runs of a plain search. This is the easy case, and
+the only kind of race for which the baseline and the agent tell the same story.
+
+\paragraph{The baseline has the variable and not the race: counters in wrk.} Worker threads of wrk record
+latencies in a shared structure:
+\begin{verbatim}
+  uint64_t min = stats->min;
+  uint64_t max = stats->max;
+  while (n < min) min =
+    __sync_val_compare_and_swap(&stats->min, min, n);
+\end{verbatim}
+The plain reads race with the compare-and-swap of another thread. TSan reports this in every run. Goblint warns
+about the same heap object, but the accesses it lists are in other functions: \texttt{stats\_record} is called
+only from callbacks registered with an event loop, and Goblint never analyzes it. The agent, with or without
+Goblint, reads the function and claims the race. A sound analyzer thus missed an access in a program of 6,600
+lines, and only the dynamic check made that visible.
+
+\paragraph{The agent reasons about code that is not there: pigz.} Three of the agent's claims on pigz are in
+tracing code guarded by a preprocessor symbol that the normal build does not define. The agent reads source
+text, not the program as compiled. No test could confirm these claims, and Goblint, which analyzes the
+preprocessed program, has no access on those lines.
+
+\paragraph{The agent is confidently wrong: two driver models.} On the two SV-COMP tasks of Section~\ref{sec:t1}
+the agent gives a detailed interleaving, the same in every repetition, for a race the benchmark says cannot
+happen. Goblint cannot arbitrate here: it runs out of time on both files.
+
+\paragraph{Nothing helps: axel.} Goblint's default configuration finishes on axel and leaves 371 warnings. No
+precision setting within our whitelist removed more than nine of them. Grouping was the only thing that made
+this program tractable for the combination.
+
+\subsection{Does any variant beat the agent alone?}
+
+On our scores, no. \GA{} claims one more confirmed race than \A{} on the real programs for ten times the cost;
+\gag{} has the highest share of confirmed claims with fewer claims; \agc{} turns three misses into \unk.
+The combinations do beat the symbolic baseline in usefulness: they name races and leave about 110 items instead
+of 1,059.
+
+The comparison with \A{} is not settled by these numbers, because they do not score dismissals. A system that
+says \unk{} about 116 objects is honest where \A{} is silent, and loses to \A{} on every one of them that is in
+fact race-free. Which is better depends on how much worse a wrong \norace{} is than an \unk. Under the SV-COMP
+point scheme, a handful of wrong silent dismissals by \A{} would be enough to put \agc{} ahead.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\paragraph{Memorization.} SV-COMP and SCTBench are public and old. We removed names and comments, but the model
+may remember the code. This inflates the absolute scores of all agent systems alike; it does not explain
+differences between \A{} and \GA, which use the same model. The four real programs are the fairer test.
+
+\paragraph{Incomplete truth.} For Task 2 we know which claims TSan confirmed, not which are false: 13
+unconfirmed \race{} claims and a sample of the \unk{} reports, 108 items in total, await hand labels. Precision
+and the correctness of dismissals are therefore not measured.
+
+\paragraph{Truth depends on the extension.} Claims of the agent systems were targets of the trigger runs in
+Section~\ref{sec:ext}, while only 80 of Goblint's 1,059 warnings were. Agent claims thus had more chances to be
+confirmed. Of the 32 racy locations in the real programs 21 are in wrk and most of those stem from one scenario.
+
+\paragraph{Matching rule.} A report must name both access lines. Goblint often reports the right variable with
+other lines: 10 of its 16 misses on the real programs share one line with the racy location. The rule is
+therefore strict for the baseline.
+
+\paragraph{Sample size and repetition.} Task 1 uses 100 of 1,227 tasks; two errors in 100 is a thin basis for
+an error rate. Each Task 2 system ran once.
+
+\section{Extension: confirming claims with tests}
+\label{sec:ext}
+
+The static tasks produce claims. As an extension we validate them: given a program built with TSan and one
+claimed race, a system writes a test script, and the checker runs the script 20 times and counts the runs in
+which TSan reports a race on two access lines of the claim. A script may choose inputs, options, thread counts
+and scheduling tools; it may not change the program. The idea of using a possible race as the target of a
+directed test goes back to RaceFuzzer \cite{sen2008racefuzzer}.
+
+\paragraph{Targets.} Every \race{} report of \A{} and of the \GA{} variants, plus Goblint warnings: 20 random ones
+per real program and all of them for SCTBench. This gives 112 and 75 targets.
+
+\paragraph{Systems.} The \emph{trigger agent} is one session per target with a sandbox shell and the TSan build,
+limited to 30 minutes and \$5. For the LLM-free side we used existing tools only. AFL++
+\cite{fioraldi2020aflpp} fuzzes the command line of ag and pigz, and the inputs it keeps are replayed under
+TSan. The chaos mode of rr \cite{ocallahan2017rr} runs the small programs under randomised schedules. Other
+candidates did not qualify: RFF \cite{wolff2024rff} replaces the lock functions, after which TSan reports races
+that do not exist; directed and controlled-scheduling tools need their own build of the program.
+
+\begin{table}[t]
+\caption{Targets hit at least once in 20 runs.}
+\label{tab:t3}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & & Trigger & LLM-free \\
+Targets from & Targets & agent & tool \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Real programs (LLM-free tool: AFL++)}} \\
+\race{} claims of \A        & 18  & 13 & 2 \\
+\race{} claims of \GA       & 20  & 16 & 2 \\
+sampled Goblint warnings    & 80  & 7  & 0 \\
+all targets                 & 112 & 27 & 2 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{SCTBench (LLM-free tool: rr chaos mode)}} \\
+\race{} claims of \A        & 30 & 30 & 19 \\
+\race{} claims of \GA       & 32 & 27 & 20 \\
+all Goblint warnings        & 53 & 27 & 20 \\
+all targets                 & 75 & 46 & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results (Table~\ref{tab:t3}).} A claim made by an agent is far more likely to be confirmed than a
+Goblint warning: about three in four against one in eleven on the real programs. The trigger agent confirms 27
+real-program targets; AFL++ confirms two, both on ag, and on pigz it replays 531 generated command lines without
+a single TSan report. On the small programs rr chaos mode is a fair opponent: it hits 29 targets with no search
+at all, and the agent hits 18 that rr does not.
+
+\paragraph{The agent's new techniques.} Races in axel and wrk need a server that behaves in a
+particular way. The agent writes such servers: an HTTP proxy that delays one connection, a Lua script for wrk
+that passes an object between threads. For small programs it sometimes builds a preloaded library that delays
+chosen thread operations. None of its scripts recompiles or patches the program under test.
+
+\paragraph{Limits.} A target that no system hits may still be a real race. One hit relies on a script that
+switches off TSan's model of synchronisation through I/O; we list it separately and do not use it as ground
+truth. Of the \$52 the trigger agent spent on the real programs, \$42 went into the 80 sampled Goblint warnings.
+
+\section{Conclusion}
+
+We compared a sound static race detector, an LLM agent, and five ways of combining them.
+
+\textbf{The symbolic baseline} is exact where it answers: 64 proofs and no error on 100 verification tasks. On
+real programs it answers in a form nobody can use, about a thousand warnings, and its guarantee is conditional:
+it missed the accesses of functions it never analyzed and called three racy locations safe.
+
+\textbf{The agent} answers almost everything, cheaply, and is usually right: 98 of 100 tasks, and three in four
+of its race claims on real programs were reproduced by a test. Its weakness is what it leaves out. It lists a
+handful of candidates per program and dismisses the rest without a trace.
+
+\textbf{The combination} did not find more races than the agent alone, and the rule that a dismissal needs a
+proof costs correct answers wherever no proof exists. Two mechanisms added something. The agent can steer the
+analyzer's precision, which removed up to two thirds of the warnings with proofs. And the analyzer can audit the
+agent, which showed that almost none of the agent's dismissals on real programs has any backing. The lesson we
+take is that the analyzer is more useful to the agent as a checker of its silence than as a source of leads.
+
+\section*{AI Usage Statement}
+
+This project was developed with heavy AI assistance. I used Claude Opus~5.5 through Claude Code to write code,
+analyze experimental results, and help write this report. The project idea, structure, and methodology are my own.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

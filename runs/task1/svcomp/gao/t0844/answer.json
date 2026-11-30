@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 812,
+     "what": "write r->writer in writer_fn called directly by main"
+    },
+    {
+     "line": 812,
+     "what": "write r->writer in writer_fn running in the writer thread (created at line 1076)"
+    }
+   ],
+   "explanation": "main starts the writer thread on writer_fn(&r) at line 1076 and then calls writer_fn(&r) itself at line 1077. So two threads run ring_enqueue on the same Ring at the same time, and no mutex or atomic section protects them. At the start the ring is empty (reader == writer == 0), so both threads get past the spin loop at line 810. Both then write r->q[0] at line 811 and r->writer at line 812, in any order. These are concurrent plain writes to the same location ('volatile' does not make them atomic), so this is a write-write race on r->writer (and also on r->q[0])."
+  }
+ },
+ "meta": {
+  "secs": 192.5,
+  "cost_usd": 0.135482,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 12.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

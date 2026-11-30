@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "After pthread_create, main runs myglobal=myglobal+1 at line 1348 and the thread writes myglobal=j at line 1328 (it also reads it at line 1325). No lock is held at either place, so these accesses happen concurrently before the join.",
+   "accesses": [
+    {
+     "line": 1348,
+     "what": "main writes myglobal (myglobal=myglobal+1) without a lock"
+    },
+    {
+     "line": 1328,
+     "what": "thread writes myglobal=j without a lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.8,
+  "cost_usd": 0.1456652,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

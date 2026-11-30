@@ -1,0 +1,89 @@
+{
+ "config": "default",
+ "summary": {
+  "safe": 1,
+  "vulnerable": 0,
+  "unsafe": 3,
+  "total": 4
+ },
+ "warnings": [
+  {
+   "location": "stopped",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 67,
+     "end_line": 67,
+     "exp": "& stopped",
+     "locks": [],
+     "thread": "[main, BCSP_PnpStop@/src/s03/prog.c:81:3-81:45]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 52,
+     "end_line": 52,
+     "exp": "& stopped",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  },
+  {
+   "location": "e.stoppingEvent",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 41,
+     "end_line": 41,
+     "exp": "& e->stoppingEvent",
+     "locks": [],
+     "thread": "[main, BCSP_PnpStop@/src/s03/prog.c:81:3-81:45]"
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 41,
+     "end_line": 41,
+     "exp": "& e->stoppingEvent",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 64,
+     "end_line": 64,
+     "exp": "& e->stoppingEvent",
+     "locks": [],
+     "thread": "[main, BCSP_PnpStop@/src/s03/prog.c:81:3-81:45]"
+    }
+   ]
+  },
+  {
+   "location": "e.stoppingFlag",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 62,
+     "end_line": 62,
+     "exp": "& e->stoppingFlag",
+     "locks": [],
+     "thread": "[main, BCSP_PnpStop@/src/s03/prog.c:81:3-81:45]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 21,
+     "end_line": 21,
+     "exp": "& e->stoppingFlag",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  }
+ ]
+}

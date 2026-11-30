@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Main writes the inputs length_0, to_int_1, length_2, to_int_3, length_4 and to_int_5 before it creates any thread, so thread creation orders those writes before the threads read them. While the threads run concurrently, they only read these shared inputs. Each thread writes its own result variable (result_6, result_7 or result_8), and no other thread touches it. minus() only uses its parameters, which are local to each call. Main reads the result variables only after joining all three threads. So no two concurrent accesses to the same location include a write."
+  }
+ },
+ "meta": {
+  "secs": 10.6,
+  "cost_usd": 0.0258262,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

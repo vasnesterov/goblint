@@ -1,0 +1,8 @@
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 8
+  dead: 0
+  total lines: 8
+SV-COMP result: true
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

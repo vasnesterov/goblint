@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "dataValue",
+  "agent_verdict": "race",
+  "reason": "funcA holds dataLock and funcB holds thisLock, which are different mutexes. With the defaults (1 funcA thread, 7 funcB threads) all threads run at once, so the increment of dataValue in funcA and the one in funcB are not ordered.",
+  "verdict": "race"
+ }
+]

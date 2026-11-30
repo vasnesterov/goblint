@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The two threads protect myglobal with different mutexes: t_fun holds mutex1 and main holds mutex2. So nothing orders the two accesses. After main runs pthread_create at line 28, it locks mutex2 and runs line 30 (reads and writes myglobal). At the same time the new thread locks mutex1 and writes myglobal at line 21. The join at line 32 comes after line 30, so it does not order them either.",
+   "accesses": [
+    {
+     "line": 21,
+     "what": "write of myglobal in t_fun (holding mutex1)"
+    },
+    {
+     "line": 30,
+     "what": "read/write of myglobal in main (holding mutex2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 15.4,
+  "cost_usd": 0.0181868,
+  "ended": "finished",
+  "goblint_secs": 4.3,
+  "agent_secs": 11.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "lookup() ignores its argument and picks a slot at random, so p1 and p2 can be the first elements of two different slots, say slot 0 (h1) and slot 1 (h2). Line 108 then makes the first element of slot 0 point to the second element of slot 1, so slot 0's list now runs into slot 1's nodes. Thread t1 starts with j=0 and holds mutex 0. It walks slot 0's list into slot 1's nodes and increments pos->datum there (line 86); it never meets &c.slot[0], so it keeps going around slot 1's list. Thread t2 starts with j=1 and holds mutex 1. It walks slot 1's list and increments the same nodes' datum (line 86). The two threads hold different mutexes, so nothing orders their unsynchronised read-modify-writes of, for example, the second node of slot 1. That is a data race.",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread t1 holding mutex slots_mutex[h1], reaching a slot-h2 node through the corrupted link"
+    },
+    {
+     "line": 86,
+     "what": "pos->datum++ by thread t2 holding mutex slots_mutex[h2], on the same slot-h2 node"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 196.7,
+  "cost_usd": 0.0422724,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 16.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

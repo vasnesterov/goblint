@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5; do\n  \"$BIN\" 99 1 2>&1\ndone\nexit 0\n",
+ "meta": {
+  "secs": 30.2,
+  "cost_usd": 0.0860698,
+  "ended": "finished",
+  "tool_calls": 7,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "funcA writes data1Value at prog.c:2801 holding data1Lock, then reads it at prog.c:2805 holding only data2Lock, so concurrent funcA threads race. ./test.sh runs \"$BIN\" 99 1 five times; ./check hit the target in 5 of 5 runs."
+  }
+ }
+}

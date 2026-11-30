@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The main thread assumes 0 <= M < N, so the index range M..N-1 always has at least one element. thread1 writes B[i] for every i from 0 to N-1, and thread3 writes B[i] for every i from M to N-1. Both threads therefore write B[M]. They run at the same time after being created, take no locks, and nothing orders them before both are joined. Example: M=0, N=1. thread1 and thread3 each write B[0] without synchronisation. (When M>0, thread1 and thread2 also race on B[0].)",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[i] (i=M) in thread1"
+    },
+    {
+     "line": 72,
+     "what": "write B[i] (i=M) in thread3"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 190.6,
+  "cost_usd": 0.042041999999999996,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 10.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

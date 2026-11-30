@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1078,
+     "what": "thread A writes *ptr = 2 while ptr points to thread B's thread-local `data` (holds ptr_mutex)"
+    },
+    {
+     "line": 1081,
+     "what": "thread B writes its own thread-local `data = 1` without any lock"
+    }
+   ],
+   "explanation": "`data` is thread-local (`__thread`), but its address is shared through the global `ptr`. Take threads_total = 2. Thread A locks the mutex, sets ptr = &data_A (line 1075) and unlocks. Thread B locks, sets ptr = &data_B (line 1075), unlocks, then does its own *ptr = 2 (line 1078) and enters the loop that writes data_B = 1 (line 1081) with no lock. Thread A then locks the mutex and runs *ptr = 2 (line 1078), which writes to data_B. Nothing orders this write against thread B's unlocked write at line 1081 to the same location. Both are plain writes to data_B, so they race."
+  }
+ },
+ "meta": {
+  "secs": 196.5,
+  "cost_usd": 0.1214348,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 16.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

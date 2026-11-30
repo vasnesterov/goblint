@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "This is a double-buffer handshake built on the seq_cst atomics `front` and `shown`. In each round, main writes the back buffer `buf[!front]` (line 35). It then waits until `shown==1`, publishes `front=back` and sets `shown=0`. The display thread waits for `shown==0`, reads `buf[front]` (line 24), then sets `shown=1`. `front` changes only after `shown==1`, and only display sets that, after its read. So when display reads `front`, it gets the buffer main published last. Main writes the other buffer in the next round. It writes the same buffer again only two rounds later. Before that, main has seen `shown==1`, which display set after reading that buffer. So each conflicting read and write is ordered by the release/acquire chain through `shown`, and none are concurrent. At the start, `shown=1`, so display waits until main's first publication. At the end, both loops run the same number of rounds, and `join` orders the rest. I reasoned this by hand: Goblint's warnings are false alarms, but I did not get a Goblint run that proves it."
+  }
+ },
+ "meta": {
+  "secs": 200.8,
+  "cost_usd": 0.05102500000000001,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 20.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

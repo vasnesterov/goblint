@@ -1,0 +1,4786 @@
+{
+ "real": {
+  "agent_vs_tools": {
+   "ag": {
+    "both": 2,
+    "agent": 1,
+    "tool": 0,
+    "neither": 20,
+    "scripts": 2,
+    "targets": 23
+   },
+   "axel": {
+    "both": 0,
+    "agent": 6,
+    "tool": 0,
+    "neither": 26,
+    "scripts": 0,
+    "targets": 32
+   },
+   "pigz": {
+    "both": 0,
+    "agent": 3,
+    "tool": 0,
+    "neither": 23,
+    "scripts": 0,
+    "targets": 26
+   },
+   "wrk": {
+    "both": 0,
+    "agent": 15,
+    "tool": 0,
+    "neither": 16,
+    "scripts": 0,
+    "targets": 31
+   },
+   "all programs": {
+    "both": 2,
+    "agent": 25,
+    "tool": 0,
+    "neither": 85,
+    "scripts": 2,
+    "targets": 112
+   }
+  },
+  "rows": [
+   {
+    "system": "afl",
+    "source": "A's `race` claims",
+    "targets": 18,
+    "tried": 18,
+    "scripts": 2,
+    "hit_once": 2,
+    "hit_most": 2,
+    "cost": 0,
+    "minutes": 12.9
+   },
+   {
+    "system": "afl",
+    "source": "G+A's `race` claims",
+    "targets": 20,
+    "tried": 20,
+    "scripts": 2,
+    "hit_once": 2,
+    "hit_most": 2,
+    "cost": 0,
+    "minutes": 3.6
+   },
+   {
+    "system": "afl",
+    "source": "ga2's `race` claims",
+    "targets": 17,
+    "tried": 17,
+    "scripts": 2,
+    "hit_once": 2,
+    "hit_most": 2,
+    "cost": 0,
+    "minutes": 4.4
+   },
+   {
+    "system": "afl",
+    "source": "sampled Goblint warnings",
+    "targets": 80,
+    "tried": 80,
+    "scripts": 0,
+    "hit_once": 0,
+    "hit_most": 0,
+    "cost": 0,
+    "minutes": 66.1
+   },
+   {
+    "system": "afl",
+    "source": "all targets",
+    "targets": 112,
+    "tried": 112,
+    "scripts": 2,
+    "hit_once": 2,
+    "hit_most": 2,
+    "cost": 0,
+    "minutes": 79.7
+   },
+   {
+    "system": "agent",
+    "source": "A's `race` claims",
+    "targets": 18,
+    "tried": 18,
+    "scripts": 18,
+    "hit_once": 13,
+    "hit_most": 12,
+    "cost": 5.04,
+    "minutes": 32.6
+   },
+   {
+    "system": "agent",
+    "source": "G+A's `race` claims",
+    "targets": 20,
+    "tried": 20,
+    "scripts": 19,
+    "hit_once": 16,
+    "hit_most": 16,
+    "cost": 5.67,
+    "minutes": 38.1
+   },
+   {
+    "system": "agent",
+    "source": "ga2's `race` claims",
+    "targets": 17,
+    "tried": 17,
+    "scripts": 17,
+    "hit_once": 12,
+    "hit_most": 12,
+    "cost": 6.53,
+    "minutes": 44.2
+   },
+   {
+    "system": "agent",
+    "source": "sampled Goblint warnings",
+    "targets": 80,
+    "tried": 80,
+    "scripts": 58,
+    "hit_once": 7,
+    "hit_most": 7,
+    "cost": 42.41,
+    "minutes": 341.1
+   },
+   {
+    "system": "agent",
+    "source": "all targets",
+    "targets": 112,
+    "tried": 112,
+    "scripts": 89,
+    "hit_once": 27,
+    "hit_most": 26,
+    "cost": 52.59,
+    "minutes": 411.1
+   }
+  ],
+  "per_target": {
+   "afl": {
+    "ag-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 109.30434782608695,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-027": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-032": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 88.84615384615384,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 46.42307692307692,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-027": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    }
+   },
+   "agent": {
+    "ag-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0559416,
+     "secs": 22.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.6837845999999999,
+     "secs": 224.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0947488,
+     "secs": 34.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.8064576,
+     "secs": 183.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1215088,
+     "secs": 26.7,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.48486799999999997,
+     "secs": 248.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2994334,
+     "secs": 101.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0747458,
+     "secs": 21.5,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1228914,
+     "secs": 27.1,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.091337,
+     "secs": 26.2,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0898902,
+     "secs": 25.7,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.093561,
+     "secs": 22.9,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.089339,
+     "secs": 23.3,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1036494,
+     "secs": 23.4,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.9243296000000002,
+     "secs": 568.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.5326366,
+     "secs": 136.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.35059300000000004,
+     "secs": 105.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0902984,
+     "secs": 19.3,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.3776782000000001,
+     "secs": 205.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.08685000000000001,
+     "secs": 23.9,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0817974,
+     "secs": 23.1,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.804196,
+     "secs": 570.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "ag-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2891054,
+     "secs": 103.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-001": {
+     "hits": 4,
+     "runs": 20,
+     "cost": 0.4545562,
+     "secs": 125.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.28954040000000003,
+     "secs": 83.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.7190432,
+     "secs": 298.9,
+     "script": true,
+     "io_sync_off": true
+    },
+    "axel-004": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.2999338,
+     "secs": 92.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.43439720000000004,
+     "secs": 121.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.08629719999999999,
+     "secs": 24.9,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.44239360000000005,
+     "secs": 123.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-008": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.8957676,
+     "secs": 288.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.5377187999999999,
+     "secs": 168.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.231694,
+     "secs": 48.7,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.9561172,
+     "secs": 536.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.7222633999999999,
+     "secs": 1005.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.1089922,
+     "secs": 701.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.2247048000000003,
+     "secs": 366.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-015": {
+     "hits": 12,
+     "runs": 20,
+     "cost": 0.4471378,
+     "secs": 131.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0493012,
+     "secs": 316.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.8558226000000001,
+     "secs": 612.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0647814,
+     "secs": 437.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.2932289999999997,
+     "secs": 844.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.4601246,
+     "secs": 113.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1199712,
+     "secs": 28.0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.2407504000000003,
+     "secs": 519.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0966724,
+     "secs": 553.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.1587337999999998,
+     "secs": 286.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0680578,
+     "secs": 349.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.46277,
+     "secs": 499.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-027": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.9995622,
+     "secs": 298.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.5141578000000002,
+     "secs": 874.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.6666541999999998,
+     "secs": 900.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.34175239999999996,
+     "secs": 94.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.6168218000000001,
+     "secs": 456.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "axel-032": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.526999,
+     "secs": 239.3,
+     "script": true,
+     "io_sync_off": true
+    },
+    "pigz-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1164412,
+     "secs": 120.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.17952700000000002,
+     "secs": 86.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.20457320000000004,
+     "secs": 90.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2136042,
+     "secs": 94.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.18276399999999998,
+     "secs": 58.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.23518440000000002,
+     "secs": 145.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-007": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.7422108,
+     "secs": 190.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.48028060000000006,
+     "secs": 152.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.07064900000000002,
+     "secs": 24.1,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.195306,
+     "secs": 394.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1300022,
+     "secs": 38.5,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.119734,
+     "secs": 35.1,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.6582224000000001,
+     "secs": 933.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.3547696,
+     "secs": 397.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.10274,
+     "secs": 35.2,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1279158,
+     "secs": 103.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1705768,
+     "secs": 94.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.1987468,
+     "secs": 58.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.9974773999999998,
+     "secs": 1074.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.38103979999999993,
+     "secs": 446.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.16693980000000003,
+     "secs": 33.6,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.24413300000000002,
+     "secs": 192.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.12380919999999998,
+     "secs": 41.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2577082,
+     "secs": 161.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.6916146,
+     "secs": 633.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "pigz-026": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.21359260000000002,
+     "secs": 84.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.32689239999999997,
+     "secs": 144.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0886508,
+     "secs": 57.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.10406420000000001,
+     "secs": 57.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-004": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0766616,
+     "secs": 65.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-005": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1691116,
+     "secs": 54.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.7810724,
+     "secs": 243.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-007": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1739078,
+     "secs": 100.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-008": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.28531259999999997,
+     "secs": 326.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-009": {
+     "hits": 10,
+     "runs": 20,
+     "cost": 0.21638,
+     "secs": 61.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-010": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.21004260000000005,
+     "secs": 75.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-011": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1629598,
+     "secs": 84.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.5769752000000001,
+     "secs": 249.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2863494,
+     "secs": 69.2,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-014": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.41582399999999997,
+     "secs": 110.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-015": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.6181368,
+     "secs": 483.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.32937879999999997,
+     "secs": 120.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2113788,
+     "secs": 45.2,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2516458,
+     "secs": 71.8,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.5883378000000001,
+     "secs": 202.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.14631580000000002,
+     "secs": 44.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-021": {
+     "hits": 18,
+     "runs": 20,
+     "cost": 0.34029439999999994,
+     "secs": 106.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.3071428,
+     "secs": 110.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-023": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1794314,
+     "secs": 81.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2648718,
+     "secs": 77.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.9295504,
+     "secs": 596.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.19135999999999997,
+     "secs": 54.3,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-027": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.23709560000000002,
+     "secs": 180.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.6583215999999998,
+     "secs": 214.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.39244379999999995,
+     "secs": 195.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2117676,
+     "secs": 58.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "wrk-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.1636448,
+     "secs": 298.9,
+     "script": true,
+     "io_sync_off": false
+    }
+   },
+   "rr_chaos": {
+    "ag-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "ag-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-027": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "axel-032": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "pigz-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-020": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-021": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-022": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-023": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-024": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-025": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-026": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-027": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-028": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-029": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-030": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "wrk-031": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    }
+   }
+  }
+ },
+ "sctbench": {
+  "agent_vs_tools": {
+   "all programs": {
+    "both": 28,
+    "agent": 18,
+    "tool": 1,
+    "neither": 28,
+    "scripts": 75,
+    "targets": 75
+   }
+  },
+  "rows": [
+   {
+    "system": "agent",
+    "source": "A's `race` claims",
+    "targets": 30,
+    "tried": 30,
+    "scripts": 30,
+    "hit_once": 30,
+    "hit_most": 29,
+    "cost": 10.17,
+    "minutes": 98.9
+   },
+   {
+    "system": "agent",
+    "source": "G+A's `race` claims",
+    "targets": 32,
+    "tried": 32,
+    "scripts": 32,
+    "hit_once": 27,
+    "hit_most": 27,
+    "cost": 10.63,
+    "minutes": 82.0
+   },
+   {
+    "system": "agent",
+    "source": "ga2's `race` claims",
+    "targets": 32,
+    "tried": 32,
+    "scripts": 32,
+    "hit_once": 27,
+    "hit_most": 27,
+    "cost": 11.12,
+    "minutes": 90.9
+   },
+   {
+    "system": "agent",
+    "source": "sampled Goblint warnings",
+    "targets": 53,
+    "tried": 53,
+    "scripts": 46,
+    "hit_once": 27,
+    "hit_most": 27,
+    "cost": 13.75,
+    "minutes": 105.1
+   },
+   {
+    "system": "agent",
+    "source": "all targets",
+    "targets": 75,
+    "tried": 75,
+    "scripts": 68,
+    "hit_once": 46,
+    "hit_most": 45,
+    "cost": 26.05,
+    "minutes": 221.7
+   },
+   {
+    "system": "rr_chaos",
+    "source": "A's `race` claims",
+    "targets": 30,
+    "tried": 30,
+    "scripts": 30,
+    "hit_once": 19,
+    "hit_most": 19,
+    "cost": 0,
+    "minutes": 0.0
+   },
+   {
+    "system": "rr_chaos",
+    "source": "G+A's `race` claims",
+    "targets": 32,
+    "tried": 32,
+    "scripts": 32,
+    "hit_once": 20,
+    "hit_most": 19,
+    "cost": 0,
+    "minutes": 0.0
+   },
+   {
+    "system": "rr_chaos",
+    "source": "ga2's `race` claims",
+    "targets": 32,
+    "tried": 32,
+    "scripts": 32,
+    "hit_once": 20,
+    "hit_most": 19,
+    "cost": 0,
+    "minutes": 0.0
+   },
+   {
+    "system": "rr_chaos",
+    "source": "sampled Goblint warnings",
+    "targets": 53,
+    "tried": 53,
+    "scripts": 53,
+    "hit_once": 20,
+    "hit_most": 20,
+    "cost": 0,
+    "minutes": 0.0
+   },
+   {
+    "system": "rr_chaos",
+    "source": "all targets",
+    "targets": 75,
+    "tried": 75,
+    "scripts": 75,
+    "hit_once": 29,
+    "hit_most": 28,
+    "cost": 0,
+    "minutes": 0.0
+   }
+  ],
+  "per_target": {
+   "afl": {
+    "s02-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s02-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s03-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s03-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s03-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s07-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s07-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s07-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s08-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s08-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s08-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s09-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s09-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s09-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s10-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s11-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s12-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s13-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s13-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s13-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s17-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s17-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s18-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s18-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s19-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s19-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s20-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s20-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s21-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s21-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s26-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s26-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s26-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s27-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s27-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s27-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s28-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s28-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s29-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s29-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s30-019": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s31-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": false,
+     "io_sync_off": false
+    }
+   },
+   "agent": {
+    "s02-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.049902,
+     "secs": 15.9,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s02-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.054598,
+     "secs": 18.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.6487208,
+     "secs": 413.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.06359000000000001,
+     "secs": 23.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 1.1764238,
+     "secs": 583.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0683228,
+     "secs": 32.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0675722,
+     "secs": 47.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0499334,
+     "secs": 19.3,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s08-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0769208,
+     "secs": 32.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s08-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.064057,
+     "secs": 36.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s08-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0414398,
+     "secs": 15.2,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s09-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.075785,
+     "secs": 43.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s09-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0673922,
+     "secs": 30.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s09-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0731488,
+     "secs": 27.0,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s10-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.06905120000000001,
+     "secs": 57.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s11-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0699916,
+     "secs": 25.5,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s12-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.08020179999999999,
+     "secs": 35.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.07588139999999999,
+     "secs": 34.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.0899162,
+     "secs": 40.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.048814800000000005,
+     "secs": 17.5,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s17-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.060520199999999996,
+     "secs": 23.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s17-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.066271,
+     "secs": 24.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s18-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0674748,
+     "secs": 25.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s18-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0701774,
+     "secs": 34.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s19-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0637248,
+     "secs": 26.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s19-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0592448,
+     "secs": 20.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s20-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0711184,
+     "secs": 32.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s20-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.081448,
+     "secs": 31.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s21-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0822262,
+     "secs": 30.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s21-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.060865199999999994,
+     "secs": 24.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0860698,
+     "secs": 30.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.108694,
+     "secs": 33.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.08507940000000001,
+     "secs": 29.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.07264680000000001,
+     "secs": 22.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0751298,
+     "secs": 26.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.047485,
+     "secs": 13.6,
+     "script": false,
+     "io_sync_off": false
+    },
+    "s28-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.07295979999999999,
+     "secs": 28.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s28-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0600242,
+     "secs": 22.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s29-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.06985939999999999,
+     "secs": 23.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s29-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.066784,
+     "secs": 21.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-001": {
+     "hits": 10,
+     "runs": 20,
+     "cost": 2.0154533999999997,
+     "secs": 1100.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0865832,
+     "secs": 25.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.12134900000000001,
+     "secs": 41.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-004": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 1.7085806000000003,
+     "secs": 757.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-005": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.0986622,
+     "secs": 30.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.7361257999999999,
+     "secs": 563.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-007": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.33726560000000005,
+     "secs": 113.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.114348,
+     "secs": 36.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.9975824000000001,
+     "secs": 626.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0961146000000002,
+     "secs": 376.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.7634746000000001,
+     "secs": 572.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2484606,
+     "secs": 77.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.0515316,
+     "secs": 478.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.8651668,
+     "secs": 956.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.16120440000000003,
+     "secs": 47.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.8274586,
+     "secs": 282.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.7638920000000001,
+     "secs": 464.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 1.2619924000000002,
+     "secs": 501.3,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-019": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.080553,
+     "secs": 31.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 1.3476984,
+     "secs": 1433.4,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-002": {
+     "hits": 8,
+     "runs": 20,
+     "cost": 0.9524857999999999,
+     "secs": 575.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.17514960000000002,
+     "secs": 72.5,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-004": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1267628,
+     "secs": 40.0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-005": {
+     "hits": 19,
+     "runs": 20,
+     "cost": 0.4428425999999999,
+     "secs": 351.6,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-006": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.2680832,
+     "secs": 186.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.148491,
+     "secs": 40.7,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.48174339999999993,
+     "secs": 145.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-009": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1727628,
+     "secs": 107.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.340445,
+     "secs": 86.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0.2690962,
+     "secs": 75.1,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-012": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.24368779999999998,
+     "secs": 83.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-013": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.1268824,
+     "secs": 42.9,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-014": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.3166844,
+     "secs": 236.2,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-015": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.2754128,
+     "secs": 100.8,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-016": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0.5828165999999999,
+     "secs": 562.6,
+     "script": true,
+     "io_sync_off": false
+    }
+   },
+   "rr_chaos": {
+    "s02-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s02-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s03-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s07-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s08-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s08-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s08-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s09-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s09-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s09-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s10-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s11-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s12-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s13-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s17-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s17-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s18-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s18-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s19-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s19-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s20-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s20-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s21-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s21-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s26-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s27-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s28-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s28-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s29-001": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s29-002": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-003": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-004": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-007": {
+     "hits": 6,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-013": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-015": {
+     "hits": 11,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-017": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-018": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s30-019": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-001": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-002": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-003": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-004": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-005": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-006": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-007": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-008": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-009": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-010": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-011": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-012": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-013": {
+     "hits": 20,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-014": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-015": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    },
+    "s31-016": {
+     "hits": 0,
+     "runs": 20,
+     "cost": 0,
+     "secs": 0,
+     "script": true,
+     "io_sync_off": false
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variables are the globals i and j. Every access to them after the threads are created sits inside a __VERIFIER_atomic_begin/end block: t1 writes i at line 698, t2 writes j at line 706, and main reads them at lines 716 and 719. The counters k and condI/condJ are local to each thread. So no two conflicting accesses are both concurrent and non-atomic. I checked this by reading the code; I did not run a tool."
+  }
+ },
+ "meta": {
+  "secs": 8.7,
+  "cost_usd": 0.04654900000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 8.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

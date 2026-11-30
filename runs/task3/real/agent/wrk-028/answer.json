@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www\necho hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nSRV=$!\nsleep 0.3\ncat > s.lua <<'EOF'\nlocal prev = {}\nfunction setup(thread)\n  if #prev > 0 then\n    local t0 = os.time()\n    local n = 0\n    while n < 200000 and os.time() - t0 < 2 do\n      for _, p in ipairs(prev) do\n        local a = p.addr\n        p.addr = a\n        local b = p.addr\n      end\n      n = n + 1\n    end\n  end\n  table.insert(prev, thread)\nend\nfunction request()\n  for i = 1, 200 do\n    local a = wrk.thread.addr\n    wrk.thread.addr = a\n  end\n  return wrk.format()\nend\nEOF\ntimeout 40 \"$BIN\" -t 4 -c 4 -d 1 -s s.lua http://127.0.0.1:18080/index.html 2>&1 | tail -50\nkill $SRV\nwait\n",
+ "meta": {
+  "secs": 214.2,
+  "cost_usd": 0.6583215999999998,
+  "ended": "finished",
+  "tool_calls": 20,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "No run hit the target: the current ./test.sh got 0 of 5 in ./check. A zmalloc.c:105 vs zmalloc.c:105 race needs the allocator to give the same block to two threads, most likely after a double free. That looks possible because script_thread_newindex (script.c:425-437) frees and reallocs t->addr without locking, and wrk.c runs setup() for thread i+1 in main while thread i is already running. So a setup that saves earlier thread objects can set .addr on a running thread while that worker sets wrk.thread.addr itself. The test starts a busybox httpd on loopback and runs $BIN -t 4 -c 4 -d 1 with a Lua script doing exactly that. It produced many related races (script.c:421<->431, script.c:310<->312, zmalloc.c:198<->98, zmalloc.c:161<->162, zmalloc.c:200<->98), but never 105<->105; 2 of 5 runs exited with code 137, probably killed by the 40 s timeout. In one run with TSan's duplicate-report filters off, TSan reported one race at script.c:430, then segfaulted inside TSan itself (consistent with heap corruption) and stopped. Some commands were denied because they needed approval nobody could give (including a sed edit to remove '| tail -50' from test.sh, so that line is still there), and a safety classifier stopped one response, so this approach was never finished or tuned."
+  }
+ }
+}

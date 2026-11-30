@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "In tegra_slink_probe, the call ldv_request_threaded_irq_52 (line 4669) starts the interrupt scenario thread with tspi as its data. That thread runs tegra_slink_isr, which always returns 2, so tegra_slink_isr_thread runs next. Because tspi comes from ldv_zalloc, is_curr_dma_xfer is 0 and the thread takes handle_cpu_based_xfer. The ISR set status_reg from readl, an MMIO read done in opaque asm, so its value is arbitrary. When it is negative, the thread takes the error branch and reads tspi->rst at line 4339 while holding tspi->lock. The ldv_assert there marks this as the intended check. Meanwhile the probe thread holds no lock and keeps going after request_irq: it writes tspi->rst at line 4694 (devm_reset_control_get). Nothing orders the two accesses, so they can run concurrently and one is a write. One caveat: Goblint flagged this location (rst) but listed only the write, not this read. The race therefore depends on readl being allowed to return a negative value.",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe after the IRQ is registered, no lock held"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer (ISR thread), holding tspi->lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 231.5,
+  "cost_usd": 0.2442126,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 51.5,
+  "turns": 8,
+  "tool_calls": 7
+ }
+}

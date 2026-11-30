@@ -1,0 +1,39 @@
+{
+ "answer": [
+  {
+   "location": "dataValue",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 20
+    },
+    {
+     "file": "prog.c",
+     "line": 32
+    }
+   ],
+   "reason": "funcA increments dataValue while holding dataLock, but funcB increments it while holding a different mutex, thisLock. With the default 1 funcA thread and 7 funcB threads all running at once, nothing orders these two writes."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s29",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 1,
+   "safe": 5
+  },
+  "groups": 1,
+  "agent_vs_goblint": {
+   "race / warned": 1
+  }
+ },
+ "meta": {
+  "secs": 50.3,
+  "cost_usd": 0.111,
+  "ended": "finished"
+ }
+}

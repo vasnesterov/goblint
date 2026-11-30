@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The PCI scenario thread runs cafe_pci_probe. At line 5728, ldv_request_irq_81 goes to ldv_emg_request_irq, which can start the interrupt thread (ldv_interrupt_scenario_2 \u2192 cafe_irq) with cam as its data. Probe then keeps going: cafe_ctlr_init, power up, cafe_smbus_setup and mccic_register. When these succeed, it writes cam->registered = 1 at line 5747 without holding any lock. At the same time, the interrupt thread takes mcam->dev_lock and reads cam->registered at line 5647. The probe write is not under dev_lock, and no join comes between the two accesses, so the read and the write race. Goblint also flagged the `registered` memory location.",
+   "accesses": [
+    {
+     "line": 5747,
+     "what": "write cam->registered = 1 in cafe_pci_probe (PCI scenario thread, no lock)"
+    },
+    {
+     "line": 5647,
+     "what": "read cam->registered in cafe_irq (interrupt scenario thread, holding dev_lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 206.9,
+  "cost_usd": 0.1251178,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 26.9,
+  "turns": 7,
+  "tool_calls": 6
+ }
+}

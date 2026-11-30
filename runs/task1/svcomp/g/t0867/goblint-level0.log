@@ -1,0 +1,24 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:60:5-60:41)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:44:12-44:30)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:45:3-45:20)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:44:12-44:30)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:45:3-45:20)
+[Warning][Unknown] unlocking mutex (c.mutex[⊤]) which may not be held (/in/task.c:54:3-54:36)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:75:3-75:23)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:75:3-75:23)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:76:3-76:27)
+[Warning][Unknown] unlocking mutex (c.mutex[⊤]) which may not be held (/in/task.c:77:3-77:36)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 40
+  dead: 0
+  total lines: 40
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 6
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 6
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

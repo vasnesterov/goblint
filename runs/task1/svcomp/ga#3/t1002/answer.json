@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1056,
+     "what": "write datas[0] by thread A (j=0)"
+    },
+    {
+     "line": 1056,
+     "what": "write datas[0] by thread B (j=0)"
+    }
+   ],
+   "explanation": "threads_total>=2. Iteration 0: mask=-1, ffs=1, j=0, bit 0 cleared, thread A created with j=0 (not yet run). Iteration 1: mask=...11110, ffs=2, j=(2-1)/2=0, thread B created with j=0. Both threads then write datas[0] at line 1056 before taking any lock, so the two writes are unsynchronised."
+  }
+ },
+ "meta": {
+  "secs": 200.3,
+  "cost_usd": 0.12908160000000002,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 20.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "config": "default",
+ "summary": {
+  "safe": 5,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 6
+ },
+ "warnings": [
+  {
+   "location": "dataValue",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcA@/src/s29/prog.c:66:13-66:73]"
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 32,
+     "end_line": 32,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "prog.c",
+     "line": 32,
+     "end_line": 32,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcB@/src/s29/prog.c:73:13-73:73]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 19,
+     "end_line": 19,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 19,
+     "end_line": 19,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcA@/src/s29/prog.c:66:13-66:73]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 20,
+     "end_line": 20,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcA@/src/s29/prog.c:66:13-66:73]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 21,
+     "end_line": 21,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 21,
+     "end_line": 21,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcA@/src/s29/prog.c:66:13-66:73]"
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 32,
+     "end_line": 32,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "prog.c",
+     "line": 32,
+     "end_line": 32,
+     "exp": "& dataValue",
+     "locks": [],
+     "thread": "[main, funcB@/src/s29/prog.c:73:13-73:73]"
+    }
+   ]
+  }
+ ]
+}

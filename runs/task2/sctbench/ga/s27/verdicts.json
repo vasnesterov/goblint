@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "data1Value",
+  "agent_verdict": "race",
+  "reason": "Running with arguments such as `2 1` starts two funcA threads. Thread A2 can finish its data1Lock section and then read data1Value at line 24 holding only data2Lock, while thread A1 writes data1Value at line 20 under data1Lock. No common lock or other ordering separates the two accesses.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "data2Value",
+  "agent_verdict": "unknown",
+  "reason": "Every access to data2Value (lines 24 and 43) holds the mutex pointed to by data2Lock, so this is most likely not a race. But Goblint kept warning under every setting I tried, so I cannot give a 'no race' verdict.",
+  "verdict": "unknown"
+ }
+]

@@ -1,0 +1,59 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "The set threads and the check thread all run at the same time and are joined only at the end. setThread writes a and checkThread reads it, and neither holds a lock. Two set threads also write a with no lock."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "The set threads and the check thread all run at the same time and are joined only at the end. setThread writes b and checkThread reads it, and neither holds a lock."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 12.7,
+    "cost_usd": 0.048600000000000004,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 13.6,
+  "cost_usd": 0.049,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

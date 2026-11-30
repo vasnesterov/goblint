@@ -1,0 +1,36 @@
+{
+ "answer": "no race",
+ "detail": {
+  "levels": [
+   {
+    "level": 0,
+    "rc": 0,
+    "secs": 1.4,
+    "result": "unknown",
+    "summary": {
+     "safe": 0,
+     "vulnerable": 0,
+     "unsafe": 1,
+     "total": 1
+    }
+   },
+   {
+    "level": 1,
+    "rc": 0,
+    "secs": 1.5,
+    "result": "true",
+    "summary": {
+     "safe": 1,
+     "vulnerable": 0,
+     "unsafe": 0,
+     "total": 1
+    }
+   }
+  ]
+ },
+ "meta": {
+  "secs": 2.9,
+  "cost_usd": 0.0,
+  "ended": "finished"
+ }
+}

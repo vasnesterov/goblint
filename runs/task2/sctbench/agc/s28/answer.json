@@ -1,0 +1,39 @@
+{
+ "answer": [
+  {
+   "location": "dataValue (global static volatile int)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2586
+    },
+    {
+     "file": "prog.c",
+     "line": 2598
+    }
+   ],
+   "reason": "funcA holds dataLock and funcB holds thisLock, which are different mutexes, so nothing orders the two dataValue++ writes. The funcA and funcB threads are all created before any join, so they can run at the same time."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s28",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 1,
+   "safe": 5
+  },
+  "groups": 1,
+  "agent_vs_goblint": {
+   "race / warned": 1
+  }
+ },
+ "meta": {
+  "secs": 60.7,
+  "cost_usd": 0.431,
+  "ended": "finished"
+ }
+}

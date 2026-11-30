@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The thread always accesses g1 while holding mutex1 and g2 while holding mutex2. Main reaches line 35 only after it has locked mutex1 and a trylock on mutex2 has succeeded. Each time the trylock fails, main unlocks mutex1 and locks it again, so when the loop exits it holds both mutexes. The read of g2 and the write of g1 at line 35 are therefore ordered with the thread's accesses by the same mutex: mutex2 for g2 and mutex1 for g1."
+  }
+ },
+ "meta": {
+  "secs": 12.5,
+  "cost_usd": 0.0241926,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

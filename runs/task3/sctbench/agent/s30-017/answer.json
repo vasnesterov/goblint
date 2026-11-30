@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: main's TRC_PRINT (trc_trace writes t->trace) vs thread1's trc_end freeing\n# main's tthread struct. Needs main to pass the _trc check before thread1 clears it;\n# pinning to one CPU makes that happen in a few % of runs, so repeat until a hit.\nend=$((SECONDS + 12))\nwhile [ $SECONDS -lt $end ]; do\n  out=$(taskset -c 0 \"$BIN\" 2 2>&1 >/dev/null)\n  if grep -q \"prog.c:580\" <<<\"$out\"; then\n    printf '%s\\n' \"$out\" >&2\n    break\n  fi\ndone\n",
+ "meta": {
+  "secs": 464.5,
+  "cost_usd": 0.7638920000000001,
+  "ended": "finished",
+  "tool_calls": 29,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Main's trace (line 1194) can overlap thread1's free of main's thread record (line 580): pinning to one CPU makes main win in about 4% of runs. But TSan then reports 580 against main's earlier read of t->id at prog.c:628 (offset 0). This TSan only checks the first 1024 bytes of a block on free, and 'trace' starts at offset 1136. A probe program I compiled with TSan in the sandbox confirmed this: a race with free is reported at offsets 0, 1000 and 1016, but not at 1024, 1136 or 1500. Lines 1194, 1202, 1208 and 1231 only run for registered threads, and only main is registered, so two 'trace' accesses can never race each other either. No TSan report can pair two of the claimed lines."
+  }
+ }
+}

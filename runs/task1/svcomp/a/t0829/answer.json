@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to a shared global in P0, P1, P2 and main happens inside a __VERIFIER_atomic_begin/end block, so any two conflicting accesses are both atomic. The only shared-looking accesses outside atomic blocks are main's reads of main$tmp_guard0 and main$tmp_guard1 (lines 832 and 856). Only main ever writes those two variables. The pthread_t variables are local to main. So no execution has two concurrent conflicting accesses where one is non-atomic."
+  }
+ },
+ "meta": {
+  "secs": 14.5,
+  "cost_usd": 0.0914366,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

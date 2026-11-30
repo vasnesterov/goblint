@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Double-buffer protocol with seq_cst atomics. The writer picks stale = !current and spins until reader_on != stale before writing copy[stale]. Until the writer stores current=stale it is the only writer of current, so current stays 1-stale. Any reader store reader_on=stale that comes after the writer's check is followed by a load of current that sees 1-stale, so the reader retries. It only gets through after the writer's release store current=stale, which makes the writes happen-before the reads. While the reader is reading copy X, reader_on stays X, so the writer's next write to copy X waits. The writer's load of reader_on reads a reader store made after the reads (line 31, or a later line 25), which gives happens-before from those reads to the next writes. The plain accesses at lines 29-30 and 43-44 are therefore always ordered."
+  }
+ },
+ "meta": {
+  "secs": 32.4,
+  "cost_usd": 0.0646702,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 32.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

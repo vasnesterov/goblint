@@ -1,0 +1,19 @@
+{
+ "answer": "unknown",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "unknown",
+   "explanation": "From reading the code, I don't think there is a race, but Goblint could not prove it, so the rules only allow `unknown`. `state` is only touched between the atomic acquire and release functions, which work as a spin lock on `m`. The one non-atomic write to `seed` (the constructor, `seed = init`) runs once, in the first thread that sees `state == 0`, before that thread's release. Threads that later see `state == 1` acquire `m` after that release, so the write happens before their accesses. After that, every access to `seed` is atomic: reads inside atomic blocks and the atomic CAS. Goblint does not treat this hand-made lock as synchronisation, so it still flags `seed` and `state`. Three level-5 runs (default settings, privatization=mutex-meet-tid and privatization=write+lock) all said unknown. A batch with more settings, including apron, was blocked because it needed approval and none could be given."
+  }
+ },
+ "meta": {
+  "secs": 40.8,
+  "cost_usd": 0.0768562,
+  "ended": "finished",
+  "goblint_secs": 10.0,
+  "agent_secs": 30.8,
+  "turns": 6,
+  "tool_calls": 5
+ }
+}

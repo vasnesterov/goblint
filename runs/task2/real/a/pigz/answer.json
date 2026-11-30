@@ -1,0 +1,201 @@
+{
+ "answer": [
+  {
+   "location": "g.outd (output descriptor, written in cut_short from worker thread/signal)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 933
+    },
+    {
+     "file": "pigz.c",
+     "line": 2002
+    }
+   ],
+   "reason": "cut_short is installed as the SIGINT handler (line 4627). If the user interrupts a parallel compression of a named file (outd is a real fd), the handler runs on the main thread and writes g.outd = -1 (933). Meanwhile write_thread reads g.outd in writen(g.outd, ...) (2002), and nothing orders the two."
+  },
+  {
+   "location": "g.outf (output file name, freed in cut_short from worker thread)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 932
+    },
+    {
+     "file": "pigz.c",
+     "line": 931
+    },
+    {
+     "file": "pigz.c",
+     "line": 1026
+    },
+    {
+     "file": "pigz.c",
+     "line": 4097
+    },
+    {
+     "file": "pigz.c",
+     "line": 4127
+    },
+    {
+     "file": "pigz.c",
+     "line": 4191
+    },
+    {
+     "file": "pigz.c",
+     "line": 4226
+    }
+   ]
+  },
+  {
+   "location": "g.ret (return code, written by complain() in any thread)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 606
+    },
+    {
+     "file": "pigz.c",
+     "line": 4607
+    },
+    {
+     "file": "pigz.c",
+     "line": 4742
+    }
+   ]
+  },
+  {
+   "location": "log_head (PIGZ_DEBUG)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 880
+    },
+    {
+     "file": "pigz.c",
+     "line": 851
+    },
+    {
+     "file": "pigz.c",
+     "line": 844
+    },
+    {
+     "file": "pigz.c",
+     "line": 827
+    }
+   ]
+  },
+  {
+   "location": "log_lock pointer (PIGZ_DEBUG)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 887
+    },
+    {
+     "file": "pigz.c",
+     "line": 825
+    }
+   ],
+   "reason": "In a PIGZ_DEBUG build, if the write thread hits a write error (e.g. output to /dev/full), THREADABORT calls cut_short, then log_dump and log_free. log_free sets log_lock = NULL without holding a lock. Meanwhile the main thread and the compress threads are still running and read log_lock in log_add (with -vvv) before they lock it, so nothing orders the two accesses."
+  },
+  {
+   "location": "log_tail (PIGZ_DEBUG trace log)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 897
+    },
+    {
+     "file": "pigz.c",
+     "line": 828
+    }
+   ],
+   "reason": "When the write thread aborts (e.g. write error on /dev/full), it runs log_dump, which reads log_tail without holding log_lock. At the same time other threads (main reader, compress threads, with -vvv) write log_tail in log_add under log_lock. The unlocked read is not ordered with those writes."
+  },
+  {
+   "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "pigz.c",
+     "line": 902
+    },
+    {
+     "file": "pigz.c",
+     "line": 678
+    }
+   ],
+   "reason": "log_dump reads mem_track.num at line 902 without the lock, after its last use of mem_track.lock in log_free. This happens in the aborting write thread while the other threads keep allocating through insert_track, which writes mem_track.num under mem_track.lock. Nothing orders the two accesses."
+  },
+  {
+   "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "yarn.c",
+     "line": 103
+    },
+    {
+     "file": "yarn.c",
+     "line": 111
+    }
+   ],
+   "reason": "log_free, run in the aborting write thread through cut_short, calls yarn_mem(malloc, free), which writes my_malloc_f without a lock. At the same time the main thread in parallel_compress keeps calling new_lock for each job, and my_malloc reads my_malloc_f, also without a lock."
+  }
+ ],
+ "detail": {
+  "candidates": 21,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 169.4,
+    "cost_usd": 1.0422064,
+    "tool_calls": 19
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 135.3,
+    "cost_usd": 0.5916224,
+    "tool_calls": 18,
+    "error": null
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 96.6,
+    "cost_usd": 0.37154,
+    "tool_calls": 12,
+    "error": null
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 31.8,
+    "cost_usd": 0.1590428,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 5,
+   "unknown": 3,
+   "no race": 13
+  }
+ },
+ "meta": {
+  "secs": 324.7,
+  "cost_usd": 2.164,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "BCSP_IoIncrement reads and writes pendingIo in two separate atomic blocks, so a decrement can be lost. main reads stoppingFlag==0 and lp=pendingIo=1. The Stop thread then sets stoppingFlag=1, decrements pendingIo to 0, sets stoppingEvent=1, reads lse=1 and passes the assume. main writes pendingIo=2, returns status 0 and reads `stopped` at line 737 (non-atomic). At the same time the Stop thread writes stopped=1 at line 751 (non-atomic), and no synchronisation orders the two.",
+   "accesses": [
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop thread"
+    },
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 19.3,
+  "cost_usd": 0.098833,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 19.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every read and write of a[i].datum, whether from main through a[i] or from a thread through p->datum, happens while __global_lock is held. The index chosen by each thread does not matter. main initialises the a[].mutex objects before it creates any thread. The other shared accesses are lock and unlock operations on mutexes, which are synchronisation, not data accesses. main writes the t_ids array before each create and reads it at join, so those accesses are ordered by create and join. The local i in each thread is private to that thread."
+  }
+ },
+ "meta": {
+  "secs": 13.6,
+  "cost_usd": 0.0844642,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.6,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

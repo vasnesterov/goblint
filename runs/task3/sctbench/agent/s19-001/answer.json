@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20; done\n",
+ "meta": {
+  "secs": 26.5,
+  "cost_usd": 0.0637248,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "test.sh runs \"$BIN\" 20 20 three times, starting 20 setThread and 20 checkThread threads. setThread writes a at prog.c:2852 and checkThread reads a at prog.c:2859, with nothing synchronising them beyond thread creation. ./check hit the target in 5 of 5 runs. The reported pair was 2852<->2852 (two setThread writes), which counts because both lines are in the claim; the 2852<->2859 write/read pair did not show up in these runs. TSan also reported an off-target race on b at line 2853. Every run exited with code 66, TSan's race-found exit code."
+  }
+ }
+}

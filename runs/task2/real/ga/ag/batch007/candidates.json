@@ -1,0 +1,3755 @@
+[
+ {
+  "location": "(alloc@sid:4760)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 175,
+    "end_line": 175,
+    "exp": "(char const   * __restrict  )path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 724,
+    "end_line": 724,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 167,
+    "end_line": 167,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 710,
+    "end_line": 710,
+    "exp": "& *(gitconfig_res + buf_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 831,
+    "end_line": 831,
+    "exp": "& *(base_path + base_path_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 832,
+    "end_line": 832,
+    "exp": "& *(base_path + (base_path_len + 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& *(regex + tmp___2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 178,
+    "end_line": 178,
+    "exp": "& *(regex + tmp___3)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 179,
+    "end_line": 179,
+    "exp": "& *(regex + tmp___4)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 180,
+    "end_line": 180,
+    "exp": "& *(regex + tmp___5)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "(char const   *)q",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 636,
+    "end_line": 636,
+    "exp": "lang_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 712,
+    "end_line": 712,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C049"
+ },
+ {
+  "location": "(alloc@sid:4760)[?].end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 161,
+    "end_line": 161,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& (matches + 0)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& (matches + inverted_match_count)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 175,
+    "end_line": 175,
+    "exp": "(char const   * __restrict  )path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& (matches + cur_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& (matches + print_context.last_printed_match)->end",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 104,
+    "end_line": 104,
+    "exp": "& (matches + matches_len)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->end",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 724,
+    "end_line": 724,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 167,
+    "end_line": 167,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 710,
+    "end_line": 710,
+    "exp": "& *(gitconfig_res + buf_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 831,
+    "end_line": 831,
+    "exp": "& *(base_path + base_path_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 832,
+    "end_line": 832,
+    "exp": "& *(base_path + (base_path_len + 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& *(regex + tmp___2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 178,
+    "end_line": 178,
+    "exp": "& *(regex + tmp___3)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 179,
+    "end_line": 179,
+    "exp": "& *(regex + tmp___4)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 180,
+    "end_line": 180,
+    "exp": "& *(regex + tmp___5)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "(char const   *)q",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 636,
+    "end_line": 636,
+    "exp": "lang_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 712,
+    "end_line": 712,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C050"
+ },
+ {
+  "location": "(alloc@sid:4760)[?].start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 102,
+    "end_line": 102,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 285,
+    "end_line": 285,
+    "exp": "& (matches + inverted_match_count)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 175,
+    "end_line": 175,
+    "exp": "(char const   * __restrict  )path",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& (matches + cur_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 228,
+    "end_line": 228,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& (matches + print_context.last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 349,
+    "end_line": 349,
+    "exp": "& (matches + last_printed_match)->start",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 105,
+    "end_line": 105,
+    "exp": "& (matches + matches_len)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& *(matches + match_read_index)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& (matches + i)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 724,
+    "end_line": 724,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 296,
+    "end_line": 296,
+    "exp": "(void * __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ignore.c",
+    "line": 167,
+    "end_line": 167,
+    "exp": "& *(patterns + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 710,
+    "end_line": 710,
+    "exp": "& *(gitconfig_res + buf_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 831,
+    "end_line": 831,
+    "exp": "& *(base_path + base_path_len)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 832,
+    "end_line": 832,
+    "exp": "& *(base_path + (base_path_len + 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "& *(regex + tmp___2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 178,
+    "end_line": 178,
+    "exp": "& *(regex + tmp___3)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 179,
+    "end_line": 179,
+    "exp": "& *(regex + tmp___4)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/lang.c",
+    "line": 180,
+    "end_line": 180,
+    "exp": "& *(regex + tmp___5)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/util.c",
+    "line": 261,
+    "end_line": 261,
+    "exp": "& (matches + 0)->start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 291,
+    "end_line": 291,
+    "exp": "__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 162,
+    "end_line": 162,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 165,
+    "end_line": 165,
+    "exp": "& *(patterns + (i - 1))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& *(matches + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "(char const   *)q",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 636,
+    "end_line": 636,
+    "exp": "lang_regex",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/options.c",
+    "line": 712,
+    "end_line": 712,
+    "exp": "gitconfig_res",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 220,
+    "end_line": 220,
+    "exp": "matches",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 32,
+    "end_line": 32,
+    "exp": "ptr",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C051"
+ },
+ {
+  "location": "(alloc@sid:4767)[?]",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 819,
+    "end_line": 819,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 835,
+    "end_line": 835,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 852,
+    "end_line": 852,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 853,
+    "end_line": 853,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 194,
+    "end_line": 194,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 229,
+    "end_line": 229,
+    "exp": "workers",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "base_paths",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 235,
+    "end_line": 235,
+    "exp": "paths",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C052"
+ },
+ {
+  "location": "(alloc@sid:4767)[?].id",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 819,
+    "end_line": 819,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 835,
+    "end_line": 835,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 852,
+    "end_line": 852,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 853,
+    "end_line": 853,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& (workers + i)->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 446,
+    "end_line": 446,
+    "exp": "& *((int *)i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 194,
+    "end_line": 194,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 229,
+    "end_line": 229,
+    "exp": "workers",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "base_paths",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 235,
+    "end_line": 235,
+    "exp": "paths",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C053"
+ },
+ {
+  "location": "(alloc@sid:4767)[?].thread",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+    "line": 120,
+    "end_line": 120,
+    "exp": "(char ** __restrict  )__lineptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 218,
+    "end_line": 218,
+    "exp": "(char ** __restrict  )__ptr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/print.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& *(ig->names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& *(ig->slash_names + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 246,
+    "end_line": 246,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 255,
+    "end_line": 255,
+    "exp": "& *(ig->names + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 259,
+    "end_line": 259,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *(ig->slash_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 274,
+    "end_line": 274,
+    "exp": "& *(ig->invert_regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 279,
+    "end_line": 279,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& *(ig->regexes + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& *(ig->extensions + match_pos)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "& *(print_context.context_prev_lines + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& *(print_context.context_prev_lines + print_context.last_prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 195,
+    "end_line": 195,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& *(print_context.context_prev_lines + print_context.prev_line)",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 777,
+    "end_line": 777,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 782,
+    "end_line": 782,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 813,
+    "end_line": 813,
+    "exp": "& *(argv + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "& *(strs + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 431,
+    "end_line": 431,
+    "exp": "& *(haystack + mid)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/print.c",
+    "line": 64,
+    "end_line": 64,
+    "exp": "print_context.context_prev_lines",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/util.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "strs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 819,
+    "end_line": 819,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 835,
+    "end_line": 835,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 852,
+    "end_line": 852,
+    "exp": "& *(*paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 853,
+    "end_line": 853,
+    "exp": "& *(*base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "(pthread_t * __restrict  )(& (workers + i)->thread)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& *((pthread_t * __restrict  )(& (workers + i)->thread))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 164,
+    "end_line": 164,
+    "exp": "& (workers + i)->thread",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 194,
+    "end_line": 194,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 205,
+    "end_line": 205,
+    "exp": "& (workers + i)->thread",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& *(paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& *(base_paths + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 229,
+    "end_line": 229,
+    "exp": "workers",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "base_paths",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 235,
+    "end_line": 235,
+    "exp": "paths",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C054"
+ },
+ {
+  "location": "(alloc@sid:6227)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C055"
+ },
+ {
+  "location": "(alloc@sid:6227).actual_len",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 85,
+    "end_line": 85,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 85,
+    "end_line": 85,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C056"
+ }
+]

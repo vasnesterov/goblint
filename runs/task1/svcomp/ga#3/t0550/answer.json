@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Take rounds >= 2. In round 1, both workers pass the wait, increment `entered` (and `inside`) and release `m` at line 29. Main only waits until `entered >= 2`. It never waits for `inside` to drop back to 0. So main wakes, sets `round_open = 0`, unlocks at line 57 and starts round 2, where it writes `setting_a` at line 48 with no lock held. At the same moment a worker can still be at line 30, reading `setting_a` (and `setting_b`) without the lock. Nothing orders these two accesses, so main's write at line 48 races with the worker's read at line 30. The same holds for `setting_b` at line 49.",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "write of setting_a by main (round r+1), no lock"
+    },
+    {
+     "line": 30,
+     "what": "read of setting_a by worker (round r), no lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 192.5,
+  "cost_usd": 0.026055999999999996,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 12.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,44 @@
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:702:26-702:31)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:704:20-704:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:706:26-706:31)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:708:20-708:25)
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (/in/task.i:680:1-680:151)
+[Warning][Deadcode] Function 'checkThread' has dead code:
+  on line 696 (/in/task.i:696-696)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 21
+  dead: 2 (1 in uncalled functions)
+  total lines: 23
+[Warning][Race] Memory location b (race with conf. 110): (/in/task.i:683:15-683:16)
+  write with lock:{[__VERIFIER_atomic]}, region:{b}, descendantLockset:(lock history:{
+                                                                                     [__VERIFIER_atomic] -> {[main, {setThread@/in/task.i:703:5-703:70}]}
+                                                                                   }) (conf. 110)  (exp: & b) (/in/task.i:690:3-690:9)
+  write with thread:[main, setThread@/in/task.i:703:5-703:70], lock:{[__VERIFIER_atomic]}, region:{b}, descendantLockset:(lock history:{
+                                                                                                                                       [__VERIFIER_atomic] -> {[main, setThread@/in/task.i:703:5-703:70]}
+                                                                                                                                     }) (conf. 110)  (exp: & b) (/in/task.i:690:3-690:9)
+  read with region:{b} (conf. 110)  (exp: & b) (/in/task.i:695:7-695:52)
+  read with thread:[main, checkThread@/in/task.i:705:5-705:74], region:{b} (conf. 110)  (exp: & b) (/in/task.i:695:7-695:52)
+  read with region:{b} (conf. 110)  (exp: & b) (/in/task.i:695:7-695:52)
+  read with thread:[main, checkThread@/in/task.i:705:5-705:74], region:{b} (conf. 110)  (exp: & b) (/in/task.i:695:7-695:52)
+[Warning][Deadcode][CWE-571] condition '1' is always true (/in/task.i:695:7-695:52)
+[Warning][Race] Memory location a (race with conf. 110): (/in/task.i:683:12-683:13)
+  write with lock:{[__VERIFIER_atomic]}, region:{a}, descendantLockset:(lock history:{
+                                                                                     [__VERIFIER_atomic] -> {[main, {setThread@/in/task.i:703:5-703:70}]}
+                                                                                   }) (conf. 110)  (exp: & a) (/in/task.i:687:3-687:8)
+  write with thread:[main, setThread@/in/task.i:703:5-703:70], lock:{[__VERIFIER_atomic]}, region:{a}, descendantLockset:(lock history:{
+                                                                                                                                       [__VERIFIER_atomic] -> {[main, setThread@/in/task.i:703:5-703:70]}
+                                                                                                                                     }) (conf. 110)  (exp: & a) (/in/task.i:687:3-687:8)
+  read with region:{a} (conf. 110)  (exp: & a) (/in/task.i:695:7-695:52)
+  read with thread:[main, checkThread@/in/task.i:705:5-705:74], region:{a} (conf. 110)  (exp: & a) (/in/task.i:695:7-695:52)
+  read with region:{a} (conf. 110)  (exp: & a) (/in/task.i:695:7-695:52)
+  read with thread:[main, checkThread@/in/task.i:705:5-705:74], region:{a} (conf. 110)  (exp: & a) (/in/task.i:695:7-695:52)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 3
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

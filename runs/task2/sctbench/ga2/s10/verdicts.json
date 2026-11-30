@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Main writes each arg[i] (line 48) before it creates thread i (line 49), and each thread reads only its own element (line 18), so thread creation orders every write before its read. This is very likely no race, but Goblint still warns about arg[?] under the partitioned and unrolled array domains, so a 'no race' verdict cannot be supported here.",
+  "verdict": "unknown"
+ }
+]

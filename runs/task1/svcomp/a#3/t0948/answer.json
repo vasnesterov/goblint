@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared variable is `data`. It is read or written in thread1 (line 707), thread2 (line 714) and thread3 (line 721), and each of those threads holds the global `mutex` at the time. Main never touches `data` after creating the threads. Main initialises the mutex before any thread is created. The error branch at line 722 ends the execution while the mutex is still held, so it cannot cause an unprotected access. Every pair of accesses is therefore ordered by the mutex."
+  }
+ },
+ "meta": {
+  "secs": 12.9,
+  "cost_usd": 0.0529058,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.9,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

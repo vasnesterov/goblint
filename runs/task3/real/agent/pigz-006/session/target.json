@@ -1,0 +1,41 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "(struct Node).weight",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 53,
+   "end_line": 53
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 107,
+   "end_line": 107
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 107,
+   "end_line": 107
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 185,
+   "end_line": 185
+  }
+ ],
+ "id": "pigz-006"
+}

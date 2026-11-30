@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Main creates thread1 and joins it before creating thread2, then joins thread2 before reading v at line 1126. So thread1's write of v (line 1111) is ordered before thread2's read of v and its strcpy into the buffer (line 1116). Both are ordered before main's read. No two accesses are ever concurrent."
+  }
+ },
+ "meta": {
+  "secs": 16.4,
+  "cost_usd": 0.1325946,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

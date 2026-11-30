@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates t_fun, locks m, reads *x, unlocks m, then reads *y at line 44 without holding m. Meanwhile t_fun takes m and writes *y = 8 at line 28. The write holds m but the read does not, and there is no join before line 44, so the two accesses to the heap cell y points to are concurrent and one is a write.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y = 8 in t_fun (holding m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (no lock held)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.7,
+  "cost_usd": 0.0841144,
+  "ended": "finished",
+  "goblint_secs": 5.0,
+  "agent_secs": 12.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

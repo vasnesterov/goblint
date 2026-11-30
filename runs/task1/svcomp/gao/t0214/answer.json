@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "write a = 1 in setThread (inside an atomic block)"
+    },
+    {
+     "line": 695,
+     "what": "read of a in checkThread (not atomic)"
+    }
+   ],
+   "explanation": "main starts 20 setThread threads and one checkThread thread, and none of them are synchronised with each other. checkThread always reads `a` on line 695 (`a == 0` is evaluated first), and it does this outside any atomic block or mutex. A setThread thread writes `a = 1` on line 687 inside __VERIFIER_atomic_begin/end, but the read is not atomic, so the two accesses are not both atomic. Interleaving: main creates a setThread and checkThread, then the setThread runs line 687 while checkThread runs line 695. Nothing orders the two, so this is a data race. The same happens with `b` (line 690 against the read on line 695)."
+  }
+ },
+ "meta": {
+  "secs": 191.7,
+  "cost_usd": 0.046236200000000005,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 11.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

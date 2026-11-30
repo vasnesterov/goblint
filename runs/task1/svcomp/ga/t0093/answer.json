@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Because M >= 0 and M < N, thread1 writes B[i] for i = 0..N-1 and thread3 writes B[i] for i = M..N-1. So both threads write B[M], and nothing synchronises them: no locks are taken, and both threads run between their creation and the joins. For example, with M=0 and N=1, thread1 writes B[0] at line 56 while thread3 writes B[0] at line 72 at the same time.",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[M] in thread1"
+    },
+    {
+     "line": 72,
+     "what": "write B[M] in thread3"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 191.2,
+  "cost_usd": 0.0414024,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 11.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread that holds the ticket lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s (s == l) in another thread's spin loop"
+    }
+   ],
+   "explanation": "This is a ticket lock. Only taking a ticket (the access to t) happens inside an atomic function. The spin-wait read of s at line 702 and the release `s++` at line 704 are ordinary non-atomic accesses; `volatile` does not make them atomic. Interleaving: main creates one thread, then calls thr1 itself and gets ticket 0. The new thread gets ticket 1 and spins at line 702, reading s. Meanwhile main finishes its critical section and runs `s++` at line 704, a read-modify-write of s. Nothing orders main's write before the spinning thread's read, so the two accesses to s are concurrent and one of them is a write."
+  }
+ },
+ "meta": {
+  "secs": 14.9,
+  "cost_usd": 0.0765662,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The mutex is recursive. `main` locks it twice before it creates `t1`, increments `global` at line 701 while still holding it, and then releases it twice. `t1` can only get the mutex at line 688 after both of main's unlocks. So main's write at line 701 happens before the release, and the release happens before t1's acquire and its `global++` at line 690. Those are the only two accesses to `global`, and this ordering holds in every interleaving. If `t1` never gets the lock, for example because the program exits first, line 690 never runs. Either way the two accesses are never concurrent. I worked this out by reading the code; Goblint was not run."
+  }
+ },
+ "meta": {
+  "secs": 14.2,
+  "cost_usd": 0.084455,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.2,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

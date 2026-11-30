@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main calls writer_fn(&r) itself (line 1077) while the thread it created at line 1076 also runs writer_fn on the same ring. Nothing synchronises the two writers: there is no mutex and no atomic section, and `volatile` does not make an access atomic. Start from the state set by ring_init, with writer = reader = 0. Both writers check the loop condition at line 810, see that (0+1)%4 != 0, and go past it. Each then writes r->q[r->writer], which is r->q[0], at line 811. Those are two concurrent non-atomic writes to the same location. The two writers also race on r->writer: each reads and writes it at line 812.",
+   "accesses": [
+    {
+     "line": 811,
+     "what": "write r->q[0] by the writer thread (writer_fn)"
+    },
+    {
+     "line": 811,
+     "what": "write r->q[0] by the main thread (writer_fn called directly)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 12.9,
+  "cost_usd": 0.1061506,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

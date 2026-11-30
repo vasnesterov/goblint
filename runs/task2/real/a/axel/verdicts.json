@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C001",
+  "location": "conf_t.untrusted_host (shared conf among search speed-test threads)",
+  "agent_verdict": "race",
+  "reason": "All search_speedtest threads share one conf_t (results->conf). When one thread's conn_info follows a redirect to another host, it writes conf->untrusted_host in conn_redirect. Another speed-test thread can read the field at the same moment in conn_setup. The only lock involved is each thread's own local conn->lock, which does not protect the shared field.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "conn_t.last_transfer",
+  "agent_verdict": "race",
+  "reason": "setup_thread writes conn->last_transfer while holding conn->lock. With the alternate progress style, the main thread reads axel->conn[i].last_transfer in print_alternate_output without any lock, while the setup thread is still running (currentbyte < lastbyte during setup).",
+  "verdict": "race"
+ },
+ {
+  "id": "C003",
+  "location": "conn_t.lastbyte (axel->conn[idx].lastbyte written by reactivate_connection without idx's lock)",
+  "agent_verdict": "race",
+  "reason": "The main thread runs reactivate_connection holding only conn[thread].lock and writes conn[idx].lastbyte. idx can be a connection whose setup_thread is running; that thread reads conn->lastbyte in conn_setup while holding conn[idx].lock. Example: axel_start reactivates connection i after it has already created setup threads for connections before i. The two accesses hold different locks.",
+  "verdict": "race"
+ },
+ {
+  "id": "C004",
+  "location": "search_t.speed (results[i].speed)",
+  "agent_verdict": "race",
+  "reason": "The search_speedtest thread writes results->speed when it finishes. Meanwhile the main thread's polling loop in search_getspeeds reads results[i].speed without synchronization, and the join only happens after it has seen the new value.",
+  "verdict": "race"
+ }
+]

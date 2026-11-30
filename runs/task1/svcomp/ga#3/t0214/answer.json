@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The program has a race on `a`. main starts 20 setThreads and one checkThread without any lock. A setThread writes `a = 1` at line 687 inside a `__VERIFIER_atomic` block. checkThread reads `a` at line 695 outside any atomic section or mutex; this read always runs, because it is the first operand of the `||` chain. Interleaving: main creates a setThread and then the checkThread. The setThread's atomic write of `a` and the checkThread's plain read of `a` can then run concurrently. Only the write is atomic, so the pair is a race under the task's definition. The same applies to `b` (line 690 against line 695) whenever `a == 0` at the read.",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "write a = 1 in setThread (inside atomic block)"
+    },
+    {
+     "line": 695,
+     "what": "non-atomic read of a in checkThread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 193.1,
+  "cost_usd": 0.0332104,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

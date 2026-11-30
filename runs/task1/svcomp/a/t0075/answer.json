@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to shared globals in P0, P1, P2 and main is inside a __VERIFIER_atomic_begin/end block, so all pairs of accesses that could conflict are atomic. The only non-atomic accesses (main$tmp_guard0 and main$tmp_guard1 at lines 846 and 859) are to variables that only the main thread uses. assume_abort_if_not and __VERIFIER_assert touch no globals."
+  }
+ },
+ "meta": {
+  "secs": 16.1,
+  "cost_usd": 0.1014476,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.1,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

@@ -1,0 +1,660 @@
+{
+ "level": 1,
+ "summary": {
+  "safe": 147,
+  "vulnerable": 0,
+  "unsafe": 20,
+  "total": 167
+ },
+ "warnings": [
+  {
+   "location": "(alloc@sid:1610@tid:[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]).rx_dma_complete.done",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:1610@tid:[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]).tx_dma_complete.done",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:1610@tid:[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]).xfer_completion.done",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).base",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4654,
+     "end_line": 4654,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3347,
+     "end_line": 3347,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3347,
+     "end_line": 3347,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3357,
+     "end_line": 3357,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3357,
+     "end_line": 3357,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3361,
+     "end_line": 3361,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 3361,
+     "end_line": 3361,
+     "exp": "& tspi->base",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).dma_buf_size",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4708,
+     "end_line": 4708,
+     "exp": "& tspi->dma_buf_size",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).is_curr_dma_xfer",
+   "accesses": [
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4497,
+     "end_line": 4497,
+     "exp": "& tspi->is_curr_dma_xfer",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4497,
+     "end_line": 4497,
+     "exp": "& tspi->is_curr_dma_xfer",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).max_buf_size",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4707,
+     "end_line": 4707,
+     "exp": "& tspi->max_buf_size",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4723,
+     "end_line": 4723,
+     "exp": "& tspi->max_buf_size",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).rst",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4694,
+     "end_line": 4694,
+     "exp": "& tspi->rst",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).rx_dma_buf",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4032,
+     "end_line": 4032,
+     "exp": "& tspi->rx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4060,
+     "end_line": 4060,
+     "exp": "& tspi->rx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4060,
+     "end_line": 4060,
+     "exp": "& tspi->rx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).rx_dma_chan",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4031,
+     "end_line": 4031,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4059,
+     "end_line": 4059,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4059,
+     "end_line": 4059,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4416,
+     "end_line": 4416,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4416,
+     "end_line": 4416,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4427,
+     "end_line": 4427,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4427,
+     "end_line": 4427,
+     "exp": "& tspi->rx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).rx_dma_phys",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4033,
+     "end_line": 4033,
+     "exp": "& tspi->rx_dma_phys",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).rx_status",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4523,
+     "end_line": 4523,
+     "exp": "& tspi->rx_status",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4523,
+     "end_line": 4523,
+     "exp": "& tspi->rx_status",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4414,
+     "end_line": 4414,
+     "exp": "& tspi->rx_status",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4414,
+     "end_line": 4414,
+     "exp": "& tspi->rx_status",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).status_reg",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4516,
+     "end_line": 4516,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4516,
+     "end_line": 4516,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4519,
+     "end_line": 4519,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4519,
+     "end_line": 4519,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4523,
+     "end_line": 4523,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4523,
+     "end_line": 4523,
+     "exp": "& tspi->status_reg",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).tx_dma_buf",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4036,
+     "end_line": 4036,
+     "exp": "& tspi->tx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4065,
+     "end_line": 4065,
+     "exp": "& tspi->tx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4065,
+     "end_line": 4065,
+     "exp": "& tspi->tx_dma_buf",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).tx_dma_chan",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4035,
+     "end_line": 4035,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4066,
+     "end_line": 4066,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4066,
+     "end_line": 4066,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4393,
+     "end_line": 4393,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4393,
+     "end_line": 4393,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4404,
+     "end_line": 4404,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4404,
+     "end_line": 4404,
+     "exp": "& tspi->tx_dma_chan",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).tx_dma_phys",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4037,
+     "end_line": 4037,
+     "exp": "& tspi->tx_dma_phys",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct tegra_slink_data).tx_status",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4519,
+     "end_line": 4519,
+     "exp": "& tspi->tx_status",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 4519,
+     "end_line": 4519,
+     "exp": "& tspi->tx_status",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4391,
+     "end_line": 4391,
+     "exp": "& tspi->tx_status",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 4391,
+     "end_line": 4391,
+     "exp": "& tspi->tx_status",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:1624@tid:[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]).arg2",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 5073,
+     "end_line": 5073,
+     "exp": "& cf_arg_2->arg2",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 5274,
+     "end_line": 5274,
+     "exp": "& data->arg2",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 5274,
+     "end_line": 5274,
+     "exp": "& data->arg2",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:1624@tid:[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]).arg3",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 5074,
+     "end_line": 5074,
+     "exp": "& cf_arg_2->arg3",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 5275,
+     "end_line": 5275,
+     "exp": "& data->arg3",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "read",
+     "file": "task.i",
+     "line": 5275,
+     "end_line": 5275,
+     "exp": "& data->arg3",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41, ldv_interrupt_scenario_2@/in/task.i:5075:3-5076:41]"
+    }
+   ]
+  },
+  {
+   "location": "(struct completion).done",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 2807,
+     "end_line": 2807,
+     "exp": "& x->done",
+     "locks": [],
+     "thread": "[main, ldv_insmod_5@/in/task.i:5043:3-5044:41, ldv_platform_instance_3@/in/task.i:5119:3-5120:41]"
+    }
+   ]
+  }
+ ]
+}

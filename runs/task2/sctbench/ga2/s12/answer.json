@@ -1,0 +1,64 @@
+{
+ "answer": [
+  {
+   "location": "arg[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 48,
+     "end_line": 48,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 18,
+     "end_line": 18,
+     "kind": "read"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 40.3,
+    "cost_usd": 0.09507360000000001,
+    "tool_calls": 8,
+    "error": null,
+    "args": null,
+    "warnings_before": 1,
+    "warnings_after": 1
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 27.4,
+    "cost_usd": 0.08200299999999999,
+    "tool_calls": 5,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 0,
+   "unknown": 1,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 69.0,
+  "cost_usd": 0.177,
+  "ended": "finished",
+  "goblint_secs": 1.3
+ }
+}

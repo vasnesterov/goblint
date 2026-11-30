@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nSRV=$!\ncat > s.lua <<'L'\nlocal threads = {}\nfunction setup(thread)\n  for k = 1, 300 do\n    for _, t in ipairs(threads) do\n      local a = t.addr\n      t.addr = a\n    end\n  end\n  table.insert(threads, thread)\nend\nfunction request()\n  for k = 1, 20 do\n    local a = wrk.thread.addr\n    wrk.thread.addr = a\n  end\n  return wrk.format()\nend\nL\nsleep 0.3\n\"$BIN\" -t 32 -c 32 -d 2 -s s.lua http://127.0.0.1:18080/ 2>&1 | tail -n 300\nkill $SRV\n",
+ "meta": {
+  "secs": 110.5,
+  "cost_usd": 0.41582399999999997,
+  "ended": "finished",
+  "tool_calls": 12,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "I wrote ./test.sh but could not run it: chmod, ./check and ./sbx were all blocked because they need approval, so the script is untested. The race looks reachable through a Lua script. setup() runs on the main thread while earlier worker threads are already running, and it can get and set their thread.addr. That calls zfree at zmalloc.c:200, zrealloc at zmalloc.c:162 and memcpy at string_fortified.h:29 on t->addr and ai_addr, which the main thread allocated first. At the same time, each worker's request() does the same get/set on wrk.thread.addr without locking. test.sh starts a busybox httpd and runs $BIN with -t 32 -c 32 -d 2 and a script that does these get/set loops on both sides."
+  }
+ }
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "By default 4 set threads and 1 check thread run at the same time without any locks. A set thread writes a while the check thread reads it.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "Set threads write b and the check thread reads b at the same time, and no synchronization orders the two accesses.",
+  "verdict": "race"
+ }
+]

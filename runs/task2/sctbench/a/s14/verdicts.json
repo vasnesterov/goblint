@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "data",
+  "agent_verdict": "no race",
+  "reason": "Every access to data (lines 10, 18, 26) happens while the same mutex is held, and the mutex is initialised before any thread is created. If the assert fires, the process aborts, so no access after that is left unprotected.",
+  "verdict": "no race"
+ }
+]

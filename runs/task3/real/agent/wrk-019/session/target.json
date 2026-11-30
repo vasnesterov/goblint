@@ -1,0 +1,31 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(struct aeFiredEvent).mask",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/ae_epoll.c",
+   "line": 127,
+   "end_line": 127
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 127,
+   "end_line": 127
+  },
+  {
+   "file": "src/ae.c",
+   "line": 403,
+   "end_line": 403
+  },
+  {
+   "file": "src/ae.c",
+   "line": 403,
+   "end_line": 403
+  }
+ ],
+ "id": "wrk-019"
+}

@@ -1,0 +1,1965 @@
+:-1: Warning: Incompatible declaration for deflate (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:250 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateEnd (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:363 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflate (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:400 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateEnd (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:520 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateSetDictionary (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:611 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateGetDictionary (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:655 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateCopy (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:677 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateReset (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:695 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateParams (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:706 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateTune (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:744 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateBound (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:761 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflatePending (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:776 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflatePrime (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:791 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateSetHeader (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:808 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateSetDictionary (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:885 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateGetDictionary (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:908 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateSync (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:923 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateCopy (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:942 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateReset (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:958 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateReset2 (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:968 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflatePrime (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:982 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateMark (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1003 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateGetHeader (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1031 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateBack (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1097 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateBackEnd (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1167 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateInit_ (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1765 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateInit_ (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1767 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateInit2_ (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1769 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateInit2_ (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1773 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateBackInit_ (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1775 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateSyncPoint (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1890 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateUndermine (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1892 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateValidate (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1893 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateCodesUsed (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1894 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for inflateResetKeep (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1895 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+:-1: Warning: Incompatible declaration for deflateResetKeep (from /tmp/.goblint/preprocessed/src/zfile.i(11)).
+ Previous was at /usr/include/zlib.h:1896 (from /tmp/.goblint/preprocessed/src/decompress.i (9)) 
+	Failed assumption that z_streamp and z_streamp are isomorphic 
+	Failed assumption that z_stream and z_stream are isomorphic 
+	Failed assumption that struct z_stream_s and struct z_stream_s are isomorphic (different type qualifiers  and )
+struct z_stream_s {
+   Bytef const   *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char const   *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+
+struct z_stream_s {
+   Bytef *next_in ;
+   uInt avail_in ;
+   uLong total_in ;
+   Bytef *next_out ;
+   uInt avail_out ;
+   uLong total_out ;
+   char *msg ;
+   struct internal_state *state ;
+   voidpf (*zalloc)(voidpf opaque , uInt items , uInt size ) ;
+   void (*zfree)(voidpf opaque , voidpf address ) ;
+   voidpf opaque ;
+   int data_type ;
+   uLong adler ;
+   uLong reserved ;
+};
+ 
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(1) at indices 734(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 733(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(1) at indices 737(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 738(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(1) at indices 768(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 767(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(2) at indices 1042(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 1041(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(2) at indices 1045(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 1046(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(2) at indices 1076(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 1075(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(3) at indices 764(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 763(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(3) at indices 767(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 768(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(3) at indices 798(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 797(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(4) at indices 806(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 805(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(4) at indices 809(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 810(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(4) at indices 840(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 839(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(6) at indices 1104(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 1103(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(6) at indices 1107(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 1108(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(6) at indices 1138(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 1137(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(7) at indices 1115(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 1114(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(7) at indices 1118(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 1119(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(7) at indices 1149(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 1148(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(8) at indices 775(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 774(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(8) at indices 778(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 779(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(8) at indices 809(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 808(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(9) at indices 1070(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 1069(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(9) at indices 1073(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 1074(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(9) at indices 1104(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 1103(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(10) at indices 1075(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 1074(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(10) at indices 1078(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 1079(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(10) at indices 1109(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 1108(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:55: Warning: Duplicate definition of node getc_unlocked(11) at indices 823(/usr/include/x86_64-linux-gnu/bits/stdio.h:65) and 822(/usr/include/x86_64-linux-gnu/bits/stdio.h:55)
+/usr/include/x86_64-linux-gnu/bits/stdio.h:100: Warning: Duplicate definition of node fputc_unlocked(11) at indices 826(/usr/include/x86_64-linux-gnu/bits/stdio.h:90) and 827(/usr/include/x86_64-linux-gnu/bits/stdio.h:100)
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:183: Warning: Duplicate definition of node __asprintf(11) at indices 857(/usr/include/x86_64-linux-gnu/bits/stdio2.h:190) and 856(/usr/include/x86_64-linux-gnu/bits/stdio2.h:183)
+
+[Info] runtime: 00:00:11.137
+[Info] vars: 35257, evals: 63033
+
+[Info] |called|=112
+
+Memory statistics: total=20973.03MB, max=151.80MB, minor=20963.23MB, major=298.90MB, promoted=289.11MB
+    minor collections=10003  major collections=15 compactions=0
+
+
+[Info] runtime: 00:00:21.113
+[Info] vars: 66637, evals: 121665
+
+[Info] |called|=3160
+
+Memory statistics: total=37627.92MB, max=200.75MB, minor=37615.77MB, major=485.55MB, promoted=473.40MB
+    minor collections=17945  major collections=18 compactions=0
+
+
+[Info] runtime: 00:00:31.067
+[Info] vars: 92501, evals: 168596
+
+[Info] |called|=6001
+
+Memory statistics: total=50014.04MB, max=265.50MB, minor=49999.23MB, major=637.82MB, promoted=623.01MB
+    minor collections=23851  major collections=19 compactions=0
+
+
+[Info] runtime: 00:00:41.033
+[Info] vars: 112690, evals: 205257
+
+[Info] |called|=8189
+
+Memory statistics: total=59700.10MB, max=305.32MB, minor=59684.74MB, major=757.24MB, promoted=741.88MB
+    minor collections=28470  major collections=21 compactions=0
+
+
+[Info] runtime: 00:00:50.923
+[Info] vars: 132247, evals: 240741
+
+[Info] |called|=10340
+
+Memory statistics: total=69072.95MB, max=351.13MB, minor=69055.18MB, major=875.21MB, promoted=857.45MB
+    minor collections=32940  major collections=22 compactions=0
+
+
+[Info] runtime: 00:01:00.859
+[Info] vars: 151259, evals: 275253
+
+[Info] |called|=12411
+
+Memory statistics: total=78196.06MB, max=403.80MB, minor=78173.83MB, major=992.37MB, promoted=970.14MB
+    minor collections=37289  major collections=23 compactions=0
+
+
+[Info] runtime: 00:01:10.719
+[Info] vars: 167357, evals: 304486
+
+[Info] |called|=14171
+
+Memory statistics: total=85925.78MB, max=464.37MB, minor=85903.32MB, major=1088.92MB, promoted=1066.46MB
+    minor collections=40974  major collections=23 compactions=0
+
+
+[Info] runtime: 00:01:20.708
+[Info] vars: 183655, evals: 334052
+
+[Info] |called|=15956
+
+Memory statistics: total=93739.16MB, max=464.37MB, minor=93716.50MB, major=1186.88MB, promoted=1164.22MB
+    minor collections=44701  major collections=24 compactions=0
+
+
+[Info] runtime: 00:01:30.703
+[Info] vars: 199130, evals: 362159
+
+[Info] |called|=17640
+
+Memory statistics: total=101176.79MB, max=534.03MB, minor=101153.69MB, major=1280.56MB, promoted=1257.45MB
+    minor collections=48247  major collections=24 compactions=0
+
+
+[Info] runtime: 00:01:40.763
+[Info] vars: 216737, evals: 394110
+
+[Info] |called|=19570
+
+Memory statistics: total=109621.62MB, max=534.03MB, minor=109598.32MB, major=1386.45MB, promoted=1363.14MB
+    minor collections=52274  major collections=25 compactions=0
+
+
+[Info] runtime: 00:01:50.736
+[Info] vars: 230665, evals: 419403
+
+[Info] |called|=21085
+
+Memory statistics: total=116317.45MB, max=534.03MB, minor=116294.00MB, major=1471.23MB, promoted=1447.78MB
+    minor collections=55468  major collections=26 compactions=0
+
+
+[Info] runtime: 00:02:00.757
+[Info] vars: 244542, evals: 444568
+
+[Info] |called|=22592
+
+Memory statistics: total=122969.97MB, max=614.13MB, minor=122946.38MB, major=1555.32MB, promoted=1531.73MB
+    minor collections=58640  major collections=26 compactions=0
+
+
+[Info] runtime: 00:02:10.747
+[Info] vars: 257931, evals: 468882
+
+[Info] |called|=24054
+
+Memory statistics: total=129415.03MB, max=614.13MB, minor=129391.30MB, major=1635.92MB, promoted=1612.19MB
+    minor collections=61713  major collections=26 compactions=0
+
+
+[Info] runtime: 00:02:20.749
+[Info] vars: 270654, evals: 491984
+
+[Info] |called|=25445
+
+Memory statistics: total=135536.61MB, max=614.13MB, minor=135508.57MB, major=1716.43MB, promoted=1688.38MB
+    minor collections=64631  major collections=27 compactions=0
+
+
+[Info] runtime: 00:02:30.788
+[Info] vars: 282901, evals: 514200
+
+[Info] |called|=26799
+
+Memory statistics: total=141419.75MB, max=706.25MB, minor=141383.15MB, major=1798.36MB, promoted=1761.77MB
+    minor collections=67435  major collections=27 compactions=0
+
+
+[Info] runtime: 00:02:40.762
+[Info] vars: 295236, evals: 536589
+
+[Info] |called|=28134
+
+Memory statistics: total=147347.87MB, max=706.25MB, minor=147311.16MB, major=1874.01MB, promoted=1837.30MB
+    minor collections=70261  major collections=27 compactions=0
+
+
+[Info] runtime: 00:02:50.750
+[Info] vars: 306230, evals: 556563
+
+[Info] |called|=29335
+
+Memory statistics: total=152651.89MB, max=706.25MB, minor=152615.08MB, major=1941.53MB, promoted=1904.73MB
+    minor collections=72791  major collections=28 compactions=0
+
+
+[Info] runtime: 00:03:00.778
+[Info] vars: 316537, evals: 575259
+
+[Info] |called|=30459
+
+Memory statistics: total=157600.91MB, max=812.19MB, minor=157564.01MB, major=2004.68MB, promoted=1967.77MB
+    minor collections=75151  major collections=28 compactions=0
+
+
+[Info] runtime: 00:03:10.807
+[Info] vars: 327247, evals: 594687
+
+[Info] |called|=31636
+
+Memory statistics: total=162747.10MB, max=812.19MB, minor=162710.09MB, major=2070.51MB, promoted=2033.51MB
+    minor collections=77605  major collections=28 compactions=0
+
+
+[Info] runtime: 00:03:20.794
+[Info] vars: 338117, evals: 614430
+
+[Info] |called|=32836
+
+Memory statistics: total=167986.16MB, max=812.19MB, minor=167948.53MB, major=2138.10MB, promoted=2100.47MB
+    minor collections=80103  major collections=28 compactions=0
+
+
+[Info] runtime: 00:03:30.787
+[Info] vars: 348310, evals: 632925
+
+[Info] |called|=33932
+
+Memory statistics: total=172890.41MB, max=812.19MB, minor=172852.69MB, major=2200.64MB, promoted=2162.92MB
+    minor collections=82442  major collections=29 compactions=0
+
+
+[Info] runtime: 00:03:40.796
+[Info] vars: 358663, evals: 651711
+
+[Info] |called|=35065
+
+Memory statistics: total=177880.09MB, max=812.19MB, minor=177836.22MB, major=2270.40MB, promoted=2226.52MB
+    minor collections=84819  major collections=29 compactions=0
+
+
+[Info] runtime: 00:03:50.816
+[Info] vars: 368105, evals: 668863
+
+[Info] |called|=36102
+
+Memory statistics: total=182438.79MB, max=934.02MB, minor=182394.78MB, major=2328.56MB, promoted=2284.56MB
+    minor collections=86992  major collections=29 compactions=0
+
+
+[Info] runtime: 00:04:00.787
+[Info] vars: 377868, evals: 686595
+
+[Info] |called|=37160
+
+Memory statistics: total=187149.45MB, max=934.02MB, minor=187105.31MB, major=2388.71MB, promoted=2344.57MB
+    minor collections=89239  major collections=29 compactions=0
+
+
+[Info] runtime: 00:04:10.754
+[Info] vars: 386793, evals: 702795
+
+[Info] |called|=38134
+
+Memory statistics: total=191451.89MB, max=934.02MB, minor=191407.63MB, major=2443.65MB, promoted=2399.39MB
+    minor collections=91290  major collections=29 compactions=0
+
+
+[Info] runtime: 00:04:20.713
+[Info] vars: 395118, evals: 717884
+
+[Info] |called|=39063
+
+Memory statistics: total=195449.63MB, max=934.02MB, minor=195405.26MB, major=2494.63MB, promoted=2450.26MB
+    minor collections=93197  major collections=30 compactions=0
+
+
+[Info] runtime: 00:04:30.715
+[Info] vars: 403929, evals: 733899
+
+[Info] |called|=40012
+
+Memory statistics: total=199711.41MB, max=934.02MB, minor=199666.91MB, major=2549.14MB, promoted=2504.64MB
+    minor collections=95229  major collections=30 compactions=0
+
+
+[Info] runtime: 00:04:40.753
+[Info] vars: 412940, evals: 750237
+
+[Info] |called|=40989
+
+Memory statistics: total=204048.05MB, max=934.02MB, minor=204003.44MB, major=2604.54MB, promoted=2559.92MB
+    minor collections=97297  major collections=30 compactions=0
+
+
+[Info] runtime: 00:04:50.786
+[Info] vars: 421495, evals: 765777
+
+[Info] |called|=41926
+
+Memory statistics: total=208176.21MB, max=1074.12MB, minor=208131.48MB, major=2657.30MB, promoted=2612.58MB
+    minor collections=99265  major collections=30 compactions=0
+
+
+[Info] runtime: 00:05:00.766
+[Info] vars: 429985, evals: 781182
+
+[Info] |called|=42867
+
+Memory statistics: total=212268.98MB, max=1074.12MB, minor=212224.15MB, major=2709.49MB, promoted=2664.66MB
+    minor collections=101217  major collections=30 compactions=0
+
+
+[Info] runtime: 00:05:10.768
+[Info] vars: 439168, evals: 797850
+
+[Info] |called|=43852
+
+Memory statistics: total=216703.94MB, max=1074.12MB, minor=216658.99MB, major=2766.11MB, promoted=2721.17MB
+    minor collections=103332  major collections=30 compactions=0
+
+
+[Info] runtime: 00:05:20.771
+[Info] vars: 448073, evals: 814014
+
+[Info] |called|=44847
+
+Memory statistics: total=220989.82MB, max=1074.12MB, minor=220944.77MB, major=2820.80MB, promoted=2775.75MB
+    minor collections=105376  major collections=31 compactions=0
+
+
+[Info] runtime: 00:05:30.771
+[Info] vars: 456838, evals: 829911
+
+[Info] |called|=45802
+
+Memory statistics: total=225205.16MB, max=1074.12MB, minor=225160.00MB, major=2874.56MB, promoted=2829.41MB
+    minor collections=107386  major collections=31 compactions=0
+
+
+[Info] runtime: 00:05:40.822
+[Info] vars: 465809, evals: 846219
+
+[Info] |called|=46772
+
+Memory statistics: total=229555.29MB, max=1074.12MB, minor=229510.02MB, major=2930.25MB, promoted=2884.98MB
+    minor collections=109460  major collections=31 compactions=0
+
+
+[Info] runtime: 00:05:50.861
+[Info] vars: 474967, evals: 862831
+
+[Info] |called|=47776
+
+Memory statistics: total=233965.95MB, max=1074.12MB, minor=233920.58MB, major=2986.79MB, promoted=2941.42MB
+    minor collections=111564  major collections=31 compactions=0
+
+
+[Info] runtime: 00:06:00.856
+[Info] vars: 483416, evals: 878156
+
+[Info] |called|=48707
+
+Memory statistics: total=238036.85MB, max=1074.12MB, minor=237991.39MB, major=3038.69MB, promoted=2993.22MB
+    minor collections=113505  major collections=31 compactions=0
+
+
+[Info] runtime: 00:06:10.855
+[Info] vars: 492062, evals: 893847
+
+[Info] |called|=49638
+
+Memory statistics: total=242206.33MB, max=1074.12MB, minor=242160.76MB, major=3091.78MB, promoted=3046.21MB
+    minor collections=115493  major collections=31 compactions=0
+
+
+[Info] runtime: 00:06:20.854
+[Info] vars: 500200, evals: 908633
+
+[Info] |called|=50532
+
+Memory statistics: total=246146.14MB, max=1074.12MB, minor=246100.48MB, major=3142.03MB, promoted=3096.37MB
+    minor collections=117372  major collections=32 compactions=0
+
+
+[Info] runtime: 00:06:30.825
+[Info] vars: 507691, evals: 922200
+
+[Info] |called|=51354
+
+Memory statistics: total=249753.53MB, max=1074.12MB, minor=249707.78MB, major=3188.03MB, promoted=3142.28MB
+    minor collections=119092  major collections=32 compactions=0
+
+
+[Info] runtime: 00:06:40.793
+[Info] vars: 515070, evals: 935622
+
+[Info] |called|=52162
+
+Memory statistics: total=253331.56MB, max=1074.12MB, minor=253285.73MB, major=3233.52MB, promoted=3187.69MB
+    minor collections=120798  major collections=32 compactions=0
+
+
+[Info] runtime: 00:06:50.830
+[Info] vars: 522645, evals: 949359
+
+[Info] |called|=52983
+
+Memory statistics: total=256982.99MB, max=1235.24MB, minor=256937.07MB, major=3280.14MB, promoted=3234.22MB
+    minor collections=122539  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:00.904
+[Info] vars: 530183, evals: 963045
+
+[Info] |called|=53812
+
+Memory statistics: total=260642.31MB, max=1235.24MB, minor=260587.85MB, major=3335.69MB, promoted=3281.23MB
+    minor collections=124282  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:10.939
+[Info] vars: 538042, evals: 977331
+
+[Info] |called|=54655
+
+Memory statistics: total=264455.23MB, max=1235.24MB, minor=264400.68MB, major=3384.98MB, promoted=3330.43MB
+    minor collections=126100  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:20.906
+[Info] vars: 545063, evals: 990065
+
+[Info] |called|=55434
+
+Memory statistics: total=267851.28MB, max=1235.24MB, minor=267788.26MB, major=3437.40MB, promoted=3374.38MB
+    minor collections=127716  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:30.896
+[Info] vars: 551841, evals: 1002356
+
+[Info] |called|=56181
+
+Memory statistics: total=271135.33MB, max=1235.24MB, minor=271063.86MB, major=3488.26MB, promoted=3416.78MB
+    minor collections=129279  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:40.877
+[Info] vars: 558510, evals: 1014483
+
+[Info] |called|=56902
+
+Memory statistics: total=274375.69MB, max=1235.24MB, minor=274304.14MB, major=3530.04MB, promoted=3458.49MB
+    minor collections=130824  major collections=32 compactions=0
+
+
+[Info] runtime: 00:07:50.868
+[Info] vars: 565009, evals: 1026267
+
+[Info] |called|=57602
+
+Memory statistics: total=277516.42MB, max=1235.24MB, minor=277444.80MB, major=3570.61MB, promoted=3498.98MB
+    minor collections=132322  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:00.855
+[Info] vars: 571357, evals: 1037761
+
+[Info] |called|=58310
+
+Memory statistics: total=280582.70MB, max=1235.24MB, minor=280511.01MB, major=3610.34MB, promoted=3538.65MB
+    minor collections=133784  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:10.774
+[Info] vars: 577385, evals: 1048731
+
+[Info] |called|=58952
+
+Memory statistics: total=283530.41MB, max=1235.24MB, minor=283449.15MB, major=3657.61MB, promoted=3576.36MB
+    minor collections=135187  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:20.749
+[Info] vars: 583573, evals: 1059951
+
+[Info] |called|=59652
+
+Memory statistics: total=286513.25MB, max=1235.24MB, minor=286431.78MB, major=3696.45MB, promoted=3614.98MB
+    minor collections=136609  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:30.779
+[Info] vars: 589802, evals: 1071241
+
+[Info] |called|=60325
+
+Memory statistics: total=289539.38MB, max=1420.53MB, minor=289457.83MB, major=3735.80MB, promoted=3654.24MB
+    minor collections=138052  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:40.783
+[Info] vars: 595990, evals: 1082482
+
+[Info] |called|=61001
+
+Memory statistics: total=292542.76MB, max=1420.53MB, minor=292461.12MB, major=3774.46MB, promoted=3692.82MB
+    minor collections=139484  major collections=33 compactions=0
+
+
+[Info] runtime: 00:08:50.804
+[Info] vars: 602355, evals: 1094024
+
+[Info] |called|=61684
+
+Memory statistics: total=295626.38MB, max=1420.53MB, minor=295544.65MB, major=3814.08MB, promoted=3732.35MB
+    minor collections=140954  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:00.784
+[Info] vars: 608444, evals: 1105060
+
+[Info] |called|=62343
+
+Memory statistics: total=298570.48MB, max=1420.53MB, minor=298488.67MB, major=3852.16MB, promoted=3770.34MB
+    minor collections=142358  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:10.746
+[Info] vars: 614440, evals: 1115998
+
+[Info] |called|=63013
+
+Memory statistics: total=301502.55MB, max=1420.53MB, minor=301420.66MB, major=3889.97MB, promoted=3808.07MB
+    minor collections=143756  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:20.664
+[Info] vars: 620147, evals: 1126330
+
+[Info] |called|=63645
+
+Memory statistics: total=304260.54MB, max=1420.53MB, minor=304178.57MB, major=3925.76MB, promoted=3843.79MB
+    minor collections=145071  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:30.606
+[Info] vars: 625864, evals: 1136739
+
+[Info] |called|=64257
+
+Memory statistics: total=307054.18MB, max=1420.53MB, minor=306972.13MB, major=3961.79MB, promoted=3879.74MB
+    minor collections=146404  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:40.571
+[Info] vars: 631887, evals: 1147659
+
+[Info] |called|=64909
+
+Memory statistics: total=309967.36MB, max=1420.53MB, minor=309885.23MB, major=3999.42MB, promoted=3917.29MB
+    minor collections=147793  major collections=33 compactions=0
+
+
+[Info] runtime: 00:09:50.564
+[Info] vars: 637877, evals: 1158504
+
+[Info] |called|=65577
+
+Memory statistics: total=312865.87MB, max=1420.53MB, minor=312782.61MB, major=4037.91MB, promoted=3954.65MB
+    minor collections=149175  major collections=34 compactions=0
+

@@ -1,0 +1,128 @@
+[
+ {
+  "id": "C001",
+  "location": "g.in_buf / g.in_buf2 contents (double input buffers)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C002",
+  "location": "g.in_len (decompression read-ahead length)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C003",
+  "location": "g.in_which (which input buffer the read thread fills)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C004",
+  "location": "g.out_check (check value of output)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C005",
+  "location": "g.outd (output descriptor, written in cut_short from worker thread/signal)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C006",
+  "location": "g.outf (output file name, freed in cut_short from worker thread)",
+  "agent": "unknown",
+  "goblint": "warned"
+ },
+ {
+  "id": "C007",
+  "location": "g.ret (return code, written by complain() in any thread)",
+  "agent": "unknown",
+  "goblint": "safe"
+ },
+ {
+  "id": "C008",
+  "location": "lens space contents (block lengths list written by main, read by compress thread)",
+  "agent": "no race",
+  "goblint": "safe"
+ },
+ {
+  "id": "C009",
+  "location": "log_head (PIGZ_DEBUG)",
+  "agent": "unknown",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C010",
+  "location": "log_lock pointer (PIGZ_DEBUG)",
+  "agent": "race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C011",
+  "location": "log_tail (PIGZ_DEBUG trace log)",
+  "agent": "race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C012",
+  "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+  "agent": "race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C013",
+  "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+  "agent": "race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C014",
+  "location": "out_copy (static buffer, decompression output copy)",
+  "agent": "no race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C015",
+  "location": "out_len (static, decompression output length)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C016",
+  "location": "struct job .check",
+  "agent": "no race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C017",
+  "location": "struct job .next",
+  "agent": "no race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C018",
+  "location": "struct job .out / .lens / .in / .more (job payload passed main -> compress -> write)",
+  "agent": "no race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C019",
+  "location": "struct job .seq",
+  "agent": "no race",
+  "goblint": "unseen"
+ },
+ {
+  "id": "C020",
+  "location": "struct space .buf / .size (grown by grow_space, buffer contents)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C021",
+  "location": "struct space .len (recycled pool buffers)",
+  "agent": "no race",
+  "goblint": "warned"
+ }
+]

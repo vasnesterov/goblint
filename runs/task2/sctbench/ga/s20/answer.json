@@ -1,0 +1,59 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "The set threads write the global a with no lock, and the check thread reads it with no lock. Both kinds of thread run at the same time after being created, and nothing orders the write against the read."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "The set threads write the global b with no lock, and the check thread reads it with no lock while they run at the same time. No synchronization orders these accesses."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 12.9,
+    "cost_usd": 0.050205599999999996,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 13.8,
+  "cost_usd": 0.05,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

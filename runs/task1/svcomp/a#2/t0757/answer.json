@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "`barrier` has count 1, so each thread passes it on its own and it orders nothing. `barrier2` has count 2, and its only two waiters are main and t1. That means main's wait at line 46 cannot return until t1 has reached line 25. t1's write `h = 2` (line 24) comes before t1's wait on barrier2, and main's write `h = 3` (line 47) comes after that barrier completes. So the barrier orders the two writes, and they are never concurrent. `g` is never accessed, and no other shared data is touched. I reasoned this from the code only; I did not run Goblint or any other tool."
+  }
+ },
+ "meta": {
+  "secs": 11.2,
+  "cost_usd": 0.020033799999999997,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

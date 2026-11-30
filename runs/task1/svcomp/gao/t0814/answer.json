@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "global++ in t1 (under mutex)"
+    },
+    {
+     "line": 694,
+     "what": "global++ in t2 (no lock)"
+    }
+   ],
+   "explanation": "Main creates t1 and then locks the mutex twice at lines 703 and 705 (it is a recursive mutex). While holding it, main creates t2 at line 704. Suppose t1 has not run yet. Main unlocks twice at lines 706 and 707. Then t1 takes the mutex and runs global++ at line 689. t2 was created earlier and has not run; it now runs global++ at line 694 without taking any lock. Nothing orders t2's access against t1's: t2 never touches the mutex, and main joins t2 only afterwards. So the two writes to global happen concurrently."
+  }
+ },
+ "meta": {
+  "secs": 22.6,
+  "cost_usd": 0.056733599999999995,
+  "ended": "finished",
+  "goblint_secs": 7.9,
+  "agent_secs": 14.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

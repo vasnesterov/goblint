@@ -1,0 +1,13 @@
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 7
+  dead: 0
+  total lines: 7
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

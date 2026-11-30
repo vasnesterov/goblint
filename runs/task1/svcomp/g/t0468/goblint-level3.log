@@ -1,0 +1,278 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:44:3-44:20)
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:45:3-45:20)
+[Warning][Unknown] lval (& p)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:46:1-46:1)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:56:20-56:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:57:3-57:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:58:3-58:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:59:3-59:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:60:3-60:19)
+[Warning][Unknown] lval (& tmp)->list points to a non-local variable. Invalid pointer dereference may occur (/in/task.c:61:1-61:1)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.c:103:5-103:47)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:108:3-108:22)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Unknown int([0,7]); intervals:[0,9]; enums:not {} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0}([0,7]); intervals:[1,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1}([0,7]); intervals:[2,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2}([0,7]); intervals:[3,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2, 3}([0,7]); intervals:[4,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2, 3, 4}([0,7]); intervals:[5,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2, 3, 4, 5}([0,7]); intervals:[6,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2, 3, 4, 5, 6}([0,7]); intervals:[7,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0????]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Warning][Unknown] unlocking mutex (c.slots_mutex[def_exc:Not {0, 1, 2, 3, 4, 5, 6, 7}([0,7]); intervals:[8,9]; enums:not {0} ([0,7]); congruences:ℤ; bitfield:0b0...0100?]) which may not be held (/in/task.c:92:5-92:44)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:85:12-85:38)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:86:7-86:19)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:86:7-86:19)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:86:7-86:19)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.c:87:7-87:25)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.c:87:7-87:25)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 55
+  dead: 0
+  total lines: 55
+[Warning][Race] Memory location (struct s).datum (race with conf. 100):
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+[Warning][Race] Memory location (alloc@sid:17@tid:[main]).datum (race with conf. 100): (/in/task.c:18:8-18:25)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+[Warning][Race] Memory location c.slot[?].datum (race with conf. 100): (/in/task.c:41:14-41:16)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  write with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                       c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                     }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], region:{c.slot.datum} (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:110:3-110:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:110:3-110:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+  read with thread:[main, f@/in/task.c:111:3-111:36], lock:{c.slots_mutex[9]}, region:{c.slot.datum}, descendantLockset:(lock history:{
+                                                                                                                                      c.slots_mutex[9] -> {[main, f@/in/task.c:111:3-111:36]}
+                                                                                                                                    }) (conf. 100)  (exp: & pos->datum) (/in/task.c:86:7-86:19)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 4
+  vulnerable: 0
+  unsafe: 3
+  total memory locations: 7
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] unrolling loop at /in/task.c:78:3-94:3 with factor 10
+[Info] unrolling loop at /in/task.c:101:3-105:3 with factor 10
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+
+[Info] runtime: 00:00:10.114
+[Info] vars: 4536, evals: 4363
+
+[Info] |called|=16
+
+Memory statistics: total=19274.56MB, max=46.93MB, minor=19271.75MB, major=173.94MB, promoted=171.14MB
+    minor collections=9200  major collections=22 compactions=0
+
+
+[Info] runtime: 00:00:20.123
+[Info] vars: 5561, evals: 5304
+
+[Info] |called|=14
+
+Memory statistics: total=35633.52MB, max=62.07MB, minor=35630.66MB, major=342.92MB, promoted=340.07MB
+    minor collections=17006  major collections=33 compactions=0
+
+
+[Info] runtime: 00:00:30.148
+[Info] vars: 7301, evals: 7483
+
+[Info] |called|=0
+
+Memory statistics: total=53323.80MB, max=82.09MB, minor=53320.72MB, major=525.64MB, promoted=522.56MB
+    minor collections=25446  major collections=42 compactions=0
+

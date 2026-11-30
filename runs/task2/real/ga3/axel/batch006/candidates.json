@@ -1,0 +1,47 @@
+[
+ {
+  "location": "strerror",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 617,
+    "end_line": 619,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 659,
+    "end_line": 661,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "strerror"
+  ],
+  "id": "C041"
+ }
+]

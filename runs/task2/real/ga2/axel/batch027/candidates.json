@@ -1,0 +1,419 @@
+[
+ {
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C209"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).buf[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "__s",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "dst",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C210"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).num_urls",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 399,
+    "end_line": 399,
+    "exp": "& u->num_urls",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "& u->num_urls",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C211"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).secret[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C212"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).visited_urls[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& u->visited_urls[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& u->visited_urls[0]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "& u->visited_urls[tmp___1]",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C213"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C214"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& u->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C215"
+ },
+ {
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "__s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "(void *)__s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& u->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(p + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(p + 1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(p + 2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(p + 3)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 108,
+    "end_line": 108,
+    "exp": "& *(ni + 2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& *(ni + 1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& *(ni + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C216"
+ }
+]

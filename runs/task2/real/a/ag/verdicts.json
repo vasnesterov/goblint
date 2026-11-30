@@ -1,0 +1,30 @@
+[
+ {
+  "id": "C001",
+  "location": "opts.match_found",
+  "agent_verdict": "race",
+  "reason": "Every worker thread runs search_buf and, after a match, sets opts.match_found = 1 after it has released print_mtx. Two workers that find matches in different files at the same moment write it with nothing ordering the two writes.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "opts.print_line_numbers",
+  "agent_verdict": "no race",
+  "reason": "The write at search.c:589 happens only in the main thread, and only when there is a single top-level path that is a file (depth 0, paths_len 1, ENOTDIR). In that case nothing is put on the work queue, so the workers never run search_file or any print code. The read at print.c:335 then runs only in the main thread (via search_file(path)), or after the workers are joined.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "opts.print_path",
+  "agent_verdict": "race",
+  "reason": "print_trailing_context reads opts.print_path at print.c:88 without holding a lock. It is called from search_stream in a worker that is stream-searching a FIFO or a compressed file (-z). With a huge -A value (opts.after is a size_t), the starting value lines_since_last_match = INT_MAX already passes the check, so this read happens on every line. At the same time another worker making the first print_file_matches call writes opts.print_path at print.c:162, holding print_mtx while the reader holds nothing.",
+  "verdict": "race"
+ },
+ {
+  "id": "C004",
+  "location": "opts.stream_line_num",
+  "agent_verdict": "race",
+  "reason": "search_stream is called from worker threads for FIFOs and for compressed files (-z). Two workers stream-searching two such files at the same time both write the global opts.stream_line_num at search.c:240 without any lock.",
+  "verdict": "race"
+ }
+]

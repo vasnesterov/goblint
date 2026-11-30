@@ -1,0 +1,82 @@
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2609:13-2609:63)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2609:13-2609:63)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2609:13-2609:63)
+[Info][Imprecise] Invalidating expressions: & iNum1 (/src/s28/prog.c:2612:13-2612:42)
+[Info][Imprecise] Invalidating expressions: & iNum2 (/src/s28/prog.c:2613:13-2613:42)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2619:9-2619:63)
+[Info][Assumption] Mutexes are non-recursive by default (/src/s28/prog.c:2619:9-2619:63)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2620:9-2620:63)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2620:9-2620:63)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2620:9-2620:63)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2623:9-2623:63)
+[Info][Assumption] Mutexes are non-recursive by default (/src/s28/prog.c:2623:9-2623:63)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2624:9-2624:63)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2624:9-2624:63)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2624:9-2624:63)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2632:13-2632:88)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2664:9-2664:46)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2588:9-2588:40)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2588:9-2588:40)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2588:9-2588:40)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2588:9-2588:40)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2672:9-2672:48)
+[Warning][Unknown] unlocking mutex (((alloc@sid:27@tid:[main]), /src/s28/prog.c:2617:5-2617:67)) which may not be held (/src/s28/prog.c:2672:9-2672:48)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2673:9-2673:74)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2673:9-2673:74)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2673:9-2673:74)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2673:9-2673:74)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2633:13-2633:77)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2633:13-2633:77)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2633:13-2633:77)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2633:13-2633:77)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2639:13-2639:88)
+[Warning][Unknown] unlocking mutex (((alloc@sid:29@tid:[main]), /src/s28/prog.c:2618:5-2618:67)) which may not be held (/src/s28/prog.c:2672:9-2672:48)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2640:13-2640:77)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2640:13-2640:77)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2640:13-2640:77)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2640:13-2640:77)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2646:13-2646:64)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2647:13-2647:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2647:13-2647:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2647:13-2647:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2647:13-2647:61)
+[Info][Imprecise] Invalidating expressions: & err (/src/s28/prog.c:2653:13-2653:64)
+[Info][Imprecise] Invalidating expressions: (FILE * __restrict  )stderr (/src/s28/prog.c:2654:13-2654:61)
+[Info][Unsound] Unknown address in (FILE * __restrict  )stderr has escaped. (/src/s28/prog.c:2654:13-2654:61)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/src/s28/prog.c:2654:13-2654:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/src/s28/prog.c:2654:13-2654:61)
+[Warning][Deadcode] Function 'lock' has dead code:
+  on lines 2665..2666 (/src/s28/prog.c:2665-2666)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 56
+  dead: 2
+  total lines: 58
+[Warning][Deadcode][CWE-570] condition '0 != err' is always false (/src/s28/prog.c:2664:9-2664:46)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/src/s28/prog.c:2589:4-2589:86)
+[Warning][Race] Memory location dataValue (race with conf. 110): (/src/s28/prog.c:2576:21-2576:34)
+  write (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2586:5-2586:16)
+  write with thread:[main, funcA@/src/s28/prog.c:2632:13-2632:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2586:5-2586:16)
+  write (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2598:5-2598:16)
+  write with thread:[main, funcB@/src/s28/prog.c:2639:13-2639:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2598:5-2598:16)
+  read (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2585:9-2585:22)
+  read with thread:[main, funcA@/src/s28/prog.c:2632:13-2632:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2585:9-2585:22)
+  read (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2586:5-2586:16)
+  read with thread:[main, funcA@/src/s28/prog.c:2632:13-2632:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2586:5-2586:16)
+  read (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2587:9-2587:27)
+  read with thread:[main, funcA@/src/s28/prog.c:2632:13-2632:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2587:9-2587:27)
+  read (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2598:5-2598:16)
+  read with thread:[main, funcB@/src/s28/prog.c:2639:13-2639:88] (conf. 110)  (exp: & dataValue) (/src/s28/prog.c:2598:5-2598:16)
+[Info][Race] Memory locations race summary:
+  safe: 5
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 6
+[Info][Assumption] Mutexes are non-recursive by default
+/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c:6: Warning: Incompatible declaration for qsort (from .goblint/preprocessed/stdlib.i(1)).
+ Previous was at /src/s28/prog.c:1531 (from .goblint/preprocessed/prog.i (0)) 
+	Failed assumption that size_t and size_t are isomorphic (different integer types unsigned int  and unsigned long ) 
+/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c:37: Warning: Incompatible declaration for bsearch (from .goblint/preprocessed/stdlib.i(1)).
+ Previous was at /src/s28/prog.c:1525 (from .goblint/preprocessed/prog.i (0)) 
+	Failed assumption that size_t and size_t are isomorphic (different integer types unsigned int  and unsigned long ) 
+/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c:7: Warning: The name qsort is used for two distinct globals
+/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c:38: Warning: The name bsearch is used for two distinct globals

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main creates the thread, takes m, reads *x, and releases m. Then it reads *y at line 44 without holding m. The thread can take m after that and write *y at line 28 at the same moment. The read and the write hit the same heap location, the write is not atomic, and nothing orders them because main never joins the thread.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y in t_fun (holding mutex m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y in main (without the mutex)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.3,
+  "cost_usd": 0.017682200000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

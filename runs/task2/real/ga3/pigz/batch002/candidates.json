@@ -1,0 +1,533 @@
+[
+ {
+  "location": "g.decode",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3446,
+    "end_line": 3446,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4358,
+    "end_line": 4358,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4514,
+    "end_line": 4514,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4526,
+    "end_line": 4526,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4689,
+    "end_line": 4689,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4694,
+    "end_line": 4694,
+    "exp": "& g.decode",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.decode"
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "g.form",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2840,
+    "end_line": 2840,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2844,
+    "end_line": 2844,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2894,
+    "end_line": 2894,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2946,
+    "end_line": 2946,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3448,
+    "end_line": 3448,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4364,
+    "end_line": 4364,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4481,
+    "end_line": 4481,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4529,
+    "end_line": 4529,
+    "exp": "& g.form",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.form"
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "g.in_short",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2570,
+    "end_line": 2570,
+    "exp": "& g.in_short",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2618,
+    "end_line": 2618,
+    "exp": "& g.in_short",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2649,
+    "end_line": 2649,
+    "exp": "& g.in_short",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2661,
+    "end_line": 2661,
+    "exp": "& g.in_short",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3252,
+    "end_line": 3252,
+    "exp": "& g.in_short",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.in_short"
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "g.in_which",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2555,
+    "end_line": 2555,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2581,
+    "end_line": 2581,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2582,
+    "end_line": 2582,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2591,
+    "end_line": 2591,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2606,
+    "end_line": 2606,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2635,
+    "end_line": 2635,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2645,
+    "end_line": 2645,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2664,
+    "end_line": 2664,
+    "exp": "& g.in_which",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.in_which"
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "g.ind",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2613,
+    "end_line": 2613,
+    "exp": "& g.ind",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3926,
+    "end_line": 3926,
+    "exp": "& g.ind",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4036,
+    "end_line": 4036,
+    "exp": "& g.ind",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.ind"
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "g.load_state",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2557,
+    "end_line": 2557,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2558,
+    "end_line": 2558,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2559,
+    "end_line": 2559,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2583,
+    "end_line": 2583,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2605,
+    "end_line": 2605,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2638,
+    "end_line": 2638,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2639,
+    "end_line": 2639,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2640,
+    "end_line": 2640,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2644,
+    "end_line": 2644,
+    "exp": "& g.load_state",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.load_state"
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "g.out_check",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3448,
+    "end_line": 3448,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3448,
+    "end_line": 3448,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 3478,
+    "end_line": 3478,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3016,
+    "end_line": 3016,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3516,
+    "end_line": 3548,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3568,
+    "end_line": 3568,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3583,
+    "end_line": 3583,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3591,
+    "end_line": 3591,
+    "exp": "& g.out_check",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.out_check"
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "g.procs",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2579,
+    "end_line": 2579,
+    "exp": "& g.procs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 3403,
+    "end_line": 3403,
+    "exp": "& g.procs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4347,
+    "end_line": 4347,
+    "exp": "& g.procs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4558,
+    "end_line": 4558,
+    "exp": "& g.procs",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "g.procs"
+  ],
+  "id": "C016"
+ }
+]

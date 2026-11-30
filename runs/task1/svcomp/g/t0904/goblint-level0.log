@@ -1,0 +1,17 @@
+[Info][Imprecise] Invalidating expressions: & attr (/in/task.i:695:3-695:32)
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.i:697:3-697:36)
+[Warning][Unknown] unlocking mutex (mutex) which may not be held (/in/task.i:703:3-703:31)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 16
+  dead: 0
+  total lines: 16
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 2
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

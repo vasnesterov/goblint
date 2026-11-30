@@ -1,0 +1,250 @@
+[
+ {
+  "location": "g.in_buf / g.in_buf2 contents (double input buffers)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 1005
+   },
+   {
+    "file": "pigz.c",
+    "line": 2540
+   },
+   {
+    "file": "pigz.c",
+    "line": 2670
+   },
+   {
+    "file": "pigz.c",
+    "line": 2713
+   },
+   {
+    "file": "pigz.c",
+    "line": 3006
+   },
+   {
+    "file": "pigz.c",
+    "line": 3012
+   },
+   {
+    "file": "pigz.c",
+    "line": 3056
+   },
+   {
+    "file": "pigz.c",
+    "line": 3057
+   },
+   {
+    "file": "pigz.c",
+    "line": 3323
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "g.in_len (decompression read-ahead length)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 2540
+   },
+   {
+    "file": "pigz.c",
+    "line": 2592
+   },
+   {
+    "file": "pigz.c",
+    "line": 2596
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "g.in_which (which input buffer the read thread fills)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 2597
+   },
+   {
+    "file": "pigz.c",
+    "line": 2582
+   },
+   {
+    "file": "pigz.c",
+    "line": 2540
+   },
+   {
+    "file": "pigz.c",
+    "line": 2606
+   },
+   {
+    "file": "pigz.c",
+    "line": 2645
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "g.out_check (check value of output)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 3381
+   },
+   {
+    "file": "pigz.c",
+    "line": 3478
+   },
+   {
+    "file": "pigz.c",
+    "line": 3518
+   },
+   {
+    "file": "pigz.c",
+    "line": 3568
+   },
+   {
+    "file": "pigz.c",
+    "line": 3583
+   },
+   {
+    "file": "pigz.c",
+    "line": 3591
+   },
+   {
+    "file": "pigz.c",
+    "line": 3016
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "g.outd (output descriptor, written in cut_short from worker thread/signal)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 933
+   },
+   {
+    "file": "pigz.c",
+    "line": 930
+   },
+   {
+    "file": "pigz.c",
+    "line": 2002
+   },
+   {
+    "file": "pigz.c",
+    "line": 3357
+   },
+   {
+    "file": "pigz.c",
+    "line": 3310
+   },
+   {
+    "file": "pigz.c",
+    "line": 1122
+   },
+   {
+    "file": "pigz.c",
+    "line": 1189
+   },
+   {
+    "file": "pigz.c",
+    "line": 4099
+   },
+   {
+    "file": "pigz.c",
+    "line": 4131
+   },
+   {
+    "file": "pigz.c",
+    "line": 4187
+   },
+   {
+    "file": "pigz.c",
+    "line": 4189
+   },
+   {
+    "file": "pigz.c",
+    "line": 4208
+   },
+   {
+    "file": "pigz.c",
+    "line": 4213
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "g.outf (output file name, freed in cut_short from worker thread)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 932
+   },
+   {
+    "file": "pigz.c",
+    "line": 931
+   },
+   {
+    "file": "pigz.c",
+    "line": 1026
+   },
+   {
+    "file": "pigz.c",
+    "line": 4097
+   },
+   {
+    "file": "pigz.c",
+    "line": 4127
+   },
+   {
+    "file": "pigz.c",
+    "line": 4191
+   },
+   {
+    "file": "pigz.c",
+    "line": 4226
+   }
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "g.ret (return code, written by complain() in any thread)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 606
+   },
+   {
+    "file": "pigz.c",
+    "line": 4607
+   },
+   {
+    "file": "pigz.c",
+    "line": 4742
+   }
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "lens space contents (block lengths list written by main, read by compress thread)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 2049
+   },
+   {
+    "file": "pigz.c",
+    "line": 1793
+   },
+   {
+    "file": "pigz.c",
+    "line": 1795
+   }
+  ],
+  "id": "C008"
+ }
+]

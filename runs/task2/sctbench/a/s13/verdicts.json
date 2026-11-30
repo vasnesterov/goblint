@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "busy[b] (global array busy)",
+  "agent_verdict": "no race",
+  "reason": "Main writes busy[] at line 64 before it creates any thread. In the threads, every read and write of busy[b] (lines 38 and 40) happens while lockb[b] is held.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "inode[i] (global array inode)",
+  "agent_verdict": "no race",
+  "reason": "Each thread uses i = tid % 32, and tid only runs from 0 to 26, so every thread touches a different inode[i]. No two threads share an element, and the accesses also hold locki[i].",
+  "verdict": "no race"
+ }
+]

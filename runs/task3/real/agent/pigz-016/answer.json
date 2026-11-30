@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\npython3 -c \"\nimport random\nrandom.seed(1)\nw=[bytes(random.choice(b'abcdefghij') for _ in range(random.randint(2,9))) for _ in range(500)]\nopen('in','wb').write(b' '.join(random.choice(w) for _ in range(150000)))\n\"\n\"$BIN\" -11 -p 8 -b 32 -k -c in > out.gz\n",
+ "meta": {
+  "secs": 103.2,
+  "cost_usd": 0.1279158,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "I don't think this race can happen. Every listed access touches the `tail` field of the `Node` objects in `ZopfliLengthLimitedCodeLengths()` (`zopfli/src/zopfli/katajainen.c`). That memory is private to each call. The `nodes` array (line 242), `leaves` (line 185) and `lists` (line 245) are all allocated with plain `malloc` inside the call. They are used only through local variables and through the stack-local `NodePool`, never passed to another thread or stored in a global, and freed before the function returns (lines 258-260). zopfli uses plain `malloc` here, not the yarn allocator hooks. Two pigz compression threads running this function at the same time therefore always work on separate allocations. When freed memory is reused, ThreadSanitizer resets its tracking for that memory on free and malloc, so reuse across threads is not reported as a race either. A real race would need a stray out-of-bounds write from another thread, and nothing in the code suggests one.\n\nI checked by running pigz with zopfli compression (`-11 -p 8 -b 32`) on 1 MB of varied text. All 5 `./check` runs exited cleanly and ThreadSanitizer reported no race in pigz's own code. `./test.sh` still holds that attempt."
+  }
+ }
+}

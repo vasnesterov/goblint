@@ -1,0 +1,857 @@
+[
+ {
+  "location": "(void const   )",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__src",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 381,
+    "end_line": 381,
+    "exp": "(void const   *)parameter->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 381,
+    "end_line": 381,
+    "exp": "(void const   *)parameter->value",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 381,
+    "end_line": 381,
+    "exp": "(void const   *)parameter->value",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 385,
+    "end_line": 386,
+    "exp": "(void const   *)(charset_end + 1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 385,
+    "end_line": 386,
+    "exp": "(void const   *)(charset_end + 1)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 385,
+    "end_line": 386,
+    "exp": "(void const   *)(charset_end + 1)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C369"
+ },
+ {
+  "location": "run",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/text.c",
+    "line": 601,
+    "end_line": 601,
+    "exp": "& run",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/text.c",
+    "line": 601,
+    "end_line": 601,
+    "exp": "& run",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/text.c",
+    "line": 601,
+    "end_line": 601,
+    "exp": "& run",
+    "locks": [],
+    "thread": "[main, stop@/src/axel/src/text.c:574:2-574:21]"
+   },
+   {
+    "kind": "write",
+    "file": "src/text.c",
+    "line": 601,
+    "end_line": 601,
+    "exp": "& run",
+    "locks": [],
+    "thread": "[main, stop@/src/axel/src/text.c:575:2-575:22]"
+   },
+   {
+    "kind": "read",
+    "file": "src/text.c",
+    "line": 453,
+    "end_line": 453,
+    "exp": "& run",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "id": "C370"
+ },
+ {
+  "location": "strerror",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 617,
+    "end_line": 619,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/axel.c",
+    "line": 659,
+    "end_line": 661,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:389:8-391:29]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, setup_thread@/src/axel/src/axel.c:543:9-545:44]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 173,
+    "end_line": 173,
+    "exp": "strerror",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   }
+  ],
+  "id": "C371"
+ }
+]

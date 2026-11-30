@@ -1,0 +1,40 @@
+{
+ "answer": [],
+ "detail": {
+  "candidates": 0,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 35.7,
+    "cost_usd": 0.13702,
+    "tool_calls": 6,
+    "error": null,
+    "args": [
+     "config=default",
+     "ana.activated+=threadJoins"
+    ],
+    "warnings_before": 2,
+    "warnings_after": 0,
+    "summary": {
+     "safe": 3,
+     "vulnerable": 0,
+     "unsafe": 0,
+     "total": 3
+    }
+   }
+  ],
+  "verdicts": {
+   "race": 0,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 36.5,
+  "cost_usd": 0.137,
+  "ended": "finished",
+  "goblint_secs": 0.8
+ }
+}

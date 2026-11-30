@@ -1,0 +1,12 @@
+{
+ "id": "wrk",
+ "kind": "project",
+ "src": "third_party/real/wrk",
+ "mount": "/src/wrk",
+ "goblint_input": "compile_commands.json",
+ "goblint_libs": [],
+ "binary": "wrk",
+ "tsan_dir": "data/real/wrk/tsan",
+ "plain_dir": "data/real/wrk/plain",
+ "run_args": ""
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread (holding data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main (no lock held)"
+    }
+   ],
+   "explanation": "threads_alive starts at -1. With threads_total = 1, main raises threads_alive to 0 and creates one thread, which it detaches. Main then locks threads_alive_mutex and sees threads_alive == 0, so it skips the cond_wait, unlocks, and reads `data` at line 715 without holding data_mutex. The thread has not run yet at that point. It now writes `data` at line 692 while holding data_mutex. Nothing orders these two accesses: there is no join, and the thread has not signalled. They are concurrent, and one of them is a write."
+  }
+ },
+ "meta": {
+  "secs": 194.5,
+  "cost_usd": 0.0644832,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 14.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

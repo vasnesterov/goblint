@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each arg[i] is written before pthread_create of thread i, and thread i reads only arg[i], so it looks race-free. But I could not get a Goblint run that stops warning about it.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "++phil runs after __ESBMC_atomic_end() has released esbmc_mutex, so no lock protects it. Two of the four philosopher threads can run the increment at the same time.",
+  "verdict": "race"
+ }
+]

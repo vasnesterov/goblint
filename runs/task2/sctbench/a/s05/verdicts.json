@@ -1,0 +1,37 @@
+[
+ {
+  "id": "C001",
+  "location": "buffer",
+  "agent_verdict": "no race",
+  "reason": "buffer is read in removeLogElement (t2) and written in insertLogElement (t1), and both run only while mutex m is held.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "first",
+  "agent_verdict": "no race",
+  "reason": "first is accessed only in removeLogElement, which only t2 calls, with m held. The other write is in main before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C003",
+  "location": "next",
+  "agent_verdict": "no race",
+  "reason": "t1 and t2 access next only while holding m. main initializes it before the threads are created.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C004",
+  "location": "receive",
+  "agent_verdict": "no race",
+  "reason": "t1 and t2 read and write receive only inside the m critical sections. main writes it before pthread_create.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C005",
+  "location": "send",
+  "agent_verdict": "no race",
+  "reason": "t1 and t2 read and write send only inside the m critical sections. main writes it before pthread_create.",
+  "verdict": "no race"
+ }
+]

@@ -1,0 +1,175 @@
+[
+ {
+  "location": "stats.total_bytes",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& stats.total_bytes",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_bytes",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C081"
+ },
+ {
+  "location": "stats.total_file_matches",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 186,
+    "end_line": 186,
+    "exp": "& stats.total_file_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_file_matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C082"
+ },
+ {
+  "location": "stats.total_files",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 183,
+    "end_line": 183,
+    "exp": "& stats.total_files",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_files",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C083"
+ },
+ {
+  "location": "stats.total_matches",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 184,
+    "end_line": 184,
+    "exp": "& stats.total_matches",
+    "locks": [
+     "stats_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 216,
+    "end_line": 217,
+    "exp": "& stats.total_matches",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C084"
+ },
+ {
+  "location": "strerror",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 290,
+    "end_line": 290,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 290,
+    "end_line": 290,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 361,
+    "end_line": 361,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 361,
+    "end_line": 361,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/search.c",
+    "line": 594,
+    "end_line": 594,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/main.c",
+    "line": 153,
+    "end_line": 153,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/main.c",
+    "line": 166,
+    "end_line": 166,
+    "exp": "strerror",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C085"
+ }
+]

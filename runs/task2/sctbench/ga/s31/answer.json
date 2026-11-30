@@ -1,0 +1,1042 @@
+{
+ "answer": [
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 436
+    },
+    {
+     "file": "prog.c",
+     "line": 353
+    }
+   ],
+   "reason": "Thread Y in allocate_thread sets pool[X].st=ts_work at line 324 holding only mtx_al. Idle thread X can take mtx_st first, see ts_work at line 470, unlock and read qs->a at line 353. Y then locks mtx_st and writes qs2->a at line 436, and nothing orders the two accesses."
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].common",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 251,
+     "end_line": 251,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 349,
+     "end_line": 349,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 349,
+     "end_line": 349,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 465,
+     "end_line": 465,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 465,
+     "end_line": 465,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].id",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 252,
+     "end_line": 252,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 348,
+     "end_line": 348,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 348,
+     "end_line": 348,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 464,
+     "end_line": 464,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 464,
+     "end_line": 464,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "free"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].n",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 437
+    },
+    {
+     "file": "prog.c",
+     "line": 354
+    }
+   ],
+   "reason": "Same as for a: thread X sees st==ts_work too early, after line 324 but before Y locks mtx_st. X reads qs->n at line 354 while Y writes qs2->n at line 437, with no common lock and no other ordering."
+  },
+  {
+   "location": "(alloc@sid:101@tid:[main])[?].st",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 324
+    },
+    {
+     "file": "prog.c",
+     "line": 470
+    }
+   ],
+   "reason": "Thread Y writes pool[X].st at line 324 holding only mtx_al. Thread X reads its own st at line 470 holding only its mtx_st, for example right after it goes idle and releases mtx_al. The two accesses share no lock."
+  },
+  {
+   "location": "(alloc@sid:811@tid:[main])",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:811@tid:[main])[?]",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "write"
+    },
+    {
+     "file": "/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c",
+     "line": 25,
+     "end_line": 25,
+     "kind": "write"
+    },
+    {
+     "file": "/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c",
+     "line": 26,
+     "end_line": 26,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 132,
+     "end_line": 132,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 134,
+     "end_line": 134,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 370,
+     "end_line": 370,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 385,
+     "end_line": 385,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 393,
+     "end_line": 393,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 401,
+     "end_line": 401,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 408,
+     "end_line": 408,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 418,
+     "end_line": 418,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 511,
+     "end_line": 511,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 511,
+     "end_line": 511,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 517,
+     "end_line": 517,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 517,
+     "end_line": 517,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 646,
+     "end_line": 646,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 646,
+     "end_line": 646,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 647,
+     "end_line": 648,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 647,
+     "end_line": 648,
+     "kind": "read"
+    },
+    {
+     "file": "/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c",
+     "line": 24,
+     "end_line": 24,
+     "kind": "read"
+    },
+    {
+     "file": "/opt/goblint/analyzer/share/goblint/lib/stub/src/stdlib.c",
+     "line": 25,
+     "end_line": 25,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct common).idlethreads",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 323,
+     "end_line": 323,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 483,
+     "end_line": 483,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 485,
+     "end_line": 485,
+     "kind": "read"
+    },
+    {
+     "file": "prog.c",
+     "line": 485,
+     "end_line": 485,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "strerror",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 247,
+     "end_line": 247,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 253,
+     "end_line": 253,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 254,
+     "end_line": 254,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 277,
+     "end_line": 277,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 278,
+     "end_line": 278,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 289,
+     "end_line": 289,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 290,
+     "end_line": 290,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 292,
+     "end_line": 292,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 293,
+     "end_line": 293,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 294,
+     "end_line": 294,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 297,
+     "end_line": 297,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 326,
+     "end_line": 326,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 326,
+     "end_line": 326,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 329,
+     "end_line": 329,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 329,
+     "end_line": 329,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 438,
+     "end_line": 438,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 438,
+     "end_line": 438,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 439,
+     "end_line": 439,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 439,
+     "end_line": 439,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 471,
+     "end_line": 471,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 471,
+     "end_line": 471,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 472,
+     "end_line": 472,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 472,
+     "end_line": 472,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 493,
+     "end_line": 493,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 493,
+     "end_line": 493,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 494,
+     "end_line": 494,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 494,
+     "end_line": 494,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 497,
+     "end_line": 497,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 497,
+     "end_line": 497,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 500,
+     "end_line": 500,
+     "kind": "call"
+    },
+    {
+     "file": "prog.c",
+     "line": 500,
+     "end_line": 500,
+     "kind": "call"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "candidates": 9,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 36.3,
+    "cost_usd": 0.0999912,
+    "tool_calls": 2,
+    "error": null
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 11.0,
+    "cost_usd": 0.0165534,
+    "tool_calls": 1,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 3,
+   "unknown": 6,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 50.7,
+  "cost_usd": 0.117,
+  "ended": "finished",
+  "goblint_secs": 3.4
+ }
+}

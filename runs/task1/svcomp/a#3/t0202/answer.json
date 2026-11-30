@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 748,
+     "what": "non-atomic read of top (oldTop = top) in push"
+    },
+    {
+     "line": 750,
+     "what": "write of top inside __VERIFIER_atomic_CAS (via line 707) by another thread"
+    }
+   ],
+   "explanation": "main keeps creating threads that run thr1. Thread A runs first: it takes m2, initialises top, sets state=1, releases m2 and enters push_loop. Thread B then takes and releases m2 and also enters push_loop. Both threads get separate memory cells from index_malloc, so the accesses to memory[] do not clash. Thread A does the plain, non-atomic read `oldTop = top` at line 748. Thread B's atomic CAS at line 750 (the store `*v = u` at line 707) writes top at the same moment. No lock protects line 748, so nothing orders the two accesses. One of them is a write and they are not both atomic, so this is a data race."
+  }
+ },
+ "meta": {
+  "secs": 13.2,
+  "cost_usd": 0.0550982,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

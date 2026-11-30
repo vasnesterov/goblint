@@ -1,0 +1,76 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(struct aeFileEvent).mask",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/ae.c",
+   "line": 82,
+   "end_line": 82
+  },
+  {
+   "file": "src/ae.c",
+   "line": 146,
+   "end_line": 146
+  },
+  {
+   "file": "src/ae.c",
+   "line": 146,
+   "end_line": 146
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 78,
+   "end_line": 79
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 78,
+   "end_line": 79
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 82,
+   "end_line": 82
+  },
+  {
+   "file": "src/ae_epoll.c",
+   "line": 82,
+   "end_line": 82
+  },
+  {
+   "file": "src/ae.c",
+   "line": 146,
+   "end_line": 146
+  },
+  {
+   "file": "src/ae.c",
+   "line": 146,
+   "end_line": 146
+  },
+  {
+   "file": "src/ae.c",
+   "line": 410,
+   "end_line": 410
+  },
+  {
+   "file": "src/ae.c",
+   "line": 410,
+   "end_line": 410
+  },
+  {
+   "file": "src/ae.c",
+   "line": 414,
+   "end_line": 414
+  },
+  {
+   "file": "src/ae.c",
+   "line": 414,
+   "end_line": 414
+  }
+ ],
+ "id": "wrk-024"
+}

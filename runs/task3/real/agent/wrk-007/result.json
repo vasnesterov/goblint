@@ -1,0 +1,50 @@
+{
+ "hits": 20,
+ "runs": 20,
+ "races": {
+  "src/script.c:312 <-> src/zmalloc.c:200": 19,
+  "src/wrk.c:241 <-> src/zmalloc.c:162": 20,
+  "src/script.c:421 <-> src/script.c:431": 20,
+  "src/script.c:431 <-> src/wrk.c:237": 19,
+  "src/script.c:310 <-> src/wrk.c:241": 20,
+  "src/stats.c:26 <-> src/stats.c:28": 20,
+  "src/script.c:310 <-> src/wrk.c:246": 20,
+  "src/script.c:310 <-> src/script.c:310": 20,
+  "src/script.c:312 <-> src/script.c:312": 20,
+  "src/script.c:310 <-> src/script.c:311": 20,
+  "src/script.c:310 <-> src/script.c:312": 20,
+  "src/stats.c:27 <-> src/stats.c:29": 20,
+  "src/script.c:310 <-> src/zmalloc.c:162": 10,
+  "src/wrk.c:246 <-> src/zmalloc.c:162": 3,
+  "src/wrk.c:147 <-> src/wrk.c:286": 20,
+  "src/script.c:312 <-> src/zmalloc.c:162": 7,
+  "src/script.c:311 <-> src/zmalloc.c:162": 6,
+  "src/script.c:312 <-> src/zmalloc.c:98": 2,
+  "src/script.c:311 <-> src/wrk.c:246": 5
+ },
+ "hit_races": [
+  "src/script.c:421 <-> src/script.c:431"
+ ],
+ "exit_codes": [
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0",
+  "0"
+ ]
+}

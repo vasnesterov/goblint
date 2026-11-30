@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Double buffering with seq_cst atomic handshake. main writes buf[!front] (line 35), then waits shown==1, then publishes front=back and shown=0. display waits shown==0, reads buf[front] (line 24), then sets shown=1. front cannot change while display reads, because main waits for shown==1 first. While display reads buf[front], main's next iteration writes buf[!front], a different buffer. Each buffer write is release-ordered before the shown=0 store that display acquires. Each display read is ordered before the shown=1 store that main acquires before it reuses that buffer. So all buf0/buf1 accesses are ordered or touch different locations."
+  }
+ },
+ "meta": {
+  "secs": 26.0,
+  "cost_usd": 0.043730200000000004,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 26.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

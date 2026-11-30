@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nSRV=$!\nsleep 0.5\ncat > s.lua <<'LUA'\nthreads = {}\nfunction setup(thread)\n  table.insert(threads, thread)\n  local n = #threads\n  if n >= 2 then\n    local t0 = os.clock()\n    while os.clock() - t0 < 0.4 do end\n    -- reassign addr of the previous (already running) thread without reading it\n    threads[n-1].addr = wrk.addrs[1]\n  end\nend\nfunction init(args)\n  myaddr = wrk.lookup(\"127.0.0.1\", \"18080\")[1]\n  done_set = false\nend\nfunction request()\n  if not done_set then\n    done_set = true\n    wrk.thread.addr = myaddr\n  end\n  return wrk.format()\nend\nLUA\nexport TSAN_OPTIONS=\"${TSAN_OPTIONS:+$TSAN_OPTIONS }suppress_equal_addresses=0 suppress_equal_stacks=0\"\n\"$BIN\" -t 6 -c 6 -d 1 -s s.lua http://127.0.0.1:18080/index.html\nkill $SRV 2>/dev/null\nwait\nexit 0\n",
+ "meta": {
+  "secs": 596.4,
+  "cost_usd": 1.9295504,
+  "ended": "finished",
+  "tool_calls": 38,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "No hit (0 of 5 runs); I stopped near the time limit. A Lua script sets wrk.thread.addr in a worker's request(), which runs zfree, zrealloc and memcpy on t->addr from the worker. The main thread's setup() for later threads reassigns earlier threads' addr. This gives races on worker-allocated memory: zmalloc.c:161<->162, script.c:310<->zmalloc.c:162, script.c:312<->zmalloc.c:200 and zmalloc.c:198<->98. None count. The checker attributes memcpy frames to script.c:312, not string_fortified.h:29, so only zmalloc.c:162 and 200 can match. The only plausible pair is a worker's realloc allocation (162) against the main thread's realloc free (162). TSan stops checking a free at the first conflicting 8-byte slot and clears slots it has already reported. The main thread's read of the size header (161) is reported first, and the next slot holds the worker's later 310 writes or 241/246 reads, so the free is reported against those. 200<->200 and 162<->200 are double frees, which TSan reports as heap-use-after-free, not as a data race."
+  }
+ }
+}

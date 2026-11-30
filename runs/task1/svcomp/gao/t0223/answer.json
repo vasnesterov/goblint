@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 704,
+     "what": "write of s (s++) by the thread holding the ticket lock"
+    },
+    {
+     "line": 702,
+     "what": "read of s in the spin loop (s == l) by a waiting thread"
+    }
+   ],
+   "explanation": "Main starts one thr1 thread and then calls thr1 itself. Main takes ticket 0 and the other thread takes ticket 1. Main sees s==0, enters the critical section, then runs s++ at line 704. Meanwhile the other thread is spinning at line 702 and reading s (s == 1). Neither access is inside an atomic block and no mutex orders them. s being volatile does not make the accesses atomic, so the read and the write of s race."
+  }
+ },
+ "meta": {
+  "secs": 194.3,
+  "cost_usd": 0.043601799999999996,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 14.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "setThread writes a and checkThread reads it with no lock. Both threads run at the same time, because main creates every thread before it joins any of them.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "setThread writes b and checkThread reads it with no lock. Both threads run at the same time, because main creates every thread before it joins any of them.",
+  "verdict": "race"
+ }
+]

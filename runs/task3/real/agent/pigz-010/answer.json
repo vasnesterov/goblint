@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\npython3 -c \"\nimport random\nrandom.seed(1)\nw=[b'alpha',b'beta',b'gamma',b'delta',b'eps',b'zeta',b'\\n',b' ',b'0123',b'xyz']\nopen('in.dat','wb').write(b''.join(random.choice(w) for _ in range(60000)))\n\"\ntimeout 50 \"$BIN\" -11 -I 1 -p 8 -b 32 -k -c in.dat > out.gz\n",
+ "meta": {
+  "secs": 394.8,
+  "cost_usd": 0.195306,
+  "ended": "finished",
+  "tool_calls": 11,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "All the listed lines touch the `lists` array, or `free(lists)` at line 258, inside ZopfliLengthLimitedCodeLengths (zopfli/src/zopfli/katajainen.c). Each call to that function mallocs its own `lists` at line 245, only that calling thread uses it through BoundaryPM, BoundaryPMFinal, InitLists and ExtractBitLengths, and the same thread frees it at line 258. The pointer is never stored anywhere shared. pigz does not override malloc or free, and the only caller is tree.c:98, which is a pure function of its arguments. Two threads can only end up with the same address if one frees the block and the other mallocs it later. TSan's allocator treats that malloc as a fresh write by the new owner, so it does not report a race between the old owner's accesses and the new owner's. I ran `pigz -11` (zopfli) with 8 threads, small blocks and many concurrent blocks through ./check: 0 of 5 runs hit, and TSan reported no races at all in the program's own code. The claimed race is a false positive."
+  }
+ }
+}

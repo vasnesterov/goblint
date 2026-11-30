@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 694,
+     "what": "global++ in t2 (read/write, no lock)"
+    },
+    {
+     "line": 689,
+     "what": "global++ in t1 (read/write, under mutex)"
+    }
+   ],
+   "explanation": "t2 increments `global` at line 694 without taking any lock. t1 increments it at line 689 while holding `mutex`. One interleaving: main creates t1, then locks `mutex` before t1 can (line 703). Main creates t2, locks the recursive mutex a second time, and unlocks it twice (lines 705\u2013707). t1 then takes the mutex and runs `global++` while t2 has not run yet. t2 then runs `global++` with no lock. Nothing orders t2's write with t1's write: t2 never synchronises with t1, and main only joins t2 after its own unlocks. So two unsynchronised writes to `global` are concurrent, which is a data race."
+  }
+ },
+ "meta": {
+  "secs": 13.0,
+  "cost_usd": 0.0642124,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 13.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

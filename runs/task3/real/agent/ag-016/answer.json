@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p t\ncd t\nfor d in $(seq 1 30); do\n  mkdir -p d$d/sub\n  printf 'foo*\\n*.bak\\nbar%s\\n/x\\n' $d > d$d/.gitignore\n  for f in $(seq 1 20); do\n    printf 'hello world\\nfoo hello\\nzz hello hello\\n' > d$d/f$f.txt\n    printf 'hello\\n' > d$d/sub/g$f.txt\n  done\ndone\ncd ..\nfor i in 1 2 3; do\n\"$BIN\" --workers 8 -C 2 --stats hello t > /dev/null\n\"$BIN\" --workers 8 hello t > /dev/null\ndone\n",
+ "meta": {
+  "secs": 136.4,
+  "cost_usd": 0.5326366,
+  "ended": "finished",
+  "tool_calls": 20,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "I could not run anything: every Bash call, including `./check`, was denied because this session has no way to approve permission prompts. So this verdict comes from reading the source only. I left a best-effort `./test.sh` in place (a tree with .gitignore files, run with 8 workers and with and without -C/--stats), but it has never been run.\n\nThe claimed lines are all calls to libc functions on heap memory: fread (stdio2.h:291/296), memcpy (string_fortified.h:29), memset (string_fortified.h:59), realpath (stdlib.h:39) and realloc inside ag_realloc (util.c:32). Where they are called from:\n- **Main thread, before any worker exists (parse_options):** options.c:707-708 (gitconfig realloc and fread), options.c:341 and 343 (memcpy and memset), options.c:150 (memset of opts), options.c:822-848 (realpath), lang.c:167 and 190 (realloc and memset).\n- **Main thread, while workers run (search_dir):** ignore.c:159 (ag_realloc of a patterns array that only the main thread uses), search.c:480 and 499 (memset and memcpy of the symlink-loop key, also main-only).\n- **Workers:** util.c:313 realloc_matches into ag_realloc (the matches array is local to each search_buf call), zfile.c:90, 250 and 283 (memset, memcpy and fread on a cookie owned by that worker's file stream).\n\nNone of these buffers is shared between threads. The only heap data passed from main to workers is the work queue item and its path, which go through work_queue_mtx. Shared read-only data like opts.query is set up before pthread_create. print_context is thread-local, and printing and logging are under print_mtx.\n\nMemory reuse doesn't create a race either: on allocation TSan's allocator resets the shadow and records a fresh write by the new owner. So a chunk freed by one thread and later realloc'd, memset or memcpy'd by another won't be flagged. No pair of these accesses can touch the same memory in two threads without synchronisation, so TSan cannot report this race.\n\nThe program does have real races, but on global variables, not these heap accesses. For example, workers write opts.match_found at search.c:208 and 422 without a lock."
+  }
+ }
+}

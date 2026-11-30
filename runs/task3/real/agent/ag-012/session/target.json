@@ -1,0 +1,41 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "opts.follow_symlinks",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 432,
+   "end_line": 432
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/ignore.c",
+   "line": 305,
+   "end_line": 305
+  },
+  {
+   "file": "src/options.c",
+   "line": 150,
+   "end_line": 150
+  },
+  {
+   "file": "src/search.c",
+   "line": 622,
+   "end_line": 622
+  }
+ ],
+ "id": "ag-012"
+}

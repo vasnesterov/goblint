@@ -1,0 +1,70 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write the plain int a with no locking, while check threads that run at the same time read it. All of them are started before any join."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "Set threads write the plain int b with no locking, while check threads that run at the same time read it. Nothing orders the write and the read."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 18.4,
+    "cost_usd": 0.063392,
+    "tool_calls": 5,
+    "error": null,
+    "args": null,
+    "warnings_before": 2,
+    "warnings_after": 2
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 14.0,
+    "cost_usd": 0.054821,
+    "tool_calls": 4,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 33.3,
+  "cost_usd": 0.118,
+  "ended": "finished",
+  "goblint_secs": 0.9
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main creates 20 setThread threads and then one checkThread, and nothing orders them against each other until the joins. A setThread writes `a = 1` at line 687 inside an atomic block. checkThread reads `a` at line 695 (`a == 0` is always evaluated first, even though the condition ends in `|| 1`) with no atomic block or lock. Interleaving: main creates a setThread and checkThread, then setThread's write of `a` and checkThread's read of `a` run concurrently. Only one of the two accesses is atomic, so this is a data race. The same happens with `b` (line 690 against line 695).",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "write of a in setThread (atomic block)"
+    },
+    {
+     "line": 695,
+     "what": "non-atomic read of a in checkThread"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.9,
+  "cost_usd": 0.07024620000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

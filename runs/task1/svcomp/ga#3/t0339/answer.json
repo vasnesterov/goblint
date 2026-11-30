@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write to data in thread() (under data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main's `return data` (no lock)"
+    }
+   ],
+   "explanation": "threads_alive starts at -1. Take threads_total = 1. Main raises threads_alive to 0, then creates and detaches the thread. Main then locks threads_alive_mutex and finds threads_alive == 0, so it leaves the wait loop without waiting for the thread. It unlocks and reads `data` at line 715 without holding data_mutex. Meanwhile the new thread writes `data` at line 692 while holding data_mutex. Main never holds data_mutex, and there is no join or condition-variable handoff between these two accesses, so they can run concurrently."
+  }
+ },
+ "meta": {
+  "secs": 193.8,
+  "cost_usd": 0.0514492,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 13.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

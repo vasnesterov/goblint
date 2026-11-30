@@ -1,0 +1,59 @@
+{
+ "answer": [
+  {
+   "location": "a",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2852
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "By default 4 set threads and 1 check thread are all created before any join. setThread writes a and checkThread reads it, and neither holds a lock or uses any other synchronization."
+  },
+  {
+   "location": "b",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2853
+    },
+    {
+     "file": "prog.c",
+     "line": 2859
+    }
+   ],
+   "reason": "setThread writes b and checkThread reads it at the same time, with no lock. The threads run concurrently because all of them are created before any join."
+  }
+ ],
+ "detail": {
+  "candidates": 2,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 12.8,
+    "cost_usd": 0.049284,
+    "tool_calls": 3,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 2,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 13.8,
+  "cost_usd": 0.049,
+  "ended": "finished",
+  "goblint_secs": 1.0
+ }
+}

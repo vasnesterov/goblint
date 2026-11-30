@@ -1,0 +1,51 @@
+{
+ "answer": [
+  {
+   "location": "phil",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 30
+    },
+    {
+     "file": "prog.c",
+     "line": 30
+    }
+   ],
+   "reason": "Both threads run ++phil after they have released esbmc_mutex and the x[] mutexes, so nothing protects it. Thread A's increment (read and write) can run at the same time as thread B's increment."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 13.7,
+    "cost_usd": 0.0339574,
+    "tool_calls": 4
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 15.5,
+    "cost_usd": 0.0367416,
+    "tool_calls": 4,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 29.2,
+  "cost_usd": 0.071,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

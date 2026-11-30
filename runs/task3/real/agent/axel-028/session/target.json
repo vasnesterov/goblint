@@ -1,0 +1,846 @@
+{
+ "item": "axel",
+ "bench": "real",
+ "location": "(alloc@sid:3939@tid:[main])[?]",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/tcp.c",
+   "line": 203,
+   "end_line": 203
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "src/ssl.c",
+   "line": 99,
+   "end_line": 99
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 334,
+   "end_line": 334
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 334,
+   "end_line": 334
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 334,
+   "end_line": 334
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 334,
+   "end_line": 334
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 334,
+   "end_line": 334
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 363,
+   "end_line": 363
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 363,
+   "end_line": 363
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 363,
+   "end_line": 363
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 363,
+   "end_line": 363
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 363,
+   "end_line": 363
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 71,
+   "end_line": 73
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 71,
+   "end_line": 73
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+   "line": 71,
+   "end_line": 73
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "src/abuf.c",
+   "line": 59,
+   "end_line": 59
+  },
+  {
+   "file": "src/abuf.c",
+   "line": 59,
+   "end_line": 59
+  },
+  {
+   "file": "src/abuf.c",
+   "line": 59,
+   "end_line": 59
+  },
+  {
+   "file": "src/abuf.c",
+   "line": 59,
+   "end_line": 59
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 253,
+   "end_line": 253
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 253,
+   "end_line": 253
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 253,
+   "end_line": 253
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 253,
+   "end_line": 253
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 253,
+   "end_line": 253
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 254,
+   "end_line": 256
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 254,
+   "end_line": 256
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 254,
+   "end_line": 256
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 254,
+   "end_line": 256
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 254,
+   "end_line": 256
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 333,
+   "end_line": 333
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 333,
+   "end_line": 333
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 333,
+   "end_line": 333
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 333,
+   "end_line": 333
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 333,
+   "end_line": 333
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 335,
+   "end_line": 335
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 335,
+   "end_line": 335
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 335,
+   "end_line": 335
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 335,
+   "end_line": 335
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 336,
+   "end_line": 336
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 336,
+   "end_line": 336
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 336,
+   "end_line": 336
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 336,
+   "end_line": 336
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 336,
+   "end_line": 336
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 341,
+   "end_line": 341
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 341,
+   "end_line": 341
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 341,
+   "end_line": 341
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 341,
+   "end_line": 341
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 341,
+   "end_line": 341
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 342,
+   "end_line": 342
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 342,
+   "end_line": 342
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 342,
+   "end_line": 342
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 342,
+   "end_line": 342
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 342,
+   "end_line": 342
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 347,
+   "end_line": 347
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 347,
+   "end_line": 347
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 347,
+   "end_line": 347
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 347,
+   "end_line": 347
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 347,
+   "end_line": 347
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 349,
+   "end_line": 350
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 349,
+   "end_line": 350
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 349,
+   "end_line": 350
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 349,
+   "end_line": 350
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 349,
+   "end_line": 350
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 362,
+   "end_line": 362
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 362,
+   "end_line": 362
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 362,
+   "end_line": 362
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 362,
+   "end_line": 362
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 89,
+   "end_line": 89
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 327,
+   "end_line": 327
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  },
+  {
+   "file": "src/ftp.c",
+   "line": 364,
+   "end_line": 364
+  }
+ ],
+ "id": "axel-028"
+}

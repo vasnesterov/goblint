@@ -1,0 +1,86 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "(alloc@sid:6227).stream.gz.avail_in",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "src/zfile.c",
+   "line": 91,
+   "end_line": 91
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 91,
+   "end_line": 91
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 313,
+   "end_line": 313
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 132,
+   "end_line": 132
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 97,
+   "end_line": 97
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 297,
+   "end_line": 297
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 90,
+   "end_line": 90
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 282,
+   "end_line": 282
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 398,
+   "end_line": 398
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 97,
+   "end_line": 97
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 90,
+   "end_line": 90
+  },
+  {
+   "file": "src/zfile.c",
+   "line": 196,
+   "end_line": 196
+  }
+ ],
+ "id": "ag-019"
+}

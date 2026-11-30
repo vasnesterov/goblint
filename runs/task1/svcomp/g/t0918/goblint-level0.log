@@ -1,0 +1,23 @@
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 14
+  dead: 0
+  total lines: 14
+[Warning][Race] Memory location myglobal (race with conf. 110): (/in/task.c:11:5-11:13)
+  write with thread:[main, t_fun@/in/task.c:28:3-28:40], lock:{mutex1}, region:{myglobal}, descendantLockset:(lock history:{
+                                                                                                                           mutex1 -> {[main, t_fun@/in/task.c:28:3-28:40]}
+                                                                                                                         }) (conf. 110)  (exp: & myglobal) (/in/task.c:21:3-21:15)
+  write with thread:[main], lock:{mutex2}, mhp:{created={[main, t_fun@/in/task.c:28:3-28:40]}}, region:{myglobal}, descendantLockset:(lock history:{
+                                                                                                                                                   mutex2 -> {[main]}
+                                                                                                                                                 }) (conf. 110)  (exp: & myglobal) (/in/task.c:30:3-30:22)
+  read with thread:[main], lock:{mutex2}, mhp:{created={[main, t_fun@/in/task.c:28:3-28:40]}}, region:{myglobal}, descendantLockset:(lock history:{
+                                                                                                                                                  mutex2 -> {[main]}
+                                                                                                                                                }) (conf. 110)  (exp: & myglobal) (/in/task.c:30:3-30:22)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

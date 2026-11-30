@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "Both threads run ++phil after they have released esbmc_mutex and the x[] mutexes, so nothing protects it. Thread A's increment (read and write) can run at the same time as thread B's increment.",
+  "verdict": "race"
+ }
+]

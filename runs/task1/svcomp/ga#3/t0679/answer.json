@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The program has a race. main creates thread_function_datarace and then, before it calls pthread_join, runs myglobal=myglobal+1 twenty times without holding any lock. The thread, also without a lock, reads myglobal at line 1325 and writes it at line 1328. mymutex is declared but never locked. So right after the thread is created, the thread's write at line 1328 and main's write at line 1348 can happen at the same time, and nothing orders them.",
+   "accesses": [
+    {
+     "line": 1328,
+     "what": "write myglobal in thread_function_datarace"
+    },
+    {
+     "line": 1348,
+     "what": "write myglobal in main (before join)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.1,
+  "cost_usd": 0.0244112,
+  "ended": "finished",
+  "goblint_secs": 6.5,
+  "agent_secs": 9.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

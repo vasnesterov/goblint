@@ -1,0 +1,758 @@
+[
+ {
+  "location": "out_fd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 549,
+    "end_line": 549,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/options.c",
+    "line": 644,
+    "end_line": 644,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 57,
+    "end_line": 57,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/log.c",
+    "line": 48,
+    "end_line": 48,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 112,
+    "end_line": 112,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 112,
+    "end_line": 112,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 117,
+    "end_line": 117,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 127,
+    "end_line": 127,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 129,
+    "end_line": 129,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 139,
+    "end_line": 139,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 145,
+    "end_line": 145,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 180,
+    "end_line": 180,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 229,
+    "end_line": 231,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 256,
+    "end_line": 256,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 271,
+    "end_line": 271,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 289,
+    "end_line": 289,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 304,
+    "end_line": 304,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 324,
+    "end_line": 324,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 339,
+    "end_line": 339,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 351,
+    "end_line": 351,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/print.c",
+    "line": 356,
+    "end_line": 356,
+    "exp": "& out_fd",
+    "locks": [
+     "print_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 645,
+    "end_line": 645,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 210,
+    "end_line": 210,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& out_fd",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C225"
+ },
+ {
+  "location": "readdir",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/scandir.c",
+    "line": 27,
+    "end_line": 27,
+    "exp": "readdir",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C226"
+ },
+ {
+  "location": "root_ignores",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 56,
+    "end_line": 56,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ignore.c",
+    "line": 168,
+    "end_line": 169,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 353,
+    "end_line": 353,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 472,
+    "end_line": 472,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 537,
+    "end_line": 537,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 540,
+    "end_line": 540,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 691,
+    "end_line": 691,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/options.c",
+    "line": 723,
+    "end_line": 723,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 187,
+    "end_line": 187,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 228,
+    "end_line": 228,
+    "exp": "& root_ignores",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C227"
+ },
+ {
+  "location": "stats",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C228"
+ },
+ {
+  "location": "stats.time_end",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "(struct timeval * __restrict  )(& stats.time_end)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C229"
+ },
+ {
+  "location": "stats.time_end.tv_sec",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "(struct timeval * __restrict  )(& stats.time_end)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 213,
+    "end_line": 214,
+    "exp": "& stats.time_end.tv_sec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C230"
+ },
+ {
+  "location": "stats.time_end.tv_usec",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 212,
+    "end_line": 212,
+    "exp": "(struct timeval * __restrict  )(& stats.time_end)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 213,
+    "end_line": 214,
+    "exp": "& stats.time_end.tv_usec",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C231"
+ },
+ {
+  "location": "stats.time_start",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "(struct timeval * __restrict  )(& stats.time_start)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/main.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& stats",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C232"
+ }
+]

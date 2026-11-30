@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 748,
+     "what": "non-atomic read of top (oldTop = top) in push, thread B"
+    },
+    {
+     "line": 750,
+     "what": "write of top inside __VERIFIER_atomic_CAS in push, thread A"
+    }
+   ],
+   "explanation": "main keeps creating threads that run thr1. Thread A takes m2, sets top = 0 and state = 1, releases m2 and enters push_loop. Thread B then takes m2, sees state == 1, releases m2 and also enters push_loop. Both threads now loop in push with no common lock. Thread A's __VERIFIER_atomic_CAS writes top (line 750, atomic). At the same moment thread B does the plain read oldTop = top (line 748), which is not atomic. That is a write and a non-atomic access to the same location with nothing ordering them, so it is a data race. The other warnings are false alarms: next_alloc_idx is only touched under m, state only under m2, and each thread writes only the memory[] cells it was given by index_malloc."
+  }
+ },
+ "meta": {
+  "secs": 27.5,
+  "cost_usd": 0.0502842,
+  "ended": "finished",
+  "goblint_secs": 11.4,
+  "agent_secs": 16.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

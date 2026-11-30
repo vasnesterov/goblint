@@ -1,0 +1,28 @@
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (/in/task.i:719:5-719:16)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:712:9-712:27)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 59
+  dead: 5 (5 in uncalled functions)
+  total lines: 64
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:683:73-683:74)
+[Warning][Race] Memory location stopped (race with conf. 110): (/in/task.i:700:14-700:21)
+  write with thread:[main, BCSP_PnpStop@/in/task.i:760:5-760:43], region:{stopped}, descendantLockset:(lock history:{
+                                                                                                                    [__VERIFIER_atomic] -> {[main, BCSP_PnpStop@/in/task.i:760:5-760:43]}
+                                                                                                                  }) (conf. 110)  (exp: & stopped) (/in/task.i:751:5-751:16)
+  read with thread:[main], mhp:{created={[main, BCSP_PnpStop@/in/task.i:760:5-760:43]}}, region:{stopped}, descendantLockset:(lock history:{
+                                                                                                                                           [__VERIFIER_atomic] -> {[main]}
+                                                                                                                                         }) (conf. 110)  (exp: & stopped) (/in/task.i:737:2-737:29)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 3
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 4
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

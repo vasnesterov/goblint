@@ -1,0 +1,59 @@
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:86:1-90:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:91:1-95:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:96:1-100:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:101:1-105:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:106:1-110:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (/in/task.i:820:1-822:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (/in/task.i:823:1-825:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (/in/task.i:826:1-828:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 99
+  dead: 8 (8 in uncalled functions)
+  total lines: 107
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:783:3-783:57)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff0_thd0' (possibly inserted by CIL) is always false (/in/task.i:840:3-840:104)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff1_thd0' (possibly inserted by CIL) is always false (/in/task.i:840:3-840:104)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff0_thd0' (possibly inserted by CIL) is always false (/in/task.i:841:3-841:80)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:794:3-794:163)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:18:73-18:74)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff0_thd0' (possibly inserted by CIL) is always false (/in/task.i:842:3-842:116)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff1_thd0' (possibly inserted by CIL) is always false (/in/task.i:842:3-842:116)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff0_thd0' (possibly inserted by CIL) is always false (/in/task.i:843:3-843:80)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:795:3-795:209)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff0_thd0' (possibly inserted by CIL) is always false (/in/task.i:844:3-844:116)
+[Warning][Deadcode][CWE-570] condition 'y$r_buff1_thd0' (possibly inserted by CIL) is always false (/in/task.i:844:3-844:116)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:758:3-758:163)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:758:3-758:163)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:758:3-758:163)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:796:3-796:209)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:759:3-759:209)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:759:3-759:209)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:759:3-759:209)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:797:3-797:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:760:3-760:209)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:760:3-760:209)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:760:3-760:209)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:798:3-798:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:761:3-761:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:761:3-761:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:761:3-761:228)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:799:3-799:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:762:3-762:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:762:3-762:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:762:3-762:222)
+[Warning][Deadcode][CWE-571] condition 'y$w_buff0_used' (possibly inserted by CIL) is always true (/in/task.i:800:3-800:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:763:3-763:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:763:3-763:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:763:3-763:228)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:764:3-764:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff0_thd1' (possibly inserted by CIL) is always true (/in/task.i:764:3-764:222)
+[Warning][Deadcode][CWE-571] condition '! y$r_buff1_thd1' (possibly inserted by CIL) is always true (/in/task.i:764:3-764:222)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 24
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 24
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

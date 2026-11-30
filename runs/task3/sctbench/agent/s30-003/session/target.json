@@ -1,0 +1,21 @@
+{
+ "item": "s30",
+ "bench": "sctbench",
+ "location": "_trc (global trace enable flag)",
+ "sources": [
+  "a",
+  "ga",
+  "ga2"
+ ],
+ "accesses": [
+  {
+   "file": "prog.c",
+   "line": 569
+  },
+  {
+   "file": "prog.c",
+   "line": 1368
+  }
+ ],
+ "id": "s30-003"
+}

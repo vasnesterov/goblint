@@ -1,0 +1,596 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "(alloc@sid:966).more",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "pigz.c",
+   "line": 1309,
+   "end_line": 1309
+  },
+  {
+   "file": "pigz.c",
+   "line": 1313,
+   "end_line": 1313
+  },
+  {
+   "file": "pigz.c",
+   "line": 2309,
+   "end_line": 2309
+  },
+  {
+   "file": "pigz.c",
+   "line": 2323,
+   "end_line": 2323
+  },
+  {
+   "file": "pigz.c",
+   "line": 2324,
+   "end_line": 2324
+  },
+  {
+   "file": "pigz.c",
+   "line": 2416,
+   "end_line": 2416
+  },
+  {
+   "file": "pigz.c",
+   "line": 2422,
+   "end_line": 2422
+  },
+  {
+   "file": "pigz.c",
+   "line": 2435,
+   "end_line": 2435
+  },
+  {
+   "file": "pigz.c",
+   "line": 2436,
+   "end_line": 2436
+  },
+  {
+   "file": "pigz.c",
+   "line": 2438,
+   "end_line": 2438
+  },
+  {
+   "file": "pigz.c",
+   "line": 2441,
+   "end_line": 2441
+  },
+  {
+   "file": "pigz.c",
+   "line": 2443,
+   "end_line": 2443
+  },
+  {
+   "file": "pigz.c",
+   "line": 2445,
+   "end_line": 2445
+  },
+  {
+   "file": "pigz.c",
+   "line": 2449,
+   "end_line": 2449
+  },
+  {
+   "file": "pigz.c",
+   "line": 2454,
+   "end_line": 2454
+  },
+  {
+   "file": "pigz.c",
+   "line": 2457,
+   "end_line": 2457
+  },
+  {
+   "file": "pigz.c",
+   "line": 1309,
+   "end_line": 1309
+  },
+  {
+   "file": "pigz.c",
+   "line": 1313,
+   "end_line": 1313
+  },
+  {
+   "file": "pigz.c",
+   "line": 2309,
+   "end_line": 2309
+  },
+  {
+   "file": "pigz.c",
+   "line": 2323,
+   "end_line": 2323
+  },
+  {
+   "file": "pigz.c",
+   "line": 2324,
+   "end_line": 2324
+  },
+  {
+   "file": "pigz.c",
+   "line": 2416,
+   "end_line": 2416
+  },
+  {
+   "file": "pigz.c",
+   "line": 2422,
+   "end_line": 2422
+  },
+  {
+   "file": "pigz.c",
+   "line": 2435,
+   "end_line": 2435
+  },
+  {
+   "file": "pigz.c",
+   "line": 2436,
+   "end_line": 2436
+  },
+  {
+   "file": "pigz.c",
+   "line": 2438,
+   "end_line": 2438
+  },
+  {
+   "file": "pigz.c",
+   "line": 2441,
+   "end_line": 2441
+  },
+  {
+   "file": "pigz.c",
+   "line": 2443,
+   "end_line": 2443
+  },
+  {
+   "file": "pigz.c",
+   "line": 2445,
+   "end_line": 2445
+  },
+  {
+   "file": "pigz.c",
+   "line": 2449,
+   "end_line": 2449
+  },
+  {
+   "file": "pigz.c",
+   "line": 2454,
+   "end_line": 2454
+  },
+  {
+   "file": "pigz.c",
+   "line": 2457,
+   "end_line": 2457
+  },
+  {
+   "file": "pigz.c",
+   "line": 2287,
+   "end_line": 2287
+  },
+  {
+   "file": "pigz.c",
+   "line": 1309,
+   "end_line": 1309
+  },
+  {
+   "file": "pigz.c",
+   "line": 1313,
+   "end_line": 1313
+  },
+  {
+   "file": "pigz.c",
+   "line": 2323,
+   "end_line": 2323
+  },
+  {
+   "file": "pigz.c",
+   "line": 2324,
+   "end_line": 2324
+  },
+  {
+   "file": "pigz.c",
+   "line": 2416,
+   "end_line": 2416
+  },
+  {
+   "file": "pigz.c",
+   "line": 2436,
+   "end_line": 2436
+  },
+  {
+   "file": "pigz.c",
+   "line": 2441,
+   "end_line": 2441
+  },
+  {
+   "file": "pigz.c",
+   "line": 2443,
+   "end_line": 2443
+  },
+  {
+   "file": "pigz.c",
+   "line": 1309,
+   "end_line": 1309
+  },
+  {
+   "file": "pigz.c",
+   "line": 1313,
+   "end_line": 1313
+  },
+  {
+   "file": "pigz.c",
+   "line": 2323,
+   "end_line": 2323
+  },
+  {
+   "file": "pigz.c",
+   "line": 2324,
+   "end_line": 2324
+  },
+  {
+   "file": "pigz.c",
+   "line": 2416,
+   "end_line": 2416
+  },
+  {
+   "file": "pigz.c",
+   "line": 2436,
+   "end_line": 2436
+  },
+  {
+   "file": "pigz.c",
+   "line": 2441,
+   "end_line": 2441
+  },
+  {
+   "file": "pigz.c",
+   "line": 2443,
+   "end_line": 2443
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 36,
+   "end_line": 37
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 36,
+   "end_line": 37
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+   "line": 38,
+   "end_line": 40
+  },
+  {
+   "file": "pigz.c",
+   "line": 763,
+   "end_line": 763
+  },
+  {
+   "file": "pigz.c",
+   "line": 1024,
+   "end_line": 1024
+  },
+  {
+   "file": "pigz.c",
+   "line": 1122,
+   "end_line": 1133
+  },
+  {
+   "file": "pigz.c",
+   "line": 1136,
+   "end_line": 1137
+  },
+  {
+   "file": "pigz.c",
+   "line": 1177,
+   "end_line": 1177
+  },
+  {
+   "file": "pigz.c",
+   "line": 1202,
+   "end_line": 1220
+  },
+  {
+   "file": "pigz.c",
+   "line": 1223,
+   "end_line": 1224
+  },
+  {
+   "file": "pigz.c",
+   "line": 4115,
+   "end_line": 4115
+  },
+  {
+   "file": "pigz.c",
+   "line": 763,
+   "end_line": 763
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 36,
+   "end_line": 37
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "pigz.c",
+   "line": 1093,
+   "end_line": 1093
+  },
+  {
+   "file": "pigz.c",
+   "line": 1098,
+   "end_line": 1098
+  },
+  {
+   "file": "pigz.c",
+   "line": 2203,
+   "end_line": 2203
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 36,
+   "end_line": 37
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 79,
+   "end_line": 79
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 95,
+   "end_line": 96
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+   "line": 57,
+   "end_line": 57
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/fcntl2.h",
+   "line": 59,
+   "end_line": 59
+  },
+  {
+   "file": "pigz.c",
+   "line": 763,
+   "end_line": 763
+  },
+  {
+   "file": "pigz.c",
+   "line": 931,
+   "end_line": 931
+  },
+  {
+   "file": "pigz.c",
+   "line": 995,
+   "end_line": 995
+  },
+  {
+   "file": "pigz.c",
+   "line": 1024,
+   "end_line": 1024
+  },
+  {
+   "file": "pigz.c",
+   "line": 3072,
+   "end_line": 3072
+  },
+  {
+   "file": "pigz.c",
+   "line": 3114,
+   "end_line": 3114
+  },
+  {
+   "file": "pigz.c",
+   "line": 3174,
+   "end_line": 3174
+  },
+  {
+   "file": "pigz.c",
+   "line": 3849,
+   "end_line": 3849
+  },
+  {
+   "file": "pigz.c",
+   "line": 3862,
+   "end_line": 3862
+  },
+  {
+   "file": "pigz.c",
+   "line": 3866,
+   "end_line": 3866
+  },
+  {
+   "file": "pigz.c",
+   "line": 3869,
+   "end_line": 3869
+  },
+  {
+   "file": "pigz.c",
+   "line": 3876,
+   "end_line": 3876
+  },
+  {
+   "file": "pigz.c",
+   "line": 3888,
+   "end_line": 3888
+  },
+  {
+   "file": "pigz.c",
+   "line": 3936,
+   "end_line": 3936
+  },
+  {
+   "file": "pigz.c",
+   "line": 3940,
+   "end_line": 3940
+  },
+  {
+   "file": "pigz.c",
+   "line": 3948,
+   "end_line": 3948
+  },
+  {
+   "file": "pigz.c",
+   "line": 3960,
+   "end_line": 3960
+  },
+  {
+   "file": "pigz.c",
+   "line": 3990,
+   "end_line": 3990
+  },
+  {
+   "file": "pigz.c",
+   "line": 4190,
+   "end_line": 4190
+  },
+  {
+   "file": "pigz.c",
+   "line": 4220,
+   "end_line": 4220
+  },
+  {
+   "file": "pigz.c",
+   "line": 763,
+   "end_line": 763
+  },
+  {
+   "file": "pigz.c",
+   "line": 932,
+   "end_line": 932
+  },
+  {
+   "file": "pigz.c",
+   "line": 981,
+   "end_line": 981
+  },
+  {
+   "file": "pigz.c",
+   "line": 1106,
+   "end_line": 1106
+  },
+  {
+   "file": "pigz.c",
+   "line": 2288,
+   "end_line": 2288
+  },
+  {
+   "file": "pigz.c",
+   "line": 2289,
+   "end_line": 2289
+  },
+  {
+   "file": "pigz.c",
+   "line": 2290,
+   "end_line": 2290
+  },
+  {
+   "file": "pigz.c",
+   "line": 2291,
+   "end_line": 2291
+  },
+  {
+   "file": "pigz.c",
+   "line": 2653,
+   "end_line": 2653
+  },
+  {
+   "file": "pigz.c",
+   "line": 2654,
+   "end_line": 2654
+  },
+  {
+   "file": "pigz.c",
+   "line": 2824,
+   "end_line": 2824
+  },
+  {
+   "file": "pigz.c",
+   "line": 2825,
+   "end_line": 2825
+  },
+  {
+   "file": "pigz.c",
+   "line": 3037,
+   "end_line": 3037
+  },
+  {
+   "file": "pigz.c",
+   "line": 4013,
+   "end_line": 4013
+  },
+  {
+   "file": "pigz.c",
+   "line": 4156,
+   "end_line": 4156
+  },
+  {
+   "file": "pigz.c",
+   "line": 4191,
+   "end_line": 4191
+  },
+  {
+   "file": "pigz.c",
+   "line": 4226,
+   "end_line": 4226
+  },
+  {
+   "file": "pigz.c",
+   "line": 4732,
+   "end_line": 4732
+  }
+ ],
+ "id": "pigz-007"
+}

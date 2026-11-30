@@ -1,0 +1,12 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s01/prog.c:38:3-38:28)
+[Warning][Assert] Assertion "balance == (x - y) - z" is unknown. (/src/s01/prog.c:30:5-30:45)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 28
+  dead: 0
+  total lines: 28
+[Info][Race] Memory locations race summary:
+  safe: 6
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 6
+[Info][Assumption] Mutexes are non-recursive by default

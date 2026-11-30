@@ -1,0 +1,230 @@
+[
+ {
+  "location": "(alloc@sid:9969)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "store->pos",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C209"
+ },
+ {
+  "location": "(alloc@sid:9969)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 155,
+    "end_line": 156,
+    "exp": "& *(store->pos + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 164,
+    "end_line": 165,
+    "exp": "& *(lz77->pos + l)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& *(dest->pos + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 164,
+    "end_line": 165,
+    "exp": "& *(lz77->pos + lstart)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 43,
+    "end_line": 43,
+    "exp": "store->pos",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C210"
+ },
+ {
+  "location": "(alloc@sid:9971)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 44,
+    "end_line": 44,
+    "exp": "store->ll_symbol",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C211"
+ },
+ {
+  "location": "(alloc@sid:9971)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 179,
+    "end_line": 179,
+    "exp": "& *(lz77->ll_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 197,
+    "end_line": 197,
+    "exp": "& *(lz77->ll_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "& *(dest->ll_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 44,
+    "end_line": 44,
+    "exp": "store->ll_symbol",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C212"
+ },
+ {
+  "location": "(alloc@sid:9973)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 45,
+    "end_line": 45,
+    "exp": "store->d_symbol",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C213"
+ },
+ {
+  "location": "(alloc@sid:9973)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 185,
+    "end_line": 185,
+    "exp": "& *(lz77->d_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 198,
+    "end_line": 198,
+    "exp": "& *(lz77->d_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 84,
+    "end_line": 84,
+    "exp": "& *(dest->d_symbol + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 45,
+    "end_line": 45,
+    "exp": "store->d_symbol",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C214"
+ },
+ {
+  "location": "(alloc@sid:9975)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 46,
+    "end_line": 46,
+    "exp": "store->ll_counts",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C215"
+ },
+ {
+  "location": "(alloc@sid:9975)[?]",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& *(lz77->ll_counts + (llpos + i))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 87,
+    "end_line": 87,
+    "exp": "& *(dest->ll_counts + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "zopfli/src/zopfli/lz77.c",
+    "line": 46,
+    "end_line": 46,
+    "exp": "store->ll_counts",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C216"
+ }
+]

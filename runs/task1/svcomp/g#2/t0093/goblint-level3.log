@@ -1,0 +1,21 @@
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 102 (/in/task.c:102-102)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 45
+  dead: 1
+  total lines: 46
+[Warning][Race] Memory location (alloc@sid:3@tid:[main])[?] (race with conf. 110): (/in/task.c:37:8-37:25)
+  write with thread:[main, thread1@/in/task.c:90:3-90:37], region:{B} (conf. 110)  (exp: & *(B + i)) (/in/task.c:56:5-56:16)
+  write with thread:[main, thread2@/in/task.c:91:3-91:37], region:{B} (conf. 110)  (exp: & *(B + i)) (/in/task.c:64:5-64:16)
+  write with thread:[main, thread3@/in/task.c:92:3-92:37], region:{B} (conf. 110)  (exp: & *(B + i)) (/in/task.c:72:5-72:16)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 4
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 5
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

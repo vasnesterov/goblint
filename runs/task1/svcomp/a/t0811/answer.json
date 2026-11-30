@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared data that gets written is a[k].datum (lines 27 and 42). Each thread increments a[k].datum only while holding a[k].mutex, the mutex for that same element. In t_fun, p = &a[i], so p->mutex is a[i].mutex. If both threads pick the same index, they lock the same mutex, so the two increments cannot run at the same time. If they pick different indices, they touch different memory locations. All mutexes are initialised before the thread is created, so there is no race on initialisation. I worked this out by reading the code; I did not run Goblint."
+  }
+ },
+ "meta": {
+  "secs": 9.4,
+  "cost_usd": 0.0236286,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

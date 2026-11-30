@@ -1,0 +1,214 @@
+[
+ {
+  "location": "_fp / FILE object (fclose in trc_end vs fprintf in trc_trace)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 589
+   },
+   {
+    "file": "prog.c",
+    "line": 588
+   },
+   {
+    "file": "prog.c",
+    "line": 1176
+   },
+   {
+    "file": "prog.c",
+    "line": 1231
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "_hashmutex (destroyed in trc_end while main locks it)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 584
+   },
+   {
+    "file": "prog.c",
+    "line": 1137
+   },
+   {
+    "file": "prog.c",
+    "line": 1147
+   },
+   {
+    "file": "prog.c",
+    "line": 1173
+   },
+   {
+    "file": "prog.c",
+    "line": 1234
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "_hashsem (destroyed in trc_end while main uses it)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 585
+   },
+   {
+    "file": "prog.c",
+    "line": 1137
+   },
+   {
+    "file": "prog.c",
+    "line": 1173
+   },
+   {
+    "file": "prog.c",
+    "line": 716
+   },
+   {
+    "file": "prog.c",
+    "line": 739
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "_initialised (global)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 591
+   },
+   {
+    "file": "prog.c",
+    "line": 516
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "_startclient semaphore (destroyed by both threads)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 586
+   },
+   {
+    "file": "prog.c",
+    "line": 586
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "_thread[] hash table slots",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 722
+   },
+   {
+    "file": "prog.c",
+    "line": 578
+   },
+   {
+    "file": "prog.c",
+    "line": 624
+   },
+   {
+    "file": "prog.c",
+    "line": 627
+   },
+   {
+    "file": "prog.c",
+    "line": 720
+   },
+   {
+    "file": "prog.c",
+    "line": 729
+   }
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "_trc (global trace enable flag)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 569
+   },
+   {
+    "file": "prog.c",
+    "line": 1368
+   },
+   {
+    "file": "prog.c",
+    "line": 1369
+   },
+   {
+    "file": "prog.c",
+    "line": 1376
+   }
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "heap tthread_t objects (main thread's entry: next, id, on, level, name, fmt, wspace, trace), freed in trc_end",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 580
+   },
+   {
+    "file": "prog.c",
+    "line": 579
+   },
+   {
+    "file": "prog.c",
+    "line": 628
+   },
+   {
+    "file": "prog.c",
+    "line": 1141
+   },
+   {
+    "file": "prog.c",
+    "line": 1145
+   },
+   {
+    "file": "prog.c",
+    "line": 1183
+   },
+   {
+    "file": "prog.c",
+    "line": 1194
+   },
+   {
+    "file": "prog.c",
+    "line": 1195
+   },
+   {
+    "file": "prog.c",
+    "line": 1215
+   },
+   {
+    "file": "prog.c",
+    "line": 1231
+   },
+   {
+    "file": "prog.c",
+    "line": 723
+   },
+   {
+    "file": "prog.c",
+    "line": 720
+   },
+   {
+    "file": "prog.c",
+    "line": 731
+   }
+  ],
+  "id": "C008"
+ }
+]

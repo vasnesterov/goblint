@@ -1,0 +1,906 @@
+{
+ "answer": [
+  {
+   "location": "aeEventLoop->stop of a worker thread's loop (set via Lua thread:stop() from main-thread setup())",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 132
+    },
+    {
+     "file": "src/ae.c",
+     "line": 452
+    }
+   ],
+   "reason": "A Lua script can keep the thread object passed to an earlier setup() call and call prev:stop() in a later setup(). That later setup() runs on the main thread after pthread_create of the earlier worker, so the main thread writes loop->stop (aeStop) while that worker reads it in aeMain's while loop. Nothing orders the two accesses."
+  },
+  {
+   "location": "global `stop` (volatile sig_atomic_t, wrk.c:38)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 147
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 286
+    }
+   ],
+   "reason": "After sleep() the main thread writes stop = 1 while the worker threads are still running and reading stop in record_rate. Nothing orders the two accesses (volatile sig_atomic_t is not atomic for TSan) until the later pthread_join."
+  },
+  {
+   "location": "statistics.latency / statistics.requests -> stats->max (heap stats object)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/stats.c",
+     "line": 27
+    },
+    {
+     "file": "src/stats.c",
+     "line": 29
+    }
+   ],
+   "reason": "Several worker threads call stats_record on the shared statistics.latency and statistics.requests objects. One thread's plain read of stats->max can run at the same time as another thread's CAS write, and a plain access paired with an atomic one is a race."
+  },
+  {
+   "location": "statistics.latency / statistics.requests -> stats->min (heap stats object)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/stats.c",
+     "line": 26
+    },
+    {
+     "file": "src/stats.c",
+     "line": 28
+    }
+   ],
+   "reason": "Same as C003: one worker's plain read of stats->min can run at the same time as another worker's CAS write in stats_record on the shared stats object."
+  },
+  {
+   "location": "thread->addr (and the addrinfo it points to), set via Lua thread.addr = ... from main-thread setup() while an earlier worker runs",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 431
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 237
+    }
+   ],
+   "reason": "A later setup() on the main thread can set prev.addr = ... on a thread object saved from an earlier setup() call. It then writes t->addr (zrealloc plus copy) while that already-started worker reads thread->addr in connect_socket during its first connects or a reconnect."
+  },
+  {
+   "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 405
+    },
+    {
+     "file": "src/script.c",
+     "line": 154
+    }
+   ],
+   "reason": "A later setup() on the main thread can call prev:set(...) on a saved earlier thread. That changes the worker's lua_State (stack top, globals table) through lua_setglobal while the running worker uses the same lua_State in script_request (lua_getglobal). Nothing synchronizes the two."
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].L",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 209,
+     "end_line": 209,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 109,
+     "end_line": 109,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].connections",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 212,
+     "end_line": 212,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 215,
+     "end_line": 215,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 107,
+     "end_line": 107,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].cs",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 212,
+     "end_line": 212,
+     "kind": "write"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 213,
+     "end_line": 213,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 231,
+     "end_line": 231,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 261,
+     "end_line": 261,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 261,
+     "end_line": 261,
+     "kind": "write"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 156,
+     "end_line": 156,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].loop",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 224,
+     "end_line": 224,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 238,
+     "end_line": 238,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 106,
+     "end_line": 106,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(alloc@sid:4439@tid:[main])[?].start",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 227,
+     "end_line": 227,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct connection).delayed",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 220,
+     "end_line": 220,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct connection).fd",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 256,
+     "end_line": 256,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct connection).length",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 219,
+     "end_line": 219,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct connection).parser.data",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 255,
+     "end_line": 255,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct connection).request",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 218,
+     "end_line": 218,
+     "kind": "write"
+    },
+    {
+     "file": "src/script.c",
+     "line": 137,
+     "end_line": 137,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (struct connection).ssl; (struct ssl_ctx_st)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "write"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "call"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "spawn"
+    }
+   ]
+  },
+  {
+   "location": "2 locations: (struct connection).thread; (struct __anonstruct_thread_238483422 *)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 389,
+     "end_line": 389,
+     "kind": "read"
+    },
+    {
+     "file": "src/script.c",
+     "line": 117,
+     "end_line": 117,
+     "kind": "write"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 216,
+     "end_line": 216,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "cfg.delay",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 220,
+     "end_line": 220,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 115,
+     "end_line": 115,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "cfg.dynamic",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 208,
+     "end_line": 208,
+     "kind": "read"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 114,
+     "end_line": 114,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFiredEvent).fd",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 402,
+     "end_line": 402,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 404,
+     "end_line": 404,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 126,
+     "end_line": 126,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFiredEvent).mask",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 403,
+     "end_line": 403,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 127,
+     "end_line": 127,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeTimeEvent).id",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 210,
+     "end_line": 210,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 293,
+     "end_line": 293,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 311,
+     "end_line": 311,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 321,
+     "end_line": 321,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 327,
+     "end_line": 327,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeTimeEvent).next",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 210,
+     "end_line": 210,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 256,
+     "end_line": 256,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 280,
+     "end_line": 280,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 294,
+     "end_line": 294,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 298,
+     "end_line": 298,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 298,
+     "end_line": 298,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 312,
+     "end_line": 312,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 331,
+     "end_line": 331,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeTimeEvent).when_sec",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 252,
+     "end_line": 254,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 316,
+     "end_line": 317,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 210,
+     "end_line": 210,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 279,
+     "end_line": 279,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 376,
+     "end_line": 378,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct epoll_event)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae_epoll.c",
+     "line": 112,
+     "end_line": 113,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct epoll_event).data.fd",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae_epoll.c",
+     "line": 112,
+     "end_line": 113,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 126,
+     "end_line": 126,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct epoll_event).events",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae_epoll.c",
+     "line": 112,
+     "end_line": 113,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 122,
+     "end_line": 122,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 123,
+     "end_line": 123,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 124,
+     "end_line": 124,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 125,
+     "end_line": 125,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct __anonstruct_stats_804253929 *)",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/script.c",
+     "line": 348,
+     "end_line": 348,
+     "kind": "read"
+    },
+    {
+     "file": "src/script.c",
+     "line": 246,
+     "end_line": 246,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeEventLoop).lastTime",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 276,
+     "end_line": 276,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 283,
+     "end_line": 283,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeEventLoop).maxfd",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 150,
+     "end_line": 150,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 151,
+     "end_line": 151,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 360,
+     "end_line": 361,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeEventLoop).timeEventHead",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 217,
+     "end_line": 217,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 218,
+     "end_line": 218,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 248,
+     "end_line": 248,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 277,
+     "end_line": 277,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 286,
+     "end_line": 286,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 296,
+     "end_line": 296,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeEventLoop).timeEventNextId",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 207,
+     "end_line": 207,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 207,
+     "end_line": 207,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 287,
+     "end_line": 287,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFileEvent).clientData",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 149,
+     "end_line": 149,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFileEvent).mask",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 146,
+     "end_line": 146,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 146,
+     "end_line": 146,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 410,
+     "end_line": 410,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 414,
+     "end_line": 414,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 78,
+     "end_line": 79,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae_epoll.c",
+     "line": 82,
+     "end_line": 82,
+     "kind": "read"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 82,
+     "end_line": 82,
+     "kind": "write"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFileEvent).rfileProc",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 147,
+     "end_line": 147,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 415,
+     "end_line": 415,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "(struct aeFileEvent).wfileProc",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/ae.c",
+     "line": 148,
+     "end_line": 148,
+     "kind": "write"
+    },
+    {
+     "file": "src/ae.c",
+     "line": 415,
+     "end_line": 415,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "stop",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "src/wrk.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    },
+    {
+     "file": "src/wrk.c",
+     "line": 147,
+     "end_line": 147,
+     "kind": "write"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/real/a/wrk",
+  "goblint_args": [
+   "config=default",
+   "ana.malloc.wrappers+=zmalloc",
+   "ana.malloc.wrappers+=zcalloc",
+   "ana.malloc.wrappers+=zrealloc",
+   "ana.malloc.wrappers+=zmalloc_no_tcache",
+   "ana.activated+=mallocFresh"
+  ],
+  "locations": {
+   "unsafe": 48,
+   "safe": 129
+  },
+  "groups": 36,
+  "agent_vs_goblint": {
+   "race / warned": 4,
+   "race / unseen": 2
+  }
+ },
+ "meta": {
+  "secs": 841.2,
+  "cost_usd": 0.907,
+  "ended": "finished"
+ }
+}

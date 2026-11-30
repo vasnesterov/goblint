@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p d\nfor i in $(seq 1 30); do\n  mkdir -p d/s$i\n  for j in $(seq 1 20); do head -c $((RANDOM*4)) /dev/urandom > d/s$i/f$j; done\ndone\n\"$BIN\" -r -p 8 -b 32 d 2>&1 | head -50\n\"$BIN\" -d -r -p 8 d 2>&1 | head -50\n",
+ "meta": {
+  "secs": 94.0,
+  "cost_usd": 0.1705768,
+  "ended": "finished",
+  "tool_calls": 8,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "The claimed race needs both accesses on pigz.c:3993, the `readdir(here)` loop inside process(). process() runs only on the main thread. It is called from main() at pigz.c:4722 and 4728 and calls itself recursively at 4008. No yarn thread ever runs it: launch() only starts write_thread, compress_thread, load_read, outb_write and outb_check, and pigz never forks. The SIGINT handler, cut_short, also runs on the main thread and does not call readdir. So every access at line 3993 comes from the same thread, and those accesses are always ordered with each other. TSan cannot report a race between two accesses whose first program frame is both line 3993. Any other thread's access would have a pigz thread routine as its first program frame, not this line. A test that recursively compressed and decompressed 30 subdirectories of 20 files each with `-p 8` produced no TSan reports, and `./check` found 0 hits in 5 runs."
+  }
+ }
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "phil (global int)",
+  "agent_verdict": "race",
+  "reason": "`++phil` runs after `__ESBMC_atomic_end()` has released `esbmc_mutex`, so no lock protects it. Thread A can release the mutex and do `++phil` while thread B, which takes the mutex after A, also reaches `++phil`; nothing orders the two writes.",
+  "verdict": "race"
+ }
+]

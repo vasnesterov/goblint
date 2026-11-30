@@ -1,0 +1,3349 @@
+[
+ {
+  "location": "15 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].local_if; (alloc@sid:1910@tid:[main])[?].ftp[?].proto; (alloc@sid:1910@tid:[main])[?].http[?].local_if; (alloc@sid:1910@tid:[main])[?].local_if; (alloc@sid:1764@tid:[main])[?].ftp[?].local_if; (alloc@sid:1764@tid:[main])[?].ftp[?].proto ...",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 57,
+    "end_line": 58,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 267,
+    "end_line": 269,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->ftp[0].local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "& conn->http[0].local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 55,
+    "end_line": 55,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 132,
+    "end_line": 133,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 252,
+    "end_line": 252,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 268,
+    "end_line": 268,
+    "exp": "& conn->local_if",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].local_if",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].proto",
+   "(alloc@sid:1910@tid:[main])[?].http[?].local_if",
+   "(alloc@sid:1910@tid:[main])[?].local_if",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].local_if",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].proto",
+   "(alloc@sid:1764@tid:[main])[?].http[?].local_if",
+   "(alloc@sid:1764@tid:[main])[?].local_if",
+   "(struct __anonstruct_conn_t_973195086).ftp[?].local_if",
+   "(struct __anonstruct_conn_t_973195086).http[?].local_if",
+   "(struct __anonstruct_ftp_t_515051304).proto",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].local_if",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].proto",
+   "(alloc@sid:2509@tid:[main])[?].http[?].local_if",
+   "(alloc@sid:2509@tid:[main])[?].local_if"
+  ],
+  "id": "C017"
+ },
+ {
+  "location": "17 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.fd; (alloc@sid:1910@tid:[main])[?].ftp[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].http[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].tcp; (struct __anonstruct_tcp_t_1028082686).fd; (alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.fd ...",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 231,
+    "end_line": 231,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 188,
+    "end_line": 188,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 291,
+    "end_line": 291,
+    "exp": "& conn->ftp[0].tcp.fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& tcp->fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 649,
+    "end_line": 649,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& conn->tcp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& conn->tcp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 299,
+    "end_line": 299,
+    "exp": "& conn->tcp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 50,
+    "end_line": 50,
+    "exp": "& conn->data_tcp.fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->data_tcp.fd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 650,
+    "end_line": 650,
+    "exp": "& ((axel->conn + i)->tcp)->fd",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 434,
+    "end_line": 436,
+    "exp": "& (axel->conn + i)->tcp",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.fd",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.fd",
+   "(alloc@sid:1910@tid:[main])[?].http[?].tcp.fd",
+   "(alloc@sid:1910@tid:[main])[?].tcp",
+   "(struct __anonstruct_tcp_t_1028082686).fd",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.fd",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.fd",
+   "(alloc@sid:1764@tid:[main])[?].http[?].tcp.fd",
+   "(alloc@sid:1764@tid:[main])[?].tcp",
+   "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.fd",
+   "(struct __anonstruct_conn_t_973195086).http[?].tcp.fd",
+   "(struct __anonstruct_conn_t_973195086).tcp",
+   "(struct __anonstruct_ftp_t_515051304).data_tcp.fd",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.fd",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.fd",
+   "(alloc@sid:2509@tid:[main])[?].http[?].tcp.fd",
+   "(alloc@sid:2509@tid:[main])[?].tcp"
+  ],
+  "id": "C018"
+ },
+ {
+  "location": "19 locations: (alloc@sid:1910@tid:[main])[?].currentbyte; (alloc@sid:1910@tid:[main])[?].http[?].firstbyte; (alloc@sid:1910@tid:[main])[?].http[?].lastbyte; (alloc@sid:1910@tid:[main])[?].lastbyte; (alloc@sid:1910@tid:[main])[?].supported; (alloc@sid:1764@tid:[main])[?].currentbyte ...",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->http[0].firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 196,
+    "end_line": 196,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 197,
+    "end_line": 199,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 313,
+    "end_line": 314,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 302,
+    "end_line": 303,
+    "exp": "& conn->currentbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 315,
+    "end_line": 315,
+    "exp": "& conn->lastbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 315,
+    "end_line": 315,
+    "exp": "& conn->http[0].lastbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 200,
+    "end_line": 200,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 201,
+    "end_line": 202,
+    "exp": "& conn->firstbyte",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 345,
+    "end_line": 345,
+    "exp": "& (axel->conn + thread)->lastbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 346,
+    "end_line": 347,
+    "exp": "& (axel->conn + idx)->lastbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 348,
+    "end_line": 348,
+    "exp": "& (axel->conn + thread)->currentbyte",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/axel.c",
+    "line": 487,
+    "end_line": 487,
+    "exp": "& (axel->conn + i)->currentbyte",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:1910@tid:[main])[?].currentbyte",
+   "(alloc@sid:1910@tid:[main])[?].http[?].firstbyte",
+   "(alloc@sid:1910@tid:[main])[?].http[?].lastbyte",
+   "(alloc@sid:1910@tid:[main])[?].lastbyte",
+   "(alloc@sid:1910@tid:[main])[?].supported",
+   "(alloc@sid:1764@tid:[main])[?].currentbyte",
+   "(alloc@sid:1764@tid:[main])[?].http[?].firstbyte",
+   "(alloc@sid:1764@tid:[main])[?].http[?].lastbyte",
+   "(alloc@sid:1764@tid:[main])[?].lastbyte",
+   "(alloc@sid:1764@tid:[main])[?].supported",
+   "(struct __anonstruct_conn_t_973195086).currentbyte",
+   "(struct __anonstruct_conn_t_973195086).http[?].firstbyte",
+   "(struct __anonstruct_conn_t_973195086).http[?].lastbyte",
+   "(struct __anonstruct_conn_t_973195086).lastbyte",
+   "(alloc@sid:2509@tid:[main])[?].currentbyte",
+   "(alloc@sid:2509@tid:[main])[?].http[?].firstbyte",
+   "(alloc@sid:2509@tid:[main])[?].http[?].lastbyte",
+   "(alloc@sid:2509@tid:[main])[?].lastbyte",
+   "(alloc@sid:2509@tid:[main])[?].supported"
+  ],
+  "id": "C019"
+ },
+ {
+  "location": "2 locations: (alloc@sid:15811@tid:[main]).cache; (struct netrc).cache",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 223,
+    "end_line": 223,
+    "exp": "& netrc->cache",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "& netrc->cache",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& netrc->cache",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 206,
+    "end_line": 206,
+    "exp": "& netrc->cache",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "netrc",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15811@tid:[main]).cache",
+   "(struct netrc).cache"
+  ],
+  "id": "C020"
+ },
+ {
+  "location": "2 locations: (alloc@sid:15811@tid:[main]).s_addr; (alloc@sid:15811@tid:[main]).sz",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 309,
+    "end_line": 309,
+    "exp": "& netrc->s_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/netrc.c",
+    "line": 215,
+    "end_line": 215,
+    "exp": "netrc",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:15811@tid:[main]).s_addr",
+   "(alloc@sid:15811@tid:[main]).sz"
+  ],
+  "id": "C021"
+ },
+ {
+  "location": "2 locations: (struct X509_name_st); (struct x509_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 61,
+    "end_line": 62,
+    "exp": "(X509_NAME const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 61,
+    "end_line": 62,
+    "exp": "(X509_NAME const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 61,
+    "end_line": 62,
+    "exp": "(X509_NAME const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 61,
+    "end_line": 62,
+    "exp": "(X509_NAME const   *)tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "(X509_NAME const   *)tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "(X509_NAME const   *)tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "(X509_NAME const   *)tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "(X509_NAME const   *)tmp___1",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "cert",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "cert",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct X509_name_st)",
+   "(struct x509_st)"
+  ],
+  "id": "C022"
+ },
+ {
+  "location": "2 locations: (struct addrinfo).ai_addr; (struct addrinfo).ai_addrlen",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 145,
+    "end_line": 146,
+    "exp": "& gai_result->ai_addr",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/tcp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "gai_results",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct addrinfo).ai_addr",
+   "(struct addrinfo).ai_addrlen"
+  ],
+  "id": "C023"
+ },
+ {
+  "location": "218 locations: (alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]); (alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]; (alloc@sid:1910@tid:[main]).host; (alloc@sid:1910@tid:[main]).http[?].headers[?].len; (alloc@sid:1910@tid:[main]).http[?].headers[?].p; (alloc@sid:1910@tid:[main]).http[?].request[?].len ...",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 29,
+    "end_line": 30,
+    "exp": "__dest",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 203,
+    "end_line": 203,
+    "exp": "buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+    "line": 38,
+    "end_line": 40,
+    "exp": "__buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 59,
+    "end_line": 59,
+    "exp": "(void *)abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "(void *)conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "(void *)conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "(void *)conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 99,
+    "end_line": 99,
+    "exp": "(void *)hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 99,
+    "end_line": 99,
+    "exp": "(void *)hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 99,
+    "end_line": 99,
+    "exp": "(void *)hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 99,
+    "end_line": 99,
+    "exp": "(void *)hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "(void *)__s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "(char const   *)conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 362,
+    "end_line": 362,
+    "exp": "(char const   *)conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 313,
+    "end_line": 313,
+    "exp": "conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "& *(conn->message + i)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 254,
+    "end_line": 256,
+    "exp": "(char const   *)(conn->message + i)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 333,
+    "end_line": 333,
+    "exp": "& *(conn->message + (r - 1))",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 336,
+    "end_line": 336,
+    "exp": "& *(conn->message + 3)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& *(conn->message + i)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 342,
+    "end_line": 342,
+    "exp": "& *(conn->message + i)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 347,
+    "end_line": 347,
+    "exp": "& *(conn->message + (i + 4))",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 349,
+    "end_line": 350,
+    "exp": "(char const   *)(conn->message + (i + 1))",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "(void *)__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 334,
+    "end_line": 334,
+    "exp": "& *(conn->message + r)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "& *(conn->message + k)",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 744,
+    "end_line": 744,
+    "exp": "axel->conn",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 255,
+    "end_line": 257,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 270,
+    "end_line": 272,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/abuf.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 222,
+    "end_line": 222,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 106,
+    "end_line": 106,
+    "exp": "& tcp->ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 63,
+    "end_line": 63,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 260,
+    "end_line": 260,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 264,
+    "end_line": 264,
+    "exp": "& *s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 225,
+    "end_line": 225,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 226,
+    "end_line": 226,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 227,
+    "end_line": 227,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 263,
+    "end_line": 263,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/abuf.c",
+    "line": 59,
+    "end_line": 59,
+    "exp": "abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 251,
+    "end_line": 251,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 295,
+    "end_line": 295,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/abuf.c",
+    "line": 97,
+    "end_line": 97,
+    "exp": "abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& *(conn->request[0].p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 232,
+    "end_line": 232,
+    "exp": "conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& *(conn->headers[0].p)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 181,
+    "end_line": 181,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 182,
+    "end_line": 182,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/tcp.c",
+    "line": 214,
+    "end_line": 214,
+    "exp": "tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 85,
+    "end_line": 86,
+    "exp": "(void *)__s",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 396,
+    "end_line": 396,
+    "exp": "& *u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 202,
+    "end_line": 202,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 99,
+    "end_line": 99,
+    "exp": "& abuf->len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/abuf.c",
+    "line": 103,
+    "end_line": 103,
+    "exp": "& abuf->p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "(char const   *)cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 126,
+    "end_line": 126,
+    "exp": "(char const   *)conn->message",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(void const   *)buffer___0",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 59,
+    "end_line": 60,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 36,
+    "end_line": 37,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 322,
+    "end_line": 322,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 213,
+    "end_line": 213,
+    "exp": "& tcp->ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 233,
+    "end_line": 233,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 249,
+    "end_line": 249,
+    "exp": "& conn->proxy",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 343,
+    "end_line": 343,
+    "exp": "& conn->http[0].status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 70,
+    "end_line": 70,
+    "exp": "& *(*(*p))",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& *tmp",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 168,
+    "end_line": 168,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 238,
+    "end_line": 239,
+    "exp": "& conn->request[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 250,
+    "end_line": 250,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 270,
+    "end_line": 270,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 271,
+    "end_line": 271,
+    "exp": "& conn->headers[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->headers[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 276,
+    "end_line": 276,
+    "exp": "& conn->headers[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 278,
+    "end_line": 278,
+    "exp": "& conn->headers[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 288,
+    "end_line": 288,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 301,
+    "end_line": 301,
+    "exp": "& conn->headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 302,
+    "end_line": 302,
+    "exp": "& conn->request[0].len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 88,
+    "end_line": 88,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& conn->cwd[0]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "conn->cwd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 316,
+    "end_line": 316,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 330,
+    "end_line": 330,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 335,
+    "end_line": 335,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 364,
+    "end_line": 364,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->ftp[0].tcp.ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->ftp[0].message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 262,
+    "end_line": 262,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->http[0].tcp.ai_family",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 273,
+    "end_line": 273,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 304,
+    "end_line": 305,
+    "exp": "& conn->ftp[0].status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 52,
+    "end_line": 52,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 334,
+    "end_line": 334,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 351,
+    "end_line": 351,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "& conn->message",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 365,
+    "end_line": 365,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 324,
+    "end_line": 324,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 327,
+    "end_line": 327,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 51,
+    "end_line": 51,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 94,
+    "end_line": 95,
+    "exp": "& *(name_end + -1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 145,
+    "end_line": 147,
+    "exp": "& *(value_end + -1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 71,
+    "end_line": 73,
+    "exp": "__s",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 98,
+    "end_line": 98,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 236,
+    "end_line": 236,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 238,
+    "end_line": 238,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 240,
+    "end_line": 240,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 243,
+    "end_line": 243,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 244,
+    "end_line": 244,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 269,
+    "end_line": 269,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 319,
+    "end_line": 319,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 320,
+    "end_line": 320,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& conn->conf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/dn-match.c",
+    "line": 61,
+    "end_line": 61,
+    "exp": "hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/dn-match.c",
+    "line": 65,
+    "end_line": 65,
+    "exp": "hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/dn-match.c",
+    "line": 77,
+    "end_line": 77,
+    "exp": "hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/dn-match.c",
+    "line": 90,
+    "end_line": 90,
+    "exp": "hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 179,
+    "end_line": 179,
+    "exp": "& *(reply + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 180,
+    "end_line": 180,
+    "exp": "& *(reply + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 183,
+    "end_line": 183,
+    "exp": "& *(reply + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 136,
+    "end_line": 136,
+    "exp": "& *user",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 70,
+    "end_line": 70,
+    "exp": "(char const   * __restrict  )hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/tcp.c",
+    "line": 111,
+    "end_line": 111,
+    "exp": "(char const   * __restrict  )hostname",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 336,
+    "end_line": 337,
+    "exp": "(void const   *)host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 381,
+    "end_line": 381,
+    "exp": "(void const   *)parameter->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+    "line": 85,
+    "end_line": 86,
+    "exp": "__s",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 501,
+    "end_line": 501,
+    "exp": "conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 506,
+    "end_line": 507,
+    "exp": "conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 506,
+    "end_line": 507,
+    "exp": "conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 508,
+    "end_line": 508,
+    "exp": "conn->http[0].headers[0].p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 158,
+    "end_line": 158,
+    "exp": "reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 158,
+    "end_line": 158,
+    "exp": "(void *)reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 193,
+    "end_line": 193,
+    "exp": "reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 198,
+    "end_line": 198,
+    "exp": "(char const   *)reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 209,
+    "end_line": 209,
+    "exp": "& *reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 211,
+    "end_line": 211,
+    "exp": "& *reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ftp.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "(char const   *)reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 230,
+    "end_line": 230,
+    "exp": "reply",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "call",
+    "file": "src/ssl.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl.c",
+    "line": 143,
+    "end_line": 143,
+    "exp": "ssl",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 496,
+    "end_line": 496,
+    "exp": "t",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "i",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 352,
+    "end_line": 352,
+    "exp": "i",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 69,
+    "end_line": 69,
+    "exp": "header",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 74,
+    "end_line": 74,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 101,
+    "end_line": 101,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 107,
+    "end_line": 107,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 112,
+    "end_line": 112,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 113,
+    "end_line": 113,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 134,
+    "end_line": 134,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "& *p",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 152,
+    "end_line": 153,
+    "exp": "name_start",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 176,
+    "end_line": 176,
+    "exp": "& *(parameter->value + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 189,
+    "end_line": 189,
+    "exp": "& *(parameter->value + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 192,
+    "end_line": 192,
+    "exp": "& *(parameter->value + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 390,
+    "end_line": 392,
+    "exp": "(char const   *)parameter->value",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 130,
+    "end_line": 130,
+    "exp": "& conn->pass[0]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& *i",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "& u->num_urls",
+    "locks": [],
+    "thread": "[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ftp.c",
+    "line": 155,
+    "end_line": 155,
+    "exp": "& *(reply + i)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 254,
+    "end_line": 254,
+    "exp": "(void const   *)buf->data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 320,
+    "end_line": 322,
+    "exp": "(void const   *)tok.data",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 363,
+    "end_line": 363,
+    "exp": "& *(p->dst + tok.len)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 579,
+    "end_line": 579,
+    "exp": "(char const   *)p",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 582,
+    "end_line": 582,
+    "exp": "p + 13",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 740,
+    "end_line": 740,
+    "exp": "& (axel->conn)->proxy",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 66,
+    "end_line": 66,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 72,
+    "end_line": 72,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 73,
+    "end_line": 73,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 75,
+    "end_line": 75,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 76,
+    "end_line": 76,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 78,
+    "end_line": 78,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 79,
+    "end_line": 79,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 81,
+    "end_line": 81,
+    "exp": "& conn->proto",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 158,
+    "end_line": 158,
+    "exp": "& conn->port",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/ftp.c",
+    "line": 160,
+    "end_line": 160,
+    "exp": "reply",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 60,
+    "end_line": 60,
+    "exp": "& *(p + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+    "line": 79,
+    "end_line": 79,
+    "exp": "__dest",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conf.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conf.c",
+    "line": 420,
+    "end_line": 420,
+    "exp": "pass",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 118,
+    "end_line": 118,
+    "exp": "conn->dir",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 124,
+    "end_line": 124,
+    "exp": "conn->user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 128,
+    "end_line": 128,
+    "exp": "& conn->pass[0]",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 136,
+    "end_line": 136,
+    "exp": "conn->pass",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 141,
+    "end_line": 141,
+    "exp": "& conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 142,
+    "end_line": 142,
+    "exp": "(char const   *)(conn->host)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 148,
+    "end_line": 148,
+    "exp": "& conn->host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 156,
+    "end_line": 156,
+    "exp": "& *i",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 157,
+    "end_line": 157,
+    "exp": "& *i",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 158,
+    "end_line": 158,
+    "exp": "(char const   *)(i + 1)",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/http_params.c",
+    "line": 385,
+    "end_line": 386,
+    "exp": "(void const   *)(charset_end + 1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 234,
+    "end_line": 234,
+    "exp": "host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/netrc.c",
+    "line": 307,
+    "end_line": 307,
+    "exp": "host",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "user",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "write",
+    "file": "src/netrc.c",
+    "line": 391,
+    "end_line": 391,
+    "exp": "pass",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "free",
+    "file": "src/axel.c",
+    "line": 746,
+    "end_line": 746,
+    "exp": "buffer",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 410,
+    "end_line": 410,
+    "exp": "& u->buf",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 419,
+    "end_line": 419,
+    "exp": "& u->num_urls",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 298,
+    "end_line": 298,
+    "exp": "(void const   *)buffer",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/axel.c",
+    "line": 482,
+    "end_line": 482,
+    "exp": "(void const   *)buffer",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 415,
+    "end_line": 415,
+    "exp": "& u->num_urls",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 416,
+    "end_line": 416,
+    "exp": "& u->visited_urls[j]",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 108,
+    "end_line": 108,
+    "exp": "& *(ni + 2)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 109,
+    "end_line": 109,
+    "exp": "& *(ni + 1)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 110,
+    "end_line": 110,
+    "exp": "& *(ni + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/text.c",
+    "line": 545,
+    "end_line": 545,
+    "exp": "s",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:3963@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:1910@tid:[main]).host",
+   "(alloc@sid:1910@tid:[main]).http[?].headers[?].len",
+   "(alloc@sid:1910@tid:[main]).http[?].headers[?].p",
+   "(alloc@sid:1910@tid:[main]).http[?].request[?].len",
+   "(alloc@sid:1910@tid:[main]).http[?].request[?].p",
+   "(alloc@sid:1910@tid:[main]).http[?].status",
+   "(alloc@sid:1910@tid:[main]).port",
+   "(alloc@sid:1910@tid:[main]).proto",
+   "(alloc@sid:1910@tid:[main]).proxy",
+   "(alloc@sid:1910@tid:[main])[?].conf",
+   "(alloc@sid:1910@tid:[main])[?].dir[?]",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].cwd[?]",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.ai_family",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.ssl",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].message",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].status",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.ai_family",
+   "(alloc@sid:1910@tid:[main])[?].ftp[?].tcp.ssl",
+   "(alloc@sid:1910@tid:[main])[?].host[?]",
+   "(alloc@sid:1910@tid:[main])[?].http[?].headers[?].len",
+   "(alloc@sid:1910@tid:[main])[?].http[?].headers[?].p",
+   "(alloc@sid:1910@tid:[main])[?].http[?].host",
+   "(alloc@sid:1910@tid:[main])[?].http[?].host[?]",
+   "(alloc@sid:1910@tid:[main])[?].http[?].request[?].len",
+   "(alloc@sid:1910@tid:[main])[?].http[?].request[?].p",
+   "(alloc@sid:1910@tid:[main])[?].http[?].status",
+   "(alloc@sid:1910@tid:[main])[?].http[?].tcp.ai_family",
+   "(alloc@sid:1910@tid:[main])[?].http[?].tcp.ssl",
+   "(alloc@sid:1910@tid:[main])[?].message",
+   "(alloc@sid:1910@tid:[main])[?].pass[?]",
+   "(alloc@sid:1910@tid:[main])[?].port",
+   "(alloc@sid:1910@tid:[main])[?].proto",
+   "(alloc@sid:1910@tid:[main])[?].proxy",
+   "(alloc@sid:1910@tid:[main])[?].user[?]",
+   "(alloc@sid:4009@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:4009@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(struct ssl_st)",
+   "(void const   )",
+   "(alloc@sid:2542@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:2542@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(alloc@sid:3939@tid:[main])",
+   "(alloc@sid:3939@tid:[main])[?]",
+   "(alloc@sid:3939@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:3939@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+   "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+   "(alloc@sid:4009@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:4009@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).buf[?]",
+   "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).num_urls",
+   "(alloc@sid:2928@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27]).visited_urls[?]",
+   "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+   "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+   "(alloc@sid:4009@tid:[main])",
+   "(alloc@sid:4009@tid:[main])[?]",
+   "(alloc@sid:2928@tid:[main])",
+   "(alloc@sid:2928@tid:[main]).buf[?]",
+   "(alloc@sid:2928@tid:[main]).num_urls",
+   "(alloc@sid:2928@tid:[main]).visited_urls[?]",
+   "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+   "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+   "(alloc@sid:3685@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:3685@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+   "(alloc@sid:3939@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+   "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+   "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+   "(alloc@sid:16668@tid:[main])",
+   "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+   "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+   "(void )",
+   "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+   "(alloc@sid:2542@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+   "(alloc@sid:3796@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:3796@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(struct __anonstruct_abuf_t_653462436).len",
+   "(struct __anonstruct_abuf_t_653462436).p",
+   "(struct __anonstruct_tcp_t_1028082686).ssl",
+   "(alloc@sid:1764@tid:[main])[?].conf",
+   "(alloc@sid:1764@tid:[main])[?].dir[?]",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].cwd",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].cwd[?]",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.ai_family",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.ssl",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].message",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].status",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.ai_family",
+   "(alloc@sid:1764@tid:[main])[?].ftp[?].tcp.ssl",
+   "(alloc@sid:1764@tid:[main])[?].host[?]",
+   "(alloc@sid:1764@tid:[main])[?].http[?].headers[?].len",
+   "(alloc@sid:1764@tid:[main])[?].http[?].headers[?].p",
+   "(alloc@sid:1764@tid:[main])[?].http[?].host",
+   "(alloc@sid:1764@tid:[main])[?].http[?].host[?]",
+   "(alloc@sid:1764@tid:[main])[?].http[?].request[?].len",
+   "(alloc@sid:1764@tid:[main])[?].http[?].request[?].p",
+   "(alloc@sid:1764@tid:[main])[?].http[?].status",
+   "(alloc@sid:1764@tid:[main])[?].http[?].tcp.ai_family",
+   "(alloc@sid:1764@tid:[main])[?].http[?].tcp.ssl",
+   "(alloc@sid:1764@tid:[main])[?].message",
+   "(alloc@sid:1764@tid:[main])[?].pass[?]",
+   "(alloc@sid:1764@tid:[main])[?].port",
+   "(alloc@sid:1764@tid:[main])[?].proto",
+   "(alloc@sid:1764@tid:[main])[?].proxy",
+   "(alloc@sid:1764@tid:[main])[?].user[?]",
+   "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+   "(alloc@sid:4009@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+   "(alloc@sid:3963@tid:[main])",
+   "(alloc@sid:3963@tid:[main])[?]",
+   "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+   "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+   "(alloc@sid:1793@tid:[main])",
+   "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+   "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+   "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+   "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf",
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).buf[?]",
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).num_urls",
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).visited_urls[?]",
+   "(struct __anonstruct_conn_t_973195086).ftp[?].message",
+   "(struct __anonstruct_conn_t_973195086).ftp[?].status",
+   "(struct __anonstruct_conn_t_973195086).ftp[?].tcp.ai_family",
+   "(struct __anonstruct_conn_t_973195086).host",
+   "(struct __anonstruct_conn_t_973195086).http[?].headers[?].p",
+   "(struct __anonstruct_conn_t_973195086).http[?].status",
+   "(struct __anonstruct_conn_t_973195086).http[?].tcp.ai_family",
+   "(struct __anonstruct_conn_t_973195086).message",
+   "(struct __anonstruct_conn_t_973195086).port",
+   "(struct __anonstruct_conn_t_973195086).proto",
+   "(struct __anonstruct_conn_t_973195086).proxy",
+   "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+   "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]",
+   "(alloc@sid:2542@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:2542@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:2542@tid:[main])",
+   "(alloc@sid:2542@tid:[main])[?]",
+   "(alloc@sid:3685@tid:[main])",
+   "(alloc@sid:3685@tid:[main])[?]",
+   "(alloc@sid:3776@tid:[main])",
+   "(alloc@sid:3776@tid:[main])[?]",
+   "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])",
+   "(alloc@sid:3963@tid:[main, {setup_thread@/src/axel/src/axel.c:389:8-391:29}])[?]",
+   "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+   "(alloc@sid:4009@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+   "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+   "(alloc@sid:3939@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+   "(alloc@sid:3963@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:3963@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(struct __anonstruct_ftp_t_515051304).cwd",
+   "(struct __anonstruct_ftp_t_515051304).cwd[?]",
+   "(struct __anonstruct_ftp_t_515051304).message",
+   "(struct __anonstruct_ftp_t_515051304).status",
+   "(alloc@sid:3776@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:3776@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(alloc@sid:2509@tid:[main]).host",
+   "(alloc@sid:2509@tid:[main]).http[?].headers[?].len",
+   "(alloc@sid:2509@tid:[main]).http[?].headers[?].p",
+   "(alloc@sid:2509@tid:[main]).http[?].request[?].len",
+   "(alloc@sid:2509@tid:[main]).http[?].request[?].p",
+   "(alloc@sid:2509@tid:[main]).http[?].status",
+   "(alloc@sid:2509@tid:[main]).port",
+   "(alloc@sid:2509@tid:[main]).proto",
+   "(alloc@sid:2509@tid:[main]).proxy",
+   "(alloc@sid:2509@tid:[main])[?].conf",
+   "(alloc@sid:2509@tid:[main])[?].dir[?]",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].cwd",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].cwd[?]",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.ai_family",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.ssl",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].message",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].status",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.ai_family",
+   "(alloc@sid:2509@tid:[main])[?].ftp[?].tcp.ssl",
+   "(alloc@sid:2509@tid:[main])[?].host[?]",
+   "(alloc@sid:2509@tid:[main])[?].http[?].headers[?].len",
+   "(alloc@sid:2509@tid:[main])[?].http[?].headers[?].p",
+   "(alloc@sid:2509@tid:[main])[?].http[?].host",
+   "(alloc@sid:2509@tid:[main])[?].http[?].host[?]",
+   "(alloc@sid:2509@tid:[main])[?].http[?].request[?].len",
+   "(alloc@sid:2509@tid:[main])[?].http[?].request[?].p",
+   "(alloc@sid:2509@tid:[main])[?].http[?].status",
+   "(alloc@sid:2509@tid:[main])[?].http[?].tcp.ai_family",
+   "(alloc@sid:2509@tid:[main])[?].http[?].tcp.ssl",
+   "(alloc@sid:2509@tid:[main])[?].message",
+   "(alloc@sid:2509@tid:[main])[?].pass[?]",
+   "(alloc@sid:2509@tid:[main])[?].port",
+   "(alloc@sid:2509@tid:[main])[?].proto",
+   "(alloc@sid:2509@tid:[main])[?].proxy",
+   "(alloc@sid:2509@tid:[main])[?].user[?]",
+   "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+   "(alloc@sid:2542@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+   "(alloc@sid:3796@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:3796@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(struct __anonstruct_http_t_677330235).headers[?].len",
+   "(struct __anonstruct_http_t_677330235).headers[?].p",
+   "(struct __anonstruct_http_t_677330235).request[?].len",
+   "(struct __anonstruct_http_t_677330235).request[?].p",
+   "(alloc@sid:3685@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:3685@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:3796@tid:[main])",
+   "(alloc@sid:3796@tid:[main])[?]",
+   "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+   "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+   "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])",
+   "(alloc@sid:3685@tid:[main, setup_thread@/src/axel/src/axel.c:389:8-391:29])[?]",
+   "(alloc@sid:3939@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])",
+   "(alloc@sid:3939@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+   "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])",
+   "(alloc@sid:3963@tid:[main, setup_thread@/src/axel/src/axel.c:543:9-545:44])[?]",
+   "(alloc@sid:3776@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+   "(alloc@sid:3776@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])[?]",
+   "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])",
+   "(alloc@sid:3685@tid:[main, {setup_thread@/src/axel/src/axel.c:543:9-545:44}])[?]"
+  ],
+  "id": "C024"
+ }
+]

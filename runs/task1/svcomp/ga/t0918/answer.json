@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The thread writes myglobal at line 21 while holding mutex1. Main reads and writes myglobal at line 30 while holding mutex2, after creating the thread and before joining it. The two locks are different, so nothing orders these accesses. Right after pthread_create, both threads can run concurrently: main executes line 30 while t_fun executes line 21.",
+   "accesses": [
+    {
+     "line": 21,
+     "what": "write myglobal in t_fun (holding mutex1)"
+    },
+    {
+     "line": 30,
+     "what": "read/write myglobal in main (holding mutex2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 13.5,
+  "cost_usd": 0.029602800000000002,
+  "ended": "finished",
+  "goblint_secs": 4.3,
+  "agent_secs": 9.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "id": "ag",
+ "kind": "project",
+ "src": "third_party/real/ag",
+ "mount": "/src/ag",
+ "goblint_input": "compile_commands.json",
+ "goblint_libs": [
+  "zlib",
+  "pcre",
+  "liblzma"
+ ],
+ "binary": "ag",
+ "tsan_dir": "data/real/ag/tsan",
+ "plain_dir": "data/real/ag/plain",
+ "run_args": ""
+}

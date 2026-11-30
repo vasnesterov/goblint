@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_mask starts at -1. Iteration 0: ffs(-1)=1, so j=0; the mask becomes 0xFFFFFFFE and thread A is created with j=0. If A has not yet set bit 0 again (line 1058), iteration 1 computes ffs(0xFFFFFFFE)=2, so j=(2-1)/2=0, and thread B is created with j=0 as well. Threads A and B then both write datas[0] at line 1056 with no lock held and no other synchronisation between them (threads_total=2).",
+   "accesses": [
+    {
+     "line": 1056,
+     "what": "write datas[0] in thread A (j=0)"
+    },
+    {
+     "line": 1056,
+     "what": "write datas[0] in thread B (j=0)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 16.3,
+  "cost_usd": 0.1203226,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

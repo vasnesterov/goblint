@@ -1,0 +1,291 @@
+[
+ {
+  "location": "write_first",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1613,
+    "end_line": 1613,
+    "exp": "& write_first",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 1658,
+    "end_line": 1658,
+    "exp": "& write_first",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C353"
+ },
+ {
+  "location": "write_head",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 1614,
+    "end_line": 1614,
+    "exp": "& write_head",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C354"
+ },
+ {
+  "location": "writeth",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 354,
+    "end_line": 354,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "yarn.c",
+    "line": 390,
+    "end_line": 390,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 247,
+    "end_line": 247,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 343,
+    "end_line": 343,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 376,
+    "end_line": 376,
+    "exp": "& *prior",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2093,
+    "end_line": 2093,
+    "exp": "& writeth",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 2245,
+    "end_line": 2245,
+    "exp": "& writeth",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 2244,
+    "end_line": 2244,
+    "exp": "& writeth",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C355"
+ },
+ {
+  "location": "yarn_abort",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4630,
+    "end_line": 4630,
+    "exp": "& yarn_abort",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& yarn_abort",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 89,
+    "end_line": 89,
+    "exp": "& yarn_abort",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   }
+  ],
+  "id": "C356"
+ },
+ {
+  "location": "yarn_prefix",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4707,
+    "end_line": 4707,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4711,
+    "end_line": 4711,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4622,
+    "end_line": 4622,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4623,
+    "end_line": 4623,
+    "exp": "& *(argv + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4705,
+    "end_line": 4705,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4710,
+    "end_line": 4710,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4717,
+    "end_line": 4717,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4722,
+    "end_line": 4722,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "pigz.c",
+    "line": 4722,
+    "end_line": 4722,
+    "exp": "& *(argv + n)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "pigz.c",
+    "line": 4629,
+    "end_line": 4629,
+    "exp": "& yarn_prefix",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& yarn_prefix",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "yarn.c",
+    "line": 62,
+    "end_line": 62,
+    "exp": "& yarn_prefix",
+    "locks": [
+     "threads_lock.mutex"
+    ],
+    "thread": ""
+   }
+  ],
+  "id": "C357"
+ }
+]

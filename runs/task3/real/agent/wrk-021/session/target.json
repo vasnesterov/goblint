@@ -1,0 +1,96 @@
+{
+ "item": "wrk",
+ "bench": "real",
+ "location": "(alloc@sid:5810@tid:[main])[?].bytes",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 29,
+   "end_line": 30
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 162,
+   "end_line": 162
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 162,
+   "end_line": 162
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/zmalloc.c",
+   "line": 200,
+   "end_line": 200
+  },
+  {
+   "file": "src/wrk.c",
+   "line": 154,
+   "end_line": 154
+  }
+ ],
+ "id": "wrk-021"
+}

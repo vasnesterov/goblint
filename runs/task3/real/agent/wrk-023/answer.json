@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www; echo hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nHP=$!\nsleep 0.5\ncat > s.lua <<'L'\nlocal threads = {}\nfunction setup(thread)\n  if #threads > 0 then\n    local t0 = os.clock()\n    while os.clock() - t0 < 1.5 do\n      for _, t in ipairs(threads) do\n        t.addr = wrk.addrs[1]\n      end\n    end\n  end\n  table.insert(threads, thread)\nend\nL\n\"$BIN\" -t 3 -c 6 -d 2 -s s.lua http://127.0.0.1:18080/ 2>&1 | tail -n 3\nkill $HP 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 81.1,
+  "cost_usd": 0.1794314,
+  "ended": "finished",
+  "tool_calls": 8,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real, and `./test.sh` triggers it: `./check` reported a hit in 5 of 5 runs. Every run had `src/script.c:310 <-> src/wrk.c:246`, and 2 runs also had `src/script.c:311 <-> src/wrk.c:246`.\n\nHow it happens: the main thread calls `setup()` for each thread one after another, and it starts each worker thread before calling `setup()` for the next one. A Lua script can keep the thread objects it has already seen. In a later `setup()` call it can assign `t.addr = ...` to an earlier thread that is already running. That goes through `script_thread_newindex` to `script_addr_copy`, which writes `*dst` (script.c:310) and `dst->ai_addr` (script.c:311). Meanwhile the running worker reads `addr->ai_addrlen` in `connect_socket` (wrk.c:246) every time it reconnects. Nothing synchronises the two threads.\n\nWhat the test does: it starts `busybox httpd` on 127.0.0.1:18080. That server closes the connection after each response, so wrk keeps reconnecting and keeps reaching line 246. It then runs `$BIN -t 3 -c 6 -d 2 -s s.lua`. In `s.lua`, each `setup()` after the first one spends 1.5 s reassigning `addr` on all earlier threads in a loop.\n\nOne thing failed: my attempt to run `chmod +x test.sh` was denied for lack of approval. `./check` ran the script anyway, but it is not marked executable. If your setup needs that, run `chmod +x test.sh` yourself."
+  }
+ }
+}

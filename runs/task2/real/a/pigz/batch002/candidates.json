@@ -1,0 +1,194 @@
+[
+ {
+  "location": "log_head (PIGZ_DEBUG)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 880
+   },
+   {
+    "file": "pigz.c",
+    "line": 851
+   },
+   {
+    "file": "pigz.c",
+    "line": 844
+   },
+   {
+    "file": "pigz.c",
+    "line": 827
+   }
+  ],
+  "id": "C009"
+ },
+ {
+  "location": "log_lock pointer (PIGZ_DEBUG)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 887
+   },
+   {
+    "file": "pigz.c",
+    "line": 824
+   },
+   {
+    "file": "pigz.c",
+    "line": 825
+   },
+   {
+    "file": "pigz.c",
+    "line": 830
+   }
+  ],
+  "id": "C010"
+ },
+ {
+  "location": "log_tail (PIGZ_DEBUG trace log)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 891
+   },
+   {
+    "file": "pigz.c",
+    "line": 828
+   },
+   {
+    "file": "pigz.c",
+    "line": 827
+   },
+   {
+    "file": "pigz.c",
+    "line": 839
+   },
+   {
+    "file": "pigz.c",
+    "line": 853
+   },
+   {
+    "file": "pigz.c",
+    "line": 875
+   },
+   {
+    "file": "pigz.c",
+    "line": 897
+   }
+  ],
+  "id": "C011"
+ },
+ {
+  "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 678
+   },
+   {
+    "file": "pigz.c",
+    "line": 679
+   },
+   {
+    "file": "pigz.c",
+    "line": 681
+   },
+   {
+    "file": "pigz.c",
+    "line": 683
+   },
+   {
+    "file": "pigz.c",
+    "line": 699
+   },
+   {
+    "file": "pigz.c",
+    "line": 700
+   },
+   {
+    "file": "pigz.c",
+    "line": 902
+   },
+   {
+    "file": "pigz.c",
+    "line": 905
+   }
+  ],
+  "id": "C012"
+ },
+ {
+  "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+  "accesses": [
+   {
+    "file": "yarn.c",
+    "line": 103
+   },
+   {
+    "file": "yarn.c",
+    "line": 104
+   },
+   {
+    "file": "yarn.c",
+    "line": 111
+   },
+   {
+    "file": "yarn.c",
+    "line": 210
+   },
+   {
+    "file": "yarn.c",
+    "line": 268
+   }
+  ],
+  "id": "C013"
+ },
+ {
+  "location": "out_copy (static buffer, decompression output copy)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 3422
+   },
+   {
+    "file": "pigz.c",
+    "line": 3357
+   },
+   {
+    "file": "pigz.c",
+    "line": 3381
+   }
+  ],
+  "id": "C014"
+ },
+ {
+  "location": "out_len (static, decompression output length)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 3419
+   },
+   {
+    "file": "pigz.c",
+    "line": 3355
+   },
+   {
+    "file": "pigz.c",
+    "line": 3380
+   }
+  ],
+  "id": "C015"
+ },
+ {
+  "location": "struct job .check",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 1936
+   },
+   {
+    "file": "pigz.c",
+    "line": 2011
+   }
+  ],
+  "id": "C016"
+ }
+]

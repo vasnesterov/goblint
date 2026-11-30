@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "global++ in t1 (holding mutex)"
+    },
+    {
+     "line": 694,
+     "what": "global++ in t2 (no lock)"
+    }
+   ],
+   "explanation": "main creates t1, locks the recursive mutex twice, creates t2, then unlocks it twice. t2 does not wait for the mutex and has not run yet. t1 then takes the mutex and runs global++ (line 689) while t2 runs global++ (line 694) with no lock. main only joins t2 after unlocking, so nothing orders the two accesses. Both are writes, so this is a data race."
+  }
+ },
+ "meta": {
+  "secs": 20.5,
+  "cost_usd": 0.0330892,
+  "ended": "finished",
+  "goblint_secs": 7.9,
+  "agent_secs": 12.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

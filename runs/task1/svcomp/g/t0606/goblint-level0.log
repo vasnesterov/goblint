@@ -1,0 +1,26 @@
+[Info][Imprecise] Invalidating expressions: & tmp (/in/task.i:707:9-707:38)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:62:1-66:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:67:1-71:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:72:1-76:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:77:1-81:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:82:1-86:1)
+[Warning][Deadcode] Function 'reach_error' is uncalled: 1 LLoC (/in/task.i:690:1-690:163)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (/in/task.i:693:1-695:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 13
+  dead: 8 (8 in uncalled functions)
+  total lines: 21
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:709:125-709:127)
+[Warning][Deadcode][CWE-570] condition '! cond' is always false (/in/task.i:691:39-691:46)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:701:108-701:110)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:701:212-701:214)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:701:225-701:227)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

@@ -1,0 +1,86 @@
+{
+ "answer": [
+  {
+   "location": "stopped",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 67,
+     "end_line": 67,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 52,
+     "end_line": 52,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "e.stoppingEvent",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 41,
+     "end_line": 41,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 64,
+     "end_line": 64,
+     "kind": "read"
+    }
+   ]
+  },
+  {
+   "location": "e.stoppingFlag",
+   "level": "unknown",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 62,
+     "end_line": 62,
+     "kind": "write"
+    },
+    {
+     "file": "prog.c",
+     "line": 21,
+     "end_line": 21,
+     "kind": "read"
+    }
+   ]
+  }
+ ],
+ "detail": {
+  "config": "default",
+  "attempts": [
+   {
+    "config": "default",
+    "finished": true,
+    "rc": 0,
+    "secs": 1.2,
+    "summary": {
+     "safe": 1,
+     "vulnerable": 0,
+     "unsafe": 3,
+     "total": 4
+    }
+   }
+  ]
+ },
+ "meta": {
+  "secs": 1.2,
+  "cost_usd": 0.0,
+  "ended": "finished"
+ }
+}

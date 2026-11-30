@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 721,
+     "what": "write of now_serving (now_serving++ in release_lock), not atomic"
+    },
+    {
+     "line": 713,
+     "what": "read of now_serving in the spin loop of acquire_lock, not atomic"
+    }
+   ],
+   "explanation": "The race is on `now_serving`. Main keeps creating `thr1` threads. Thread A takes ticket 0 and enters the critical section, since `now_serving` is 0. Thread B then takes ticket 1 (`next_ticket` is now 1 and `(1+1)%3` is not equal to 0) and starts spinning, reading `now_serving` at line 713. Thread A then runs `release_lock`, which does `now_serving++` at line 721. That write and B's read happen at the same time, and neither one is inside an atomic section. Declaring the variable `volatile` does not make an access atomic, and no mutex orders the two accesses. So they race."
+  }
+ },
+ "meta": {
+  "secs": 15.4,
+  "cost_usd": 0.059685,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

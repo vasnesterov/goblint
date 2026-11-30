@@ -1,0 +1,28 @@
+[Info][Imprecise] Invalidating expressions: & tmp (/in/task.c:32:5-32:67)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in * (/in/task.c:23:7-23:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:24:7-24:29)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in * (/in/task.c:24:7-24:29)
+[Warning][Integer > Overflow][CWE-191] Unsigned integer underflow in cast (/in/task.c:25:10-25:31)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:31:20-31:25)
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.c:34:20-34:25)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 15
+  dead: 0
+  total lines: 15
+[Warning][Race] Memory location i (race with conf. 110): (/in/task.c:30:7-30:8)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:32:5-32:67]}} (conf. 110)  (exp: & i) (/in/task.c:31:20-31:25)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:32:5-32:67], [main, {worker@/in/task.c:32:5-32:67}]}} (conf. 110)  (exp: & i) (/in/task.c:31:20-31:25)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:32:5-32:67], [main, {worker@/in/task.c:32:5-32:67}]}} (conf. 110)  (exp: & i) (/in/task.c:34:7-34:13)
+  write with thread:[main], mhp:{created={[main, worker@/in/task.c:32:5-32:67], [main, {worker@/in/task.c:32:5-32:67}]}} (conf. 110)  (exp: & i) (/in/task.c:34:20-34:25)
+  read (conf. 110)  (exp: & *((int *)arg)) (/in/task.c:22:7-22:23)
+  read with thread:[main, worker@/in/task.c:32:5-32:67] (conf. 110)  (exp: & *((int *)arg)) (/in/task.c:22:7-22:23)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 1
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

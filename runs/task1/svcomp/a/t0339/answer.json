@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_alive starts at -1, so the counter is off by one. With threads_total = 1, main raises threads_alive to 0 (line 705), then creates one thread and detaches it. Main then takes threads_alive_mutex and finds threads_alive == 0, so it skips the wait loop and doesn't wait for the thread. It releases the mutex and reads `data` at line 715 without holding data_mutex. The thread can still be running and write `data` at line 692 while holding data_mutex. Main never takes data_mutex, and no join or condition-variable handoff orders the two accesses, so they are concurrent: a write and a read of `data`, neither atomic.",
+   "accesses": [
+    {
+     "line": 692,
+     "what": "write of data in thread (under data_mutex)"
+    },
+    {
+     "line": 715,
+     "what": "read of data in main (no lock)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 11.9,
+  "cost_usd": 0.0629326,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

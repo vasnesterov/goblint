@@ -1,0 +1,23 @@
+{
+ "answer": [],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s01",
+  "goblint_args": [
+   "config=default"
+  ],
+  "locations": {
+   "unsafe": 0,
+   "safe": 6
+  },
+  "groups": 0,
+  "agent_vs_goblint": {
+   "no race / safe": 6
+  }
+ },
+ "meta": {
+  "secs": 37.2,
+  "cost_usd": 0.062,
+  "ended": "finished"
+ }
+}

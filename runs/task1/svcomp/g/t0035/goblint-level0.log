@@ -1,0 +1,22 @@
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:85:1-89:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:90:1-94:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:95:1-99:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:100:1-104:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:105:1-109:1)
+[Warning][Deadcode] Function 'fence' is uncalled: 1 LLoC (/in/task.i:762:1-764:1)
+[Warning][Deadcode] Function 'isync' is uncalled: 1 LLoC (/in/task.i:765:1-767:1)
+[Warning][Deadcode] Function 'lwfence' is uncalled: 1 LLoC (/in/task.i:768:1-770:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 56
+  dead: 8 (8 in uncalled functions)
+  total lines: 64
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:17:73-17:74)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 7
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 7
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

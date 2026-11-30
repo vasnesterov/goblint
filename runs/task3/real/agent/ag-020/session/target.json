@@ -1,0 +1,46 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "opts.search_binary_files",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 398,
+   "end_line": 398
+  },
+  {
+   "file": "src/options.c",
+   "line": 495,
+   "end_line": 495
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 150,
+   "end_line": 150
+  },
+  {
+   "file": "src/search.c",
+   "line": 26,
+   "end_line": 26
+  },
+  {
+   "file": "src/search.c",
+   "line": 374,
+   "end_line": 374
+  }
+ ],
+ "id": "ag-020"
+}

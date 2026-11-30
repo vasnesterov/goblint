@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "The only shared non-atomic variables are copy0_* and copy1_*. All accesses to current and reader_on are seq_cst atomics. The writer is the only thread that writes current. It writes copy[s] only when s = !current and after it has seen reader_on != s. The reader reads copy[c] only after it stores reader_on = c and then sees current == c again.\n\nSuppose the writer writes copy[s] in an iteration where current == !s. Then current stays !s until the writer stores current = s after its writes. There are two cases for the reader's re-check, which reads current == s:\n- The re-check comes after that store. The release/acquire pair on current then orders the writer's writes before the reader's read.\n- The re-check comes before the writer's load of current. Then the reader's earlier store reader_on = s also comes before the writer's check of reader_on. The writer can only get past its spin loop by reading a later NONE store, which the reader makes after it finishes reading. That orders the read before the writes.\n\nAn ABA pattern on current cannot break this, because the re-check would read !s while the writer is in the middle of writing. Every pair of conflicting accesses is therefore ordered by happens-before."
+  }
+ },
+ "meta": {
+  "secs": 30.7,
+  "cost_usd": 0.0632486,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 30.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

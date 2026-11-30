@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread), not atomic"
+    },
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop, not atomic"
+    }
+   ],
+   "explanation": "Main creates the PnpStop thread and then runs BCSP_PnpAdd. In BCSP_IoIncrement, main reads stoppingFlag == 0 and reads lp = pendingIo = 1. Then the Stop thread sets stoppingFlag = 1 and calls dec(), which sets pendingIo to 0, so it sets stoppingEvent = 1. It then reads lse = 1 and passes assume_abort_if_not. Next, main writes pendingIo = 2 and returns status 0. At this point main's read of `stopped` (line 737) and Stop's write `stopped = 1` (line 751) are both enabled. Neither access is inside an atomic section and no mutex or join orders them, so they race."
+  }
+ },
+ "meta": {
+  "secs": 24.1,
+  "cost_usd": 0.05321,
+  "ended": "finished",
+  "goblint_secs": 7.3,
+  "agent_secs": 16.8,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

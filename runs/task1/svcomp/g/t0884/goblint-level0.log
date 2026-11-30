@@ -1,0 +1,32 @@
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1025:10-1025:61)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.i:1025:10-1025:61)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1025:63-1025:76)
+[Info][Unsound] Write to unknown address: privatization is unsound. (/in/task.i:1025:63-1025:76)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1046:313-1046:347)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1046:84-1046:95)
+[Warning][Behavior > Undefined > NullPointerDereference][CWE-476] May dereference NULL pointer (/in/task.i:1046:190-1046:201)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:166:1-170:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:171:1-175:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:176:1-180:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:181:1-185:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:186:1-190:1)
+[Warning][Deadcode] Function 'assume_abort_if_not' is uncalled: 2 LLoC (/in/task.i:1009:1-1011:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 43
+  dead: 7 (7 in uncalled functions)
+  total lines: 50
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:1046:144-1046:146)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:1046:250-1046:252)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:1046:263-1046:265)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:1046:396-1046:398)
+[Warning][Deadcode][CWE-570] condition '0' (possibly inserted by CIL) is always false (/in/task.i:1046:409-1046:411)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:1006:73-1006:74)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 8
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 8
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

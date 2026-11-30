@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p d\npython3 - <<'PY'\nimport gzip, lzma, os\nfor i in range(300):\n    data = ((\"line %d foo bar\\n\" % i) * (2000 + i*37)).encode()\n    if i % 2:\n        open(\"d/f%03d.gz\" % i, \"wb\").write(gzip.compress(data))\n    else:\n        open(\"d/f%03d.xz\" % i, \"wb\").write(lzma.compress(data))\nPY\nfor r in 1 2 3; do\n\"$BIN\" -z --workers 16 foo d > /dev/null\ndone\n",
+ "meta": {
+  "secs": 570.0,
+  "cost_usd": 0.804196,
+  "ended": "finished",
+  "tool_calls": 19,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "Every listed line except zfile.c:398 (free) only reads ctype, so a report would need another thread to read a cookie that its owner later frees. Each cookie is created, read and freed (search.c:397-399) by a single worker thread. Memory reuse can't produce a report because TSan wipes its access history on every malloc of the ~290 KB block. The only cross-thread path is glibc's exit-time stdio cleanup after a worker hits exit(1) ('truncated file'). That cleanup calls zfile_seek(SEEK_CUR, -unread) on other threads' cookies, but it takes each stream's lock first (confirmed with a test on glibc 2.39). So it only sees a stream between getline calls, when at least one byte has been consumed. The seek therefore never rewinds to 0, and it reads only logic_offset, never ctype. Nothing in ag calls fseek or rewind. Testing agreed: 5 ./check runs plus 40 sandbox runs with 300 gz/xz files and 16 workers produced no zfile.c reports."
+  }
+ }
+}

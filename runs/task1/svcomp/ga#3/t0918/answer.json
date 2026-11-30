@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "After pthread_create, the main thread holds mutex2 while it reads and writes myglobal at line 30. The child thread holds mutex1 while it writes myglobal at line 21. The two locks are different, so nothing orders these accesses, and the join comes only after line 30. If the child is scheduled at the same moment main runs line 30, the child's write and main's read/write of myglobal are concurrent.",
+   "accesses": [
+    {
+     "line": 21,
+     "what": "write myglobal in t_fun (holding mutex1)"
+    },
+    {
+     "line": 30,
+     "what": "read/write myglobal in main (holding mutex2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 14.1,
+  "cost_usd": 0.0177068,
+  "ended": "finished",
+  "goblint_secs": 4.3,
+  "agent_secs": 9.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

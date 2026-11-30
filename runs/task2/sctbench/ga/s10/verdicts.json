@@ -1,0 +1,19 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "no race",
+  "reason": "Each arg[i] is written at line 48 before pthread_create for thread i (line 49). Thread i only reads its own cell arg[i], so the write happens before the read through thread creation. No thread reads a cell that main writes later. Goblint still warns because it cannot tell the array cells apart.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.thread.unique_thread_id_count=5",
+    "ana.base.arrays.domain=unroll",
+    "ana.base.arrays.unrolling-factor=5",
+    "ana.int.interval=true"
+   ],
+   "proved": false
+  },
+  "verdict": "unknown"
+ }
+]

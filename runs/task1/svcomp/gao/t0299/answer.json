@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Each worker gets &i, the address of main's loop counter, not a copy of it. After main creates the first thread, it goes on to run i++ at line 31 without any synchronisation. The worker may read *(int*)arg at line 22 at the same moment. Nothing orders the two: no mutex is held, and the join comes only later. So the worker's read of i and main's write of i are concurrent, which is a data race.",
+   "accesses": [
+    {
+     "line": 22,
+     "what": "read of i via *(int*)arg in worker"
+    },
+    {
+     "line": 31,
+     "what": "write of i (i++) in main's create loop"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 31.2,
+  "cost_usd": 0.0309746,
+  "ended": "finished",
+  "goblint_secs": 20.8,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

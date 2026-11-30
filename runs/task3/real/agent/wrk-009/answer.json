@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nulimit -n 65536 2>/dev/null\nmkdir -p www\necho hello > www/index.html\nPORT=18080\nbusybox httpd -f -p 127.0.0.1:$PORT -h www &\nSRV=$!\npython3 - <<'EOF' &\nimport socket\ns=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR,1)\ns.bind(('127.0.0.1',18081)); s.listen(4096)\nwhile True:\n    c,_=s.accept(); c.close()\nEOF\nSRV2=$!\nsleep 0.5\ncat > s.lua <<'EOF'\nthreads = {}\nfunction setup(thread)\n  table.insert(threads, thread)\n  for i = 1, 300 do\n    for _, t in ipairs(threads) do\n      t.addr = wrk.addrs[1]\n    end\n  end\nend\nEOF\n\"$BIN\" -t 24 -c 2400 -d 2s -s s.lua http://127.0.0.1:18081/ >/dev/null 2>&1 || true\n\"$BIN\" -t 24 -c 2400 -d 2s -s s.lua http://127.0.0.1:$PORT/\nkill $SRV $SRV2 2>/dev/null\nwait 2>/dev/null\ntrue\n",
+ "meta": {
+  "secs": 61.8,
+  "cost_usd": 0.21638,
+  "ended": "finished",
+  "tool_calls": 10,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "Not verified: running ./check (and chmod) was blocked because it needs approval and none was possible in this session. test.sh is written but has never been run. Mechanism: a Lua setup() that keeps earlier thread objects and sets t.addr on them while those threads run connect_socket. The main thread writes ai_addr at src/script.c:311 (via script_set at src/script.c:428-432) while worker threads read it at src/wrk.c:246, with nothing synchronising them. The script runs 24 threads and 2400 connections against local servers that close every connection, so the threads keep reconnecting."
+  }
+ }
+}

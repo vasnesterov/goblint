@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in $(seq 1 20); do\n  \"$BIN\"\ndone\ntrue\n",
+ "meta": {
+  "secs": 43.7,
+  "cost_usd": 0.075785,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check hit the target in 5 of 5 runs: TSan reported a race on phil between two ++phil accesses at prog.c:30, and every run exited with code 0. The final 20-run check has not been run. ./test.sh simply runs \"$BIN\" 20 times with no special inputs or scheduling tool. That is enough because ++phil happens after each thread releases its mutexes, with no lock around it. The mutexes only order neighbouring threads, and threads 0 and 2 share none, so their increments are often unordered. A manual sandbox run and `chmod +x test.sh` were blocked for lack of approval; the check worked regardless."
+  }
+ }
+}

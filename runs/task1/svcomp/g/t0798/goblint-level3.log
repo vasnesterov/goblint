@@ -1,0 +1,51 @@
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr___0 (/in/task.c:27:9-27:70)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:24:77-24:135)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:25:9-25:70)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:26:73-26:131)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___1 (/in/task.c:29:71-29:129)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr___1 (/in/task.c:31:7-31:68)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp (/in/task.c:40:80-40:138)
+[Info][Imprecise] Invalidating expressions: & __atomic_load_tmp___0 (/in/task.c:41:74-41:132)
+[Info][Imprecise] Invalidating expressions: __atomic_store_ptr (/in/task.c:45:7-45:68)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 24
+  dead: 0
+  total lines: 24
+[Warning][Race] Memory location copy1_val (race with conf. 110): (/in/task.c:18:38-18:47)
+  write with thread:[main], mhp:{created={[main, reader@/in/task.c:38:3-38:35]}}, region:{copy1_val} (conf. 110)  (exp: & copy1_val) (/in/task.c:44:27-44:40)
+  read with thread:[main, reader@/in/task.c:38:3-38:35], region:{copy1_val} (conf. 110)  (exp: & copy1_val) (/in/task.c:30:10-30:37)
+[Warning][Race] Memory location copy0_val (race with conf. 110): (/in/task.c:18:16-18:25)
+  write with thread:[main], mhp:{created={[main, reader@/in/task.c:38:3-38:35]}}, region:{copy0_val} (conf. 110)  (exp: & copy0_val) (/in/task.c:43:38-43:51)
+  read with thread:[main, reader@/in/task.c:38:3-38:35], region:{copy0_val} (conf. 110)  (exp: & copy0_val) (/in/task.c:29:38-29:65)
+[Warning][Race] Memory location copy1_key (race with conf. 110): (/in/task.c:18:27-18:36)
+  write with thread:[main], mhp:{created={[main, reader@/in/task.c:38:3-38:35]}}, region:{copy1_key} (conf. 110)  (exp: & copy1_key) (/in/task.c:44:12-44:25)
+  read with thread:[main, reader@/in/task.c:38:3-38:35], region:{copy1_key} (conf. 110)  (exp: & copy1_key) (/in/task.c:30:10-30:37)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.c:23:12-23:13)
+[Warning][Race] Memory location copy0_key (race with conf. 110): (/in/task.c:18:5-18:14)
+  write with thread:[main], mhp:{created={[main, reader@/in/task.c:38:3-38:35]}}, region:{copy0_key} (conf. 110)  (exp: & copy0_key) (/in/task.c:43:23-43:36)
+  read with thread:[main, reader@/in/task.c:38:3-38:35], region:{copy0_key} (conf. 110)  (exp: & copy0_key) (/in/task.c:29:38-29:65)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 0
+  vulnerable: 0
+  unsafe: 4
+  total memory locations: 4
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] function main uses mod, enable congruence domain recursively for:
+[Info]   "down":
+[Info]     __atomic_store
+[Info]     __atomic_load
+[Info]     __VERIFIER_nondet_int
+[Info]   "up":
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+
+[Info] runtime: 00:00:10.085
+[Info] vars: 185, evals: 1930
+
+[Info] |called|=7
+
+Memory statistics: total=12132.36MB, max=15.81MB, minor=12130.19MB, major=124.88MB, promoted=122.72MB
+    minor collections=5799  major collections=30 compactions=0
+

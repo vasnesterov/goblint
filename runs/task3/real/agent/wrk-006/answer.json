@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www\necho hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nSRV=$!\ncat > s.lua <<'L'\nlocal threads = {}\nlocal cnt = 0\nfunction setup(thread)\n  if #threads > 0 then\n    local t0 = os.clock()\n    while os.clock() - t0 < 0.15 do end\n    for i = 1, 30 do\n      for _, t in ipairs(threads) do\n        t:set(\"yv\" .. #threads .. \"_\" .. i, \"val\" .. i)\n      end\n    end\n  end\n  table.insert(threads, thread)\nend\nfunction init(args)\n  local reqstr = wrk.format()\n  setmetatable(_G, {\n    __index = function(t, k)\n      cnt = cnt + 1\n      local s = \"idx\" .. tostring(k) .. cnt .. \"abcdefghijklmnop\"\n      if k == \"request\" then return function() return reqstr end end\n      return nil\n    end,\n    __newindex = function(t, k, v)\n      cnt = cnt + 1\n      local s = \"idx\" .. tostring(k) .. cnt .. \"abcdefghijklmnop\"\n      rawset(t, k, v)\n    end,\n  })\nend\nL\nsleep 0.3\n\"$BIN\" -t 4 -c 8 -d 1 -s s.lua http://127.0.0.1:18080/index.html\nkill $SRV\nwait\n",
+ "meta": {
+  "secs": 243.9,
+  "cost_usd": 0.7810724,
+  "ended": "finished",
+  "tool_calls": 21,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "LuaJIT is linked uninstrumented, so TSan only sees Lua-heap accesses through interceptors (memcpy/memcmp) inside LuaJIT. TSan builds stacks from its shadow stack: each frame is the call site of an instrumented function or interceptor. Script.c:154 contains only a call to the uninstrumented lua_getfield, so no TSan stack can ever contain line 154. Line 405's one instrumented access is a read of the t->L field, which nobody writes after pthread_create. The underlying race is real: a test using _G metamethods makes TSan report memcpy races in lj_buf_putmem/lj_str_new between main's thread:set in setup() and the worker's script_request. Those reports land on wrk.c:110 and wrk.c:397, never on script.c:405 and script.c:154."
+  }
+ }
+}

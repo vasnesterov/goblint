@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "threads_mask starts at -1. Iteration 0: ffs(-1)=1, so j=(1-1)/2=0; main clears bit 0 and creates T0 with j=0. If T0 has not yet run line 1058 to set bit 0 back, iteration 1 computes ffs(...11110)=2, so j=(2-1)/2=0 again, and T1 is created with j=0. T0 and T1 then both write datas[0] at line 1056 before taking the mutex, so the two writes are unsynchronised (threads_total=2 is allowed).",
+   "accesses": [
+    {
+     "line": 1056,
+     "what": "write datas[0] by thread T0 (j=0)"
+    },
+    {
+     "line": 1056,
+     "what": "write datas[0] by thread T1 (j=0)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 15.2,
+  "cost_usd": 0.1179226,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

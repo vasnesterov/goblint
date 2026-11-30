@@ -1,0 +1,196 @@
+[
+ {
+  "location": "struct job .next",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 2235
+   },
+   {
+    "file": "pigz.c",
+    "line": 1734
+   },
+   {
+    "file": "pigz.c",
+    "line": 1919
+   },
+   {
+    "file": "pigz.c",
+    "line": 1990
+   }
+  ],
+  "id": "C017"
+ },
+ {
+  "location": "struct job .out / .lens / .in / .more (job payload passed main -> compress -> write)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 1775
+   },
+   {
+    "file": "pigz.c",
+    "line": 2206
+   },
+   {
+    "file": "pigz.c",
+    "line": 1757
+   },
+   {
+    "file": "pigz.c",
+    "line": 1904
+   },
+   {
+    "file": "pigz.c",
+    "line": 2044
+   },
+   {
+    "file": "pigz.c",
+    "line": 1788
+   },
+   {
+    "file": "pigz.c",
+    "line": 2199
+   },
+   {
+    "file": "pigz.c",
+    "line": 2203
+   },
+   {
+    "file": "pigz.c",
+    "line": 1994
+   },
+   {
+    "file": "pigz.c",
+    "line": 1995
+   },
+   {
+    "file": "pigz.c",
+    "line": 1998
+   },
+   {
+    "file": "pigz.c",
+    "line": 2002
+   }
+  ],
+  "id": "C018"
+ },
+ {
+  "location": "struct job .seq",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 2222
+   },
+   {
+    "file": "pigz.c",
+    "line": 1732
+   },
+   {
+    "file": "pigz.c",
+    "line": 1915
+   },
+   {
+    "file": "pigz.c",
+    "line": 1921
+   },
+   {
+    "file": "pigz.c",
+    "line": 1991
+   }
+  ],
+  "id": "C019"
+ },
+ {
+  "location": "struct space .buf / .size (grown by grow_space, buffer contents)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 1511
+   },
+   {
+    "file": "pigz.c",
+    "line": 1512
+   },
+   {
+    "file": "pigz.c",
+    "line": 2173
+   },
+   {
+    "file": "pigz.c",
+    "line": 2216
+   },
+   {
+    "file": "pigz.c",
+    "line": 1767
+   },
+   {
+    "file": "pigz.c",
+    "line": 1784
+   },
+   {
+    "file": "pigz.c",
+    "line": 1871
+   },
+   {
+    "file": "pigz.c",
+    "line": 2002
+   },
+   {
+    "file": "pigz.c",
+    "line": 2215
+   }
+  ],
+  "id": "C020"
+ },
+ {
+  "location": "struct space .len (recycled pool buffers)",
+  "accesses": [
+   {
+    "file": "pigz.c",
+    "line": 1482
+   },
+   {
+    "file": "pigz.c",
+    "line": 1790
+   },
+   {
+    "file": "pigz.c",
+    "line": 1679
+   },
+   {
+    "file": "pigz.c",
+    "line": 2174
+   },
+   {
+    "file": "pigz.c",
+    "line": 2189
+   },
+   {
+    "file": "pigz.c",
+    "line": 1758
+   },
+   {
+    "file": "pigz.c",
+    "line": 1789
+   },
+   {
+    "file": "pigz.c",
+    "line": 1926
+   },
+   {
+    "file": "pigz.c",
+    "line": 1995
+   },
+   {
+    "file": "pigz.c",
+    "line": 1998
+   },
+   {
+    "file": "pigz.c",
+    "line": 2215
+   }
+  ],
+  "id": "C021"
+ }
+]

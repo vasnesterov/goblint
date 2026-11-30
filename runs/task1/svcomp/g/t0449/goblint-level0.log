@@ -1,0 +1,16 @@
+[Warning][Deadcode] Function 'main' does not return
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 111 (/in/task.c:111-111)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 53
+  dead: 1
+  total lines: 54
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

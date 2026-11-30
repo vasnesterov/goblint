@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread), not atomic"
+    },
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop (created thread), not atomic"
+    }
+   ],
+   "explanation": "Here is one interleaving that leads to the race. First, main runs BCSP_IoIncrement: it reads stoppingFlag as 0 and reads pendingIo as 1, so lp = 1. Next, the stopper thread sets stoppingFlag = 1. It then calls dec(), which makes pendingIo 0, so it sets stoppingEvent = 1. Main then writes pendingIo = 2 and IoIncrement returns 0. The stopper reads stoppingEvent as 1, so its assume passes, and it does the plain write stopped = 1 at line 751. At the same moment, main does the plain read of stopped at line 737 (status == 0). No mutex or join orders these two accesses, and neither is inside an atomic section. So line 751 (write) and line 737 (read) are concurrent and race."
+  }
+ },
+ "meta": {
+  "secs": 12.5,
+  "cost_usd": 0.042254200000000006,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 12.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

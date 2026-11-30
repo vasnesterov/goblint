@@ -1,0 +1,40 @@
+{
+ "answer": [
+  {
+   "location": "data1Value",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 2801
+    },
+    {
+     "file": "prog.c",
+     "line": 2805
+    }
+   ],
+   "reason": "There are 99 funcA threads by default. One thread reads data1Value at 2805 while holding only data2Lock. Another funcA thread can write data1Value at 2801 under data1Lock at the same moment. No common lock orders the two accesses."
+  }
+ ],
+ "detail": {
+  "goblint_config": "default",
+  "a_run": "runs/task2/sctbench/a/s26",
+  "goblint_args": [
+   "config=default",
+   "ana.malloc.unique_address_count=1"
+  ],
+  "locations": {
+   "unsafe": 1,
+   "safe": 7
+  },
+  "groups": 1,
+  "agent_vs_goblint": {
+   "race / warned": 1
+  }
+ },
+ "meta": {
+  "secs": 72.8,
+  "cost_usd": 0.472,
+  "ended": "finished"
+ }
+}

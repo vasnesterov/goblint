@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Race: a freshly started worker (thread 1) may take its first lock of mtx_st\n# while thread 0 is in allocate_thread (st=ts_work set under mtx_al only), so it\n# starts sorting without ever synchronising with main -> its read of c->forkelem\n# (prog.c:433) races with main's write (prog.c:267).  With -h 2 thread 1 is both\n# the last created and the first allocated, so its start-up overlaps the first\n# allocation.  Run many short instances in parallel.\nNELEM=${NELEM:-32}\nDUR=${DUR:-12}\nJOBS=${JOBS:-$(nproc)}\n[ \"$JOBS\" -gt 16 ] && JOBS=16\ndir=$PWD\nrm -f \"$dir\"/hit.*\nworker() {\n  local w=$1 end=$((SECONDS+DUR)) i=0\n  while [ $SECONDS -lt $end ] && ! ls \"$dir\"/hit.* >/dev/null 2>&1; do\n    i=$((i+1))\n    out=$(\"$BIN\" -n $NELEM -f 1 -h 2 -v 2>&1 >/dev/null)\n    if grep -q \"prog.c:267\" <<<\"$out\"; then\n      printf '%s\\n' \"$out\" > \"$dir/hit.$w.$i\"\n    fi\n  done\n}\nfor ((w=0; w<JOBS; w++)); do worker $w & done\nwait\nfor f in \"$dir\"/hit.*; do\n  [ -e \"$f\" ] && cat \"$f\" >&2\ndone\nexit 0\n",
+ "meta": {
+  "secs": 575.1,
+  "cost_usd": 0.9524857999999999,
+  "ended": "finished",
+  "tool_calls": 30,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "./check: 5 of 5 runs hit prog.c:267 <-> prog.c:433. Cause: allocate_thread sets st=ts_work at line 324 while holding only mtx_al. A worker that has only just started takes its first mtx_st lock in that window, skips cond_wait and starts sorting with no synchronisation with main, so its read of c->forkelem at line 433 races with main's write at line 267. test.sh runs \"$BIN\" -n 32 -f 1 -h 2 -v: thread 1 is both last created and first allocated, and with two threads main's write stays in TSan's shadow. About 1% of runs hit, so it runs short instances on up to 16 parallel workers for about 12 s, stops at the first hit and prints that run's TSan report. rr --chaos is unusable here (it rejects disabled ASLR; with ASLR on TSan aborts), and plain rr's one-core scheduling never hit."
+  }
+ }
+}

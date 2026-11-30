@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Thread 3 (platform instance) runs tegra_slink_probe. It calls request_threaded_irq (line 4669), which creates thread 2 (interrupt scenario) with context tspi, and nothing joins thread 2 until free_irq. Probe then keeps running and writes tspi->rst = devm_reset_control_get(...) at line 4694 without holding any lock. Concurrently, thread 2 runs tegra_slink_isr and then tegra_slink_isr_thread. Because is_curr_dma_xfer==0 (the private data was zero-allocated), it calls handle_cpu_based_xfer, which takes the slink spinlock (a pthread mutex). status_reg comes from readl, an inline-asm device register read whose value is effectively arbitrary; if it is negative, the error branch reads tspi->rst at line 4339 (tmp = tspi->rst). No common lock or create/join orders the two accesses, so the write at 4694 and the read at 4339 race. Caveat: the error branch is only reachable if the asm readl is treated as returning an arbitrary value; under strict C semantics it reads past a malloc(0) buffer.",
+   "accesses": [
+    {
+     "line": 4694,
+     "what": "write tspi->rst in tegra_slink_probe (thread 3, after the IRQ thread was created)"
+    },
+    {
+     "line": 4339,
+     "what": "read tspi->rst in handle_cpu_based_xfer, error branch (IRQ thread 2)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 129.0,
+  "cost_usd": 0.6794434,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 129.0,
+  "turns": 18,
+  "tool_calls": 17
+ }
+}

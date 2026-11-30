@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Threads stream-search gz files via fopencookie; one thread hits a truncated\n# gz file and calls exit(1), whose stdio cleanup (_IO_unbuffer_all) touches\n# other threads' cookie FILEs (zfile_seek -> cleanup/init) while they inflate.\nmkdir -p d\npython3 - <<'PY'\nimport gzip, random\nrandom.seed(1)\nwords = [''.join(random.choice('abcdefghij') for _ in range(random.randint(3,9))) for _ in range(500)]\nfor i in range(6):\n    lines = []\n    for j in range(60000):\n        lines.append(' '.join(random.choice(words) for _ in range(8)))\n    data = ('\\n'.join(lines) + '\\n').encode()\n    with open('d/a%d.gz' % i, 'wb') as f:\n        f.write(gzip.compress(data, 1))\n    if i == 0:\n        full = gzip.compress(data, 1)\nfor k in range(6):\n    with open('d/z%d.gz' % k, 'wb') as f:\n        f.write(full[:20000 + 7000 * k])\nPY\nfor k in 1 2 3 4 5 6; do\n  \"$BIN\" -z --mmap --workers 6 needle d >/dev/null 2>&1\ndone\ntrue\n",
+ "meta": {
+  "secs": 205.3,
+  "cost_usd": 0.3776782000000001,
+  "ended": "finished",
+  "tool_calls": 13,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "No target hit (0/5 runs in ./check on both versions of ./test.sh); the only race TSan reported was search.c:240 (opts.stream_line_num). Likely path, unconfirmed: a worker hits a truncated gzip file and calls exit(1) (zfile.c:289). glibc's exit-time stdio cleanup walks every open stream, including other threads' fopencookie streams, and can reset their zlib state via zfile_seek -> cleanup/init (zfile.c:132/90/97) while those threads are in zfile_read (282/297/313). glibc's internal stream locks are invisible to TSan. Without --mmap every gzip stream fails at once because the descriptor is already at end of file, so no thread is mid-decompression. With --mmap the streams work, but the exit never landed while another thread was decompressing. Current test.sh: six ~1.2 MB gzip files plus six truncated copies, ag -z --mmap --workers 6, run 6 times. Untried: much larger files, putting truncated files after the big ones, and rr --chaos. Feasibility is not settled."
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "t2 increments global without taking any lock. t1 increments global while holding mutex. main holds the (recursive) mutex when it creates t2, but t2 never takes that mutex, so nothing orders t2's access with t1's. One interleaving: main creates t1, locks mutex, creates t2, locks again, then unlocks twice. Next, t1 takes the mutex and runs global++ (line 689). At the same moment t2, which has not run yet, runs global++ (line 694). These are two unsynchronised writes to global that can happen at the same time.",
+   "accesses": [
+    {
+     "line": 689,
+     "what": "t1 reads/writes global (global++) holding mutex"
+    },
+    {
+     "line": 694,
+     "what": "t2 reads/writes global (global++) without any lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 22.5,
+  "cost_usd": 0.05219499999999999,
+  "ended": "finished",
+  "goblint_secs": 7.9,
+  "agent_secs": 14.6,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

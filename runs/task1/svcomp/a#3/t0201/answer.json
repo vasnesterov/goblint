@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Double-buffering with seq_cst atomics. Main writes buf[!front] (line 35), then stores front and shown=0. Display waits for shown==0, which synchronises with main's store, so main's write happens before display's read of buf[front] at line 24. Display then stores shown=1. Main writes a buffer again only in round k+2. Before that, in round k+1, it must see shown==1 at line 36. That 1 can only be display's store, because main itself stored 0 earlier and cannot read an older value. So the read at line 24 happens before main's next write to the same buffer. Concurrent accesses always touch different buffers, and front and shown are atomic."
+  }
+ },
+ "meta": {
+  "secs": 20.5,
+  "cost_usd": 0.046061000000000005,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 20.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Only the created thread accesses myglobal (the write at line 14). Main never reads or writes myglobal, and only one t_fun thread is created. With no second access to that location, no conflicting pair exists."
+  }
+ },
+ "meta": {
+  "secs": 10.3,
+  "cost_usd": 0.0178286,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.3,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "item": "pigz",
+ "bench": "real",
+ "location": "(alloc@sid:11798)",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 185,
+   "end_line": 185
+  },
+  {
+   "file": "zopfli/src/zopfli/katajainen.c",
+   "line": 260,
+   "end_line": 260
+  }
+ ],
+ "id": "pigz-019"
+}

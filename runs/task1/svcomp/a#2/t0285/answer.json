@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "data is thread-local, but ptr is a shared global. With 2 threads: A sets ptr=&data_A (line 1075). Then B sets ptr=&data_B (line 1075), writes *ptr=2 to its own data, and enters the while loop writing data_B=1 (line 1081) without the mutex. A then takes the mutex and does *ptr=2 (line 1078), which writes data_B. These are two unsynchronised writes to the same location, because B does not hold the mutex in the loop.",
+   "accesses": [
+    {
+     "line": 1078,
+     "what": "thread A writes *ptr = 2, where ptr points to thread B's thread-local data"
+    },
+    {
+     "line": 1081,
+     "what": "thread B writes data = 1 (its own thread-local data) in the loop without the mutex"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 15.8,
+  "cost_usd": 0.11759860000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

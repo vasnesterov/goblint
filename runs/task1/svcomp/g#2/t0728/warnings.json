@@ -1,0 +1,34 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 1
+ },
+ "warnings": [
+  {
+   "location": "bus",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 36,
+     "end_line": 36,
+     "exp": "& bus",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 25,
+     "end_line": 25,
+     "exp": "& bus",
+     "locks": [],
+     "thread": "[main, receiver@/in/task.c:32:3-32:37]"
+    }
+   ]
+  }
+ ]
+}

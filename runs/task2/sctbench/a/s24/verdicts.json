@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "num",
+  "agent_verdict": "no race",
+  "reason": "main writes num (line 30) before either thread is created. Every access in the threads (lines 10, 12, 21, 23) happens while mutex m is held; pthread_cond_wait gives up m and takes it back before returning.",
+  "verdict": "no race"
+ }
+]

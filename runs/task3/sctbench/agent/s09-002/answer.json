@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3 4 5; do \"$BIN\"; done\nexit 0\n",
+ "meta": {
+  "secs": 30.1,
+  "cost_usd": 0.0673922,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real, and `./check` hit it in 5 of 5 runs (prog.c:30 against prog.c:30).\n\n`./test.sh` just runs `$BIN` five times. No special inputs or scheduling tool are needed.\n\n**Why it races:** each thread takes the global `esbmc_mutex` and its two fork mutexes, releases them all, and only then does `++phil` and reads `phil` on lines 30\u201331. One thread's unlock does happen-before the next thread's lock. But no thread releases anything after its increment, so the increments in different threads are never ordered. TSan therefore reports the race on nearly every run.\n\nOne thing to note: I couldn't run `chmod +x test.sh` because that command needed approval, which this session can't give. `./check` ran the script fine anyway."
+  }
+ }
+}

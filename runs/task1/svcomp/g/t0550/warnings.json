@@ -1,0 +1,39 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 4,
+  "vulnerable": 0,
+  "unsafe": 2,
+  "total": 6
+ },
+ "warnings": [
+  {
+   "location": "setting_b",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 49,
+     "end_line": 49,
+     "exp": "& setting_b",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  },
+  {
+   "location": "setting_a",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 48,
+     "end_line": 48,
+     "exp": "& setting_a",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  }
+ ]
+}

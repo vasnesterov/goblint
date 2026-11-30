@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each thread reads only its own arg[i], and main writes it before the pthread_create that passes &arg[i], so it looks race-free. But Goblint keeps warning (it merges the pointer into arg[?]), so 'no race' cannot be certified.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "race",
+  "reason": "++phil runs after the unlock of esbmc_mutex with no lock held. Two of the three concurrently created thread1 instances can run the read-modify-write at the same time.",
+  "verdict": "race"
+ }
+]

@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "All accesses to shared globals in P0, P1, P2 and main are inside __VERIFIER_atomic_begin/end blocks. The only shared reads outside atomic blocks are main's reads of main$tmp_guard0 (line 840) and main$tmp_guard1 (line 851), and only main ever accesses those. Every other non-atomic access is to locals or arguments. So no two conflicting non-atomic accesses can happen concurrently."
+  }
+ },
+ "meta": {
+  "secs": 16.9,
+  "cost_usd": 0.1025452,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 16.9,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

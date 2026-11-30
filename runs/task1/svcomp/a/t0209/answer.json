@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "main holds the mutex while it creates t1 and does global++ (line 32), and only then unlocks. t1 must take the same mutex before it creates t2, so t2's global++ (line 17) comes after main's unlock, then t1's lock, then t2's creation. The two increments are therefore always ordered. id1 and id2 are each written only by one pthread_create and never accessed anywhere else."
+  }
+ },
+ "meta": {
+  "secs": 20.5,
+  "cost_usd": 0.031048400000000004,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 20.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

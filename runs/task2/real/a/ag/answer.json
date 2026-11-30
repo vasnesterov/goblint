@@ -1,0 +1,81 @@
+{
+ "answer": [
+  {
+   "location": "opts.match_found",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/search.c",
+     "line": 208
+    },
+    {
+     "file": "src/search.c",
+     "line": 208
+    }
+   ],
+   "reason": "Every worker thread runs search_buf and, after a match, sets opts.match_found = 1 after it has released print_mtx. Two workers that find matches in different files at the same moment write it with nothing ordering the two writes."
+  },
+  {
+   "location": "opts.print_path",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/print.c",
+     "line": 88
+    },
+    {
+     "file": "src/print.c",
+     "line": 162
+    }
+   ],
+   "reason": "print_trailing_context reads opts.print_path at print.c:88 without holding a lock. It is called from search_stream in a worker that is stream-searching a FIFO or a compressed file (-z). With a huge -A value (opts.after is a size_t), the starting value lines_since_last_match = INT_MAX already passes the check, so this read happens on every line. At the same time another worker making the first print_file_matches call writes opts.print_path at print.c:162, holding print_mtx while the reader holds nothing."
+  },
+  {
+   "location": "opts.stream_line_num",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "src/search.c",
+     "line": 240
+    },
+    {
+     "file": "src/search.c",
+     "line": 240
+    }
+   ],
+   "reason": "search_stream is called from worker threads for FIFOs and for compressed files (-z). Two workers stream-searching two such files at the same time both write the global opts.stream_line_num at search.c:240 without any lock."
+  }
+ ],
+ "detail": {
+  "candidates": 4,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 44.2,
+    "cost_usd": 0.36073,
+    "tool_calls": 10
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 54.9,
+    "cost_usd": 0.2628984,
+    "tool_calls": 8,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 3,
+   "unknown": 0,
+   "no race": 1
+  }
+ },
+ "meta": {
+  "secs": 99.1,
+  "cost_usd": 0.624,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

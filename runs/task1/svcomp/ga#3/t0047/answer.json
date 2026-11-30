@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main locks m, reads *x, unlocks m, then reads *y at line 44 without holding m. The thread created at line 39 writes *y = 8 at line 28 while holding m. After main releases m, the thread can take m and write *y while main reads *y with no lock. The two accesses are unordered: there is no join and no common lock, so they race.",
+   "accesses": [
+    {
+     "line": 28,
+     "what": "write *y (t_fun, under mutex m)"
+    },
+    {
+     "line": 44,
+     "what": "read *y (main, no lock held)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.9,
+  "cost_usd": 0.025715599999999998,
+  "ended": "finished",
+  "goblint_secs": 5.0,
+  "agent_secs": 12.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

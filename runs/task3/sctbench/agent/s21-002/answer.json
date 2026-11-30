@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nfor i in 1 2 3; do \"$BIN\" 20 20; done\n",
+ "meta": {
+  "secs": 24.5,
+  "cost_usd": 0.060865199999999994,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "test.sh runs \"$BIN\" 20 20 three times (20 set threads, 20 check threads). The setThread write b = -1 (prog.c:2853) and the checkThread read of b (prog.c:2859) have no synchronisation. ./check hit the target in 5 of 5 runs, reporting the write-write race prog.c:2853 <-> prog.c:2853 between concurrent set threads. The chmod +x on test.sh was blocked for lack of approval, but ./check ran the script anyway."
+  }
+ }
+}

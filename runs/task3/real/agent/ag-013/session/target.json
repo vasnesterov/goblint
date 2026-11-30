@@ -1,0 +1,46 @@
+{
+ "item": "ag",
+ "bench": "real",
+ "location": "opts.mmap",
+ "sources": [
+  "g"
+ ],
+ "accesses": [
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 163,
+   "end_line": 163
+  },
+  {
+   "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+   "line": 59,
+   "end_line": 60
+  },
+  {
+   "file": "src/options.c",
+   "line": 150,
+   "end_line": 150
+  },
+  {
+   "file": "src/search.c",
+   "line": 26,
+   "end_line": 26
+  },
+  {
+   "file": "src/search.c",
+   "line": 358,
+   "end_line": 358
+  },
+  {
+   "file": "src/search.c",
+   "line": 430,
+   "end_line": 430
+  }
+ ],
+ "id": "ag-013"
+}

@@ -1,0 +1,272 @@
+[
+ {
+  "location": "c.es / c.cmp / c.swaptype (common sort parameters)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 265
+   },
+   {
+    "file": "prog.c",
+    "line": 350
+   },
+   {
+    "file": "prog.c",
+    "line": 266
+   },
+   {
+    "file": "prog.c",
+    "line": 351
+   },
+   {
+    "file": "prog.c",
+    "line": 263
+   },
+   {
+    "file": "prog.c",
+    "line": 352
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "c.forkelem",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 267
+   },
+   {
+    "file": "prog.c",
+    "line": 433
+   }
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "c.idlethreads",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 276
+   },
+   {
+    "file": "prog.c",
+    "line": 323
+   },
+   {
+    "file": "prog.c",
+    "line": 483
+   },
+   {
+    "file": "prog.c",
+    "line": 485
+   },
+   {
+    "file": "prog.c",
+    "line": 268
+   }
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "c.nthreads",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 268
+   },
+   {
+    "file": "prog.c",
+    "line": 321
+   },
+   {
+    "file": "prog.c",
+    "line": 485
+   },
+   {
+    "file": "prog.c",
+    "line": 487
+   }
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "c.pool / qs->common (pointers set before thread creation)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 240
+   },
+   {
+    "file": "prog.c",
+    "line": 322
+   },
+   {
+    "file": "prog.c",
+    "line": 488
+   },
+   {
+    "file": "prog.c",
+    "line": 251
+   },
+   {
+    "file": "prog.c",
+    "line": 465
+   }
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "qs->a / qs->n (struct qsort work description)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 436
+   },
+   {
+    "file": "prog.c",
+    "line": 353
+   },
+   {
+    "file": "prog.c",
+    "line": 437
+   },
+   {
+    "file": "prog.c",
+    "line": 354
+   },
+   {
+    "file": "prog.c",
+    "line": 273
+   },
+   {
+    "file": "prog.c",
+    "line": 274
+   },
+   {
+    "file": "prog.c",
+    "line": 442
+   },
+   {
+    "file": "prog.c",
+    "line": 443
+   }
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "qs->id (struct qsort.id, written by pthread_create)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 252
+   },
+   {
+    "file": "prog.c",
+    "line": 464
+   },
+   {
+    "file": "prog.c",
+    "line": 348
+   },
+   {
+    "file": "prog.c",
+    "line": 292
+   }
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "qs->st (struct qsort.st in c.pool[])",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 482
+   },
+   {
+    "file": "prog.c",
+    "line": 473
+   },
+   {
+    "file": "prog.c",
+    "line": 477
+   },
+   {
+    "file": "prog.c",
+    "line": 324
+   },
+   {
+    "file": "prog.c",
+    "line": 322
+   },
+   {
+    "file": "prog.c",
+    "line": 492
+   },
+   {
+    "file": "prog.c",
+    "line": 288
+   },
+   {
+    "file": "prog.c",
+    "line": 275
+   },
+   {
+    "file": "prog.c",
+    "line": 470
+   },
+   {
+    "file": "prog.c",
+    "line": 250
+   }
+  ],
+  "id": "C008"
+ },
+ {
+  "location": "sorted array elements (int_elem / str_elem heap buffer)",
+  "accesses": [
+   {
+    "file": "prog.c",
+    "line": 370
+   },
+   {
+    "file": "prog.c",
+    "line": 368
+   },
+   {
+    "file": "prog.c",
+    "line": 385
+   },
+   {
+    "file": "prog.c",
+    "line": 390
+   },
+   {
+    "file": "prog.c",
+    "line": 393
+   },
+   {
+    "file": "prog.c",
+    "line": 401
+   },
+   {
+    "file": "prog.c",
+    "line": 408
+   },
+   {
+    "file": "prog.c",
+    "line": 120
+   },
+   {
+    "file": "prog.c",
+    "line": 119
+   },
+   {
+    "file": "prog.c",
+    "line": 646
+   }
+  ],
+  "id": "C009"
+ }
+]

@@ -1,0 +1,34 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 2,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 3
+ },
+ "warnings": [
+  {
+   "location": "(alloc@sid:13@tid:[main]).data",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1058,
+     "end_line": 1058,
+     "exp": "& t->data",
+     "locks": [],
+     "thread": ""
+    },
+    {
+     "kind": "write",
+     "file": "task.i",
+     "line": 1058,
+     "end_line": 1058,
+     "exp": "& t->data",
+     "locks": [],
+     "thread": "[main, thread@/in/task.i:1068:5-1068:54]"
+    }
+   ]
+  }
+ ]
+}

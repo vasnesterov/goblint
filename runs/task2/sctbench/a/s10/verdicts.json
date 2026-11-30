@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[] (main's stack array, element read by each thread)",
+  "agent_verdict": "no race",
+  "reason": "Element arg[i] is written at line 48 before pthread_create hands &arg[i] to thread i. Each thread reads only its own element, so thread creation orders the write before the read, and other threads never touch that element.",
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent_verdict": "no race",
+  "reason": "The increment at line 31 and the read at line 32 both run between __ESBMC_atomic_begin and __ESBMC_atomic_end. common.inc defines these as lock and unlock of the global esbmc_mutex, so every access to phil holds the same mutex.",
+  "verdict": "no race"
+ }
+]

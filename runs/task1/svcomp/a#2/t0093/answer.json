@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Take M=0 and N=1, which satisfies the assumption M >= 0 && M < N. Thread1 writes B[i] for every i in [0, N), and thread3 writes B[i] for every i in [M, N). Because M < N, both threads write B[M] (here B[0]). No mutex or other synchronisation orders these writes; main joins the threads only after both have run. So thread1's write at line 56 and thread3's write at line 72 to B[0] can happen concurrently. Thread2 also writes B[i] for i < M (line 64), so with M >= 1 it races with thread1 as well.",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[i] in thread1 (i = M)"
+    },
+    {
+     "line": 72,
+     "what": "write B[i] in thread3 (i = M)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 10.6,
+  "cost_usd": 0.0277622,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 10.6,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

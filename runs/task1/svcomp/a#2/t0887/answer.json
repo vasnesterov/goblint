@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "`pos` is declared `_Atomic`, so all of its `++`, `--`, `+=` and `-=` operations are atomic. `i1` is read and written only by thread1, and `i2` only by thread2. `N` is only read by the threads. Main writes every global before it creates the threads (lines 64\u201367), and it reads `pos` only after joining both threads (line 77). Thread creation and join order those main-thread accesses against the thread accesses, so no execution has two concurrent conflicting non-atomic accesses."
+  }
+ },
+ "meta": {
+  "secs": 9.0,
+  "cost_usd": 0.021446200000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

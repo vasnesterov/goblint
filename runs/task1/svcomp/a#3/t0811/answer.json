@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Only one extra thread is created. Each write to a[i].datum (line 27 in t_fun, line 42 in main) happens while holding a[i].mutex, the mutex that belongs to that same array element. If both threads pick the same index, they lock the same mutex, so their increments are ordered. If they pick different indices, they touch different memory locations. All mutexes are initialised before pthread_create, and the init calls are ordered before t_fun by thread creation. So no two conflicting accesses can happen at the same time."
+  }
+ },
+ "meta": {
+  "secs": 9.8,
+  "cost_usd": 0.0177702,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

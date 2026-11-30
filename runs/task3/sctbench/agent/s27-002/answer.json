@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Multiple funcA threads: line 24 reads data1Value under data2Lock only,\n# racing with another funcA thread's write at line 20 under data1Lock.\nfor i in 1 2 3; do \"$BIN\" 8 4; done\n",
+ "meta": {
+  "secs": 26.8,
+  "cost_usd": 0.0751298,
+  "ended": "finished",
+  "tool_calls": 5,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "`./check` hit the target in 5 of 5 runs. TSan reported the race between prog.c:20 and prog.c:24.\n\nThe race comes from line 24. There, `funcA` reads `data1Value` while holding only `data2Lock`, but line 20 writes `data1Value` under `data1Lock`. With two or more `funcA` threads, one thread's read at line 24 has no ordering against another thread's later write at line 20, so TSan flags it.\n\n`./test.sh` runs `\"$BIN\" 8 4` (8 `funcA` threads, 4 `funcB` threads) three times. The exit code of 66 in every run is TSan's normal exit status when it finds a race. The test does not need a scheduling tool.\n\nThe other claimed lines, 35 and 39, are reads under `data1Lock`. They can't race with the writes at line 20, which use the same lock, or with the reads at line 24, since two reads don't race.\n\nOne step failed: writing the script with `cat` and `chmod` in a single shell command was blocked because it needed approval. I created the file with the file tool instead, and `./check` ran it without trouble."
+  }
+ }
+}

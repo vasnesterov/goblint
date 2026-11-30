@@ -1,0 +1,423 @@
+[
+ {
+  "location": "(alloc@sid:4968@tid:main)[?]",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 237,
+    "end_line": 237,
+    "exp": "find_skip_lookup",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 94,
+    "end_line": 94,
+    "exp": "& *(find_skip_lookup + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/util.c",
+    "line": 198,
+    "end_line": 198,
+    "exp": "& *(find_skip_lookup___0 + i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:4968@tid:main)[?]"
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(alloc@sid:5901@tid:main)[?].id",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/main.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& (workers + i)->id",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/main.c",
+    "line": 229,
+    "end_line": 229,
+    "exp": "workers",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 446,
+    "end_line": 446,
+    "exp": "& *((int *)i)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:5901@tid:main)[?].id"
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(struct zfile)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct zfile)"
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(struct zfile).actual_len",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 326,
+    "end_line": 326,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 85,
+    "end_line": 85,
+    "exp": "& cookie->actual_len",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct zfile).actual_len"
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(struct zfile).eof",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 218,
+    "end_line": 218,
+    "exp": "& cookie->eof",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& cookie->eof",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 123,
+    "end_line": 123,
+    "exp": "& cookie->eof",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 378,
+    "end_line": 378,
+    "exp": "& cookie->eof",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct zfile).eof"
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "2 locations: (struct work_queue_t).next; (alloc@sid:4637@tid:main).next",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 460,
+    "end_line": 460,
+    "exp": "& work_queue->next",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 468,
+    "end_line": 468,
+    "exp": "queue_item",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 651,
+    "end_line": 651,
+    "exp": "& work_queue_tail->next",
+    "locks": [
+     "work_queue_mtx"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 646,
+    "end_line": 646,
+    "exp": "& queue_item->next",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct work_queue_t).next",
+   "(alloc@sid:4637@tid:main).next"
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "2 locations: (struct work_queue_t); (alloc@sid:4637@tid:main)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 468,
+    "end_line": 468,
+    "exp": "queue_item",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct work_queue_t)",
+   "(alloc@sid:4637@tid:main)"
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "2 locations: (struct zfile).decode_offset; (struct zfile).logic_offset",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 224,
+    "end_line": 224,
+    "exp": "& cookie->decode_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 257,
+    "end_line": 257,
+    "exp": "& cookie->decode_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 257,
+    "end_line": 257,
+    "exp": "& cookie->decode_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 258,
+    "end_line": 258,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/zfile.c",
+    "line": 398,
+    "end_line": 398,
+    "exp": "cookie",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 82,
+    "end_line": 82,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 83,
+    "end_line": 83,
+    "exp": "& cookie->decode_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 341,
+    "end_line": 341,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 351,
+    "end_line": 351,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 357,
+    "end_line": 357,
+    "exp": "& cookie->decode_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/zfile.c",
+    "line": 358,
+    "end_line": 358,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 361,
+    "end_line": 361,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 367,
+    "end_line": 367,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 368,
+    "end_line": 368,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 379,
+    "end_line": 379,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/zfile.c",
+    "line": 386,
+    "end_line": 386,
+    "exp": "& cookie->logic_offset",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct zfile).decode_offset",
+   "(struct zfile).logic_offset"
+  ],
+  "id": "C008"
+ }
+]

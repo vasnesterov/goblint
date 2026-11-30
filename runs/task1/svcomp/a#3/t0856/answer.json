@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "In P0, P1 and main, every access to shared globals (x, y, z, the y$ buffer variables, weak$$choice*, __unbuffered_*) happens between __VERIFIER_atomic_begin() and __VERIFIER_atomic_end(), so all accesses that could conflict are atomic. Only main reads or writes main$tmp_guard0 and main$tmp_guard1 outside atomic blocks (lines 822 and 833), and no other thread touches them. __VERIFIER_assert only uses its argument. So there is no pair of conflicting accesses that are not both atomic. I reached this by reading the code by hand; no Goblint run was made."
+  }
+ },
+ "meta": {
+  "secs": 14.0,
+  "cost_usd": 0.08604160000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 14.0,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

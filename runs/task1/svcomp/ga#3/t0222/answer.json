@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main allocates a single struct t and passes the same pointer to every created thread. When threads_total >= 2, two threads are both running before any join happens, and each one writes t->data at line 1058 with no lock held. Those two writes to the same location are concurrent.",
+   "accesses": [
+    {
+     "line": 1058,
+     "what": "write t->data in thread 1"
+    },
+    {
+     "line": 1058,
+     "what": "write t->data in thread 2"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 190.0,
+  "cost_usd": 0.0220128,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 10.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

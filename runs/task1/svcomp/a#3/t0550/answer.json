@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main only waits for entered==2, not for workers to leave (inside==0). With rounds>=2: both workers enter round 1; worker 2 unlocks at line 29 but hasn't executed line 30 yet; worker 1 finishes and broadcasts at line 33; main wakes, sees entered==2, closes the round, unlocks, and in round 2 writes setting_a at line 48 without the lock, concurrently with worker 2's unlocked read of setting_a at line 30.",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "write setting_a (main, next round, no lock)"
+    },
+    {
+     "line": 30,
+     "what": "read setting_a (worker, outside mutex)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.2,
+  "cost_usd": 0.041705000000000006,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 17.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

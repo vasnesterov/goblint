@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Best effort: arg \"b\" makes both worker threads run trc_end concurrently.\n# (The claimed race on .next is not reportable by TSan; see explanation.)\nfor i in 1 2 3; do \"$BIN\" b; done\n",
+ "meta": {
+  "secs": 282.1,
+  "cost_usd": 0.8274586,
+  "ended": "finished",
+  "tool_calls": 21,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "I don't think TSan can report this race. Every access on the listed lines that touches the object is either a read of `next` (lines 579, 627, 722, 729, 730) or a `free(cur)` (580, 723). None of them write to `next` directly. The only plain writes to `->next` are on lines 693 and 731, and neither is on the list. Lines 722 and 729 also touch the global `_thread[i]` (722 writes it), but only the main thread runs `trc_remove_thread`/`trc_add_thread`, and it does so under the `_hashsem` semaphore. So no pair on the global can come from two threads either.\n\nThat leaves `free` as the only possible write. `tthread_t` is over 2 KB (name[30], wspace, fmt[1024], trace[TRACELEN]), and `next` is its last field, at an offset above 2048. When this libtsan frees a block it only marks the first 1024 bytes as written/freed, so the shadow for `.next` is never touched by `free`. A read-vs-free race on `.next` therefore can't be reported. Two frees of the same block don't help: TSan finds no block on the second free, and if they ever overlapped, the result would be a heap-use-after-free report, not a data race.\n\nThe runs support this:\n- With argument \"b\", thread 2's `trc_end` reads `cur->next` at line 579 on the main-thread entry that thread 1 has already freed, and TSan stays silent. A small test program of my own confirmed that this TSan does report a heap-use-after-free on the first bytes of a freed block, so the silence comes from the 1024-byte limit.\n- Plain runs with argument \"2\" or \"b\", and 25 `rr record --chaos` runs with \"b\", only ever showed races at prog.c:1368, 569, 584 and 591. None were on the target lines.\n\nI didn't run `./check`. `./test.sh` is a placeholder that runs `\"$BIN\" b` three times, so the two workers run `trc_end` concurrently; I expect it to score no hits."
+  }
+ }
+}

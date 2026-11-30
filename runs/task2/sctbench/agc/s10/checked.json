@@ -1,0 +1,14 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[] (main's stack array, element read by each thread)",
+  "agent": "no race",
+  "goblint": "warned"
+ },
+ {
+  "id": "C002",
+  "location": "phil",
+  "agent": "no race",
+  "goblint": "safe"
+ }
+]

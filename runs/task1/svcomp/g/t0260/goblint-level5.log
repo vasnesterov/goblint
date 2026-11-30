@@ -1,0 +1,46 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.i:1776:4-1776:43)
+[Info][Unsound] Unknown address in status has escaped. (/in/task.i:1725:4-1725:29)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/in/task.i:1725:4-1725:29)
+[Info][Unsound] Unknown address in status has escaped. (/in/task.i:1790:4-1790:29)
+[Info][Unsound] Unknown value in ? could be an escaped pointer address! (/in/task.i:1790:4-1790:29)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:55:1-59:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:60:1-64:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:65:1-69:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:70:1-74:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:75:1-79:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 73
+  dead: 5 (5 in uncalled functions)
+  total lines: 78
+[Warning][Race] Memory location pdev (race with conf. 110): (/in/task.i:1696:5-1696:9)
+  write with lock:{mutex}, region:{pdev}, descendantLockset:(lock history:{
+                                                                          mutex -> {[main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}
+                                                                        }) (conf. 110)  (exp: & pdev) (/in/task.i:1699:4-1699:12)
+  write with thread:[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], lock:{mutex}, region:{pdev}, descendantLockset:(lock history:{
+                                                                                                                                                                       mutex -> {[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66]}
+                                                                                                                                                                     }) (conf. 110)  (exp: & pdev) (/in/task.i:1699:4-1699:12)
+  write with thread:[main, thread_usb@/in/task.i:1780:7-1780:64], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], [main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1759:6-1759:14)
+  write with thread:[main, thread_usb@/in/task.i:1780:7-1780:64], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], [main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1771:5-1771:13)
+  write with thread:[main], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64]}; must_joined={[main, thread_usb@/in/task.i:1780:7-1780:64]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1792:4-1792:12)
+  read with lock:{mutex}, region:{pdev}, descendantLockset:(lock history:{
+                                                                         mutex -> {[main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}
+                                                                       }) (conf. 110)  (exp: & pdev) (/in/task.i:1700:4-1700:23)
+  read with thread:[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], lock:{mutex}, region:{pdev}, descendantLockset:(lock history:{
+                                                                                                                                                                      mutex -> {[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66]}
+                                                                                                                                                                    }) (conf. 110)  (exp: & pdev) (/in/task.i:1700:4-1700:23)
+  read with thread:[main, thread_usb@/in/task.i:1780:7-1780:64], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], [main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1760:6-1760:25)
+  read with thread:[main, thread_usb@/in/task.i:1780:7-1780:64], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64, thread_ath9k@/in/task.i:1718:7-1718:66], [main, thread_usb@/in/task.i:1780:7-1780:64, {thread_ath9k@/in/task.i:1718:7-1718:66}]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1772:5-1772:24)
+  read with thread:[main], mhp:{created={[main, thread_usb@/in/task.i:1780:7-1780:64]}; must_joined={[main, thread_usb@/in/task.i:1780:7-1780:64]}}, region:{pdev} (conf. 110)  (exp: & pdev) (/in/task.i:1793:4-1793:23)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:1691:73-1691:74)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:1704:11-1704:12)
+[Warning][Deadcode][CWE-571] condition '1' (possibly inserted by CIL) is always true (/in/task.i:1745:11-1745:12)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 3
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 4
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

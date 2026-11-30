@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1124,
+     "what": "write v[0] = 'X' in thread2 (thread t2)"
+    },
+    {
+     "line": 1129,
+     "what": "write v[0] = 'Y' in thread3 (thread t3)"
+    }
+   ],
+   "explanation": "thread0 creates thread1, which allocates v, and joins it. It then creates t2 (thread2), t3 (thread3), t4 and t5 (both thread2) one after another without joining any of them in between. Neither thread2 nor thread3 takes a lock. So t2's write v[0]='X' (line 1124) and t3's write v[0]='Y' (line 1129) to the same heap byte can run concurrently. The same holds for t2, t4 and t5 writing line 1124 against each other."
+  }
+ },
+ "meta": {
+  "secs": 14.5,
+  "cost_usd": 0.025589999999999998,
+  "ended": "finished",
+  "goblint_secs": 4.1,
+  "agent_secs": 10.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

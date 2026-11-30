@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 748,
+     "what": "non-atomic read of top (oldTop = top) in push"
+    },
+    {
+     "line": 703,
+     "what": "atomic write *v = u to top inside __VERIFIER_atomic_CAS(&top, ...) called from line 750 in another thread"
+    }
+   ],
+   "explanation": "The race is on the global `top`. main keeps creating thr1 threads. Thread A takes m2, sees state==0, runs EBStack_init, sets state=1, releases m2 and enters push_loop. Thread B is created, takes m2, sees state==1, releases it and enters push_loop too. Both threads now loop in push with no lock held. While thread A runs __VERIFIER_atomic_CAS(&top,...) and writes top at line 703 (an atomic write), thread B can run `oldTop = top` at line 748, which is a plain read. Nothing orders these two accesses. Only one of them is atomic, so under the task's definition this is a data race. I found this by reading the code; I did not run Goblint again."
+  }
+ },
+ "meta": {
+  "secs": 27.9,
+  "cost_usd": 0.10039780000000001,
+  "ended": "finished",
+  "goblint_secs": 11.4,
+  "agent_secs": 16.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

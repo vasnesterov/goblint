@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "All shared accesses happen under a mutex. t_fun locks c.mutex[i] and reads/writes only c.slots[i] and list i's head node (plus a fresh node of its own). main locks c.mutex[j] and reads c.slots[j], its next pointer and that node's datum. If i==j, the same mutex orders them. If i!=j, the lists use separately allocated nodes, so no memory is shared. The setup writes before pthread_create are ordered by thread creation."
+  }
+ },
+ "meta": {
+  "secs": 15.4,
+  "cost_usd": 0.037089000000000004,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 15.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

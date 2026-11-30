@@ -1,0 +1,64 @@
+{
+ "answer": [
+  {
+   "location": "data1Value",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 20
+    },
+    {
+     "file": "prog.c",
+     "line": 24
+    }
+   ],
+   "reason": "Run with `./prog 2 1` to start two funcA threads. One thread reads data1Value at line 24 holding only data2Lock. At the same time the other thread writes data1Value at line 20 holding only data1Lock. No shared lock orders the two accesses."
+  }
+ ],
+ "detail": {
+  "candidates": 1,
+  "goblint_config": "default",
+  "sessions": [
+   {
+    "step": "refine",
+    "ended": "finished",
+    "secs": 27.0,
+    "cost_usd": 0.0713816,
+    "tool_calls": 5,
+    "error": null,
+    "args": [
+     "config=default",
+     "ana.malloc.unique_address_count=1"
+    ],
+    "warnings_before": 2,
+    "warnings_after": 1,
+    "summary": {
+     "safe": 6,
+     "vulnerable": 0,
+     "unsafe": 1,
+     "total": 7
+    }
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 10.6,
+    "cost_usd": 0.046761800000000006,
+    "tool_calls": 2,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 1,
+   "unknown": 0,
+   "no race": 0
+  }
+ },
+ "meta": {
+  "secs": 38.3,
+  "cost_usd": 0.118,
+  "ended": "finished",
+  "goblint_secs": 0.8
+ }
+}

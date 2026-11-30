@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# Make stdout a line-buffered, nearly-full one-page pipe: main's first printf fits,\n# thread1's \"Executing trace end 1\" printf blocks, so main gets through\n# trc_varargs -> trc_thread (prog.c:628) before thread1 frees the entries (prog.c:580).\ncat > drive.py <<'EOF'\nimport os, sys, fcntl, subprocess, time\nbinp = sys.argv[1]\nfree = int(sys.argv[2]) if len(sys.argv) > 2 else 20\nr, w = os.pipe()\nfcntl.fcntl(w, 1031, 4096)  # F_SETPIPE_SZ -> one page slot\nos.write(w, b\"x\" * (4096 - free))\np = subprocess.Popen([\"stdbuf\", \"-oL\", binp, \"2\"], stdout=w)\nos.close(w)\ntime.sleep(1.0)\nwhile True:\n    d = os.read(r, 65536)\n    if not d:\n        break\np.wait()\nEOF\npython3 -I drive.py \"$BIN\" 20\n",
+ "meta": {
+  "secs": 113.9,
+  "cost_usd": 0.33726560000000005,
+  "ended": "finished",
+  "tool_calls": 18,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The test script ran in 5 of 5 ./check runs and TSan reported prog.c:580 <-> prog.c:628 every time. Stdout is a line-buffered (stdbuf -oL), one-page pipe with only 20 bytes free. Main's first printf (17 bytes) fits, but thread1's 22-byte printf blocks before it calls trc_end. Main then gets past the _trc check and calls trc_varargs -> trc_thread, which reads t->id (line 628). After 1 s the driver drains the pipe, thread1 resumes and frees the thread entries (line 580) with nothing ordering the free after main's read."
+  }
+ }
+}

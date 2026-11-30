@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Every access to g2 (lines 24, 27, 39, 40, 45) happens while __global_lock is held. The only threads are main and t2. No other shared variables are written."
+  }
+ },
+ "meta": {
+  "secs": 8.2,
+  "cost_usd": 0.0167902,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 8.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

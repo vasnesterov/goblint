@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 687,
+     "what": "atomic write a = 1 in setThread"
+    },
+    {
+     "line": 695,
+     "what": "non-atomic read of a in checkThread"
+    }
+   ],
+   "explanation": "main creates 20 setThread threads and one checkThread thread with no synchronisation between them. setThread writes a = 1 inside an atomic section (line 687). checkThread reads a at line 695 with no atomic section or lock; the read always happens because the condition is evaluated left to right before the '|| 1'. Because the read is not atomic, the two accesses can run at the same time and form a data race. The same holds for b (line 690 against line 695)."
+  }
+ },
+ "meta": {
+  "secs": 195.0,
+  "cost_usd": 0.051177,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 15.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

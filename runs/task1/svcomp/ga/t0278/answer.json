@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 737,
+     "what": "read of stopped in BCSP_PnpAdd (main thread), outside any atomic block"
+    },
+    {
+     "line": 751,
+     "what": "write stopped = 1 in BCSP_PnpStop, outside any atomic block"
+    }
+   ],
+   "explanation": "BCSP_IoIncrement reads pendingIo and writes it back in two separate atomic blocks, so the increment can be interrupted. One interleaving: main sets pendingIo=1 and creates the thread. Main (in PnpAdd) reads stoppingFlag=0 and then lp=pendingIo=1. The thread then sets stoppingFlag=1, and dec() lowers pendingIo to 0, so it sets stoppingEvent=1, reads lse=1, and passes the assume. Main writes pendingIo=2 and returns status 0. Now main is about to read `stopped` (line 737) and the thread is about to write `stopped = 1` (line 751). Neither access is atomic and no lock or join orders them, so this is a data race."
+  }
+ },
+ "meta": {
+  "secs": 27.3,
+  "cost_usd": 0.0700548,
+  "ended": "finished",
+  "goblint_secs": 7.3,
+  "agent_secs": 20.0,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

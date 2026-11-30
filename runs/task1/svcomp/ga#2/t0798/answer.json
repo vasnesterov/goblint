@@ -1,0 +1,19 @@
+{
+ "answer": "unknown",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "unknown",
+   "explanation": "This is a left-right protocol built from seq_cst atomics. Reading it by hand, I think it is race-free. The writer writes copy[s] only while current == !s, and only after it has seen reader_on != s. The reader reads copy[c] only after it has published reader_on = c and then re-checked that current == c. Because only the writer changes current, a reader that passed that check either started after the writer finished (the writer had set current = s) or is blocking the writer's next wait on reader_on. Goblint cannot prove this, because it does not model synchronisation through atomic flags. A level-5 run with apron and mutex-meet-tid still flagged all four locations. Without a Goblint proof I cannot answer 'no race', so the answer is unknown."
+  }
+ },
+ "meta": {
+  "secs": 216.3,
+  "cost_usd": 0.07273020000000001,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 36.3,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

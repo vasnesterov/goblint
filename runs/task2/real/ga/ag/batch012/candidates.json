@@ -1,0 +1,455 @@
+[
+ {
+  "location": "(struct UT_hash_table).ideal_chain_maxlen",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ideal_chain_maxlen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ideal_chain_maxlen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ideal_chain_maxlen",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C089"
+ },
+ {
+  "location": "(struct UT_hash_table).ineff_expands",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ineff_expands",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ineff_expands",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ineff_expands",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->ineff_expands",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C090"
+ },
+ {
+  "location": "(struct UT_hash_table).log2_num_buckets",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->log2_num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->log2_num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->log2_num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->log2_num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C091"
+ },
+ {
+  "location": "(struct UT_hash_table).noexpand",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->noexpand",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->noexpand",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C092"
+ },
+ {
+  "location": "(struct UT_hash_table).nonideal_items",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->nonideal_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->nonideal_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->nonideal_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->nonideal_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C093"
+ },
+ {
+  "location": "(struct UT_hash_table).num_buckets",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 493,
+    "end_line": 493,
+    "exp": "& (symhash->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 515,
+    "end_line": 515,
+    "exp": "& (symhash->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& (symhash->hh.tbl)->num_buckets",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C094"
+ },
+ {
+  "location": "(struct UT_hash_table).num_items",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& (symhash->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (new_item->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "& (symhash->hh.tbl)->num_items",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C095"
+ },
+ {
+  "location": "(struct UT_hash_table).signature",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/search.c",
+    "line": 500,
+    "end_line": 500,
+    "exp": "& (symhash->hh.tbl)->signature",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/search.c",
+    "line": 521,
+    "end_line": 521,
+    "exp": "symhash->hh.tbl",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "id": "C096"
+ }
+]

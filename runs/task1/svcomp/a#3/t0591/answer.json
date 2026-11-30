@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Thread T1 gets ticket 0 and enters the critical section. Thread T2, created next, gets ticket 1 and spins reading now_serving at line 713 (a non-atomic read). T1 then runs release_lock(), whose now_serving++ at line 721 is a non-atomic write. Thread creation and join do not order the two accesses, and no lock or atomic section covers both, so the write and the spin read race on now_serving. volatile does not make them atomic.",
+   "accesses": [
+    {
+     "line": 721,
+     "what": "write now_serving (now_serving++ in release_lock)"
+    },
+    {
+     "line": 713,
+     "what": "read now_serving in spin loop of acquire_lock"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 22.1,
+  "cost_usd": 0.09897420000000001,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 22.1,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

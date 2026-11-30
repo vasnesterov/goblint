@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 1078,
+     "what": "thread A writes *ptr = 2 while holding ptr_mutex; ptr points to thread B's thread-local `data`"
+    },
+    {
+     "line": 1081,
+     "what": "thread B writes its own thread-local `data = 1` in the loop without holding any lock"
+    }
+   ],
+   "explanation": "Let threads_total be 2 or more. Thread A sets ptr = &data_A under the mutex and releases it. Thread B then locks, sets ptr = &data_B and unlocks. B locks again, does *ptr = 2, unlocks, and enters its loop, writing data_B = 1 with no lock held. A now locks and runs *ptr = 2 at line 1078, which writes to B's thread-local data_B. B's loop write at line 1081 does not hold the mutex. So there are two writes to data_B that nothing orders, and that is a data race."
+  }
+ },
+ "meta": {
+  "secs": 195.5,
+  "cost_usd": 0.1186748,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 15.5,
+  "turns": 4,
+  "tool_calls": 3
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The loop condition `while(a!=b)` in dec_a (line 118) reads `a` and `b` without holding `atomic_mutex`. Meanwhile dec_b can write `b` at line 110 while holding the mutex. Since only one of the two accesses holds the lock, nothing orders them. Example run: a_in=1, b_in=2. Both threads are created. t2 takes the lock, sees b>a, and writes b=b-a=1 at line 110. At the same moment t1 is checking its loop condition and reads `b` at line 118 without the lock. That is a write and a read of `b` that happen concurrently, so this is a data race.",
+   "accesses": [
+    {
+     "line": 110,
+     "what": "write of b in atomic_dec_b (under mutex) by thread dec_b"
+    },
+    {
+     "line": 118,
+     "what": "unprotected read of b in loop condition a!=b by thread dec_a"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 11.0,
+  "cost_usd": 0.0287662,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 11.0,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

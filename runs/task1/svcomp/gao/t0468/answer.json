@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "The two calls to lookup ignore their argument and each pick a nondeterministic slot. Take h1=1 and h2=2. Line 108 then makes the first node of list 1 point to the second node of list 2, so walking list 1 runs into the nodes of list 2. Thread t1 starts with j=1 and locks only slots_mutex[1]. At line 86 it increments the datum of the first node of slot 1, follows next into list 2, and increments the datum of list-2 nodes. It never meets &c.slot[1], so it stays in that inner loop. Thread t2 starts with j=2, locks slots_mutex[2], and writes the datum of the same list-2 nodes at line 86. The two threads hold different mutexes, so nothing orders these writes to the same pos->datum. Both threads can run these steps before main returns.",
+   "accesses": [
+    {
+     "line": 86,
+     "what": "write pos->datum (list-2 node) in thread t1 holding slots_mutex[1], reached via the redirected link of list 1"
+    },
+    {
+     "line": 86,
+     "what": "write pos->datum (same list-2 node) in thread t2 holding slots_mutex[2]"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 196.9,
+  "cost_usd": 0.09628120000000001,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 16.9,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

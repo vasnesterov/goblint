@@ -1,0 +1,52 @@
+{
+ "level": 3,
+ "summary": {
+  "safe": 0,
+  "vulnerable": 0,
+  "unsafe": 1,
+  "total": 1
+ },
+ "warnings": [
+  {
+   "location": "cs",
+   "accesses": [
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 26,
+     "end_line": 26,
+     "exp": "& cs",
+     "locks": [],
+     "thread": "[main, machine1@/in/task.c:34:3-34:37]"
+    },
+    {
+     "kind": "write",
+     "file": "task.c",
+     "line": 37,
+     "end_line": 37,
+     "exp": "& cs",
+     "locks": [],
+     "thread": "[main]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 27,
+     "end_line": 27,
+     "exp": "& cs",
+     "locks": [],
+     "thread": "[main, machine1@/in/task.c:34:3-34:37]"
+    },
+    {
+     "kind": "read",
+     "file": "task.c",
+     "line": 38,
+     "end_line": 38,
+     "exp": "& cs",
+     "locks": [],
+     "thread": "[main]"
+    }
+   ]
+  }
+ ]
+}

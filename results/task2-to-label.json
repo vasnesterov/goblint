@@ -1,0 +1,7574 @@
+{
+ "real": {
+  "ag": [
+   {
+    "location": "opts.passthrough",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 209,
+      "end_line": 209,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct ignores).extensions",
+    "accesses": [
+     {
+      "file": "src/ignore.c",
+      "line": 159,
+      "end_line": 159,
+      "kind": "write"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 87,
+      "end_line": 87,
+      "kind": "read"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 159,
+      "end_line": 159,
+      "kind": "read"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 351,
+      "end_line": 351,
+      "kind": "read"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 353,
+      "end_line": 353,
+      "kind": "read"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 96,
+      "end_line": 96,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "stats.time_end.tv_usec",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "write"
+     },
+     {
+      "file": "src/main.c",
+      "line": 212,
+      "end_line": 212,
+      "kind": "write"
+     },
+     {
+      "file": "src/main.c",
+      "line": 213,
+      "end_line": 214,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:656@tid:main)",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+      "line": 120,
+      "end_line": 120,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+      "line": 120,
+      "end_line": 120,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 75,
+      "end_line": 75,
+      "kind": "write"
+     },
+     {
+      "file": "src/print.c",
+      "line": 75,
+      "end_line": 75,
+      "kind": "write"
+     },
+     {
+      "file": "src/print.c",
+      "line": 60,
+      "end_line": 60,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 61,
+      "end_line": 61,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 72,
+      "end_line": 72,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 72,
+      "end_line": 72,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 73,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 73,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 195,
+      "end_line": 195,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 200,
+      "end_line": 200,
+      "kind": "read"
+     },
+     {
+      "file": "src/util.c",
+      "line": 32,
+      "end_line": 32,
+      "kind": "read"
+     },
+     {
+      "file": "src/print.c",
+      "line": 64,
+      "end_line": 64,
+      "kind": "free"
+     },
+     {
+      "file": "src/util.c",
+      "line": 32,
+      "end_line": 32,
+      "kind": "free"
+     },
+     {
+      "file": "src/util.c",
+      "line": 66,
+      "end_line": 66,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "root_ignores",
+    "accesses": [
+     {
+      "file": "src/main.c",
+      "line": 56,
+      "end_line": 56,
+      "kind": "write"
+     },
+     {
+      "file": "src/ignore.c",
+      "line": 168,
+      "end_line": 169,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 353,
+      "end_line": 353,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 472,
+      "end_line": 472,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 537,
+      "end_line": 537,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 540,
+      "end_line": 540,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 691,
+      "end_line": 691,
+      "kind": "read"
+     },
+     {
+      "file": "src/options.c",
+      "line": 723,
+      "end_line": 723,
+      "kind": "read"
+     },
+     {
+      "file": "src/main.c",
+      "line": 187,
+      "end_line": 187,
+      "kind": "read"
+     },
+     {
+      "file": "src/main.c",
+      "line": 228,
+      "end_line": 228,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct zfile).eof",
+    "accesses": [
+     {
+      "file": "src/zfile.c",
+      "line": 218,
+      "end_line": 218,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 277,
+      "end_line": 277,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 123,
+      "end_line": 123,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 378,
+      "end_line": 378,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 398,
+      "end_line": 398,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "stats.total_bytes",
+    "accesses": [
+     {
+      "file": "src/main.c",
+      "line": 216,
+      "end_line": 217,
+      "kind": "read"
+     },
+     {
+      "file": "src/search.c",
+      "line": 182,
+      "end_line": 182,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct zfile).stream.gz",
+    "accesses": [
+     {
+      "file": "src/zfile.c",
+      "line": 91,
+      "end_line": 91,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 91,
+      "end_line": 91,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 132,
+      "end_line": 132,
+      "kind": "free"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 132,
+      "end_line": 132,
+      "kind": "free"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 90,
+      "end_line": 90,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 398,
+      "end_line": 398,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "opts.one_dev",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 608,
+      "end_line": 608,
+      "kind": "read"
+     },
+     {
+      "file": "src/main.c",
+      "line": 193,
+      "end_line": 193,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "stats.total_files",
+    "accesses": [
+     {
+      "file": "src/main.c",
+      "line": 216,
+      "end_line": 217,
+      "kind": "read"
+     },
+     {
+      "file": "src/search.c",
+      "line": 183,
+      "end_line": 183,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:6227).decode_offset",
+    "accesses": [
+     {
+      "file": "src/zfile.c",
+      "line": 257,
+      "end_line": 257,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 357,
+      "end_line": 357,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 83,
+      "end_line": 83,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 224,
+      "end_line": 224,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 257,
+      "end_line": 257,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 398,
+      "end_line": 398,
+      "kind": "free"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 180,
+      "end_line": 180,
+      "kind": "write"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 83,
+      "end_line": 83,
+      "kind": "read"
+     },
+     {
+      "file": "src/zfile.c",
+      "line": 196,
+      "end_line": 196,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:5294@tid:main)[?].start",
+    "accesses": [
+     {
+      "file": "src/search.c",
+      "line": 102,
+      "end_line": 102,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 128,
+      "end_line": 128,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 160,
+      "end_line": 160,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 277,
+      "end_line": 277,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 285,
+      "end_line": 285,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 273,
+      "end_line": 273,
+      "kind": "read"
+     },
+     {
+      "file": "src/util.c",
+      "line": 261,
+      "end_line": 261,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:3618@tid:main)[?]",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 296,
+      "end_line": 296,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 296,
+      "end_line": 296,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 146,
+      "end_line": 146,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct UT_hash_table)",
+    "accesses": [
+     {
+      "file": "src/search.c",
+      "line": 521,
+      "end_line": 521,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "done_adding_files",
+    "accesses": [
+     {
+      "file": "src/main.c",
+      "line": 96,
+      "end_line": 96,
+      "kind": "write"
+     },
+     {
+      "file": "src/main.c",
+      "line": 201,
+      "end_line": 201,
+      "kind": "write"
+     },
+     {
+      "file": "src/search.c",
+      "line": 452,
+      "end_line": 452,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "alpha_skip_lookup[?]",
+    "accesses": [
+     {
+      "file": "src/util.c",
+      "line": 73,
+      "end_line": 73,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 80,
+      "end_line": 80,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 82,
+      "end_line": 82,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 83,
+      "end_line": 83,
+      "kind": "write"
+     },
+     {
+      "file": "src/util.c",
+      "line": 198,
+      "end_line": 198,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "axel": [
+   {
+    "location": "5 locations: (alloc@sid:16703@tid:[main])[?].conf; (alloc@sid:16703@tid:[main])[?].size; (alloc@sid:16703@tid:[main])[?].speed; (alloc@sid:16703@tid:[main])[?].speed_start_time; (alloc@sid:16703@tid:[main])[?].url[?]",
+    "accesses": [
+     {
+      "file": "src/search.c",
+      "line": 231
+     },
+     {
+      "file": "src/search.c",
+      "line": 299
+     }
+    ],
+    "claimed_race": true,
+    "reason": "With search mode (-S), the main thread in search_getspeeds keeps reading results[i].speed in its polling switch while a search_speedtest thread, created for that entry, writes results->speed. No lock protects either access, and the join only happens after the read has seen the new value.",
+    "label": ""
+   },
+   {
+    "location": "axel->conn[idx].lastbyte",
+    "accesses": [
+     {
+      "file": "src/axel.c",
+      "line": 345
+     },
+     {
+      "file": "src/conn.c",
+      "line": 303
+     }
+    ],
+    "claimed_race": true,
+    "reason": "reactivate_connection holds only the lock of connection `thread` while it writes conn[idx].lastbyte. Connection idx's setup thread may be running conn_setup at the same moment, reading conn->lastbyte under conn[idx].lock. A concrete case: in axel_start, conn 0's thread has already been created when a finished conn 1 is reactivated and steals work from conn 0.",
+    "label": ""
+   },
+   {
+    "location": "search_t.speed (results[i].speed)",
+    "accesses": [
+     {
+      "file": "src/search.c",
+      "line": 296
+     },
+     {
+      "file": "src/search.c",
+      "line": 229
+     }
+    ],
+    "claimed_race": true,
+    "reason": "The search_speedtest thread writes results->speed with no lock. At the same time the main thread's polling loop in search_speedtest's caller reads results[i].speed in its switch statement. Nothing orders the two until the later pthread_join.",
+    "label": ""
+   },
+   {
+    "location": "axel->conn[idx].lastbyte (alloc axel->conn)",
+    "accesses": [
+     {
+      "file": "src/axel.c",
+      "line": 346
+     },
+     {
+      "file": "src/conn.c",
+      "line": 304
+     }
+    ],
+    "claimed_race": true,
+    "reason": "reactivate_connection writes conn[idx].lastbyte while holding only conn[thread].lock. Meanwhile conn[idx]'s setup thread can be inside conn_setup, holding conn[idx].lock and reading conn->lastbyte. This happens, for example, in axel_start when conn[0]'s thread is already running and conn[1] (fully done, resumed from a state file) is reactivated.",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:16703@tid:[main])[?].speed",
+    "accesses": [
+     {
+      "file": "src/search.c",
+      "line": 297
+     },
+     {
+      "file": "src/search.c",
+      "line": 231
+     }
+    ],
+    "claimed_race": true,
+    "reason": "The search_speedtest thread writes results->speed with no lock. Meanwhile main keeps polling results[i].speed in the switch at search.c:230-241 for the same element while that thread is still running, with nothing ordering the two accesses before pthread_join.",
+    "label": ""
+   },
+   {
+    "location": "axel->conn[idx].lastbyte",
+    "accesses": [
+     {
+      "file": "src/axel.c",
+      "line": 343
+     },
+     {
+      "file": "src/conn.c",
+      "line": 315
+     }
+    ],
+    "claimed_race": true,
+    "reason": "In axel_start, the setup thread for conn 0 can already be running conn_setup (holding only conn[0].lock) and reading conn->lastbyte. Meanwhile, main's later loop iteration calls reactivate_connection for conn 1, holding only conn[1].lock, and writes conn[idx=0].lastbyte.",
+    "label": ""
+   },
+   {
+    "location": "axel->conn[idx].lastbyte",
+    "accesses": [
+     {
+      "file": "src/axel.c",
+      "line": 347
+     },
+     {
+      "file": "src/conn.c",
+      "line": 315
+     }
+    ],
+    "claimed_race": true,
+    "reason": "reactivate_connection (main thread) holds only conn[thread].lock while it writes conn[idx].lastbyte of a different connection. Connection idx may still be in its setup thread, inside conn_setup, which reads conn->lastbyte while holding conn[idx].lock. The two threads hold different locks, so the write and the read are unordered.",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_ftp_t_515051304).cwd[?]",
+    "accesses": [
+     {
+      "file": "src/ftp.c",
+      "line": 93,
+      "end_line": 93,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 93,
+      "end_line": 93,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 93,
+      "end_line": 93,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 93,
+      "end_line": 93,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 93,
+      "end_line": 93,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 101,
+      "end_line": 101,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 101,
+      "end_line": 101,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 101,
+      "end_line": 101,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 101,
+      "end_line": 101,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "17 locations: (alloc@sid:1910@tid:[main])[?].ftp[?].data_tcp.fd; (alloc@sid:1910@tid:[main])[?].ftp[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].http[?].tcp.fd; (alloc@sid:1910@tid:[main])[?].tcp; (struct __anonstruct_tcp_t_1028082686).fd; (alloc@sid:1764@tid:[main])[?].ftp[?].data_tcp.fd ...",
+    "accesses": [
+     {
+      "file": "src/tcp.c",
+      "line": 231,
+      "end_line": 231,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 223,
+      "end_line": 223,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 230,
+      "end_line": 230,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 188,
+      "end_line": 188,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 206,
+      "end_line": 206,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 291,
+      "end_line": 291,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 217,
+      "end_line": 217,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 420,
+      "end_line": 420,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 649,
+      "end_line": 649,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 226,
+      "end_line": 226,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 278,
+      "end_line": 278,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 299,
+      "end_line": 299,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 50,
+      "end_line": 50,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 243,
+      "end_line": 243,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 650,
+      "end_line": 650,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 744,
+      "end_line": 744,
+      "kind": "free"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 434,
+      "end_line": 436,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:4009@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}])[?]",
+    "accesses": [
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "write"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "write"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "write"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "write"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "write"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "write"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "read"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "read"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "read"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "read"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "read"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "call"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "call"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "call"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "call"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "call"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "call"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "spawn"
+     },
+     {
+      "file": "src/ssl.c",
+      "line": 99,
+      "end_line": 99,
+      "kind": "spawn"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 36,
+      "end_line": 37,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 334,
+      "end_line": 334,
+      "kind": "write"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 363,
+      "end_line": 363,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 71,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 71,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 71,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 71,
+      "end_line": 73,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+      "line": 85,
+      "end_line": 86,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 29,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 36,
+      "end_line": 37,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 59,
+      "end_line": 60,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 79,
+      "end_line": 79,
+      "kind": "read"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+      "line": 79,
+      "end_line": 79,
+      "kind": "read"
+     },
+     {
+      "file": "src/abuf.c",
+      "line": 59,
+      "end_line": 59,
+      "kind": "read"
+     },
+     {
+      "file": "src/abuf.c",
+      "line": 59,
+      "end_line": 59,
+      "kind": "read"
+     },
+     {
+      "file": "src/abuf.c",
+      "line": 59,
+      "end_line": 59,
+      "kind": "read"
+     },
+     {
+      "file": "src/abuf.c",
+      "line": 59,
+      "end_line": 59,
+      "kind": "read"
+     },
+     {
+      "file": "src/abuf.c",
+      "line": 59,
+      "end_line": 59,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 253,
+      "end_line": 253,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 254,
+      "end_line": 256,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 333,
+      "end_line": 333,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 336,
+      "end_line": 336,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 341,
+      "end_line": 341,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 342,
+      "end_line": 342,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 347,
+      "end_line": 347,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 349,
+      "end_line": 350,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 126,
+      "end_line": 126,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 335,
+      "end_line": 335,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 362,
+      "end_line": 362,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "read"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 89,
+      "end_line": 89,
+      "kind": "free"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 313,
+      "end_line": 313,
+      "kind": "free"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "free"
+     },
+     {
+      "file": "src/ftp.c",
+      "line": 364,
+      "end_line": 364,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "4 locations: (alloc@sid:15867@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]); (struct netrc_entry); (alloc@sid:15867@tid:[main]); (alloc@sid:15867@tid:[main, search_speedtest@/src/axel/src/search.c:246:9-248:27])",
+    "accesses": [
+     {
+      "file": "src/netrc.c",
+      "line": 239,
+      "end_line": 239,
+      "kind": "read"
+     },
+     {
+      "file": "src/netrc.c",
+      "line": 209,
+      "end_line": 209,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:2509@tid:[main])[?].proto",
+    "accesses": [
+     {
+      "file": "src/conn.c",
+      "line": 66,
+      "end_line": 66,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 72,
+      "end_line": 72,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 75,
+      "end_line": 75,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 78,
+      "end_line": 78,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 81,
+      "end_line": 81,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 222,
+      "end_line": 222,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 222,
+      "end_line": 222,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 222,
+      "end_line": 222,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 222,
+      "end_line": 222,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 251,
+      "end_line": 251,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 251,
+      "end_line": 251,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 251,
+      "end_line": 251,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 251,
+      "end_line": 251,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 255,
+      "end_line": 257,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 255,
+      "end_line": 257,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 255,
+      "end_line": 257,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 255,
+      "end_line": 257,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 270,
+      "end_line": 272,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 270,
+      "end_line": 272,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 270,
+      "end_line": 272,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 270,
+      "end_line": 272,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 295,
+      "end_line": 295,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 295,
+      "end_line": 295,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 295,
+      "end_line": 295,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 295,
+      "end_line": 295,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 335,
+      "end_line": 335,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 335,
+      "end_line": 335,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 335,
+      "end_line": 335,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 335,
+      "end_line": 335,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 744,
+      "end_line": 744,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_http_t_677330235).proxy",
+    "accesses": [
+     {
+      "file": "src/http.c",
+      "line": 129,
+      "end_line": 129,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 129,
+      "end_line": 129,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 129,
+      "end_line": 129,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 129,
+      "end_line": 129,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 142,
+      "end_line": 142,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 142,
+      "end_line": 142,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 142,
+      "end_line": 142,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 142,
+      "end_line": 142,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 169,
+      "end_line": 169,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 169,
+      "end_line": 169,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 169,
+      "end_line": 169,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 169,
+      "end_line": 169,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "2 locations: (struct addrinfo).ai_addr; (struct addrinfo).ai_addrlen",
+    "accesses": [
+     {
+      "file": "src/tcp.c",
+      "line": 145,
+      "end_line": 146,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_http_t_677330235).proto",
+    "accesses": [
+     {
+      "file": "src/http.c",
+      "line": 117,
+      "end_line": 117,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 117,
+      "end_line": 117,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 117,
+      "end_line": 117,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 117,
+      "end_line": 117,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 171,
+      "end_line": 171,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 171,
+      "end_line": 171,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 171,
+      "end_line": 171,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 171,
+      "end_line": 171,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 181,
+      "end_line": 181,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 181,
+      "end_line": 181,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 181,
+      "end_line": 181,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 181,
+      "end_line": 181,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_conn_t_973195086).ftp[?].ftp_mode",
+    "accesses": [
+     {
+      "file": "src/conn.c",
+      "line": 253,
+      "end_line": 253,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:2509@tid:[main])[?].ftp[?].data_tcp.ai_family",
+    "accesses": [
+     {
+      "file": "src/tcp.c",
+      "line": 94,
+      "end_line": 94,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 94,
+      "end_line": 94,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 94,
+      "end_line": 94,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 94,
+      "end_line": 94,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 106,
+      "end_line": 106,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 106,
+      "end_line": 106,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 106,
+      "end_line": 106,
+      "kind": "read"
+     },
+     {
+      "file": "src/tcp.c",
+      "line": 106,
+      "end_line": 106,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 744,
+      "end_line": 744,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).visited_urls[?]",
+    "accesses": [
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 396,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 419,
+      "end_line": 419,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 416,
+      "end_line": 416,
+      "kind": "read"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 387,
+      "end_line": 387,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct addrinfo).ai_canonname",
+    "accesses": [
+     {
+      "file": "src/tcp.c",
+      "line": 170,
+      "end_line": 170,
+      "kind": "free"
+     },
+     {
+      "file": "src/text.c",
+      "line": 544,
+      "end_line": 544,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_conn_t_973195086).enabled",
+    "accesses": [
+     {
+      "file": "src/axel.c",
+      "line": 776,
+      "end_line": 776,
+      "kind": "write"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 776,
+      "end_line": 776,
+      "kind": "write"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 776,
+      "end_line": 776,
+      "kind": "write"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 776,
+      "end_line": 776,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 327,
+      "end_line": 328,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 327,
+      "end_line": 328,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 417,
+      "end_line": 417,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 525,
+      "end_line": 526,
+      "kind": "read"
+     },
+     {
+      "file": "src/axel.c",
+      "line": 648,
+      "end_line": 648,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_conn_t_973195086).http[?].local_if",
+    "accesses": [
+     {
+      "file": "src/conn.c",
+      "line": 268,
+      "end_line": 268,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 268,
+      "end_line": 268,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 268,
+      "end_line": 268,
+      "kind": "write"
+     },
+     {
+      "file": "src/conn.c",
+      "line": 268,
+      "end_line": 268,
+      "kind": "write"
+     },
+     {
+      "file": "src/http.c",
+      "line": 132,
+      "end_line": 133,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 132,
+      "end_line": 133,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 132,
+      "end_line": 133,
+      "kind": "read"
+     },
+     {
+      "file": "src/http.c",
+      "line": 132,
+      "end_line": 133,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "pigz": [
+   {
+    "location": "log_lock pointer (PIGZ_DEBUG)",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 887
+     },
+     {
+      "file": "pigz.c",
+      "line": 825
+     }
+    ],
+    "claimed_race": true,
+    "reason": "In a PIGZ_DEBUG build, if the write thread hits a write error (e.g. output to /dev/full), THREADABORT calls cut_short, then log_dump and log_free. log_free sets log_lock = NULL without holding a lock. Meanwhile the main thread and the compress threads are still running and read log_lock in log_add (with -vvv) before they lock it, so nothing orders the two accesses.",
+    "label": ""
+   },
+   {
+    "location": "log_tail (PIGZ_DEBUG trace log)",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 897
+     },
+     {
+      "file": "pigz.c",
+      "line": 828
+     }
+    ],
+    "claimed_race": true,
+    "reason": "When the write thread aborts (e.g. write error on /dev/full), it runs log_dump, which reads log_tail without holding log_lock. At the same time other threads (main reader, compress threads, with -vvv) write log_tail in log_add under log_lock. The unlocked read is not ordered with those writes.",
+    "label": ""
+   },
+   {
+    "location": "mem_track.num / size / max / tot (PIGZ_DEBUG statistics)",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 902
+     },
+     {
+      "file": "pigz.c",
+      "line": 678
+     }
+    ],
+    "claimed_race": true,
+    "reason": "log_dump reads mem_track.num at line 902 without the lock, after its last use of mem_track.lock in log_free. This happens in the aborting write thread while the other threads keep allocating through insert_track, which writes mem_track.num under mem_track.lock. Nothing orders the two accesses.",
+    "label": ""
+   },
+   {
+    "location": "my_malloc_f / my_free (yarn allocator hooks reset in log_free)",
+    "accesses": [
+     {
+      "file": "yarn.c",
+      "line": 103
+     },
+     {
+      "file": "yarn.c",
+      "line": 111
+     }
+    ],
+    "claimed_race": true,
+    "reason": "log_free, run in the aborting write thread through cut_short, calls yarn_mem(malloc, free), which writes my_malloc_f without a lock. At the same time the main thread in parallel_compress keeps calling new_lock for each job, and my_malloc reads my_malloc_f, also without a lock.",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10149)",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 137,
+      "end_line": 137,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 137,
+      "end_line": 137,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 137,
+      "end_line": 137,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 144,
+      "end_line": 144,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 144,
+      "end_line": 144,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 144,
+      "end_line": 144,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 45,
+      "end_line": 45,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 137,
+      "end_line": 137,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 144,
+      "end_line": 144,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.in_which",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 2582,
+      "end_line": 2582,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2606,
+      "end_line": 2606,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2645,
+      "end_line": 2645,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2664,
+      "end_line": 2664,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4613,
+      "end_line": 4613,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2555,
+      "end_line": 2555,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2581,
+      "end_line": 2581,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2591,
+      "end_line": 2591,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2635,
+      "end_line": 2635,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:11798)[?].count",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 54,
+      "end_line": 54,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 114,
+      "end_line": 114,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 185,
+      "end_line": 185,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 260,
+      "end_line": 260,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.zopts.blocksplittingmax",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 4577,
+      "end_line": 4577,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/util.c",
+      "line": 34,
+      "end_line": 34,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/deflate.c",
+      "line": 847,
+      "end_line": 849,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/deflate.c",
+      "line": 878,
+      "end_line": 879,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:7866@tid:outb).value",
+    "accesses": [
+     {
+      "file": "yarn.c",
+      "line": 151,
+      "end_line": 151,
+      "kind": "write"
+     },
+     {
+      "file": "yarn.c",
+      "line": 151,
+      "end_line": 151,
+      "kind": "write"
+     },
+     {
+      "file": "yarn.c",
+      "line": 168,
+      "end_line": 168,
+      "kind": "read"
+     },
+     {
+      "file": "yarn.c",
+      "line": 168,
+      "end_line": 168,
+      "kind": "read"
+     },
+     {
+      "file": "yarn.c",
+      "line": 391,
+      "end_line": 391,
+      "kind": "free"
+     },
+     {
+      "file": "yarn.c",
+      "line": 132,
+      "end_line": 132,
+      "kind": "write"
+     },
+     {
+      "file": "yarn.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "free"
+     },
+     {
+      "file": "yarn.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "free"
+     },
+     {
+      "file": "yarn.c",
+      "line": 268,
+      "end_line": 268,
+      "kind": "free"
+     },
+     {
+      "file": "yarn.c",
+      "line": 356,
+      "end_line": 356,
+      "kind": "free"
+     },
+     {
+      "file": "yarn.c",
+      "line": 356,
+      "end_line": 356,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "out_buf[?]",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 3482,
+      "end_line": 3482,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3482,
+      "end_line": 3482,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3482,
+      "end_line": 3482,
+      "kind": "call"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3482,
+      "end_line": 3482,
+      "kind": "spawn"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3708,
+      "end_line": 3708,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3826,
+      "end_line": 3826,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3833,
+      "end_line": 3833,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 1024,
+      "end_line": 1024,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.in_left",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 2572,
+      "end_line": 2572,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2572,
+      "end_line": 2572,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2592,
+      "end_line": 2592,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2592,
+      "end_line": 2592,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2613,
+      "end_line": 2613,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2613,
+      "end_line": 2613,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2648,
+      "end_line": 2648,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2659,
+      "end_line": 2659,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2770,
+      "end_line": 2770,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2775,
+      "end_line": 2775,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2782,
+      "end_line": 2782,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2789,
+      "end_line": 2789,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2795,
+      "end_line": 2795,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2797,
+      "end_line": 2797,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2829,
+      "end_line": 2829,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2835,
+      "end_line": 2835,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2856,
+      "end_line": 2856,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2860,
+      "end_line": 2860,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2861,
+      "end_line": 2861,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2866,
+      "end_line": 2866,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2886,
+      "end_line": 2886,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2892,
+      "end_line": 2892,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2898,
+      "end_line": 2898,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2905,
+      "end_line": 2905,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2906,
+      "end_line": 2906,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2914,
+      "end_line": 2914,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2917,
+      "end_line": 2917,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2926,
+      "end_line": 2926,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2928,
+      "end_line": 2928,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2935,
+      "end_line": 2935,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2937,
+      "end_line": 2937,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2979,
+      "end_line": 2979,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2984,
+      "end_line": 2984,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2993,
+      "end_line": 2993,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3008,
+      "end_line": 3008,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3019,
+      "end_line": 3019,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3027,
+      "end_line": 3027,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3035,
+      "end_line": 3035,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3043,
+      "end_line": 3043,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3058,
+      "end_line": 3058,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3311,
+      "end_line": 3311,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3326,
+      "end_line": 3326,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3493,
+      "end_line": 3493,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3577,
+      "end_line": 3577,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3578,
+      "end_line": 3578,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3579,
+      "end_line": 3579,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3580,
+      "end_line": 3580,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3636,
+      "end_line": 3637,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3677,
+      "end_line": 3677,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3699,
+      "end_line": 3699,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3702,
+      "end_line": 3702,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3731,
+      "end_line": 3731,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3750,
+      "end_line": 3750,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3755,
+      "end_line": 3755,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3774,
+      "end_line": 3774,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2617,
+      "end_line": 2617,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2617,
+      "end_line": 2617,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2621,
+      "end_line": 2621,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2621,
+      "end_line": 2621,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2626,
+      "end_line": 2626,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2626,
+      "end_line": 2626,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2627,
+      "end_line": 2627,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2627,
+      "end_line": 2627,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2757,
+      "end_line": 2757,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2758,
+      "end_line": 2758,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2769,
+      "end_line": 2769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2770,
+      "end_line": 2770,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2770,
+      "end_line": 2770,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2770,
+      "end_line": 2770,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2774,
+      "end_line": 2774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2775,
+      "end_line": 2775,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2775,
+      "end_line": 2775,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2775,
+      "end_line": 2775,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2782,
+      "end_line": 2782,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2782,
+      "end_line": 2782,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2782,
+      "end_line": 2782,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2783,
+      "end_line": 2783,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2789,
+      "end_line": 2789,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2789,
+      "end_line": 2789,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2790,
+      "end_line": 2790,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2795,
+      "end_line": 2795,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2795,
+      "end_line": 2795,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2795,
+      "end_line": 2795,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2797,
+      "end_line": 2797,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2797,
+      "end_line": 2797,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2797,
+      "end_line": 2797,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2829,
+      "end_line": 2829,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2829,
+      "end_line": 2829,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2835,
+      "end_line": 2835,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2835,
+      "end_line": 2835,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2848,
+      "end_line": 2848,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2856,
+      "end_line": 2856,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2856,
+      "end_line": 2856,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2856,
+      "end_line": 2856,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2857,
+      "end_line": 2857,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2860,
+      "end_line": 2860,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2860,
+      "end_line": 2860,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2861,
+      "end_line": 2861,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2861,
+      "end_line": 2861,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2864,
+      "end_line": 2864,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2866,
+      "end_line": 2866,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2866,
+      "end_line": 2866,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2866,
+      "end_line": 2866,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2867,
+      "end_line": 2867,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2868,
+      "end_line": 2868,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2869,
+      "end_line": 2869,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2870,
+      "end_line": 2870,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2871,
+      "end_line": 2871,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2878,
+      "end_line": 2878,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2879,
+      "end_line": 2879,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2880,
+      "end_line": 2880,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2881,
+      "end_line": 2881,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2886,
+      "end_line": 2886,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2892,
+      "end_line": 2892,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2892,
+      "end_line": 2892,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2892,
+      "end_line": 2892,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2898,
+      "end_line": 2898,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2905,
+      "end_line": 2905,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2905,
+      "end_line": 2905,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2906,
+      "end_line": 2906,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2906,
+      "end_line": 2906,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2912,
+      "end_line": 2912,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2914,
+      "end_line": 2914,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2914,
+      "end_line": 2914,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2914,
+      "end_line": 2914,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2914,
+      "end_line": 2914,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2917,
+      "end_line": 2917,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2917,
+      "end_line": 2917,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2917,
+      "end_line": 2917,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2917,
+      "end_line": 2917,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2921,
+      "end_line": 2921,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2926,
+      "end_line": 2926,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2926,
+      "end_line": 2926,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2926,
+      "end_line": 2926,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2926,
+      "end_line": 2926,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2928,
+      "end_line": 2928,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2928,
+      "end_line": 2928,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2935,
+      "end_line": 2935,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2935,
+      "end_line": 2935,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2935,
+      "end_line": 2935,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2935,
+      "end_line": 2935,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2937,
+      "end_line": 2937,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2937,
+      "end_line": 2937,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2942,
+      "end_line": 2942,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2962,
+      "end_line": 2962,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2972,
+      "end_line": 2972,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2976,
+      "end_line": 2976,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2984,
+      "end_line": 2984,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2993,
+      "end_line": 2993,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3004,
+      "end_line": 3004,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3005,
+      "end_line": 3005,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3019,
+      "end_line": 3019,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3027,
+      "end_line": 3027,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3027,
+      "end_line": 3027,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3027,
+      "end_line": 3027,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3032,
+      "end_line": 3032,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3033,
+      "end_line": 3033,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3034,
+      "end_line": 3034,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3043,
+      "end_line": 3043,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3056,
+      "end_line": 3056,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3058,
+      "end_line": 3058,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3220,
+      "end_line": 3220,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3220,
+      "end_line": 3220,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3221,
+      "end_line": 3221,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3253,
+      "end_line": 3253,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3257,
+      "end_line": 3257,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3258,
+      "end_line": 3258,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3261,
+      "end_line": 3261,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3265,
+      "end_line": 3265,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3267,
+      "end_line": 3267,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3267,
+      "end_line": 3267,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3268,
+      "end_line": 3268,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3270,
+      "end_line": 3270,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3271,
+      "end_line": 3271,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3272,
+      "end_line": 3272,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3276,
+      "end_line": 3276,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3277,
+      "end_line": 3277,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3278,
+      "end_line": 3278,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3279,
+      "end_line": 3279,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3283,
+      "end_line": 3283,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3309,
+      "end_line": 3309,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3310,
+      "end_line": 3310,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3321,
+      "end_line": 3321,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3324,
+      "end_line": 3324,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3324,
+      "end_line": 3324,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3326,
+      "end_line": 3326,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3476,
+      "end_line": 3476,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3493,
+      "end_line": 3493,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3505,
+      "end_line": 3505,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3511,
+      "end_line": 3511,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3512,
+      "end_line": 3512,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3513,
+      "end_line": 3513,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3553,
+      "end_line": 3553,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3560,
+      "end_line": 3560,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3561,
+      "end_line": 3561,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3577,
+      "end_line": 3577,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3577,
+      "end_line": 3577,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3578,
+      "end_line": 3578,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3578,
+      "end_line": 3578,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3579,
+      "end_line": 3579,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3579,
+      "end_line": 3579,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3580,
+      "end_line": 3580,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3580,
+      "end_line": 3580,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3587,
+      "end_line": 3587,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3588,
+      "end_line": 3588,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3636,
+      "end_line": 3637,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3636,
+      "end_line": 3637,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3675,
+      "end_line": 3675,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3677,
+      "end_line": 3677,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3688,
+      "end_line": 3688,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3697,
+      "end_line": 3697,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3699,
+      "end_line": 3699,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3700,
+      "end_line": 3700,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3702,
+      "end_line": 3702,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3721,
+      "end_line": 3721,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3724,
+      "end_line": 3724,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3726,
+      "end_line": 3726,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3727,
+      "end_line": 3727,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3731,
+      "end_line": 3731,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3739,
+      "end_line": 3739,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3748,
+      "end_line": 3748,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3750,
+      "end_line": 3750,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3753,
+      "end_line": 3753,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3755,
+      "end_line": 3755,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3766,
+      "end_line": 3766,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3769,
+      "end_line": 3769,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3770,
+      "end_line": 3770,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3774,
+      "end_line": 3774,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3782,
+      "end_line": 3782,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10313)",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 239,
+      "end_line": 239,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:9977)[?]",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 182,
+      "end_line": 182,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 90,
+      "end_line": 90,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 47,
+      "end_line": 47,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "getenv",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 4648,
+      "end_line": 4648,
+      "kind": "call"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4667,
+      "end_line": 4667,
+      "kind": "call"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10919)[?]",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 50,
+      "end_line": 50,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 114,
+      "end_line": 114,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 457,
+      "end_line": 457,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 110,
+      "end_line": 110,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 111,
+      "end_line": 111,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 76,
+      "end_line": 76,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "out_pool.size",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 1460,
+      "end_line": 1460,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "out_pool.limit",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 1461,
+      "end_line": 1461,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:9898)",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/blocksplitter.c",
+      "line": 308,
+      "end_line": 308,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/blocksplitter.c",
+      "line": 308,
+      "end_line": 308,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/blocksplitter.c",
+      "line": 308,
+      "end_line": 308,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/deflate.c",
+      "line": 906,
+      "end_line": 906,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/blocksplitter.c",
+      "line": 308,
+      "end_line": 308,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "outb_check_more",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 3407,
+      "end_line": 3407,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3413,
+      "end_line": 3413,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3414,
+      "end_line": 3414,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3425,
+      "end_line": 3425,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 3432,
+      "end_line": 3432,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:11721)",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 185,
+      "end_line": 185,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 203,
+      "end_line": 203,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 207,
+      "end_line": 207,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 212,
+      "end_line": 212,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 218,
+      "end_line": 218,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "free"
+     },
+     {
+      "file": "zopfli/src/zopfli/katajainen.c",
+      "line": 259,
+      "end_line": 259,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "localtime",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 1041,
+      "end_line": 1041,
+      "kind": "call"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:966@tid:main).calc",
+    "accesses": [
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "write"
+     },
+     {
+      "file": "/usr/include/x86_64-linux-gnu/bits/unistd.h",
+      "line": 38,
+      "end_line": 40,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2108,
+      "end_line": 2108,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 931,
+      "end_line": 931,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 932,
+      "end_line": 932,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10784)[?]",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 400,
+      "end_line": 400,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 400,
+      "end_line": 400,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/cache.c",
+      "line": 44,
+      "end_line": 44,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 350,
+      "end_line": 351,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 366,
+      "end_line": 366,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 369,
+      "end_line": 369,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 395,
+      "end_line": 396,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 399,
+      "end_line": 399,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 402,
+      "end_line": 402,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/cache.c",
+      "line": 50,
+      "end_line": 50,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10931)[?]",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 70,
+      "end_line": 70,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 130,
+      "end_line": 130,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 470,
+      "end_line": 470,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/lz77.c",
+      "line": 512,
+      "end_line": 513,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 131,
+      "end_line": 131,
+      "kind": "read"
+     },
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 83,
+      "end_line": 83,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.rsync",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 4349,
+      "end_line": 4349,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4494,
+      "end_line": 4494,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2124,
+      "end_line": 2124,
+      "kind": "read"
+     },
+     {
+      "file": "pigz.c",
+      "line": 2361,
+      "end_line": 2361,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.inz",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 982,
+      "end_line": 982,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 985,
+      "end_line": 985,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4611,
+      "end_line": 4611,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4733,
+      "end_line": 4733,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 978,
+      "end_line": 978,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:10921)",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/hash.c",
+      "line": 77,
+      "end_line": 77,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct try_s_)",
+    "accesses": [
+     {
+      "file": "pigz.c",
+      "line": 4071,
+      "end_line": 4071,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4173,
+      "end_line": 4173,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4608,
+      "end_line": 4608,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4071,
+      "end_line": 4071,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4173,
+      "end_line": 4173,
+      "kind": "write"
+     },
+     {
+      "file": "pigz.c",
+      "line": 4608,
+      "end_line": 4608,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "g.zopts.verbose_more",
+    "accesses": [
+     {
+      "file": "zopfli/src/zopfli/util.c",
+      "line": 30,
+      "end_line": 30,
+      "kind": "write"
+     },
+     {
+      "file": "zopfli/src/zopfli/squeeze.c",
+      "line": 493,
+      "end_line": 493,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "wrk": [
+   {
+    "location": "worker thread's Lua state t->L, accessed by main thread via thread:set()/get() in setup() while the worker uses it",
+    "accesses": [
+     {
+      "file": "src/script.c",
+      "line": 405
+     },
+     {
+      "file": "src/script.c",
+      "line": 154
+     }
+    ],
+    "claimed_race": true,
+    "reason": "A later setup() on the main thread can call prev:set(...) on a saved earlier thread. That changes the worker's lua_State (stack top, globals table) through lua_setglobal while the running worker uses the same lua_State in script_request (lua_getglobal). Nothing synchronizes the two.",
+    "label": ""
+   },
+   {
+    "location": "(struct aeFileEvent).wfileProc",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 148,
+      "end_line": 148,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 415,
+      "end_line": 415,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:4439@tid:[main])[?].errors.connect",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 261,
+      "end_line": 261,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 261,
+      "end_line": 261,
+      "kind": "write"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 156,
+      "end_line": 156,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct aeTimeEvent).when_sec",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 252,
+      "end_line": 254,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 316,
+      "end_line": 317,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 279,
+      "end_line": 279,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 376,
+      "end_line": 378,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct aeTimeEvent).id",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 293,
+      "end_line": 293,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 311,
+      "end_line": 311,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 321,
+      "end_line": 321,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 327,
+      "end_line": 327,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct aeFileEvent).clientData",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 149,
+      "end_line": 149,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].id",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 212,
+      "end_line": 212,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:4439@tid:[main])[?].loop",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 224,
+      "end_line": 224,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 238,
+      "end_line": 238,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 106,
+      "end_line": 106,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct connection).fd",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 256,
+      "end_line": 256,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "2 locations: (struct connection).ssl; (struct ssl_ctx_st)",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 217,
+      "end_line": 217,
+      "kind": "write"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 217,
+      "end_line": 217,
+      "kind": "call"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 217,
+      "end_line": 217,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 217,
+      "end_line": 217,
+      "kind": "spawn"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct aeTimeEvent).next",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 256,
+      "end_line": 256,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 280,
+      "end_line": 280,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 294,
+      "end_line": 294,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 296,
+      "end_line": 296,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 298,
+      "end_line": 298,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 298,
+      "end_line": 298,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 312,
+      "end_line": 312,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 331,
+      "end_line": 331,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct __anonstruct_thread_238483422 *)",
+    "accesses": [
+     {
+      "file": "src/script.c",
+      "line": 117,
+      "end_line": 117,
+      "kind": "write"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     },
+     {
+      "file": "src/script.c",
+      "line": 389,
+      "end_line": 389,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:4439@tid:[main])[?].L",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 209,
+      "end_line": 209,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 109,
+      "end_line": 109,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct epoll_event).events",
+    "accesses": [
+     {
+      "file": "src/ae_epoll.c",
+      "line": 112,
+      "end_line": 113,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 122,
+      "end_line": 122,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 123,
+      "end_line": 123,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 124,
+      "end_line": 124,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 125,
+      "end_line": 125,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:4439@tid:[main])[?].start",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 227,
+      "end_line": 227,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct epoll_event).data.fd",
+    "accesses": [
+     {
+      "file": "src/ae_epoll.c",
+      "line": 112,
+      "end_line": 113,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 126,
+      "end_line": 126,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct connection).parser.data",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 255,
+      "end_line": 255,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct aeFileEvent).mask",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 146,
+      "end_line": 146,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 146,
+      "end_line": 146,
+      "kind": "write"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 78,
+      "end_line": 79,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 78,
+      "end_line": 79,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 82,
+      "end_line": 82,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae_epoll.c",
+      "line": 82,
+      "end_line": 82,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 146,
+      "end_line": 146,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 146,
+      "end_line": 146,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 410,
+      "end_line": 410,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 410,
+      "end_line": 410,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 414,
+      "end_line": 414,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 414,
+      "end_line": 414,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:5788@tid:[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73])[?].when_sec",
+    "accesses": [
+     {
+      "file": "src/ae.c",
+      "line": 210,
+      "end_line": 210,
+      "kind": "read"
+     },
+     {
+      "file": "src/ae.c",
+      "line": 199,
+      "end_line": 199,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "cfg.delay",
+    "accesses": [
+     {
+      "file": "src/wrk.c",
+      "line": 220,
+      "end_line": 220,
+      "kind": "read"
+     },
+     {
+      "file": "src/wrk.c",
+      "line": 115,
+      "end_line": 115,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:5788@tid:[main, {script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58}])",
+    "accesses": [
+     {
+      "file": "src/zmalloc.c",
+      "line": 105,
+      "end_line": 105,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ]
+ },
+ "sctbench": {
+  "s02": [
+   {
+    "location": "total",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 45,
+      "end_line": 45,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 54,
+      "end_line": 54,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 79,
+      "end_line": 79,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "flag",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 56,
+      "end_line": 56,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 78,
+      "end_line": 78,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s07": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 46,
+      "end_line": 46,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s08": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 46,
+      "end_line": 46,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s09": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 46,
+      "end_line": 46,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s10": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 48,
+      "end_line": 48,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s11": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 48,
+      "end_line": 48,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s12": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 18,
+      "end_line": 18,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 48,
+      "end_line": 48,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s13": [
+   {
+    "location": "arg[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 22,
+      "end_line": 22,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 69,
+      "end_line": 69,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "inode[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 30,
+      "end_line": 30,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 41,
+      "end_line": 41,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "busy[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 38,
+      "end_line": 38,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 40,
+      "end_line": 40,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s26": [
+   {
+    "location": "data2Value",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 2805,
+      "end_line": 2805,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 2805,
+      "end_line": 2805,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 2824,
+      "end_line": 2824,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 2824,
+      "end_line": 2824,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s27": [
+   {
+    "location": "data2Value",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 24,
+      "end_line": 24,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 24,
+      "end_line": 24,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 43,
+      "end_line": 43,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 43,
+      "end_line": 43,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s30": [
+   {
+    "location": "(alloc@sid:188@tid:[main])",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 580
+     },
+     {
+      "file": "prog.c",
+      "line": 580
+     }
+    ],
+    "claimed_race": true,
+    "reason": "When argv[1][0]=='b', thread1 and thread2 both run trc_end at the same time and take no lock. Both free the same list nodes, so the two frees are unordered writes to one block.",
+    "label": ""
+   },
+   {
+    "location": "_thread[?]",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 578,
+      "end_line": 578,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 722,
+      "end_line": 722,
+      "kind": "write"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "_hashsem (destroyed in trc_end while main uses it)",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 585
+     },
+     {
+      "file": "prog.c",
+      "line": 1137
+     },
+     {
+      "file": "prog.c",
+      "line": 1173
+     },
+     {
+      "file": "prog.c",
+      "line": 716
+     },
+     {
+      "file": "prog.c",
+      "line": 739
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "_startclient semaphore (destroyed by both threads)",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 586
+     },
+     {
+      "file": "prog.c",
+      "line": 586
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ],
+  "s31": [
+   {
+    "location": "strerror",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 326,
+      "end_line": 326,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 329,
+      "end_line": 329,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 438,
+      "end_line": 438,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 439,
+      "end_line": 439,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 471,
+      "end_line": 471,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 472,
+      "end_line": 472,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 493,
+      "end_line": 493,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 494,
+      "end_line": 494,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 497,
+      "end_line": 497,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 500,
+      "end_line": 500,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 247,
+      "end_line": 247,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 253,
+      "end_line": 253,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 254,
+      "end_line": 254,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 277,
+      "end_line": 277,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 278,
+      "end_line": 278,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 289,
+      "end_line": 289,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 290,
+      "end_line": 290,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 292,
+      "end_line": 292,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 293,
+      "end_line": 293,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 294,
+      "end_line": 294,
+      "kind": "call"
+     },
+     {
+      "file": "prog.c",
+      "line": 297,
+      "end_line": 297,
+      "kind": "call"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:101@tid:[main])[?].common",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 349,
+      "end_line": 349,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 465,
+      "end_line": 465,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 251,
+      "end_line": 251,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 296,
+      "end_line": 296,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(alloc@sid:101@tid:[main])[?].id",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 252,
+      "end_line": 252,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 348,
+      "end_line": 348,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 464,
+      "end_line": 464,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 296,
+      "end_line": 296,
+      "kind": "free"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   },
+   {
+    "location": "(struct common).idlethreads",
+    "accesses": [
+     {
+      "file": "prog.c",
+      "line": 323,
+      "end_line": 323,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 323,
+      "end_line": 323,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 483,
+      "end_line": 483,
+      "kind": "read"
+     },
+     {
+      "file": "prog.c",
+      "line": 483,
+      "end_line": 483,
+      "kind": "write"
+     },
+     {
+      "file": "prog.c",
+      "line": 485,
+      "end_line": 485,
+      "kind": "read"
+     }
+    ],
+    "claimed_race": false,
+    "reason": "",
+    "label": ""
+   }
+  ]
+ }
+}

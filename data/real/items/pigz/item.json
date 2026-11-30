@@ -1,0 +1,14 @@
+{
+ "id": "pigz",
+ "kind": "project",
+ "src": "third_party/real/pigz",
+ "mount": "/src/pigz",
+ "goblint_input": "compile_commands.json",
+ "goblint_libs": [
+  "zlib"
+ ],
+ "binary": "pigz",
+ "tsan_dir": "data/real/pigz/tsan",
+ "plain_dir": "data/real/pigz/plain",
+ "run_args": ""
+}

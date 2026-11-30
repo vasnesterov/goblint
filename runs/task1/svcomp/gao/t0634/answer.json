@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "main passes &quota to apply_quota at line 34 and then writes quota = quota * 1024 at line 35 before pthread_join. The new thread reads *(int*)arg, which is quota, at line 22 with no lock held. Nothing orders the two accesses: thread creation comes before both, but neither one is ordered against the other, and no mutex guards them. Interleaving: main creates the thread, then main runs line 35 while the thread runs line 22 at the same time.",
+   "accesses": [
+    {
+     "line": 35,
+     "what": "write of quota in main"
+    },
+    {
+     "line": 22,
+     "what": "read of *(int*)arg (= quota) in apply_quota"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 17.1,
+  "cost_usd": 0.0313666,
+  "ended": "finished",
+  "goblint_secs": 6.3,
+  "agent_secs": 10.8,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

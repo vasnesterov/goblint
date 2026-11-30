@@ -1,0 +1,508 @@
+[Info] unrolling loop at /in/task.c:78:3-94:3 with factor 10
+[Info] unrolling loop at /in/task.c:101:3-105:3 with factor 10
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )
+
+[Info] runtime: 00:00:10.080
+[Info] vars: 1239, evals: 1222
+
+[Info] |called|=15
+
+Memory statistics: total=33801.17MB, max=23.33MB, minor=33798.79MB, major=100.74MB, promoted=98.36MB
+    minor collections=16127  major collections=20 compactions=0
+
+
+[Info] runtime: 00:00:20.085
+[Info] vars: 1425, evals: 1391
+
+[Info] |called|=11
+
+Memory statistics: total=69451.43MB, max=26.83MB, minor=69449.03MB, major=173.21MB, promoted=170.81MB
+    minor collections=33132  major collections=31 compactions=0
+
+
+[Info] runtime: 00:00:30.086
+[Info] vars: 1580, evals: 1526
+
+[Info] |called|=11
+
+Memory statistics: total=106758.16MB, max=26.83MB, minor=106755.74MB, major=249.34MB, promoted=246.92MB
+    minor collections=50927  major collections=41 compactions=0
+
+
+[Info] runtime: 00:00:40.086
+[Info] vars: 1704, evals: 1634
+
+[Info] |called|=11
+
+Memory statistics: total=143858.69MB, max=30.86MB, minor=143856.26MB, major=326.23MB, promoted=323.80MB
+    minor collections=68624  major collections=50 compactions=0
+
+
+[Info] runtime: 00:00:50.088
+[Info] vars: 1819, evals: 1742
+
+[Info] |called|=14
+
+Memory statistics: total=183127.95MB, max=30.86MB, minor=183125.51MB, major=399.91MB, promoted=397.47MB
+    minor collections=87354  major collections=59 compactions=0
+
+
+[Info] runtime: 00:01:00.088
+[Info] vars: 1876, evals: 1812
+
+[Info] |called|=11
+
+Memory statistics: total=223628.16MB, max=30.86MB, minor=223625.72MB, major=474.80MB, promoted=472.36MB
+    minor collections=106671  major collections=67 compactions=0
+
+
+[Info] runtime: 00:01:10.088
+[Info] vars: 1927, evals: 1863
+
+[Info] |called|=16
+
+Memory statistics: total=263548.29MB, max=30.86MB, minor=263545.84MB, major=548.83MB, promoted=546.38MB
+    minor collections=125711  major collections=75 compactions=0
+
+
+[Info] runtime: 00:01:20.088
+[Info] vars: 1968, evals: 1900
+
+[Info] |called|=11
+
+Memory statistics: total=303094.28MB, max=30.86MB, minor=303091.83MB, major=622.48MB, promoted=620.02MB
+    minor collections=144573  major collections=83 compactions=0
+
+
+[Info] runtime: 00:01:30.087
+[Info] vars: 2007, evals: 1937
+
+[Info] |called|=11
+
+Memory statistics: total=342969.48MB, max=35.48MB, minor=342967.02MB, major=697.02MB, promoted=694.56MB
+    minor collections=163592  major collections=91 compactions=0
+
+
+[Info] runtime: 00:01:40.086
+[Info] vars: 2046, evals: 1974
+
+[Info] |called|=11
+
+Memory statistics: total=382492.83MB, max=35.48MB, minor=382490.36MB, major=771.28MB, promoted=768.82MB
+    minor collections=182443  major collections=99 compactions=0
+
+
+[Info] runtime: 00:01:50.085
+[Info] vars: 2085, evals: 2008
+
+[Info] |called|=16
+
+Memory statistics: total=422014.82MB, max=35.48MB, minor=422012.25MB, major=845.73MB, promoted=843.16MB
+    minor collections=201294  major collections=107 compactions=0
+
+
+[Info] runtime: 00:02:00.085
+[Info] vars: 2132, evals: 2051
+
+[Info] |called|=15
+
+Memory statistics: total=462098.13MB, max=35.48MB, minor=462095.55MB, major=922.79MB, promoted=920.22MB
+    minor collections=220411  major collections=114 compactions=0
+
+
+[Info] runtime: 00:02:10.086
+[Info] vars: 2168, evals: 2082
+
+[Info] |called|=16
+
+Memory statistics: total=502594.65MB, max=35.48MB, minor=502592.08MB, major=999.07MB, promoted=996.50MB
+    minor collections=239727  major collections=122 compactions=0
+
+
+[Info] runtime: 00:02:20.087
+[Info] vars: 2201, evals: 2109
+
+[Info] |called|=11
+
+Memory statistics: total=543397.80MB, max=35.48MB, minor=543395.22MB, major=1076.94MB, promoted=1074.36MB
+    minor collections=259188  major collections=130 compactions=0
+
+
+[Info] runtime: 00:02:30.087
+[Info] vars: 2232, evals: 2136
+
+[Info] |called|=11
+
+Memory statistics: total=584041.35MB, max=35.48MB, minor=584038.77MB, major=1154.60MB, promoted=1152.02MB
+    minor collections=278573  major collections=137 compactions=0
+
+
+[Info] runtime: 00:02:40.085
+[Info] vars: 2263, evals: 2163
+
+[Info] |called|=11
+
+Memory statistics: total=624601.84MB, max=35.48MB, minor=624599.26MB, major=1232.45MB, promoted=1229.86MB
+    minor collections=297918  major collections=144 compactions=0
+
+
+[Info] runtime: 00:02:50.084
+[Info] vars: 2294, evals: 2190
+
+[Info] |called|=11
+
+Memory statistics: total=664438.40MB, max=40.81MB, minor=664435.81MB, major=1309.30MB, promoted=1306.71MB
+    minor collections=316918  major collections=151 compactions=0
+
+
+[Info] runtime: 00:03:00.084
+[Info] vars: 2325, evals: 2217
+
+[Info] |called|=11
+
+Memory statistics: total=703596.57MB, max=40.81MB, minor=703593.97MB, major=1385.25MB, promoted=1382.66MB
+    minor collections=335594  major collections=158 compactions=0
+
+
+[Info] runtime: 00:03:10.084
+[Info] vars: 2356, evals: 2244
+
+[Info] |called|=11
+
+Memory statistics: total=742300.69MB, max=40.81MB, minor=742298.10MB, major=1460.69MB, promoted=1458.09MB
+    minor collections=354054  major collections=165 compactions=0
+
+
+[Info] runtime: 00:03:20.083
+[Info] vars: 2365, evals: 2255
+
+[Info] |called|=11
+
+Memory statistics: total=778775.74MB, max=40.81MB, minor=778773.15MB, major=1531.10MB, promoted=1528.50MB
+    minor collections=371451  major collections=171 compactions=0
+
+
+[Info] runtime: 00:03:30.084
+[Info] vars: 2431, evals: 2315
+
+[Info] |called|=17
+
+Memory statistics: total=816351.32MB, max=40.81MB, minor=816348.72MB, major=1600.60MB, promoted=1597.99MB
+    minor collections=389372  major collections=177 compactions=0
+
+
+[Info] runtime: 00:03:40.084
+[Info] vars: 2441, evals: 2322
+
+[Info] |called|=13
+
+Memory statistics: total=852405.49MB, max=40.81MB, minor=852402.88MB, major=1664.07MB, promoted=1661.47MB
+    minor collections=406568  major collections=183 compactions=0
+
+
+[Info] runtime: 00:03:50.084
+[Info] vars: 2472, evals: 2352
+
+[Info] |called|=11
+
+Memory statistics: total=887466.96MB, max=40.81MB, minor=887464.35MB, major=1724.56MB, promoted=1721.96MB
+    minor collections=423290  major collections=188 compactions=0
+
+
+[Info] runtime: 00:04:00.083
+[Info] vars: 2488, evals: 2372
+
+[Info] |called|=11
+
+Memory statistics: total=926555.29MB, max=40.81MB, minor=926552.68MB, major=1784.31MB, promoted=1781.70MB
+    minor collections=441932  major collections=193 compactions=0
+
+
+[Info] runtime: 00:04:10.082
+[Info] vars: 2504, evals: 2392
+
+[Info] |called|=11
+
+Memory statistics: total=967074.09MB, max=40.81MB, minor=967071.48MB, major=1846.12MB, promoted=1843.51MB
+    minor collections=461257  major collections=198 compactions=0
+
+
+[Info] runtime: 00:04:20.079
+[Info] vars: 2520, evals: 2412
+
+[Info] |called|=11
+
+Memory statistics: total=1004530.87MB, max=40.81MB, minor=1004528.26MB, major=1903.80MB, promoted=1901.19MB
+    minor collections=479121  major collections=203 compactions=0
+
+
+[Info] runtime: 00:04:30.072
+[Info] vars: 2528, evals: 2422
+
+[Info] |called|=11
+
+Memory statistics: total=1046354.08MB, max=40.81MB, minor=1046351.47MB, major=1965.09MB, promoted=1962.47MB
+    minor collections=499067  major collections=208 compactions=0
+
+
+[Info] runtime: 00:04:40.071
+[Info] vars: 2543, evals: 2442
+
+[Info] |called|=15
+
+Memory statistics: total=1078326.63MB, max=40.81MB, minor=1078324.01MB, major=2016.72MB, promoted=2014.11MB
+    minor collections=514316  major collections=212 compactions=0
+
+
+[Info] runtime: 00:04:50.066
+[Info] vars: 2551, evals: 2452
+
+[Info] |called|=14
+
+Memory statistics: total=1114555.72MB, max=40.81MB, minor=1114553.11MB, major=2068.25MB, promoted=2065.64MB
+    minor collections=531594  major collections=217 compactions=0
+
+
+[Info] runtime: 00:05:00.058
+[Info] vars: 2560, evals: 2462
+
+[Info] |called|=11
+
+Memory statistics: total=1155266.02MB, max=40.81MB, minor=1155263.40MB, major=2127.95MB, promoted=2125.33MB
+    minor collections=551010  major collections=222 compactions=0
+
+
+[Info] runtime: 00:05:10.057
+[Info] vars: 2568, evals: 2472
+
+[Info] |called|=11
+
+Memory statistics: total=1189922.58MB, max=40.81MB, minor=1189919.96MB, major=2179.20MB, promoted=2176.58MB
+    minor collections=567538  major collections=226 compactions=0
+
+
+[Info] runtime: 00:05:20.057
+[Info] vars: 2575, evals: 2482
+
+[Info] |called|=14
+
+Memory statistics: total=1225098.07MB, max=40.81MB, minor=1225095.45MB, major=2230.89MB, promoted=2228.27MB
+    minor collections=584314  major collections=230 compactions=0
+
+
+[Info] runtime: 00:05:30.054
+[Info] vars: 2582, evals: 2486
+
+[Info] |called|=11
+
+Memory statistics: total=1263558.31MB, max=40.81MB, minor=1263555.69MB, major=2291.61MB, promoted=2288.99MB
+    minor collections=602657  major collections=235 compactions=0
+
+
+[Info] runtime: 00:05:40.053
+[Info] vars: 2590, evals: 2493
+
+[Info] |called|=14
+
+Memory statistics: total=1298643.40MB, max=40.81MB, minor=1298640.78MB, major=2351.49MB, promoted=2348.87MB
+    minor collections=619390  major collections=240 compactions=0
+
+
+[Info] runtime: 00:05:50.051
+[Info] vars: 2613, evals: 2513
+
+[Info] |called|=11
+
+Memory statistics: total=1330493.16MB, max=40.81MB, minor=1330490.54MB, major=2405.88MB, promoted=2403.26MB
+    minor collections=634580  major collections=245 compactions=0
+
+
+[Info] runtime: 00:06:00.048
+[Info] vars: 2621, evals: 2520
+
+[Info] |called|=16
+
+Memory statistics: total=1369121.60MB, max=40.81MB, minor=1369118.98MB, major=2464.72MB, promoted=2462.09MB
+    minor collections=653003  major collections=249 compactions=0
+
+
+[Info] runtime: 00:06:10.045
+[Info] vars: 2638, evals: 2536
+
+[Info] |called|=11
+
+Memory statistics: total=1410239.02MB, max=40.81MB, minor=1410236.40MB, major=2531.43MB, promoted=2528.80MB
+    minor collections=672613  major collections=255 compactions=0
+
+
+[Info] runtime: 00:06:20.036
+[Info] vars: 2650, evals: 2550
+
+[Info] |called|=17
+
+Memory statistics: total=1451590.49MB, max=40.81MB, minor=1451587.86MB, major=2595.82MB, promoted=2593.19MB
+    minor collections=692334  major collections=260 compactions=0
+
+
+[Info] runtime: 00:06:30.036
+[Info] vars: 2652, evals: 2550
+
+[Info] |called|=11
+
+Memory statistics: total=1495324.67MB, max=40.81MB, minor=1495322.05MB, major=2660.84MB, promoted=2658.21MB
+    minor collections=713192  major collections=265 compactions=0
+
+
+[Info] runtime: 00:06:40.036
+[Info] vars: 2681, evals: 2577
+
+[Info] |called|=17
+
+Memory statistics: total=1537279.95MB, max=46.93MB, minor=1537277.31MB, major=2734.07MB, promoted=2731.44MB
+    minor collections=733202  major collections=271 compactions=0
+
+
+[Info] runtime: 00:06:50.034
+[Info] vars: 2683, evals: 2577
+
+[Info] |called|=11
+
+Memory statistics: total=1580106.54MB, max=46.93MB, minor=1580103.91MB, major=2801.96MB, promoted=2799.33MB
+    minor collections=753627  major collections=276 compactions=0
+
+
+[Info] runtime: 00:07:00.032
+[Info] vars: 2691, evals: 2584
+
+[Info] |called|=14
+
+Memory statistics: total=1619941.89MB, max=46.93MB, minor=1619939.26MB, major=2871.97MB, promoted=2869.33MB
+    minor collections=772626  major collections=282 compactions=0
+
+
+[Info] runtime: 00:07:10.029
+[Info] vars: 2708, evals: 2600
+
+[Info] |called|=11
+
+Memory statistics: total=1663203.58MB, max=46.93MB, minor=1663200.94MB, major=2933.51MB, promoted=2930.87MB
+    minor collections=793258  major collections=287 compactions=0
+
+
+[Info] runtime: 00:07:20.027
+[Info] vars: 2722, evals: 2614
+
+[Info] |called|=11
+
+Memory statistics: total=1705577.60MB, max=46.93MB, minor=1705574.96MB, major=3004.50MB, promoted=3001.86MB
+    minor collections=813467  major collections=292 compactions=0
+
+
+[Info] runtime: 00:07:30.026
+[Info] vars: 2722, evals: 2614
+
+[Info] |called|=11
+
+Memory statistics: total=1749617.26MB, max=46.93MB, minor=1749614.62MB, major=3065.81MB, promoted=3063.17MB
+    minor collections=834470  major collections=297 compactions=0
+
+
+[Info] runtime: 00:07:40.025
+[Info] vars: 2751, evals: 2641
+
+[Info] |called|=17
+
+Memory statistics: total=1790847.96MB, max=46.93MB, minor=1790845.32MB, major=3139.52MB, promoted=3136.88MB
+    minor collections=854135  major collections=303 compactions=0
+
+
+[Info] runtime: 00:07:50.023
+[Info] vars: 2753, evals: 2641
+
+[Info] |called|=11
+
+Memory statistics: total=1833469.94MB, max=46.93MB, minor=1833467.29MB, major=3207.93MB, promoted=3205.29MB
+    minor collections=874462  major collections=308 compactions=0
+
+
+[Info] runtime: 00:08:00.022
+[Info] vars: 2761, evals: 2648
+
+[Info] |called|=15
+
+Memory statistics: total=1875907.13MB, max=46.93MB, minor=1875904.49MB, major=3276.41MB, promoted=3273.77MB
+    minor collections=894701  major collections=313 compactions=0
+
+
+[Info] runtime: 00:08:10.022
+[Info] vars: 2784, evals: 2668
+
+[Info] |called|=11
+
+Memory statistics: total=1916143.75MB, max=46.93MB, minor=1916141.11MB, major=3349.59MB, promoted=3346.94MB
+    minor collections=913891  major collections=319 compactions=0
+
+
+[Info] runtime: 00:08:20.022
+[Info] vars: 2784, evals: 2668
+
+[Info] |called|=11
+
+Memory statistics: total=1959957.46MB, max=46.93MB, minor=1959954.82MB, major=3410.61MB, promoted=3407.97MB
+    minor collections=934786  major collections=323 compactions=0
+
+
+[Info] runtime: 00:08:30.020
+[Info] vars: 2808, evals: 2691
+
+[Info] |called|=15
+
+Memory statistics: total=1999932.68MB, max=46.93MB, minor=1999930.03MB, major=3486.51MB, promoted=3483.87MB
+    minor collections=953852  major collections=329 compactions=0
+
+
+[Info] runtime: 00:08:40.014
+[Info] vars: 2815, evals: 2695
+
+[Info] |called|=11
+
+Memory statistics: total=2040183.94MB, max=46.93MB, minor=2040181.29MB, major=3549.93MB, promoted=3547.28MB
+    minor collections=973049  major collections=334 compactions=0
+
+
+[Info] runtime: 00:08:50.008
+[Info] vars: 2823, evals: 2702
+
+[Info] |called|=16
+
+Memory statistics: total=2083399.03MB, max=46.93MB, minor=2083396.38MB, major=3611.02MB, promoted=3608.37MB
+    minor collections=993658  major collections=338 compactions=0
+
+
+[Info] runtime: 00:09:00.000
+[Info] vars: 2839, evals: 2718
+
+[Info] |called|=14
+
+Memory statistics: total=2118004.50MB, max=46.93MB, minor=2118001.85MB, major=3676.77MB, promoted=3674.12MB
+    minor collections=1010163  major collections=343 compactions=0
+
+
+[Info] runtime: 00:09:09.989
+[Info] vars: 2846, evals: 2722
+
+[Info] |called|=11
+
+Memory statistics: total=2154188.91MB, max=46.93MB, minor=2154186.26MB, major=3737.46MB, promoted=3734.81MB
+    minor collections=1027420  major collections=347 compactions=0
+
+
+[Info] runtime: 00:09:19.986
+[Info] vars: 2846, evals: 2722
+
+[Info] |called|=11
+
+Memory statistics: total=2197290.75MB, max=46.93MB, minor=2197288.10MB, major=3797.77MB, promoted=3795.12MB
+    minor collections=1047976  major collections=352 compactions=0
+

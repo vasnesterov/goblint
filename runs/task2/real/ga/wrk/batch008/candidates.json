@@ -1,0 +1,770 @@
+[
+ {
+  "location": "(struct addrinfo).ai_protocol",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": "[main, script_wrk_connect@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": "[main, script_wrk_connect@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_protocol",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C057"
+ },
+ {
+  "location": "(struct addrinfo).ai_socktype",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "free",
+    "file": "src/script.c",
+    "line": 462,
+    "end_line": 462,
+    "exp": "addrs",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_thread_newindex@/src/wrk/src/script.c:58:5-58:37]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "write",
+    "file": "src/script.c",
+    "line": 310,
+    "end_line": 310,
+    "exp": "& *dst",
+    "locks": [],
+    "thread": "[main, script_wrk_lookup@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": "[main, script_wrk_connect@/src/wrk/src/script.c:541:17-541:66]"
+   },
+   {
+    "kind": "read",
+    "file": "src/script.c",
+    "line": 469,
+    "end_line": 469,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": "[main, script_wrk_connect@/src/wrk/src/script.c:547:17-547:58]"
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/wrk.c",
+    "line": 241,
+    "end_line": 241,
+    "exp": "& addr->ai_socktype",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C058"
+ },
+ {
+  "location": "(struct aeEventLoop).lastTime",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 283,
+    "end_line": 283,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 276,
+    "end_line": 276,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 276,
+    "end_line": 276,
+    "exp": "& eventLoop->lastTime",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C059"
+ },
+ {
+  "location": "(struct aeEventLoop).maxfd",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 151,
+    "end_line": 151,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 150,
+    "end_line": 150,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 360,
+    "end_line": 361,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 360,
+    "end_line": 361,
+    "exp": "& eventLoop->maxfd",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C060"
+ },
+ {
+  "location": "(struct aeEventLoop).stop",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 132,
+    "end_line": 132,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": "[main, script_thread_index@/src/wrk/src/script.c:58:5-58:37, script_thread_stop@/src/wrk/src/script.c:420:31-420:75]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 451,
+    "end_line": 451,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 451,
+    "end_line": 451,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 452,
+    "end_line": 452,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 452,
+    "end_line": 452,
+    "exp": "& eventLoop->stop",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C061"
+ },
+ {
+  "location": "(struct aeEventLoop).timeEventHead",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 218,
+    "end_line": 218,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 218,
+    "end_line": 218,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 296,
+    "end_line": 296,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 217,
+    "end_line": 217,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 248,
+    "end_line": 248,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 277,
+    "end_line": 277,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 286,
+    "end_line": 286,
+    "exp": "& eventLoop->timeEventHead",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C062"
+ },
+ {
+  "location": "(struct aeEventLoop).timeEventNextId",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 67,
+    "end_line": 67,
+    "exp": "& *eventLoop",
+    "locks": [],
+    "thread": "[main]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 207,
+    "end_line": 207,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 287,
+    "end_line": 287,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ae.c",
+    "line": 287,
+    "end_line": 287,
+    "exp": "& eventLoop->timeEventNextId",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C063"
+ },
+ {
+  "location": "(struct aeFileEvent).clientData",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 149,
+    "end_line": 149,
+    "exp": "& fe->clientData",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ae.c",
+    "line": 149,
+    "end_line": 149,
+    "exp": "& fe->clientData",
+    "locks": [],
+    "thread": "[main, thread_main@/src/wrk/src/wrk.c:123:13-123:73]"
+   }
+  ],
+  "id": "C064"
+ }
+]

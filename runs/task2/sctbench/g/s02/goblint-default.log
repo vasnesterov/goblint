@@ -1,0 +1,21 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s02/prog.c:67:3-67:28)
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& empty) (/src/s02/prog.c:68:3-68:31)
+[Info][Imprecise] Invalidating expressions: (pthread_cond_t * __restrict  )(& full) (/src/s02/prog.c:69:3-69:30)
+[Warning][Assert] Assertion "total != 6UL" is unknown. (/src/s02/prog.c:79:5-79:44)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 42
+  dead: 0
+  total lines: 42
+[Warning][Race] Memory location total (race with conf. 110): (/src/s02/prog.c:8:15-8:20)
+  write with thread:[main, thread2@/src/s02/prog.c:73:3-73:37], lock:{m} (conf. 110)  (exp: & total) (/src/s02/prog.c:45:5-45:18)
+  write with thread:[main, thread2@/src/s02/prog.c:73:3-73:37] (conf. 110)  (exp: & total) (/src/s02/prog.c:54:3-54:16)
+  read with thread:[main], mhp:{created={[main, thread1@/src/s02/prog.c:71:3-71:37], [main, thread2@/src/s02/prog.c:73:3-73:37]}} (conf. 110)  (exp: & total) (/src/s02/prog.c:79:5-79:44)
+[Warning][Race] Memory location flag (race with conf. 110): (/src/s02/prog.c:9:5-9:9)
+  write with thread:[main, thread2@/src/s02/prog.c:73:3-73:37] (conf. 110)  (exp: & flag) (/src/s02/prog.c:56:3-56:9)
+  read with thread:[main], mhp:{created={[main, thread1@/src/s02/prog.c:71:3-71:37], [main, thread2@/src/s02/prog.c:73:3-73:37]}} (conf. 110)  (exp: & flag) (/src/s02/prog.c:78:7-78:11)
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 2
+  total memory locations: 3
+[Info][Assumption] Mutexes are non-recursive by default

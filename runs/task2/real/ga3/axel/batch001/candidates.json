@@ -1,0 +1,236 @@
+[
+ {
+  "location": "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).secret[?]",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/conn.c",
+    "line": 387,
+    "end_line": 387,
+    "exp": "*u",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 92,
+    "end_line": 92,
+    "exp": "& *(kk + 0)",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/hash.c",
+    "line": 93,
+    "end_line": 93,
+    "exp": "& *(kk + 0)",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(alloc@sid:2928@tid:[main, {search_speedtest@/src/axel/src/search.c:246:9-248:27}]).secret[?]"
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "(struct X509_name_entry_st)",
+  "accesses": [
+   {
+    "kind": "call",
+    "file": "src/ssl_verify.c",
+    "line": 71,
+    "end_line": 71,
+    "exp": "(X509_NAME_ENTRY const   *)entry",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/ssl_verify.c",
+    "line": 71,
+    "end_line": 71,
+    "exp": "(X509_NAME_ENTRY const   *)entry",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "spawn",
+    "file": "src/ssl_verify.c",
+    "line": 71,
+    "end_line": 71,
+    "exp": "(X509_NAME_ENTRY const   *)entry",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/ssl_verify.c",
+    "line": 71,
+    "end_line": 71,
+    "exp": "(X509_NAME_ENTRY const   *)entry",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct X509_name_entry_st)"
+  ],
+  "id": "C002"
+ },
+ {
+  "location": "(struct __anonstruct_conf_t_310201395).untrusted_host",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 322,
+    "end_line": 323,
+    "exp": "& (conn->conf)->untrusted_host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conf.c",
+    "line": 408,
+    "end_line": 408,
+    "exp": "& conf___0->untrusted_host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/conn.c",
+    "line": 443,
+    "end_line": 443,
+    "exp": "& (conn->conf)->untrusted_host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 451,
+    "end_line": 451,
+    "exp": "& (conn->conf)->untrusted_host",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_conf_t_310201395).untrusted_host"
+  ],
+  "id": "C003"
+ },
+ {
+  "location": "(struct __anonstruct_conn_t_973195086).ftp[?].ftp_mode",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/conn.c",
+    "line": 253,
+    "end_line": 253,
+    "exp": "& conn->ftp[0].ftp_mode",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_conn_t_973195086).ftp[?].ftp_mode"
+  ],
+  "id": "C004"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).host",
+  "accesses": [
+   {
+    "kind": "read",
+    "file": "src/http.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "& conn->host",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 115,
+    "end_line": 115,
+    "exp": "conn->host",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_http_t_677330235).host"
+  ],
+  "id": "C005"
+ },
+ {
+  "location": "(struct __anonstruct_http_t_677330235).status",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "src/http.c",
+    "line": 297,
+    "end_line": 297,
+    "exp": "& conn->status",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct __anonstruct_http_t_677330235).status"
+  ],
+  "id": "C006"
+ },
+ {
+  "location": "(struct addrinfo)",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/tcp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "gai_results",
+    "locks": [],
+    "thread": ""
+   }
+  ],
+  "members": [
+   "(struct addrinfo)"
+  ],
+  "id": "C007"
+ },
+ {
+  "location": "(struct addrinfo).ai_canonname",
+  "accesses": [
+   {
+    "kind": "free",
+    "file": "src/tcp.c",
+    "line": 170,
+    "end_line": 170,
+    "exp": "gai_results",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "src/text.c",
+    "line": 544,
+    "end_line": 544,
+    "exp": "& *(argv + optind)",
+    "locks": [],
+    "thread": "[main]"
+   }
+  ],
+  "members": [
+   "(struct addrinfo).ai_canonname"
+  ],
+  "id": "C008"
+ }
+]

@@ -1,0 +1,16 @@
+[Info][Assumption] Mutexes are non-recursive by default (/src/s22/prog.c:98:3-98:28)
+[Warning][Assert] Assertion "tmp != -1" is unknown. (/src/s22/prog.c:74:5-74:40)
+[Warning][Assert] Assertion "tmp != -2" is unknown. (/src/s22/prog.c:88:7-88:39)
+[Warning][Deadcode] Function 'prog_empty' is uncalled: 2 LLoC (/src/s22/prog.c:32:1-35:1)
+[Warning][Deadcode] Function 'pop' has dead code:
+  on line 64 (/src/s22/prog.c:64-64)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 42
+  dead: 3 (2 in uncalled functions)
+  total lines: 45
+[Info][Race] Memory locations race summary:
+  safe: 3
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 3
+[Info][Assumption] Mutexes are non-recursive by default

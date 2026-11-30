@@ -1,0 +1,135 @@
+{
+ "answer": [
+  {
+   "location": "c.es / c.cmp / c.swaptype (common sort parameters)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 265
+    },
+    {
+     "file": "prog.c",
+     "line": 350
+    }
+   ],
+   "reason": "This follows from the same early wake-up as C008. Worker 1 can pick up work through the unsynchronized st write at 324 without ever locking a mutex that main or thread 0 released afterwards. Worker 1 was created before main wrote c.es (265), so its read at 350 has no happens-before link to that write."
+  },
+  {
+   "location": "c.forkelem",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 267
+    },
+    {
+     "file": "prog.c",
+     "line": 433
+    }
+   ],
+   "reason": "Same path as C001: a worker that started work through the racy st read reads c->forkelem (433) before it locks mtx_al. Nothing orders that read after main's write at 267."
+  },
+  {
+   "location": "qs->a / qs->n (struct qsort work description)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 436
+    },
+    {
+     "file": "prog.c",
+     "line": 353
+    }
+   ],
+   "reason": "allocate_thread sets st=ts_work (324) before it takes the slot's mtx_st (325). A slow worker can lock mtx_st in that gap, see ts_work, skip the wait and read qs->a (353) while the allocating thread writes qs2->a (436) with no ordering between them."
+  },
+  {
+   "location": "qs->st (struct qsort.st in c.pool[])",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 324
+    },
+    {
+     "file": "prog.c",
+     "line": 470
+    }
+   ],
+   "reason": "st is written at 324 while holding only mtx_al, but the worker reads it at 470 while holding only its own mtx_st. Different locks, so nothing orders the two accesses."
+  },
+  {
+   "location": "sorted array elements (int_elem / str_elem heap buffer)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 385
+    },
+    {
+     "file": "prog.c",
+     "line": 390
+    }
+   ],
+   "reason": "allocate_thread sets pool[i].st=ts_work under mtx_al only, before taking mtx_st. A worker W that just went idle (line 482, unlocked mtx_al at 500) can lock mtx_st first, see st!=ts_idle, and run qsort_algo with its stale qs->a/qs->n. That stale region still contains the left half it farmed out to another thread X, which is still sorting it. W's swap(a,pm) at 385 writes the elements while X reads them via CMP at 390 with no ordering between them (needs >=3 threads, e.g. -h 3)."
+  },
+  {
+   "location": "struct qsort field a (qs->a)",
+   "level": "race",
+   "accesses": [
+    {
+     "file": "prog.c",
+     "line": 353
+    },
+    {
+     "file": "prog.c",
+     "line": 436
+    }
+   ],
+   "reason": "In the same early-wakeup interleaving, the reallocated worker reads qs->a at 353 without holding mtx_st, while the allocating thread writes qs2->a at 436 under mtx_st.",
+   "extra": true
+  }
+ ],
+ "detail": {
+  "candidates": 9,
+  "goblint_config": null,
+  "sessions": [
+   {
+    "step": "candidates",
+    "ended": "finished",
+    "secs": 24.3,
+    "cost_usd": 0.1085324,
+    "tool_calls": 3
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 52.7,
+    "cost_usd": 0.1620456,
+    "tool_calls": 3,
+    "error": null
+   },
+   {
+    "step": "judge",
+    "ended": "finished",
+    "secs": 31.4,
+    "cost_usd": 0.12477,
+    "tool_calls": 2,
+    "error": null
+   }
+  ],
+  "verdicts": {
+   "race": 5,
+   "unknown": 0,
+   "no race": 4
+  }
+ },
+ "meta": {
+  "secs": 108.5,
+  "cost_usd": 0.395,
+  "ended": "finished",
+  "goblint_secs": 0.0
+ }
+}

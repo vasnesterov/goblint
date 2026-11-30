@@ -1,0 +1,20 @@
+{
+ "item": "s28",
+ "bench": "sctbench",
+ "location": "dataValue (global static volatile int)",
+ "sources": [
+  "a",
+  "ga"
+ ],
+ "accesses": [
+  {
+   "file": "prog.c",
+   "line": 2586
+  },
+  {
+   "file": "prog.c",
+   "line": 2598
+  }
+ ],
+ "id": "s28-001"
+}

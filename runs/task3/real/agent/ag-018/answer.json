@@ -1,0 +1,13 @@
+{
+ "script": null,
+ "meta": {
+  "secs": 19.3,
+  "cost_usd": 0.0902984,
+  "ended": "finished",
+  "tool_calls": 4,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "This race can't happen, so I didn't write a test script. Line src/search.c:684 is `free(dir)` inside `search_dir()`, which frees a dirent that `ag_scandir` allocated in the same call. `search_dir` is called in only two places: from the main thread's loop over paths (src/main.c:197) and recursively from itself (search.c:666). The worker threads run `search_file_worker` (main.c:151), which only takes file paths off the work queue and never calls `search_dir`. So every access at line 684 happens on the main thread. TSan only reports conflicting accesses from different threads, so a race where both accesses are on this line can't occur."
+  }
+ }
+}

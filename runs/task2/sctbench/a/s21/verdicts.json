@@ -1,0 +1,16 @@
+[
+ {
+  "id": "C001",
+  "location": "a",
+  "agent_verdict": "race",
+  "reason": "setThread writes a with no synchronization while checkThread, which runs at the same time (both are created before any join), reads a without a lock.",
+  "verdict": "race"
+ },
+ {
+  "id": "C002",
+  "location": "b",
+  "agent_verdict": "race",
+  "reason": "setThread writes b with no synchronization while checkThread, which runs at the same time, reads b without a lock.",
+  "verdict": "race"
+ }
+]

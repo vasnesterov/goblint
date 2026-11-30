@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 48,
+     "what": "main writes setting_a (round r+1) without lock"
+    },
+    {
+     "line": 30,
+     "what": "worker reads setting_a (round r) without lock"
+    }
+   ],
+   "explanation": "Main waits only for entered==2, not for inside==0. With rounds>=2: W1 and W2 both enter round 1 (entered=2). W2 unlocks at line 29 and has not yet read at line 30. W1 reads, decrements inside and broadcasts at line 33, which wakes main. Main sees entered==2, sets round_open=0, unlocks, and in round 2 writes setting_a at line 48 with no lock. W2's read at line 30 then happens concurrently, with nothing ordering it against main's write."
+  }
+ },
+ "meta": {
+  "secs": 203.2,
+  "cost_usd": 0.050303600000000004,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 23.2,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

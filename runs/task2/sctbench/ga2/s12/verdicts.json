@@ -1,0 +1,9 @@
+[
+ {
+  "id": "C001",
+  "location": "arg[?]",
+  "agent_verdict": "unknown",
+  "reason": "Each arg[i] is written by main before the thread that reads it (via &arg[i]) is created, and no thread reads any other element, so this is in fact not a race. But Goblint cannot tell the array indices apart, so it still warns with every setting I tried, and a no-race verdict cannot be backed by a run.",
+  "verdict": "unknown"
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Since M < N, the range [M, N) has at least one index. Take i = N-1. Thread1 writes B[N-1] at line 56 and thread3 writes B[N-1] at line 72. Both threads run concurrently between their creation and the joins, and nothing synchronises them, so the two writes to the same element race.",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[i] in thread1"
+    },
+    {
+     "line": 72,
+     "what": "write B[i] in thread3"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 9.5,
+  "cost_usd": 0.0250222,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

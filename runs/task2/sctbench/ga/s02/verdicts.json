@@ -1,0 +1,34 @@
+[
+ {
+  "id": "C001",
+  "location": "flag",
+  "agent_verdict": "no race",
+  "reason": "Only thread2 writes flag (line 56). Main reads it at line 78, after pthread_join(t2), so the join orders the two accesses.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.thread.include-node=true"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ },
+ {
+  "id": "C002",
+  "location": "total",
+  "agent_verdict": "no race",
+  "reason": "Only thread2 writes total after the threads start (lines 45 and 54), and both writes are in that one thread. Main reads total at line 79 only after joining t2, so nothing can run at the same time.",
+  "recheck": {
+   "args": [
+    "config=default",
+    "ana.activated+=threadJoins",
+    "ana.activated+=mhp",
+    "ana.thread.include-node=true"
+   ],
+   "proved": true
+  },
+  "verdict": "no race"
+ }
+]

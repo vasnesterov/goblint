@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p www\necho hello > www/index.html\nbusybox httpd -f -p 127.0.0.1:18080 -h www &\nSPID=$!\nsleep 0.5\n\ncat > s.lua <<'EOF'\nlocal threads = {}\nfunction setup(thread)\n  for i = 1, 200 do\n    for _, t in ipairs(threads) do\n      t.addr = wrk.addrs[1]\n    end\n  end\n  table.insert(threads, thread)\n  thread.addr = wrk.addrs[1]\nend\nfunction request()\n  local a = wrk.thread.addr\n  return wrk.format()\nend\nEOF\n\n\"$BIN\" -t 16 -c 16 -d 2s -s s.lua http://127.0.0.1:18080/ 2>&1 | tail -n 5\nkill $SPID 2>/dev/null\nwait 2>/dev/null\nexit 0\n",
+ "meta": {
+  "secs": 100.2,
+  "cost_usd": 0.1739078,
+  "ended": "finished",
+  "tool_calls": 14,
+  "agent_says": {
+   "outcome": "hit",
+   "explanation": "The race is real, and the first `./check` reported it on the target in 5 of 5 runs (src/script.c:421 <-> src/script.c:431).\n\nHow the race happens: wrk calls the Lua `setup(thread)` function on the main thread, once per worker thread. It starts each worker right after its setup. My `./test.sh` script keeps every thread object it is given in a Lua table. In each later `setup` call, it writes `t.addr = wrk.addrs[1]` many times on the threads already stored, and those workers are already running. That write is the `zrealloc` of `t->addr` in `script_thread_newindex`, line 431. At the same time, each running worker's `request()` function reads `wrk.thread.addr`. That read goes through `script_thread_index`, which reads `t->addr` at line 421, with no lock or other synchronisation between the two.\n\nThe script starts a local `busybox httpd` on 127.0.0.1:18080 so the workers connect and keep calling `request()`. It then runs `\"$BIN\" -t 16 -c 16 -d 2s -s s.lua http://127.0.0.1:18080/`.\n\nTSan also reported several other races in every run, for example the write at script.c:431 against the worker's connect code at wrk.c:237.\n\nAt one point I tried `chmod +x test.sh` and `./check` while the shell was in the source directory, and both were blocked for needing approval. After I changed back into the session directory, `./check` ran normally and the script ran fine."
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "locations": {
+  "global:<null>+140737488347168": [
+   "src/conf.c:408 <-> src/conn.c:451",
+   "src/conn.c:322 <-> src/conn.c:451"
+  ],
+  "global:<null>+140737488347184": [
+   "src/conf.c:408 <-> src/conn.c:451",
+   "src/conn.c:322 <-> src/conn.c:451",
+   "src/conn.c:443 <-> src/conn.c:451",
+   "src/conn.c:451 <-> src/conn.c:451"
+  ],
+  "global:<null>+140737488347200": [
+   "src/conf.c:408 <-> src/conn.c:451",
+   "src/conn.c:322 <-> src/conn.c:451",
+   "src/conn.c:443 <-> src/conn.c:451",
+   "src/conn.c:451 <-> src/conn.c:451"
+  ],
+  "global:run+0": [
+   "src/text.c:453 <-> src/text.c:601"
+  ],
+  "heap:src/axel.c:217<src/stfile.c:179<src/axel.c:249<src/text.c:554+10440": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+10440": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+10464": [
+   "src/axel.c:773 <-> src/text.c:723",
+   "src/axel.c:775 <-> src/text.c:723"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+20984": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+21008": [
+   "src/axel.c:773 <-> src/text.c:723",
+   "src/axel.c:775 <-> src/text.c:723"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+31528": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+31552": [
+   "src/axel.c:773 <-> src/text.c:723",
+   "src/axel.c:775 <-> src/text.c:723"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+42096": [
+   "src/axel.c:773 <-> src/text.c:723"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+421656": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+474376": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+495464": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+506008": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/axel.c:83<src/text.c:338<src/text.c:543+52616": [
+   "src/axel.c:346 <-> src/conn.c:315"
+  ],
+  "heap:src/text.c:343<src/text.c:543+14864": [
+   "src/search.c:230 <-> src/search.c:297"
+  ],
+  "heap:src/text.c:343<src/text.c:543+2096": [
+   "src/search.c:230 <-> src/search.c:297"
+  ],
+  "heap:src/text.c:343<src/text.c:543+3160": [
+   "src/search.c:230 <-> src/search.c:297"
+  ],
+  "heap:src/text.c:343<src/text.c:543+34016": [
+   "src/search.c:230 <-> src/search.c:297"
+  ],
+  "heap:src/text.c:343<src/text.c:543+4224": [
+   "src/search.c:230 <-> src/search.c:297"
+  ],
+  "heap:src/text.c:343<src/text.c:543+5288": [
+   "src/search.c:230 <-> src/search.c:297"
+  ]
+ }
+}

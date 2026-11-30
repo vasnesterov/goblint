@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "accesses": [
+    {
+     "line": 718,
+     "what": "non-atomic read of top (oldTop = top) in push"
+    },
+    {
+     "line": 720,
+     "what": "write of top inside __VERIFIER_atomic_CAS (*v = u, line 696) by another thread"
+    }
+   ],
+   "explanation": "main creates many threads that each run thr1, which calls push in a loop. Thread T1 executes the plain read of top at line 718 at the same time as thread T2 executes __VERIFIER_atomic_CAS(&top,...) at line 720, which writes top (line 696) when its expected value matches. No mutex orders these accesses, and the read is not atomic, so this is a data race. The read of top in the assertion at line 725 races with the CAS write in the same way."
+  }
+ },
+ "meta": {
+  "secs": 25.6,
+  "cost_usd": 0.07985600000000001,
+  "ended": "finished",
+  "goblint_secs": 8.2,
+  "agent_secs": 17.4,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

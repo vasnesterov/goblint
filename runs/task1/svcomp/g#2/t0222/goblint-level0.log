@@ -1,0 +1,24 @@
+[Info][Unsound] Unknown value in ((alloc@sid:13@tid:[main]), /in/task.i:1042:8-1042:25) could be an escaped pointer address! (/in/task.i:1068:5-1068:54)
+[Warning][Imprecise] Trying to update a field, but the struct is unknown (/in/task.i:1058:3-1058:36)
+[Warning][Deadcode] Function '__bswap_16' is uncalled: 1 LLoC (/in/task.i:170:1-174:1)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:175:1-179:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:180:15-184:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:185:1-189:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:190:1-194:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:195:1-199:1)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 26
+  dead: 6 (6 in uncalled functions)
+  total lines: 32
+[Warning][Race] Memory location (alloc@sid:13@tid:[main]).data (race with conf. 110): (/in/task.i:1042:8-1042:25)
+  write (conf. 110)  (exp: & t->data) (/in/task.i:1058:3-1058:36)
+  write with thread:[main, thread@/in/task.i:1068:5-1068:54] (conf. 110)  (exp: & t->data) (/in/task.i:1058:3-1058:36)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 2
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 3
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

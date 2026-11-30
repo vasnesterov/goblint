@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\n# The claimed race (prog.c:48 vs prog.c:18 on arg[]) cannot occur: arg[i] is\n# written before pthread_create(i), and thread i reads only arg[i].\n# The program also deadlocks (double __ESBMC_atomic_begin), so bound it.\ntimeout 5 \"$BIN\"\nexit 0\n",
+ "meta": {
+  "secs": 35.5,
+  "cost_usd": 0.08020179999999999,
+  "ended": "finished",
+  "tool_calls": 6,
+  "agent_says": {
+   "outcome": "cannot happen",
+   "explanation": "In main, line 48 (`arg[i]=i`) writes arg[i] and then calls pthread_create for thread i. Line 18 (`id=*aptr1`) in thread i reads only its own arg[i]. That pthread_create call orders the write before the read, so TSan sees no race on that element. Different threads read different 4-byte elements, and TSan does not report accesses to separate elements as a conflict. Main never returns while the threads are alive: it blocks in pthread_join, and the program deadlocks because __ESBMC_atomic_begin is called twice on the same mutex. So the stack array is never freed or reused either. A test run in the sandbox hung until the timeout with no TSan reports, as expected. I wrote a ./test.sh that runs the program with a 5 s timeout, but I didn't run ./check: the shell command to make the script executable was blocked because it needed approval, and nothing else was run after writing it."
+  }
+ }
+}

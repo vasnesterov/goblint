@@ -1,0 +1,19 @@
+{
+ "answer": "no race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "no race",
+   "explanation": "Only the single created thread accesses myglobal (the write at line 14). The main thread never touches myglobal and only creates and joins that one thread. With only one access to the shared location, no two accesses can conflict."
+  }
+ },
+ "meta": {
+  "secs": 9.7,
+  "cost_usd": 0.012450200000000002,
+  "ended": "finished",
+  "goblint_secs": 0.0,
+  "agent_secs": 9.7,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}

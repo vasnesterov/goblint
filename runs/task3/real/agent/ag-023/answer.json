@@ -1,0 +1,13 @@
+{
+ "script": "#!/bin/bash\nmkdir -p d\nfor i in $(seq 1 200); do\n  seq 1 2000 | sed \"s/^/line $i foo /\" | gzip > d/f$i.gz\ndone\nfor i in $(seq 1 20); do printf '\\x1f\\x9bfoo bar\\n' > d/z$i.Z; done\nfor r in 1 2 3 4 5; do\n  \"$BIN\" -z --workers 8 foo d > /dev/null 2>&1\ndone\ntrue\n",
+ "meta": {
+  "secs": 103.4,
+  "cost_usd": 0.2891054,
+  "ended": "finished",
+  "tool_calls": 12,
+  "agent_says": {
+   "outcome": "no hit",
+   "explanation": "Both claimed lines are free(cookie) calls: zfile.c:196 is the error path in decompress_open and zfile.c:398 is in zfile_close. A file with the 0x1F 0x9B magic is detected as AG_COMPRESS, so zfile_cookie_init fails and the error path runs. The NULL stream is then passed to getline, which crashes the process, so the race window is short. The current test.sh (200 .gz files plus 20 compress-magic files, 8 workers, 5 runs) got 0/5 target hits in ./check. Work stopped early after a safety-classifier interruption."
+  }
+ }
+}

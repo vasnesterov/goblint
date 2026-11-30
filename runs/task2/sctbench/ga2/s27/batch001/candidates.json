@@ -1,0 +1,56 @@
+[
+ {
+  "location": "data1Value",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 20,
+    "end_line": 20,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:48@tid:[main](#0))",
+     "/src/s27/prog.c:68:5-68:68)"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 20,
+    "end_line": 20,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:48@tid:[main](#0))",
+     "/src/s27/prog.c:68:5-68:68)"
+    ],
+    "thread": "[main, funcA@/src/s27/prog.c:83:13-83:70]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 24,
+    "end_line": 24,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:50@tid:[main](#0))",
+     "/src/s27/prog.c:69:5-69:68)"
+    ],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 24,
+    "end_line": 24,
+    "exp": "& data1Value",
+    "locks": [
+     "((alloc@sid:50@tid:[main](#0))",
+     "/src/s27/prog.c:69:5-69:68)"
+    ],
+    "thread": "[main, funcA@/src/s27/prog.c:83:13-83:70]"
+   }
+  ],
+  "id": "C001"
+ }
+]

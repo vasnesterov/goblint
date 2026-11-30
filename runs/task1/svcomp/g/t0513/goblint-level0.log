@@ -1,0 +1,26 @@
+[Info][Assumption] Mutexes are non-recursive by default (/in/task.i:1051:3-1051:28)
+[Warning][Deadcode] Function '__bswap_32' is uncalled: 1 LLoC (/in/task.i:76:1-80:1)
+[Warning][Deadcode] Function '__bswap_64' is uncalled: 1 LLoC (/in/task.i:81:1-85:1)
+[Warning][Deadcode] Function '__uint16_identity' is uncalled: 1 LLoC (/in/task.i:86:1-90:1)
+[Warning][Deadcode] Function '__uint32_identity' is uncalled: 1 LLoC (/in/task.i:91:1-95:1)
+[Warning][Deadcode] Function '__uint64_identity' is uncalled: 1 LLoC (/in/task.i:96:1-100:1)
+[Warning][Deadcode] Function 'full' is uncalled: 4 LLoC (/in/task.i:968:1-977:1)
+[Warning][Deadcode] Function 'main' has dead code:
+  on line 1049 (/in/task.i:1049-1049)
+[Warning][Deadcode] Logical lines of code (LLoC) summary:
+  live: 59
+  dead: 10 (9 in uncalled functions)
+  total lines: 69
+[Warning][Deadcode][CWE-571] condition 'tmp' (possibly inserted by CIL) is always true (/in/task.i:1048:7-1048:27)
+[Warning][Deadcode][CWE-570] condition 'tmp___0 == -1' is always false (/in/task.i:1048:7-1048:27)
+[Warning][Deadcode][CWE-570] condition '0' is always false (/in/task.i:21:73-21:74)
+SV-COMP result: true
+[Info][Race] Memory locations race summary:
+  safe: 7
+  vulnerable: 0
+  unsafe: 0
+  total memory locations: 7
+[Info][Assumption] Mutexes are non-recursive by default
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled widening thresholds
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

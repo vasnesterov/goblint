@@ -1,0 +1,156 @@
+[
+ {
+  "id": "C001",
+  "location": "(alloc@sid:10313@tid:main).sublen",
+  "agent_verdict": "unknown",
+  "reason": "The zopfli cache is allocated per compress thread, so it is probably thread-local, but Goblint still warns under every setting tried.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C002",
+  "location": "(alloc@sid:10786@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The zopfli sublen buffer is allocated per call, so it is probably thread-local, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C003",
+  "location": "(alloc@sid:10786@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "The zopfli sublen buffer is allocated per call, so it is probably thread-local, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C004",
+  "location": "(alloc@sid:9804@tid:main)",
+  "agent_verdict": "unknown",
+  "reason": "The done array in blocksplitter is allocated per call, so it is probably thread-local, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C005",
+  "location": "(alloc@sid:9804@tid:main)[?]",
+  "agent_verdict": "unknown",
+  "reason": "The done array in blocksplitter is allocated per call, so it is probably thread-local, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C006",
+  "location": "(unsigned char *)",
+  "agent_verdict": "unknown",
+  "reason": "inb writes *buf, which is a local in inflateBack's frame on a single thread. That is likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C007",
+  "location": "33 locations: threads_lock.value; (alloc@sid:7866@tid:inb); (alloc@sid:7866@tid:inb).done; (alloc@sid:7866@tid:inb).file; (alloc@sid:7866@tid:inb).id; (alloc@sid:7866@tid:inb).line ...",
+  "agent_verdict": "unknown",
+  "reason": "The yarn thread list and lock values all appear to be protected by threads_lock or ordered by create/join, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C008",
+  "location": "81 locations: (alloc@sid:8238@tid:main); (alloc@sid:8238@tid:main)[?]; (alloc@sid:966@tid:main); (alloc@sid:966@tid:main).avail_in; (alloc@sid:966@tid:main).avail_out; (alloc@sid:966@tid:main).buf ...",
+  "agent_verdict": "unknown",
+  "reason": "This is a large merged candidate with many locations, including the cut_short signal handler freeing g.outf. It could not be resolved in the time available.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C009",
+  "location": "g.decode",
+  "agent_verdict": "unknown",
+  "reason": "Written only during option parsing before threads; read by outb threads later. Likely no race, but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C010",
+  "location": "g.form",
+  "agent_verdict": "unknown",
+  "reason": "Written in get_header between streams after outb threads are joined; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C011",
+  "location": "g.in_short",
+  "agent_verdict": "unknown",
+  "reason": "Only main thread accesses; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C012",
+  "location": "g.in_which",
+  "agent_verdict": "unknown",
+  "reason": "Protected by load_state hand-over/join; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C013",
+  "location": "g.ind",
+  "agent_verdict": "unknown",
+  "reason": "g.ind rewritten only after load_read joined; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C014",
+  "location": "g.load_state",
+  "agent_verdict": "unknown",
+  "reason": "g.load_state set before launch, freed after join; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C015",
+  "location": "g.out_check",
+  "agent_verdict": "unknown",
+  "reason": "outb_check hand-over via lock and join before main reads; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C016",
+  "location": "g.procs",
+  "agent_verdict": "unknown",
+  "reason": "Written only during option parsing; likely no race but Goblint still warns.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C017",
+  "location": "out_copy[?]",
+  "agent_verdict": "unknown",
+  "reason": "memcpy into out_copy happens with both outb locks held, and the readers hold their own lock. This looks safe, but no Goblint run confirmed it (the precise run ran out of memory).",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C018",
+  "location": "out_len",
+  "agent_verdict": "unknown",
+  "reason": "out_len is written while both outb locks are held, and the readers hold one of them. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C019",
+  "location": "outb_check_more",
+  "agent_verdict": "unknown",
+  "reason": "The lock pointer is written before the threads are launched or after they are joined, and only by the main thread. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C020",
+  "location": "outb_write_more",
+  "agent_verdict": "unknown",
+  "reason": "The lock pointer is written before the threads are launched or after they are joined, and only by the main thread. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C021",
+  "location": "strerror",
+  "agent_verdict": "unknown",
+  "reason": "strerror could be called at the same time on error paths in different threads, but ThreadSanitizer probably would not report this.",
+  "verdict": "unknown"
+ },
+ {
+  "id": "C022",
+  "location": "yarn_abort",
+  "agent_verdict": "unknown",
+  "reason": "yarn_abort is written at the start of main, before any thread is created. Not confirmed by Goblint.",
+  "verdict": "unknown"
+ }
+]

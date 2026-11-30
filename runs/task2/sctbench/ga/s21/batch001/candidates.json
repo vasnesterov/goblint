@@ -1,0 +1,122 @@
+[
+ {
+  "location": "a",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 2852,
+    "end_line": 2852,
+    "exp": "& a",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 2852,
+    "end_line": 2852,
+    "exp": "& a",
+    "locks": [],
+    "thread": "[main, setThread@/src/s21/prog.c:2820:13-2820:91]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& a",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& a",
+    "locks": [],
+    "thread": "[main, checkThread@/src/s21/prog.c:2827:13-2828:53]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& a",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& a",
+    "locks": [],
+    "thread": "[main, checkThread@/src/s21/prog.c:2827:13-2828:53]"
+   }
+  ],
+  "id": "C001"
+ },
+ {
+  "location": "b",
+  "accesses": [
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 2853,
+    "end_line": 2853,
+    "exp": "& b",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "write",
+    "file": "prog.c",
+    "line": 2853,
+    "end_line": 2853,
+    "exp": "& b",
+    "locks": [],
+    "thread": "[main, setThread@/src/s21/prog.c:2820:13-2820:91]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& b",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& b",
+    "locks": [],
+    "thread": "[main, checkThread@/src/s21/prog.c:2827:13-2828:53]"
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& b",
+    "locks": [],
+    "thread": ""
+   },
+   {
+    "kind": "read",
+    "file": "prog.c",
+    "line": 2859,
+    "end_line": 2859,
+    "exp": "& b",
+    "locks": [],
+    "thread": "[main, checkThread@/src/s21/prog.c:2827:13-2828:53]"
+   }
+  ],
+  "id": "C002"
+ }
+]

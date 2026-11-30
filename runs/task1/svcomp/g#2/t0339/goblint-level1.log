@@ -1,0 +1,30 @@
+[Warning][Integer > Overflow][CWE-190] Signed integer overflow in + (/in/task.i:705:5-705:20)
+[Warning][Integer > Overflow][CWE-191] Signed integer underflow in binary - (/in/task.i:695:3-695:18)
+[Info][Deadcode] Logical lines of code (LLoC) summary:
+  live: 27
+  dead: 0
+  total lines: 27
+[Warning][Race] Memory location data (race with conf. 110): (/in/task.i:688:5-688:13)
+  write with lock:{data_mutex}, region:{data}, descendantLockset:(lock history:{
+                                                                               threads_alive_mutex -> {[main]}
+                                                                               data_mutex -> {[main, {thread@/in/task.i:708:5-708:60}]}
+                                                                             }) (conf. 110)  (exp: & data) (/in/task.i:692:3-692:33)
+  write with thread:[main, thread@/in/task.i:708:5-708:60], lock:{data_mutex}, region:{data}, descendantLockset:(lock history:{
+                                                                                                                              threads_alive_mutex -> {[main]}
+                                                                                                                              data_mutex -> {[main, thread@/in/task.i:708:5-708:60]}
+                                                                                                                            }) (conf. 110)  (exp: & data) (/in/task.i:692:3-692:33)
+  read with thread:[main], mhp:{created={[main, thread@/in/task.i:708:5-708:60], [main, {thread@/in/task.i:708:5-708:60}]}}, region:{data}, descendantLockset:(lock history:{
+                                                                                                                                                                            threads_alive_mutex -> {[main]}
+                                                                                                                                                                          }) (conf. 110)  (exp: & data) (/in/task.i:715:10-715:14)
+SV-COMP result: unknown
+[Info][Race] Memory locations race summary:
+  safe: 1
+  vulnerable: 0
+  unsafe: 1
+  total memory locations: 2
+[Info] Specification: CHECK( init(main()), LTL(G ! data-race) ) -> enabling soundness analyses: "access, race"
+[Info] Enabled congruence domain.
+[Info] Enabled widening thresholds
+[Info] Enabled octagon domain ONLY for:
+[Info] threads_alive, data, i, count, tmp, count, i, j, i___0, j___0, k, size, r, expression, threads_total, i, tmp, cond
+[Info] SV-COMP specification: CHECK( init(main()), LTL(G ! data-race) )

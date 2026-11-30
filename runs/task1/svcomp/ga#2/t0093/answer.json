@@ -1,0 +1,29 @@
+{
+ "answer": "race",
+ "detail": {
+  "by": "agent",
+  "agent": {
+   "answer": "race",
+   "explanation": "Main guarantees 0 <= M < N, so N >= 1. Thread1 writes B[i] for every i in [0, N), so it writes B[0]. With M >= 1, thread2 also writes B[0] (line 64). With M = 0, thread3 writes B[0] (line 72). The threads hold no locks, so after all three are created, thread1 and thread2 can write B[0] at the same time without any ordering, for example with M=1 and N=2. This race needs only an ordinary run of the program.",
+   "accesses": [
+    {
+     "line": 56,
+     "what": "write B[0] in thread1"
+    },
+    {
+     "line": 64,
+     "what": "write B[0] in thread2 (when M>=1)"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "secs": 190.5,
+  "cost_usd": 0.028322,
+  "ended": "finished",
+  "goblint_secs": 180,
+  "agent_secs": 10.5,
+  "turns": 3,
+  "tool_calls": 2
+ }
+}
